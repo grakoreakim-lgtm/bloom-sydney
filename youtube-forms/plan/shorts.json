@@ -107,5 +107,21 @@
   "lang": "ko",
   "form": "phrases:jp-hotel",
   "date": "2026-11-29"
+ },
+ "kOooUrAzZmI": {
+  "main": "Uv5GdSIs0Vg",
+  "channel": "en",
+  "lang": "en",
+  "form": "phrases:jp-restaurant-en",
+  "idx": 0,
+  "date": "2026-11-30"
+ },
+ "oW5g_iM2br4": {
+  "main": "Uv5GdSIs0Vg",
+  "channel": "en",
+  "lang": "en",
+  "form": "phrases:jp-restaurant-en",
+  "idx": 1,
+  "date": "2026-11-30"
  }
 }
