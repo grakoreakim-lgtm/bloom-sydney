@@ -150,8 +150,15 @@ function planChannels(date, startSlot) {
     const pend = [];
     for (const f of onlyForms) for (const l of ['ko', 'en']) {
       if (produced[`${f}:${l}`] && !flag('redo')) continue;   // --redo: rebuild topics already on YouTube (e.g. to fix them)
-      const r = all.find((x) => FORM_MAP[x['서식/주제']] === f && x['언어'].toLowerCase() === l && x['유형'].startsWith('본편'));
+      let r = all.find((x) => FORM_MAP[x['서식/주제']] === f && x['언어'].toLowerCase() === l && x['유형'].startsWith('본편'));
+      // forms that only exist as config.extraTopics (esim, grab, …) have no calendar row → make one the same way planDay does
+      const x = !r && (cfg.extraTopics || []).find((t) => t.form === f && !t.channel && (t.langs || ['ko', 'en']).includes(l));
+      if (x) {
+        FORM_MAP[x.topic] = x.form; const fm = require(path.join(ROOT, 'forms', `${f}.js`));
+        if (fm.strings?.[l]) r = { '유형': '본편(5-8분)', '등급': 'S', '국가': x.country, '서식/주제': x.topic, '언어': l.toUpperCase(), '제목(초안)': (fm.videoTitle?.[l] || fm.title?.[l] || x.topic).replace('{year}', date.slice(0, 4)), '공식 URL(설명란 1줄)': '', '비용': l === 'ko' ? (fm.fee || '-') : '-', '제출 시점·유효': l === 'ko' ? (fm.when || '-') : '-' };
+      }
       if (r) pend.push({ ...r, '날짜': date, '슬롯': String(pend.length + 1), '_filled': true });
+      else console.log(`  ⚠ --forms ${f}:${l}: no calendar row or extraTopics entry`);
     }
     all.splice(0, all.length); pend.forEach((r) => all.push(r));
   }

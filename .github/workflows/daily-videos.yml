@@ -130,7 +130,7 @@ jobs:
         if: success() && steps.gate.outputs.work == 'true' && github.event.inputs.dry != 'true'
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          grep -qE '✔ (https://youtu\.be|main)' run.log phrases.log 2>/dev/null && exit 0
+          grep -qE '✔ (https://youtu\.be|main|short)' run.log phrases.log quiz.log 2>/dev/null && exit 0
           gh issue create -R "$GITHUB_REPOSITORY" --title "제작 0건 ($(date +%F))" --body "$(printf '오늘 밤 만든 영상이 없습니다. 준비된 주제가 바닥났거나 모두 건너뛰었을 수 있습니다.\n\nRun: %s' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID")"
 
       - name: Notify if the voice fell back (e.g. Gemini credits used up)
