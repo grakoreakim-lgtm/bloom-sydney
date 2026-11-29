@@ -1,10 +1,10 @@
 {
  "2026-11": {
-  "images": 45,
+  "images": 52,
   "byModel": {
-   "gemini-3-pro-image-preview": 42,
+   "gemini-3-pro-image-preview": 49,
    "gemini-2.5-flash-image": 3
   },
-  "_note": "estimated from today's runs"
+  "_note": "estimated: 45 before the counter + 7 convenience-store panels (2026-11-28)"
  }
 }
