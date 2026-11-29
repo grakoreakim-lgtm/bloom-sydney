@@ -82,5 +82,19 @@
   "new": "https://youtu.be/o4MeIaCCng8",
   "uploaded": "2026-11-29T08:48:42.050Z",
   "sync": "PASS — 24 steps, 35 cues, 24 on-screen checks, sync 35/35 (max shift 47.2 s)"
+ },
+ "esim:ko": {
+  "channel": "ko",
+  "old": "https://youtu.be/Gx0lyBoBs9Y",
+  "new": "https://youtu.be/e8X4kCAmbbY",
+  "uploaded": "2026-11-29T09:29:17.389Z",
+  "sync": "PASS — 18 steps, 29 cues, 18 on-screen checks, sync 29/29 (max shift 51.9 s)"
+ },
+ "esim:en": {
+  "channel": "en",
+  "old": "https://youtu.be/qCOA6bninbg",
+  "new": "https://youtu.be/WOj32ZCLvR4",
+  "uploaded": "2026-11-29T09:29:20.961Z",
+  "sync": "PASS — 18 steps, 29 cues, 18 on-screen checks, sync 29/29 (max shift 51.3 s)"
  }
 }
