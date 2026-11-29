@@ -180,6 +180,7 @@ async function checkLinks() {
         for (const v of videos) { const p = v.status.privacyStatus, n = Number(v.statistics?.viewCount || 0); if (p === 'public') { pub++; views += n; }
           console.log(`  STAT ${ch} ${p.padEnd(8)} ${String(n).padStart(6)} views  ${(v.snippet.publishedAt || '').slice(0, 10)}  ${v.status.publishAt ? '(scheduled ' + v.status.publishAt.slice(0, 16) + ') ' : ''}${v.id}  ${v.snippet.title.slice(0, 60)}`); }
         console.log(`  STAT ${ch} TOTAL public ${pub} of ${videos.length} uploaded, ${views} views`);
+        try { const st = (await yt.channels.list({ part: ['statistics'], mine: true })).data.items?.[0]?.statistics || {}; console.log(`  STAT ${ch} CHANNEL subscribers ${st.hiddenSubscriberCount ? 'hidden' : st.subscriberCount} · all-time views ${st.viewCount}`); } catch (e) { console.log(`  STAT ${ch} CHANNEL (subscribers unavailable: ${e.message.slice(0, 80)})`); }
       }
       if (want('disclosure')) await disclosure(yt, videos, lang);
       if (want('playlists')) await playlists(yt, videos, lang, seo);
