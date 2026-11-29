@@ -37,12 +37,15 @@ const shortsMap = fs.existsSync(SHORTS_FILE) ? JSON.parse(fs.readFileSync(SHORTS
 const mainOf = (id) => cfg.comicMains?.[id] || produced[`phrases:${id}`]?.url || null;
 const doneIdx = (id, E) => {   // phrases that already have a Short (older card Shorts have no idx: they covered the phrases with a "short" line)
   const mine = Object.values(shortsMap).filter((v) => v.form === `phrases:${id}`);
-  const set = new Set(mine.filter((v) => v.idx != null).map((v) => v.idx));
+  const set = new Set([...mine.filter((v) => v.idx != null).map((v) => v.idx), ...(cfg.quizSkip?.[id] || [])]);   // quizSkip: phrases already covered by Shorts made before tracking
   if (E && mine.some((v) => v.idx == null)) E.phrases.forEach((p, i) => { if (p.short) set.add(i); });
   return set;
 };
 if (QUIZ) {
-  const ids = [...new Set([...Object.keys(cfg.comicMains || {}), ...(cfg.phraseQueue || [])])];
+  // alternate channels day by day (KO on even days, EN on odd days), falling back to the other one
+  const all = [...new Set([...Object.keys(cfg.comicMains || {}), ...(cfg.phraseQueue || [])])];
+  const enDay = Number((opt('date') || new Date().toISOString()).slice(8, 10)) % 2 === 1;
+  const ids = [...all.filter((x) => x.endsWith('-en') === enDay), ...all.filter((x) => x.endsWith('-en') !== enDay)];
   const pick = ids.find((id) => {
     const fp = path.join(ROOT, 'phrases', `${id}.json`); if (!fs.existsSync(fp) || !mainOf(id)) return false;
     const E = JSON.parse(fs.readFileSync(fp, 'utf8')); if (!E.comic) return false;

@@ -637,5 +637,13 @@
       "arrivalcard",
       "evisa"
     ]
-  }
+  },
+  "quizSkip": {
+    "jp-restaurant": [
+      0,
+      3,
+      5
+    ]
+  },
+  "_quizSkip": "Phrase indexes (0-based) that already have a Short from before Shorts were tracked (jp-restaurant card Shorts: 스미마셍, 코레오 쿠다사이, 와사비누키)."
 }
