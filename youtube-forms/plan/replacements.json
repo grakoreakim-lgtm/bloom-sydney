@@ -75,5 +75,12 @@
   "new": "https://youtu.be/qHM1Xh1He_U",
   "main": "https://youtu.be/UVLGSUosRic",
   "uploaded": "2026-11-28T08:56:44.780Z"
+ },
+ "tdac:en": {
+  "channel": "en",
+  "old": "https://youtu.be/wARGzCv0yTY",
+  "new": "https://youtu.be/o4MeIaCCng8",
+  "uploaded": "2026-11-29T08:48:42.050Z",
+  "sync": "PASS — 24 steps, 35 cues, 24 on-screen checks, sync 35/35 (max shift 47.2 s)"
  }
 }
