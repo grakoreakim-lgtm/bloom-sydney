@@ -205,11 +205,11 @@ module.exports = {
 
     // ---------- OUTRO (ticket) ----------
     { type: 'card', hold: 5000, card: {
-      ko: { id: 'outro', speech: '끝났어요. 확인 메일은 휴대폰에 저장해 두세요. 창이공항은 한국 여권이면 자동출입국 게이트로 바로 나갈 수 있어요. 다음은 싱가포르 이심 개통이랑 말레이시아 입국신고서예요. 설명란에 링크 있습니다.',
+      ko: { id: 'outro', speech: '끝났어요. 확인 메일은 휴대폰에 저장해 두세요. 창이공항은 한국 여권이면 자동출입국 게이트로 바로 나갈 수 있어요. 다음은 싱가포르 이심 개통이랑 말레이시아 입국신고서예요. 구독해 두시면 올라올 때 알려 드려요.',
             route, title: '끝. **이제 이것만 준비하세요**', subtitle: '확인 메일은 휴대폰에 저장. 한국 여권은 창이공항 자동출입국 게이트 이용 가능.',
             meta: [{ k: '설명란 1줄', v: '공식 사이트' }, { k: '설명란 2줄', v: 'eSIM' }, { k: '설명란 3줄', v: '공항 이동' }], stamp: '제출\n완료', flag: '🇸🇬',
             rightTitle: '다음 영상', rightText: '', next: ['📱 싱가포르 eSIM 5분 개통', '🇲🇾 말레이시아 입국신고서 MDAC', '🔔 서식 바뀌면 최신판 알림'], brand: '▶ 따라하면 끝 · 입국신고서·비자' },
-      en: { id: 'outro', speech: 'Done. Keep the confirmation email on your phone. Next up: a Singapore eSIM in five minutes, and the Malaysia arrival card. Links are in the description.',
+      en: { id: 'outro', speech: 'Done. Keep the confirmation email on your phone. Next up: a Singapore eSIM in five minutes, and the Malaysia arrival card. Subscribe so you do not miss it.',
             route, title: 'Done. **Only these left**', subtitle: 'Keep the confirmation email on your phone.',
             meta: [{ k: 'LINE 1', v: 'Official site' }, { k: 'LINE 2', v: 'eSIM' }, { k: 'LINE 3', v: 'Transfer' }], stamp: 'SUB\nMITTED', flag: '🇸🇬',
             rightTitle: 'Up next', rightText: '', next: ['📱 Singapore eSIM in 5 min', '🇲🇾 Malaysia Arrival Card (MDAC)', '🔔 Subscribe for updates'], brand: '▶ Copy My Screen' },

@@ -39,7 +39,9 @@ function buildMetadata(row, form, timeline, aff, cfg) {
   const tr = (v) => (lang === 'ko' ? v : (FACT_EN[v] || (/[가-힣]/.test(v) ? null : v)));
   const facts = [row['비용'] && row['비용'] !== '-' && tr(row['비용']) ? `💰 ${tr(row['비용'])}` : null, row['제출 시점·유효'] && row['제출 시점·유효'] !== '-' && tr(row['제출 시점·유효']) ? `🗓 ${tr(row['제출 시점·유효'])}` : null].filter(Boolean).join('   ');
   const lead = kw?.lead || (kw && t.lead ? t.lead(kw.primary, form?.country?.[lang] || country, formName, (cfg.liveForms || []).includes(form?.id)) : null);   // keywords.json may give its own first line
-  const hashtags = [...new Set([...(kw?.hashtags || []), ...(cfg.hashtags?.[lang] || cfg.hashtags?.en || [])])].slice(0, 8);
+  // channel-wide hashtags; the entry-form ones (#입국신고서 #전자비자 …) only on entry-form videos (cfg.entryForms)
+  const common = (cfg.hashtags?.[lang] || cfg.hashtags?.en || []).filter((h) => !(cfg.entryFormHashtags?.[lang] || []).includes(h) || !cfg.entryForms || cfg.entryForms.includes(form?.id));
+  const hashtags = [...new Set([...(kw?.hashtags || []), ...common])].slice(0, 8);
   const searchTerms = kw ? [...new Set([...(kw.learned || []), ...(kw.secondary || [])])].slice(0, 12) : [];
   const description = [
     lead,                                   // first ~150 chars show in search results: keyword first

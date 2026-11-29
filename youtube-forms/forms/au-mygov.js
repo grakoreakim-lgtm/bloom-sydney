@@ -197,7 +197,7 @@ module.exports = {
 
     // ---------- OUTRO (ticket) ----------
     { type: 'card', hold: 5500, card: {
-      en: { id: 'outro', speech: 'That is it. To recap. Use a personal email you will keep. Save your three secret answers. Get your tax file number before you link the ATO. And never tap a link in a text or an email. Remember, this is an unofficial guide. It is not legal or tax advice, and the screens can change. Only ever use the official site, my dot gov dot A U. Next up, how to apply for your tax file number. Links are in the description.',
+      en: { id: 'outro', speech: 'That is it. To recap. Use a personal email you will keep. Save your three secret answers. Get your tax file number before you link the ATO. And never tap a link in a text or an email. Remember, this is an unofficial guide. It is not legal or tax advice, and the screens can change. Only ever use the official site, my dot gov dot A U. Next up, how to apply for your tax file number. Subscribe so you do not miss it.',
             route, title: 'Done. **Remember these four**', subtitle: 'Personal email · save your secret answers · TFN before the ATO · never tap a link',
             meta: [{ k: 'EMAIL', v: 'Personal' }, { k: 'ATO', v: 'TFN first' }, { k: 'LINKS', v: 'Never tap' }], stamp: 'ALL\nSET', flag: '🇦🇺',
             rightTitle: 'Unofficial guide', rightText: 'Not legal or tax advice.\nOnly ever use my.gov.au',

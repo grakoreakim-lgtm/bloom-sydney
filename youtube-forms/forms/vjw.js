@@ -242,11 +242,11 @@ module.exports = {
 
     // ---------- OUTRO (ticket) ----------
     { type: 'card', hold: 5000, card: {
-      ko: { id: 'outro', speech: '끝났어요. 공항에 내리면 입국 심사에서 큐알이랑 여권을 보여주고, 세관에서도 같은 큐알을 찍으면 돼요. 하네다, 나리타, 간사이 같은 큰 공항은 키오스크에서 한 번에 찍는 곳도 있어요. 다음은 일본 이심 개통이랑 스이카 만들기예요. 설명란에 링크 있습니다.',
+      ko: { id: 'outro', speech: '끝났어요. 공항에 내리면 입국 심사에서 큐알이랑 여권을 보여주고, 세관에서도 같은 큐알을 찍으면 돼요. 하네다, 나리타, 간사이 같은 큰 공항은 키오스크에서 한 번에 찍는 곳도 있어요. 다음은 일본 이심 개통이랑 스이카 만들기예요. 구독해 두시면 올라올 때 알려 드려요.',
             route, title: '끝. **QR 캡처만 해 두세요**', subtitle: '입국 심사 + 세관, 같은 QR 하나. 가족은 각자 QR.',
             meta: [{ k: '설명란 1줄', v: '공식 사이트' }, { k: '설명란 2줄', v: 'eSIM' }, { k: '설명란 3줄', v: '교통카드' }], stamp: '등록\n완료', flag: '🇯🇵',
             rightTitle: '다음 영상', rightText: '', next: ['📱 일본 eSIM 5분 개통', '🚆 모바일 스이카 만들기', '🔔 서식 바뀌면 최신판 알림'], brand: '▶ 따라하면 끝 · 입국신고서·비자' },
-      en: { id: 'outro', speech: 'Done. When you land, show the QR code and your passport at immigration, then scan the same code at customs. Big airports like Haneda, Narita and Kansai have kiosks that do both in one go. Next up: a Japan eSIM, and a mobile Suica card. Links are in the description.',
+      en: { id: 'outro', speech: 'Done. When you land, show the QR code and your passport at immigration, then scan the same code at customs. Big airports like Haneda, Narita and Kansai have kiosks that do both in one go. Next up: a Japan eSIM, and a mobile Suica card. Subscribe so you do not miss it.',
             route, title: 'Done. **Just screenshot your QR**', subtitle: 'One QR for immigration + customs. Every family member has their own.',
             meta: [{ k: 'LINE 1', v: 'Official site' }, { k: 'LINE 2', v: 'eSIM' }, { k: 'LINE 3', v: 'Transit card' }], stamp: 'QR\nREADY', flag: '🇯🇵',
             rightTitle: 'Up next', rightText: '', next: ['📱 Japan eSIM in 5 min', '🚆 Mobile Suica setup', '🔔 Subscribe for updates'], brand: '▶ Copy My Screen' },

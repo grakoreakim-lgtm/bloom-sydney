@@ -120,13 +120,18 @@ async function target(text, slow) {
 // ---------- cards (HTML → PNG) ----------
 const FONT = "'Noto Sans CJK KR','Noto Sans CJK JP','Pretendard','Noto Sans KR',system-ui,sans-serif";
 
+// quiz Short wording: no "?." / "!." (lead already ends in punctuation), no lead that just repeats the meaning,
+// and no sentence-final "." inside the quoted English meaning ("Sightseeing." in Japanese? → "Sightseeing" in Japanese?)
+const qMeaning = (p) => String(p.ko).trim().replace(/\.$/, '');
+const qLead = (p) => { const l = String(p.short || p.label || '').trim(); const n = (x) => x.replace(/[\s.?!,]/g, '').toLowerCase();
+  if (!l || n(l) === n(String(p.ko))) return ''; return /[.?!]$/.test(l) ? `${l} ` : `${l}. `; };
 // on-screen and description wording per narration language (P.lang: "ko" default, "en" for the Copy My Screen edition)
 const LANG = P.lang || 'ko';
 const UI = {
   ko: { bonus: '보너스', topic: '식당 회화', listen: '들어 보세요', repeat: '따라 말해 보세요', tip: '알아 두면 좋아요', staffFirst: '직원이 먼저:',
     fullN: (n) => `▶ 전체 ${n}문장은 설명란 링크`, fullComic: '▶ 전체 만화 회화는 설명란 링크', subscribe: '🔔 구독하면 다음 회화도 받아 보세요',
     ask: (h) => `🤔 ${h}는 뭐라고 말할까요?`, askShort: '🤔 뭐라고 말할까요?', quiz: '⏱ 3초 안에 먼저 말해 보세요', inTarget: '일본어로?',
-    hookComic: (p) => `${p.short || p.label}. ${p.ko}, 일본어로 뭐라고 할까요?`, hookCard: (p) => `${p.short || p.label}. ${p.ko}는 이렇게 말해요.`, shortEnd: (n) => `전체 ${n}문장은 아래 링크에서 보세요.`,
+    hookComic: (p) => `${qLead(p)}${p.ko}, 일본어로 뭐라고 할까요?`, hookCard: (p) => `${p.short || p.label}. ${p.ko}는 이렇게 말해요.`, shortEnd: (n) => `전체 ${n}문장은 아래 링크에서 보세요.`,
     recallSay: '이제 기억 테스트예요. 그림을 보고 먼저 말해 보세요. 정답은 3초 뒤에 나와요.', recallTitle: '기억 테스트: **먼저 말해 보세요**',
     start: '시작', recall: '기억 테스트', recap: '정리', brand: '따라하면 끝', heroDefault: '나',
     phrasesHead: '🗣 오늘의 문장 (한글 발음)', affNote: '※ 아래 링크로 구매하시면 채널에 수수료가 지급될 수 있습니다. 가격은 동일합니다.', esim: '📱 eSIM', tour: '🎟 투어·입장권',
@@ -135,12 +140,12 @@ const UI = {
   en: { bonus: 'Bonus', topic: 'Restaurant phrases', listen: 'Listen', repeat: 'Say it with me', tip: 'Good to know', staffFirst: 'Staff says first:',
     fullN: (n) => `▶ All ${n} phrases: link in description`, fullComic: '▶ Full comic lesson: link in description', subscribe: '🔔 Subscribe for the next lesson',
     ask: (h) => `🤔 What would ${h} say?`, askShort: '🤔 What would you say?', quiz: '⏱ Say it before the answer (3 s)', inTarget: 'in Japanese?',
-    hookComic: (p) => `${p.short || p.label}. How do you say "${p.ko}" in Japanese?`, hookCard: (p) => `${p.short || p.label}. Here is how to say it.`, shortEnd: (n) => `All ${n} phrases are in the full video, link below.`,
+    hookComic: (p) => `${qLead(p)}How do you say "${qMeaning(p)}" in Japanese?`, hookCard: (p) => `${p.short || p.label}. Here is how to say it.`, shortEnd: (n) => `All ${n} phrases are in the full video, link below.`,
     recallSay: "Memory test time. Look at each picture and say the line first. The answer comes after three seconds.", recallTitle: 'Memory test: **say it first**',
     start: 'Start', recall: 'Memory test', recap: 'Recap', brand: 'Copy My Screen', heroDefault: 'you',
     phrasesHead: "🗣 Today's phrases (with romaji)", affNote: '※ Affiliate links: the channel may earn a commission at no extra cost to you.', esim: '📱 eSIM', tour: '🎟 Tours & tickets',
     chapters: '⏱ Chapters', ask4comments: '💬 What would you like to say in Japan? Ask in the comments and we will answer.',
-    aiNote: '🎙 Narration and Japanese audio are AI voices. Phrases are standard travel Japanese.', fullVideo: (n) => `▶ Full video (${n} phrases)`, quizTitle: (p) => `"${p.ko}" in Japanese? | ${p.pron}`, category: '19' },
+    aiNote: '🎙 Narration and Japanese audio are AI voices. Phrases are standard travel Japanese.', fullVideo: (n) => `▶ Full video (${n} phrases)`, quizTitle: (p) => `"${qMeaning(p)}" in Japanese? | ${p.pron}`, category: '19' },
 }[LANG];
 const BRAND = LANG === 'ko' ? (cfg.brandsKo || '따라하면 끝 · 도착 후 가이드') : UI.brand;
 const STATE = { listen: ['🔊', UI.listen, '#2f6bff'], repeat: ['🗣', UI.repeat, '#ff2d2d'], tip: ['💡', UI.tip, '#11a36a'] };

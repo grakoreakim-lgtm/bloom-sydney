@@ -203,11 +203,11 @@ module.exports = {
 
     // ---------- OUTRO (ticket) ----------
     { type: 'card', hold: 5000, card: {
-      ko: { id: 'outro', speech: '끝났어요. 정리하면요, 출국 전에 와이파이에서 설치. 원래 번호는 데이터 로밍 끄기. 여행 이심은 데이터 로밍 켜기. 그리고 여행이 끝날 때까지 이심은 지우지 않기. 이 네 가지만 기억하세요. 다음은 공항에서 시내 가는 방법이에요. 설명란에 링크 있습니다.',
+      ko: { id: 'outro', speech: '끝났어요. 정리하면요, 출국 전에 와이파이에서 설치. 원래 번호는 데이터 로밍 끄기. 여행 이심은 데이터 로밍 켜기. 그리고 여행이 끝날 때까지 이심은 지우지 않기. 이 네 가지만 기억하세요. 다음은 공항에서 시내 가는 방법이에요. 구독해 두시면 올라올 때 알려 드려요.',
             route, title: '끝. **이 네 가지만 기억하세요**', subtitle: '와이파이에서 미리 설치 · 원래 번호 로밍 OFF · 여행 eSIM 로밍 ON · 삭제 금지',
             meta: [{ k: '출국 전', v: '설치' }, { k: '원래 번호', v: '로밍 OFF' }, { k: '여행 eSIM', v: '로밍 ON' }], stamp: '설치\n완료', flag: '📱',
             rightTitle: '다음 영상', rightText: '', next: ['🚆 공항에서 시내 가는 법', '🇸🇬 싱가포르 입국카드 SG Arrival Card', '🔔 바뀌면 최신판 알림'], brand: '▶ 따라하면 끝 · 도착 후 준비' },
-      en: { id: 'outro', speech: 'Done. To recap: install it on Wi-Fi before you fly. Data roaming off for your home number. Data roaming on for the travel eSIM. And do not delete the eSIM until the trip is over. Next up: getting from the airport into the city. Links are in the description.',
+      en: { id: 'outro', speech: 'Done. To recap: install it on Wi-Fi before you fly. Data roaming off for your home number. Data roaming on for the travel eSIM. And do not delete the eSIM until the trip is over. Next up: getting from the airport into the city. Subscribe so you do not miss it.',
             route, title: 'Done. **Remember these four**', subtitle: 'Install on Wi-Fi first · home roaming OFF · travel eSIM roaming ON · do not delete it',
             meta: [{ k: 'BEFORE', v: 'Install' }, { k: 'HOME SIM', v: 'Roaming OFF' }, { k: 'TRAVEL eSIM', v: 'Roaming ON' }], stamp: 'ALL\nSET', flag: '📱',
             rightTitle: 'Up next', rightText: '', next: ['🚆 Airport to city transfer', '🇸🇬 Singapore SG Arrival Card', '🔔 Subscribe for updates'], brand: '▶ Copy My Screen · After You Arrive' },

@@ -186,11 +186,11 @@ module.exports = {
 
     // ---------- OUTRO (ticket) ----------
     { type: 'card', hold: 5000, card: {
-      ko: { id: 'outro', speech: '끝났어요. 정리하면, 가입이랑 카드 등록은 출국 전에, 호출은 짐을 찾고 탑승장에 가서, 타기 전에는 번호판 확인. 이 세 가지만 기억하세요. 다음은 현지 이심 개통이랑 입국카드 작성법이에요. 설명란에 링크 있습니다.',
+      ko: { id: 'outro', speech: '끝났어요. 정리하면, 가입이랑 카드 등록은 출국 전에, 호출은 짐을 찾고 탑승장에 가서, 타기 전에는 번호판 확인. 이 세 가지만 기억하세요. 다음은 현지 이심 개통이랑 입국카드 작성법이에요. 구독해 두시면 올라올 때 알려 드려요.',
             route, title: '끝. **이 세 가지만 기억하세요**', subtitle: '가입은 출국 전 · 호출은 탑승장에서 · 타기 전 번호판 확인',
             meta: [{ k: '출국 전', v: '가입·카드' }, { k: '도착 후', v: '탑승장' }, { k: '타기 전', v: '번호판' }], stamp: '호출\n완료', flag: '🚕',
             rightTitle: '다음 영상', rightText: '', next: ['📱 싱가포르 eSIM 5분 개통', '🇸🇬 싱가포르 입국카드 SG Arrival Card', '🇲🇾 말레이시아 입국신고서 MDAC'], brand: '▶ 따라하면 끝 · 도착 후 가이드' },
-      en: { id: 'outro', speech: 'Done. To sum up: sign up and add your card before you fly, book once you have your bags and are at the pick-up point, and match the plate before you get in. Next up: a local eSIM in five minutes, and the arrival cards. Links are in the description.',
+      en: { id: 'outro', speech: 'Done. To sum up: sign up and add your card before you fly, book once you have your bags and are at the pick-up point, and match the plate before you get in. Next up: a local eSIM in five minutes, and the arrival cards. Subscribe so you do not miss it.',
             route, title: 'Done. **Remember these three**', subtitle: 'Sign up before you fly · book at the pick-up point · match the plate',
             meta: [{ k: 'BEFORE', v: 'Sign up + card' }, { k: 'ON ARRIVAL', v: 'Pick-up point' }, { k: 'BOARDING', v: 'Plate' }], stamp: 'RIDE\nBOOKED', flag: '🚕',
             rightTitle: 'Up next', rightText: '', next: ['📱 Singapore eSIM in 5 min', '🇸🇬 SG Arrival Card', '🇲🇾 Malaysia Arrival Card (MDAC)'], brand: '▶ Copy My Screen' },
