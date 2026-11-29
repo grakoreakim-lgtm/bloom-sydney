@@ -208,9 +208,9 @@ module.exports = {
 
     // ---------- OUTRO (ticket) ----------
     { type: 'card', hold: 5000, card: {
-      ko: { id: 'outro', speech: "끝났어요. 제출하면 이메일로 확인 PDF가 오는데, 휴대폰에 저장해 두세요. 공항에서는 여권만 보여주면 됩니다. 다음은 말레이시아 이심 개통이랑 싱가포르 입국카드예요. 설명란에 링크 있습니다.", route: { from: 'ICN', fromCity: 'SEOUL', to: 'KUL', toCity: 'KUALA LUMPUR' }, title: '끝. **이제 이것만 준비하세요**', subtitle: '제출 확인 PDF는 휴대폰에 저장. 공항에서는 여권만 보여주면 됩니다.',
+      ko: { id: 'outro', speech: "끝났어요. 제출하면 이메일로 확인 PDF가 오는데, 휴대폰에 저장해 두세요. 공항에서는 여권만 보여주면 됩니다. 다음은 말레이시아 이심 개통이랑 싱가포르 입국카드예요. 구독해 두시면 올라올 때 알려 드려요.", route: { from: 'ICN', fromCity: 'SEOUL', to: 'KUL', toCity: 'KUALA LUMPUR' }, title: '끝. **이제 이것만 준비하세요**', subtitle: '제출 확인 PDF는 휴대폰에 저장. 공항에서는 여권만 보여주면 됩니다.',
             meta: [{ k: '설명란 1줄', v: '공식 사이트' }, { k: '설명란 2줄', v: 'eSIM' }, { k: '설명란 3줄', v: '공항 픽업' }], stamp: '제출\n완료', flag: '🇲🇾', rightTitle: '다음 영상', rightText: '', next: ['📱 말레이시아 eSIM 5분 개통', '🇸🇬 싱가포르 입국카드 SGAC', '🔔 서식 바뀌면 최신판 알림'], brand: '▶ 따라하면 끝 · 입국신고서·비자' },
-      en: { id: 'outro', speech: "And that is it. After you submit, a confirmation PDF arrives by email. Save it on your phone. At the airport you only show your passport. Up next: a Malaysia eSIM in five minutes, and the Singapore arrival card. Links are in the description.", route: { from: 'ICN', fromCity: 'SEOUL', to: 'KUL', toCity: 'KUALA LUMPUR' }, title: 'Done. **Only these left**', subtitle: 'Save the confirmation PDF on your phone. At the airport you only show your passport.',
+      en: { id: 'outro', speech: "And that is it. After you submit, a confirmation PDF arrives by email. Save it on your phone. At the airport you only show your passport. Up next: a Malaysia eSIM in five minutes, and the Singapore arrival card. Subscribe so you do not miss it.", route: { from: 'ICN', fromCity: 'SEOUL', to: 'KUL', toCity: 'KUALA LUMPUR' }, title: 'Done. **Only these left**', subtitle: 'Save the confirmation PDF on your phone. At the airport you only show your passport.',
             meta: [{ k: 'LINE 1', v: 'Official site' }, { k: 'LINE 2', v: 'eSIM' }, { k: 'LINE 3', v: 'Transfer' }], stamp: 'SUB\nMITTED', flag: '🇲🇾', rightTitle: 'Up next', rightText: '', next: ['📱 Malaysia eSIM in 5 min', '🇸🇬 Singapore Arrival Card', '🔔 Subscribe for updates'], brand: '▶ Copy My Screen' },
     }},
   ],

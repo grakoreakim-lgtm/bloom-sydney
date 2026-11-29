@@ -617,5 +617,25 @@
     "jp-restaurant-en": "https://youtu.be/Uv5GdSIs0Vg",
     "jp-restaurant": "https://youtu.be/hl0UktSTmHk"
   },
-  "_comicMains": "Comic main videos made by hand (not via the daily queue): quiz Shorts link here. Add the KO jp-restaurant comic once it is public."
+  "_comicMains": "Comic main videos made by hand (not via the daily queue): quiz Shorts link here. Add the KO jp-restaurant comic once it is public.",
+  "entryForms": [
+    "tdac",
+    "mdac",
+    "sgac",
+    "vjw",
+    "esta",
+    "china-arrival",
+    "uk-eta",
+    "vn-evisa"
+  ],
+  "entryFormHashtags": {
+    "ko": [
+      "입국신고서",
+      "전자비자"
+    ],
+    "en": [
+      "arrivalcard",
+      "evisa"
+    ]
+  }
 }
