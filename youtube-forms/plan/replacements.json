@@ -102,5 +102,12 @@
   "uploaded": "2026-11-29T09:29:20.961Z",
   "sync": "PASS — 18 steps, 29 cues, 18 on-screen checks, sync 29/29 (max shift 51.3 s)",
   "swapped": "2026-11-30T08:34:21.045Z"
+ },
+ "tdac:en:short": {
+  "channel": "en",
+  "old": "https://youtu.be/91QQWFQv4EU",
+  "new": "https://youtu.be/FR7Y6I0xRvU",
+  "main": "https://youtu.be/o4MeIaCCng8",
+  "uploaded": "2026-11-30T08:35:43.733Z"
  }
 }
