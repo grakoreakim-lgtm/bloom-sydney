@@ -15,49 +15,28 @@
   "date": "2026-11-23"
  },
  "ES_sqgZdPzM": {
-  "main": "Gx0lyBoBs9Y",
+  "main": "e8X4kCAmbbY",
   "channel": "ko",
   "lang": "ko",
   "form": "esim",
-  "date": "2026-11-23"
+  "date": "2026-11-23",
+  "relink": true
  },
  "eshlosJeQF0": {
-  "main": "qCOA6bninbg",
+  "main": "WOj32ZCLvR4",
   "channel": "en",
   "lang": "en",
   "form": "esim",
-  "date": "2026-11-24"
- },
- "arT6ZQAwqCU": {
-  "main": "JCnzjqHT070",
-  "channel": "en",
-  "lang": "en",
-  "form": "esta",
   "date": "2026-11-24",
-  "relink": true
- },
- "TU9fAqa2aVI": {
-  "main": "V2NznO17sXg",
-  "channel": "ko",
-  "lang": "ko",
-  "form": "esta",
-  "date": "2026-11-24",
-  "relink": true
- },
- "fHhn_b5e8m8": {
-  "main": "UVLGSUosRic",
-  "channel": "ko",
-  "lang": "ko",
-  "form": "tdac",
-  "date": "2026-11-25",
   "relink": true
  },
  "91QQWFQv4EU": {
-  "main": "wARGzCv0yTY",
+  "main": "o4MeIaCCng8",
   "channel": "en",
   "lang": "en",
   "form": "tdac",
-  "date": "2026-11-25"
+  "date": "2026-11-25",
+  "relink": true
  },
  "Y7kcxAPRHQw": {
   "main": "71N5LTb34TQ",
@@ -139,5 +118,32 @@
   "form": "phrases:jp-restaurant-en",
   "idx": 3,
   "date": "2026-12-01"
+ },
+ "1d4Efxav_DE": {
+  "main": "V2NznO17sXg",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "esta",
+  "date": "2026-11-24",
+  "relink": true,
+  "replaced": "TU9fAqa2aVI"
+ },
+ "vaKIpRQWx_U": {
+  "main": "JCnzjqHT070",
+  "channel": "en",
+  "lang": "en",
+  "form": "esta",
+  "date": "2026-11-24",
+  "relink": true,
+  "replaced": "arT6ZQAwqCU"
+ },
+ "qHM1Xh1He_U": {
+  "main": "UVLGSUosRic",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "tdac",
+  "date": "2026-11-25",
+  "relink": true,
+  "replaced": "fHhn_b5e8m8"
  }
 }

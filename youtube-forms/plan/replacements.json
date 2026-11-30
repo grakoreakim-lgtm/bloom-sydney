@@ -60,41 +60,47 @@
   "old": "https://youtu.be/TU9fAqa2aVI",
   "new": "https://youtu.be/1d4Efxav_DE",
   "main": "https://youtu.be/V2NznO17sXg",
-  "uploaded": "2026-11-28T08:47:12.265Z"
+  "uploaded": "2026-11-28T08:47:12.265Z",
+  "swapped": "2026-11-30T08:34:14.829Z"
  },
  "esta:en:short": {
   "channel": "en",
   "old": "https://youtu.be/arT6ZQAwqCU",
   "new": "https://youtu.be/vaKIpRQWx_U",
   "main": "https://youtu.be/JCnzjqHT070",
-  "uploaded": "2026-11-28T08:47:26.839Z"
+  "uploaded": "2026-11-28T08:47:26.839Z",
+  "swapped": "2026-11-30T08:34:16.225Z"
  },
  "tdac:ko:short": {
   "channel": "ko",
   "old": "https://youtu.be/fHhn_b5e8m8",
   "new": "https://youtu.be/qHM1Xh1He_U",
   "main": "https://youtu.be/UVLGSUosRic",
-  "uploaded": "2026-11-28T08:56:44.780Z"
+  "uploaded": "2026-11-28T08:56:44.780Z",
+  "swapped": "2026-11-30T08:34:17.494Z"
  },
  "tdac:en": {
   "channel": "en",
   "old": "https://youtu.be/wARGzCv0yTY",
   "new": "https://youtu.be/o4MeIaCCng8",
   "uploaded": "2026-11-29T08:48:42.050Z",
-  "sync": "PASS — 24 steps, 35 cues, 24 on-screen checks, sync 35/35 (max shift 47.2 s)"
+  "sync": "PASS — 24 steps, 35 cues, 24 on-screen checks, sync 35/35 (max shift 47.2 s)",
+  "swapped": "2026-11-30T08:34:18.786Z"
  },
  "esim:ko": {
   "channel": "ko",
   "old": "https://youtu.be/Gx0lyBoBs9Y",
   "new": "https://youtu.be/e8X4kCAmbbY",
   "uploaded": "2026-11-29T09:29:17.389Z",
-  "sync": "PASS — 18 steps, 29 cues, 18 on-screen checks, sync 29/29 (max shift 51.9 s)"
+  "sync": "PASS — 18 steps, 29 cues, 18 on-screen checks, sync 29/29 (max shift 51.9 s)",
+  "swapped": "2026-11-30T08:34:19.920Z"
  },
  "esim:en": {
   "channel": "en",
   "old": "https://youtu.be/qCOA6bninbg",
   "new": "https://youtu.be/WOj32ZCLvR4",
   "uploaded": "2026-11-29T09:29:20.961Z",
-  "sync": "PASS — 18 steps, 29 cues, 18 on-screen checks, sync 29/29 (max shift 51.3 s)"
+  "sync": "PASS — 18 steps, 29 cues, 18 on-screen checks, sync 29/29 (max shift 51.3 s)",
+  "swapped": "2026-11-30T08:34:21.045Z"
  }
 }
