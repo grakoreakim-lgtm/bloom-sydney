@@ -316,6 +316,12 @@
         "vn-evisa",
         "esim"
       ],
+      "일본 여행 회화 첫걸음 (식당·편의점·교통·호텔)": [
+        "phrases:jp-restaurant",
+        "phrases:jp-convenience",
+        "phrases:jp-transport",
+        "phrases:jp-hotel"
+      ],
       "일본 여행 회화 (만화로 따라 말하기)": [
         "phrases:jp-restaurant",
         "phrases:jp-convenience-comic",
@@ -382,7 +388,7 @@
     "ko": "출국 전에 해야 할 일을 순서대로: 입국신고서 → eSIM → 공항에서 시내까지. 화면 그대로 따라 하면 끝.",
     "en": "Everything to do before you fly, in order: arrival form → eSIM → airport to city. Just copy the screen."
   },
-  "_playlists": "Per-channel \"trip prep\" playlists, videos in this order (upload/maintain.js).",
+  "_playlists": "Per-channel \"trip prep\" playlists, videos in this order (upload/maintain.js). '일본 여행 회화 첫걸음' (planner 2026-W49): the 4 basic episodes in series order — restaurant comic + the public card episodes (convenience, transport, hotel) that the KO Shorts point to.",
   "liveForms": [
     "sgac"
   ],
@@ -643,7 +649,24 @@
       0,
       3,
       5
+    ],
+    "jp-convenience": [
+      0,
+      2,
+      5
+    ],
+    "jp-transport": [
+      0
+    ],
+    "jp-hotel": [
+      0
     ]
   },
-  "_quizSkip": "Phrase indexes (0-based) that already have a Short from before Shorts were tracked (jp-restaurant card Shorts: 스미마셍, 코레오 쿠다사이, 와사비누키)."
+  "_quizSkip": "Phrase indexes (0-based) that already have a Short from before Shorts were tracked (jp-restaurant card Shorts: 스미마셍, 코레오 쿠다사이, 와사비누키; jp-convenience 봉투·데워·ATM; jp-transport 신주쿠역; jp-hotel 체크인).",
+  "quizCards": [
+    "jp-hotel",
+    "jp-transport",
+    "jp-convenience"
+  ],
+  "_quizCards": "Planner 2026-W49: KO card episodes (already public) that also feed --quiz-next, after the comic episodes. Card-style Short (listen → repeat), title = its 'short' line when it has one. Evidence: the card Short 호텔 체크인 got 909 views in 1 day; KO comic quiz material is only jp-restaurant until the convenience art is redrawn."
 }
