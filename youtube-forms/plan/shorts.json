@@ -14,30 +14,6 @@
   "form": "grab",
   "date": "2026-11-23"
  },
- "ES_sqgZdPzM": {
-  "main": "e8X4kCAmbbY",
-  "channel": "ko",
-  "lang": "ko",
-  "form": "esim",
-  "date": "2026-11-23",
-  "relink": true
- },
- "eshlosJeQF0": {
-  "main": "WOj32ZCLvR4",
-  "channel": "en",
-  "lang": "en",
-  "form": "esim",
-  "date": "2026-11-24",
-  "relink": true
- },
- "91QQWFQv4EU": {
-  "main": "o4MeIaCCng8",
-  "channel": "en",
-  "lang": "en",
-  "form": "tdac",
-  "date": "2026-11-25",
-  "relink": true
- },
  "Y7kcxAPRHQw": {
   "main": "71N5LTb34TQ",
   "channel": "ko",
@@ -145,5 +121,32 @@
   "date": "2026-11-25",
   "relink": true,
   "replaced": "fHhn_b5e8m8"
+ },
+ "FR7Y6I0xRvU": {
+  "main": "o4MeIaCCng8",
+  "channel": "en",
+  "lang": "en",
+  "form": "tdac",
+  "date": "2026-11-25",
+  "relink": true,
+  "replaced": "91QQWFQv4EU"
+ },
+ "abPB4Y5XOMk": {
+  "main": "e8X4kCAmbbY",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "esim",
+  "date": "2026-11-23",
+  "relink": true,
+  "replaced": "ES_sqgZdPzM"
+ },
+ "tFfuBD9J7Bs": {
+  "main": "WOj32ZCLvR4",
+  "channel": "en",
+  "lang": "en",
+  "form": "esim",
+  "date": "2026-11-24",
+  "relink": true,
+  "replaced": "eshlosJeQF0"
  }
 }
