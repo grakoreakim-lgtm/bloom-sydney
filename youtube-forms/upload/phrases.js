@@ -129,14 +129,19 @@ const FONT = "'Noto Sans CJK KR','Noto Sans CJK JP','Pretendard','Noto Sans KR',
 // and no sentence-final "." inside the quoted English meaning ("Sightseeing." in Japanese? → "Sightseeing" in Japanese?)
 const qMeaning = (p) => String(p.ko).trim().replace(/\.$/, '');
 const qLead = (p) => { const l = String(p.short || p.label || '').trim(); const n = (x) => x.replace(/[\s.?!,]/g, '').toLowerCase();
-  if (!l || n(l) === n(String(p.ko))) return ''; return /[.?!]$/.test(l) ? `${l} ` : `${l}. `; };
+  if (!l || n(String(p.ko)).startsWith(n(l))) return ''; /* no lead the meaning already starts with */ return /[.?!]$/.test(l) ? `${l} ` : `${l}. `; };
+// KO card Short hook (review 2026-11-30): no "…가요?는 이렇게 말해요" and no lead the meaning already starts with
+// ("예약했어요. 예약했어요. 김이에요…") → "일본 호텔에 짐 맡길 때 이 한마디. 짐 좀 맡아 주실 수 있어요? 일본어로는 이렇게 말해요."
+const hookCardKo = (p) => { const k = String(p.ko).trim(), l = String(p.short || p.label || '').trim(), n = (x) => x.replace(/[\s.?!,]/g, '');
+  const lead = l && !n(k).startsWith(n(l)) ? `${l}${/[.?!]$/.test(l) ? '' : '.'} ` : '';
+  return `${lead}${k}${/[.?!]$/.test(k) ? '' : '.'} 일본어로는 이렇게 말해요.`; };
 // on-screen and description wording per narration language (P.lang: "ko" default, "en" for the Copy My Screen edition)
 const LANG = P.lang || 'ko';
 const UI = {
   ko: { bonus: '보너스', topic: '식당 회화', listen: '들어 보세요', repeat: '따라 말해 보세요', tip: '알아 두면 좋아요', staffFirst: '직원이 먼저:',
     fullN: (n) => `▶ 전체 ${n}문장은 설명란 링크`, fullComic: '▶ 전체 만화 회화는 설명란 링크', subscribe: '🔔 구독하면 다음 회화도 받아 보세요',
     ask: (h) => `🤔 ${h}는 뭐라고 말할까요?`, askShort: '🤔 뭐라고 말할까요?', quiz: '⏱ 3초 안에 먼저 말해 보세요', inTarget: '일본어로?',
-    hookComic: (p) => `${qLead(p)}${p.ko}, 일본어로 뭐라고 할까요?`, hookCard: (p) => `${p.short || p.label}. ${p.ko}는 이렇게 말해요.`, shortEnd: (n) => `전체 ${n}문장은 아래 링크에서 보고, 다음 문장은 구독하고 받아 보세요.`,
+    hookComic: (p) => `${qLead(p)}${p.ko}, 일본어로 뭐라고 할까요?`, hookCard: (p) => hookCardKo(p), shortEnd: (n) => `전체 ${n}문장은 아래 링크에서 보고, 다음 문장은 구독하고 받아 보세요.`,
     recallSay: '이제 기억 테스트예요. 그림을 보고 먼저 말해 보세요. 정답은 3초 뒤에 나와요.', recallTitle: '기억 테스트: **먼저 말해 보세요**',
     start: '시작', recall: '기억 테스트', recap: '정리', brand: '따라하면 끝', heroDefault: '나',
     phrasesHead: '🗣 오늘의 문장 (한글 발음)', affNote: '※ 아래 링크로 구매하시면 채널에 수수료가 지급될 수 있습니다. 가격은 동일합니다.', esim: '📱 eSIM', tour: '🎟 투어·입장권',
@@ -264,7 +269,7 @@ function comicShort(p, i, state) {
   if (problems.length) { console.log('QA FAIL (before build)\n' + problems.map((x) => '  ✖ ' + x).join('\n')); process.exit(1); }
 
   const CM = P.comic || {};
-  const shortHook = (p) => (COMIC ? UI.hookComic(p) : UI.hookCard(p)), shortEnd = UI.shortEnd(N);
+  const shortHook = (p) => (COMIC ? UI.hookComic(p) : UI.hookCard(p)), shortEnd = UI.shortEnd(COMIC ? all.length : N);   // comic episodes count the bonus scene too (title says 9 scenes)
   const introSay = COMIC && CM.introSay ? CM.introSay : P.intro.say, outroSay = COMIC && CM.outroSay ? CM.outroSay : P.outro.say;
   const recallSay = CM.recallSay || UI.recallSay;
   console.log(`  layout: ${COMIC ? 'comic (' + all.length + ' panels)' : 'cards'}`);

@@ -386,8 +386,10 @@
   },
   "playlistDescription": {
     "ko": "출국 전에 해야 할 일을 순서대로: 입국신고서 → eSIM → 공항에서 시내까지. 화면 그대로 따라 하면 끝.",
-    "en": "Everything to do before you fly, in order: arrival form → eSIM → airport to city. Just copy the screen."
+    "en": "Everything to do before you fly, in order: arrival form → eSIM → airport to city. Just copy the screen.",
+    "일본 여행 회화 첫걸음 (식당·편의점·교통·호텔)": "일본 여행에서 바로 쓰는 일본어 회화를 순서대로: 식당 → 편의점 → 전철·택시 → 호텔. 한글 발음 보고 따라 말하면 끝."
   },
+  "_playlistDescription": "ko/en: trip-prep playlists. A key equal to a playlist title overrides it for that playlist (review 2026-11-30: the phrase playlist must not get the arrival-form/eSIM text). Used only when maintain.js creates the playlist.",
   "_playlists": "Per-channel \"trip prep\" playlists, videos in this order (upload/maintain.js). '일본 여행 회화 첫걸음' (planner 2026-W49): the 4 basic episodes in series order — restaurant comic + the public card episodes (convenience, transport, hotel) that the KO Shorts point to.",
   "liveForms": [
     "sgac"
