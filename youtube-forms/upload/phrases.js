@@ -38,19 +38,21 @@ const mainOf = (id) => cfg.comicMains?.[id] || produced[`phrases:${id}`]?.url ||
 const doneIdx = (id, E) => {   // phrases that already have a Short (older card Shorts have no idx: they covered the phrases with a "short" line)
   const mine = Object.values(shortsMap).filter((v) => v.form === `phrases:${id}`);
   const set = new Set([...mine.filter((v) => v.idx != null).map((v) => v.idx), ...(cfg.quizSkip?.[id] || [])]);   // quizSkip: phrases already covered by Shorts made before tracking
-  if (E && mine.some((v) => v.idx == null)) E.phrases.forEach((p, i) => { if (p.short) set.add(i); });
+  if (E && !cfg.quizSkip?.[id] && mine.some((v) => v.idx == null)) E.phrases.forEach((p, i) => { if (p.short) set.add(i); });   // an explicit quizSkip list wins over this guess
   return set;
 };
 if (QUIZ) {
-  // alternate channels day by day (KO on even days, EN on odd days), falling back to the other one
-  const all = [...new Set([...Object.keys(cfg.comicMains || {}), ...(cfg.phraseQueue || [])])];
+  // alternate channels day by day (KO on even days, EN on odd days), falling back to the other one.
+  // Comic episodes first; then the card episodes listed in cfg.quizCards (already public, no art needed: card-style Short).
+  const all = [...new Set([...Object.keys(cfg.comicMains || {}), ...(cfg.phraseQueue || []).filter((x) => !(cfg.quizCards || []).includes(x)), ...(cfg.quizCards || [])])];
   const enDay = Number((opt('date') || new Date().toISOString()).slice(8, 10)) % 2 === 1;
   const ids = [...all.filter((x) => x.endsWith('-en') === enDay), ...all.filter((x) => x.endsWith('-en') !== enDay)];
   const pick = ids.find((id) => {
     const fp = path.join(ROOT, 'phrases', `${id}.json`); if (!fs.existsSync(fp) || !mainOf(id)) return false;
-    const E = JSON.parse(fs.readFileSync(fp, 'utf8')); if (!E.comic) return false;
-    const art = path.join(ROOT, 'phrases', 'art', E.comic.artFrom || E.id);
-    if (!E.phrases.every((_, i) => fs.existsSync(path.join(art, `p${i + 1}.jpg`)))) return false;
+    const E = JSON.parse(fs.readFileSync(fp, 'utf8'));
+    if (!E.comic) { if (!(cfg.quizCards || []).includes(id)) return false; }
+    else { const art = path.join(ROOT, 'phrases', 'art', E.comic.artFrom || E.id);
+      if (!E.phrases.every((_, i) => fs.existsSync(path.join(art, `p${i + 1}.jpg`)))) return false; }
     return E.phrases.some((_, i) => !doneIdx(id, E).has(i));
   });
   if (!pick) { console.log('QUIZ none: no finished comic episode with phrases left'); process.exit(0); }
@@ -134,7 +136,7 @@ const UI = {
   ko: { bonus: '보너스', topic: '식당 회화', listen: '들어 보세요', repeat: '따라 말해 보세요', tip: '알아 두면 좋아요', staffFirst: '직원이 먼저:',
     fullN: (n) => `▶ 전체 ${n}문장은 설명란 링크`, fullComic: '▶ 전체 만화 회화는 설명란 링크', subscribe: '🔔 구독하면 다음 회화도 받아 보세요',
     ask: (h) => `🤔 ${h}는 뭐라고 말할까요?`, askShort: '🤔 뭐라고 말할까요?', quiz: '⏱ 3초 안에 먼저 말해 보세요', inTarget: '일본어로?',
-    hookComic: (p) => `${qLead(p)}${p.ko}, 일본어로 뭐라고 할까요?`, hookCard: (p) => `${p.short || p.label}. ${p.ko}는 이렇게 말해요.`, shortEnd: (n) => `전체 ${n}문장은 아래 링크에서 보세요.`,
+    hookComic: (p) => `${qLead(p)}${p.ko}, 일본어로 뭐라고 할까요?`, hookCard: (p) => `${p.short || p.label}. ${p.ko}는 이렇게 말해요.`, shortEnd: (n) => `전체 ${n}문장은 아래 링크에서 보고, 다음 문장은 구독하고 받아 보세요.`,
     recallSay: '이제 기억 테스트예요. 그림을 보고 먼저 말해 보세요. 정답은 3초 뒤에 나와요.', recallTitle: '기억 테스트: **먼저 말해 보세요**',
     start: '시작', recall: '기억 테스트', recap: '정리', brand: '따라하면 끝', heroDefault: '나',
     phrasesHead: '🗣 오늘의 문장 (한글 발음)', affNote: '※ 아래 링크로 구매하시면 채널에 수수료가 지급될 수 있습니다. 가격은 동일합니다.', esim: '📱 eSIM', tour: '🎟 투어·입장권',
@@ -143,7 +145,7 @@ const UI = {
   en: { bonus: 'Bonus', topic: 'Restaurant phrases', listen: 'Listen', repeat: 'Say it with me', tip: 'Good to know', staffFirst: 'Staff says first:',
     fullN: (n) => `▶ All ${n} phrases: link in description`, fullComic: '▶ Full comic lesson: link in description', subscribe: '🔔 Subscribe for the next lesson',
     ask: (h) => `🤔 What would ${h} say?`, askShort: '🤔 What would you say?', quiz: '⏱ Say it before the answer (3 s)', inTarget: 'in Japanese?',
-    hookComic: (p) => `${qLead(p)}How do you say "${qMeaning(p)}" in Japanese?`, hookCard: (p) => `${p.short || p.label}. Here is how to say it.`, shortEnd: (n) => `All ${n} phrases are in the full video, link below.`,
+    hookComic: (p) => `${qLead(p)}How do you say "${qMeaning(p)}" in Japanese?`, hookCard: (p) => `${p.short || p.label}. Here is how to say it.`, shortEnd: (n) => `All ${n} phrases are in the full video below. Subscribe for the next one.`,
     recallSay: "Memory test time. Look at each picture and say the line first. The answer comes after three seconds.", recallTitle: 'Memory test: **say it first**',
     start: 'Start', recall: 'Memory test', recap: 'Recap', brand: 'Copy My Screen', heroDefault: 'you',
     phrasesHead: "🗣 Today's phrases (with romaji)", affNote: '※ Affiliate links: the channel may earn a commission at no extra cost to you.', esim: '📱 eSIM', tour: '🎟 Tours & tickets',
@@ -267,7 +269,7 @@ function comicShort(p, i, state) {
   const recallSay = CM.recallSay || UI.recallSay;
   console.log(`  layout: ${COMIC ? 'comic (' + all.length + ' panels)' : 'cards'}`);
   const MAXQ = Math.min(Number(opt('max') || 2), BUDGET);
-  const shortPhrases = QUIZ ? P.phrases.map((p, i) => [p, i]).filter(([, i]) => !doneIdx(P.id, P).has(i)).slice(0, MAXQ) : P.phrases.map((p, i) => [p, i]).filter(([p]) => p.short);
+  const shortPhrases = QUIZ ? P.phrases.map((p, i) => [p, i]).filter(([, i]) => !doneIdx(P.id, P).has(i)).sort(([a], [b]) => (COMIC ? 0 : !!b.short - !!a.short)).slice(0, MAXQ) : P.phrases.map((p, i) => [p, i]).filter(([p]) => p.short);
   if (QUIZ) console.log(`QUIZ ${P.id}: phrases ${shortPhrases.map(([, i]) => i + 1).join(',')} (main ${mainOf(P.id)})`);
   await prepareKo([introSay, outroSay, ...(COMIC ? [recallSay] : []), P.intro.say, ...all.flatMap((p) => [p.when, p.tip]), P.outro.say, ...(flag('no-shorts') ? [] : shortPhrases.flatMap(([p]) => [shortHook(p), shortEnd]))].filter((t) => !QUIZ || t === shortEnd || shortPhrases.some(([p]) => shortHook(p) === t)));
   const browser = await chromium.launch();
@@ -403,7 +405,7 @@ function comicShort(p, i, state) {
   if (!QUIZ && sched && /youtu\.be\//.test(up.url)) { produced[`phrases:${P.id}`] = { date: DATE, url: up.url }; fs.writeFileSync(PRODUCED, JSON.stringify(produced, null, 1)); }
   for (const [k, s] of shorts.entries()) {
     if (BUDGET < 1) { console.log(`  ⏭ short ${s.p.label}: no upload budget left today`); continue; }
-    const t = `${QUIZ || !s.p.short ? UI.quizTitle(s.p) : `${s.p.short} | ${s.p.pron}`} #Shorts`.slice(0, 100);
+    const t = `${(QUIZ && COMIC) || !s.p.short ? UI.quizTitle(s.p) : `${s.p.short} | ${s.p.pron}`} #Shorts`.slice(0, 100);
     const d = [`${UI.fullVideo(N)}: ${up.url}`, '', `${s.p.ja}  ${s.p.pron} — ${s.p.ko}`, '', subLine(cfg, P.channel, LANG), '', P.hashtags.map((h) => `#${h}`).join(' ')].filter(Boolean).join('\n');
     const u = await upload(P.channel, { title: t, description: d, tags: P.tags, categoryId: '19', defaultLanguage: LANG, ...when(k + 1) }, s.file, null, opts(k + 1));
     BUDGET--; console.log(`✔ short (${sched ? 'scheduled' : 'private'}) ${u.url}  ${t}`); res.shorts.push(u.url);
