@@ -148,5 +148,21 @@
   "date": "2026-11-24",
   "relink": true,
   "replaced": "eshlosJeQF0"
+ },
+ "xIsQTfVv4oM": {
+  "main": "hl0UktSTmHk",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:jp-restaurant",
+  "idx": 1,
+  "date": "2026-12-02"
+ },
+ "ALVp2GESeiM": {
+  "main": "hl0UktSTmHk",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:jp-restaurant",
+  "idx": 2,
+  "date": "2026-12-02"
  }
 }
