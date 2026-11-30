@@ -43,4 +43,4 @@ jobs:
         if: always()
         run: |
           git config user.name "replace bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add plan/replacements.json plan/produced.json 2>/dev/null; git diff --cached --quiet || { git commit -m "replace: $(date +%F) ${{ github.event.inputs.mode }}"; git pull --rebase -q origin "$GITHUB_REF_NAME" && git push origin HEAD:"$GITHUB_REF_NAME"; }
+          git add plan/replacements.json plan/produced.json plan/shorts.json 2>/dev/null; git diff --cached --quiet || { git commit -m "replace: $(date +%F) ${{ github.event.inputs.mode }}"; git pull --rebase -q origin "$GITHUB_REF_NAME" && git push origin HEAD:"$GITHUB_REF_NAME"; }
