@@ -88,7 +88,7 @@ async function playlists(yt, videos, lang, seo) {
     if (!vids.length) continue;
     let pl = mine.find((p) => p.snippet.title === title), fresh = false;
     if (!pl) {
-      pl = (await yt.playlists.insert({ part: ['snippet', 'status'], requestBody: { snippet: { title, description: cfg.playlistDescription?.[lang] || '', defaultLanguage: lang }, status: { privacyStatus: 'public' } } })).data;
+      pl = (await yt.playlists.insert({ part: ['snippet', 'status'], requestBody: { snippet: { title, description: cfg.playlistDescription?.[title] || cfg.playlistDescription?.[lang] || '', defaultLanguage: lang }, status: { privacyStatus: 'public' } } })).data;
       console.log(`  ＋ playlist "${title}"`); fresh = true;
     }
     // a just-created playlist can take a few seconds to become visible → retry on "not found"
