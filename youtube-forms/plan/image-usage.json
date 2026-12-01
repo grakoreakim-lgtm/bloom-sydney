@@ -6,5 +6,11 @@
    "gemini-2.5-flash-image": 3
   },
   "_note": "estimated: 45 before the counter + 7 convenience-store panels (2026-11-28)"
+ },
+ "2026-12": {
+  "images": 9,
+  "byModel": {
+   "gemini-3-pro-image-preview": 9
+  }
  }
 }
