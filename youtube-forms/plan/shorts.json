@@ -7,14 +7,6 @@
   "date": "2026-11-22",
   "relink": true
  },
- "w7GyGPs8py0": {
-  "main": "PFkEANuJGWM",
-  "channel": "en",
-  "lang": "en",
-  "form": "grab",
-  "date": "2026-11-23",
-  "relink": true
- },
  "Y7kcxAPRHQw": {
   "main": "71N5LTb34TQ",
   "channel": "ko",
@@ -181,5 +173,14 @@
   "form": "phrases:jp-restaurant",
   "idx": 6,
   "date": "2026-12-02"
+ },
+ "rQoCYvbMKqo": {
+  "main": "PFkEANuJGWM",
+  "channel": "en",
+  "lang": "en",
+  "form": "grab",
+  "date": "2026-11-23",
+  "relink": true,
+  "replaced": "w7GyGPs8py0"
  }
 }
