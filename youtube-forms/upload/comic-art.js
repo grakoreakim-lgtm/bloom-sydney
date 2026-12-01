@@ -77,7 +77,7 @@ async function styleTest() {
   const dir = path.join(OUT, 'styles'); fs.mkdirSync(dir, { recursive: true });
   const cast = C.castFrom ? path.join(OUT, '..', C.castFrom, 'cast.jpg') : path.join(OUT, 'cast.jpg');
   for (const [k, st] of Object.entries(C.styleOptions || {})) {
-    const prompt = `${st}\nThe attached sheet only shows WHO the characters are (faces, hair, clothes, colours); do NOT copy its drawing style.\n${castText}\n\nScene: ${C.setting} ${p.scene}\n${C.layout || ''}\nComposition: wide 16:9 panel, characters in the lower two thirds, keep the upper left quarter calm and empty.\n${NO_TEXT}`;
+    const prompt = `${st}\nThe attached sheet only shows WHO the characters are (faces, hair, clothes, colours); do NOT copy its drawing style.\n${castText}\n${C.castNote || ''}\n\nScene: ${C.setting} ${p.scene}\n${C.layout || ''}\nComposition: wide 16:9 panel, characters in the lower two thirds, keep the upper left quarter calm and empty.\n${NO_TEXT}`;
     try { const m = await gen(prompt, cast, path.join(dir, `${k}.jpg`)); console.log(`✔ style ${k} (${m})`); } catch (e) { console.log(`✖ style ${k}: ${e.message}`); }
   }
 }
@@ -134,7 +134,7 @@ async function pageMode() {
     if (fs.existsSync(f) && !force) { console.log(`· p${n} exists`); continue; }
     if (!p.scene) { console.log(`✖ p${n}: no "scene"`); fails++; continue; }
     const space = { tl: 'upper left', tr: 'upper right', tc: 'top centre' }[p.bubble || 'tl'];
-    const prompt = `${C.style}\nUse exactly the characters from the attached reference sheet (same faces, hair, clothes, colours).\n${castText}\n\nScene: ${C.setting} ${p.scene}\n${C.layout || ''}\nComposition: wide 16:9 comic panel, characters in the lower two thirds, keep the ${space} quarter of the image calm and empty (plain wall or sky) for a speech bubble that will be added later.\n${NO_TEXT}`;
+    const prompt = `${C.style}\nUse exactly the characters from the attached reference sheet (same faces, hair, clothes, colours).\n${castText}\n${C.castNote || ''}\n\nScene: ${C.setting} ${p.scene}\n${C.layout || ''}\nComposition: wide 16:9 comic panel, characters in the lower two thirds, keep the ${space} quarter of the image calm and empty (plain wall or sky) for a speech bubble that will be added later.\n${NO_TEXT}`;
     if (capHit) { console.log(`⏭ p${n}: spend cap reached`); fails++; continue; }
     try { const m = await gen(prompt, cast, f); log[`p${n}`] = { model: m, at: new Date().toISOString() }; console.log(`✔ p${n} (${m})`); }
     catch (e) { fails++; console.log(`✖ p${n}: ${e.message}`); }

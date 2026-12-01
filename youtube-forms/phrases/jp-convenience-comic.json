@@ -54,7 +54,7 @@
    "ko": "이거 있어요?",
    "when": "찾는 물건이 안 보이면 사진을 보여 주면서 이렇게 물어봐요.",
    "tip": "휴대폰 사진을 보여 주면서 말하면 가장 빨라요.",
-   "scene": "In a snack aisle, Jiwoo holds up her phone with a photo of a snack bag on the screen and shows it to the clerk, who is stocking a shelf on the right; Minjun peers at the shelves behind Jiwoo.",
+   "scene": "In a snack aisle, Jiwoo holds up her phone with a photo of a plain, unlabelled snack bag on the screen and shows it to the clerk, who is stocking a shelf on the right; Minjun peers at the shelves behind Jiwoo.",
    "bubble": "tl"
   },
   {
@@ -64,7 +64,7 @@
    "ko": "ATM 어디예요?",
    "when": "현금이 필요하면 ATM 위치를 물어봐요.",
    "tip": "일본 편의점에는 해외 카드로 돈을 뽑을 수 있는 ATM이 있는 곳이 많아요.",
-   "scene": "Near the store entrance, Jiwoo opens an empty wallet with a worried face and asks the clerk; the clerk smiles and points with an open hand toward a plain grey machine in the corner.",
+   "scene": "Near the store entrance, Jiwoo opens an empty wallet with a worried face and asks the clerk; the clerk smiles and points with an open hand toward a plain grey machine with a blank screen in the corner.",
    "bubble": "tl"
   },
   {
@@ -119,7 +119,7 @@
    "tip": "봉투가 필요하면 후쿠로오 쿠다사이, 하면 돼요. 일본 편의점 봉투는 보통 돈을 따로 받아요.",
    "hear": "袋はご利用ですか？ (후쿠로와 고리요-데스카) = 봉투 필요하세요?",
    "short": "일본 편의점에서 봉투 물어볼 때",
-   "scene": "At the counter, the clerk holds up a folded plastic bag with a questioning look; Jiwoo smiles, shakes her hand gently and opens her own cloth tote bag.",
+   "scene": "At the counter, the clerk holds up a folded plain white plastic bag (no print) with a questioning look; Jiwoo smiles, shakes her hand gently and opens her own cloth tote bag.",
    "bubble": "tl"
   },
   {
@@ -129,7 +129,7 @@
    "ko": "카드로 할게요",
    "when": "카드로 내고 싶으면 이렇게 말해요.",
    "tip": "편의점은 대부분 카드와 교통카드로 낼 수 있어요.",
-   "scene": "At the register, Jiwoo holds out a credit card toward a small card reader on the counter; the clerk gestures toward the reader with an open hand.",
+   "scene": "At the register, Jiwoo holds out a plain blank card (no numbers, no logos) toward a small card reader with a blank screen on the counter; the clerk gestures toward the reader with an open hand.",
    "bubble": "tl"
   }
  ],
@@ -149,7 +149,7 @@
  },
  "comic": {
   "style": "Korean essay-comic (life diary webtoon) look drawn with a black ink pen: confident but slightly wobbly hand-inked lines, simple flat fills in only three colours (warm grey, mustard, indigo) plus white, a little hatching for shadows, off-white paper. Like a travel diary comic, charming and minimal. No 3D shading, no gradients. Single wide panel filling the whole frame (no panel borders, no split frames, no notebook).",
-  "setting": "A bright Japanese convenience store with shelves of snacks and drinks, a glass fridge wall of bottles, and a checkout counter with a small hot-food case. All packaging is plain, with no readable writing.",
+  "setting": "A bright Japanese convenience store with shelves of snacks and drinks, a glass fridge wall of bottles, and a checkout counter with a small hot-food case. All packaging is plain, with no readable writing. No store signs, logos or chain-store colour stripes anywhere; walls, shelves and counter are plain.",
   "cast": [
    {
     "id": "me",
@@ -164,7 +164,7 @@
    {
     "id": "staff",
     "name": "Staff",
-    "look": "Japanese convenience-store clerk in their twenties, short black hair, plain light-green polo shirt under a simple dark apron, no logos, no stripes, no name text"
+    "look": "Japanese convenience-store clerk in their twenties, short black hair, plain light-grey polo shirt under a simple dark apron, no logos, no stripes, no name text"
    }
   ],
   "castFrom": "jp-restaurant",
@@ -174,6 +174,7 @@
   "introSay": "지우와 함께 일본 편의점에 가 볼게요. 장면마다 뭐라고 말할지 먼저 생각해 보고, 마지막엔 그림만 보고 말해 보는 테스트도 있어요.",
   "outroSay": "몇 개나 맞혔는지 댓글로 알려 주세요. 다음 편에서도 지우와 함께 일본 여행을 이어 가요. 구독해 두시면 바로 받아 보실 수 있어요.",
   "title": "일본 편의점 일본어, 만화로 9장면 | 그림 보고 먼저 말해 보기 (여행 회화)",
-  "staffIcon": "🧑‍💼"
+  "staffIcon": "🧑‍💼",
+  "castNote": "Only Jiwoo and Minjun come from the reference sheet. The convenience-store clerk is a NEW person who is not on the sheet: draw the clerk exactly as described above, not as the restaurant waitress."
  }
 }

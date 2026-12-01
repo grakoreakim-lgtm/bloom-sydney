@@ -56,7 +56,7 @@
    "ko": "Do you have this?",
    "when": "Can't find something? Show a photo and ask this.",
    "tip": "Showing a photo on your phone is the fastest way.",
-   "scene": "In a snack aisle, Jiwoo holds up her phone with a photo of a snack bag on the screen and shows it to the clerk, who is stocking a shelf on the right; Minjun peers at the shelves behind Jiwoo.",
+   "scene": "In a snack aisle, Jiwoo holds up her phone with a photo of a plain, unlabelled snack bag on the screen and shows it to the clerk, who is stocking a shelf on the right; Minjun peers at the shelves behind Jiwoo.",
    "bubble": "tl"
   },
   {
@@ -66,7 +66,7 @@
    "ko": "Where is the ATM?",
    "when": "Need cash? Ask where the ATM is.",
    "tip": "Many convenience stores in Japan have ATMs that take foreign cards.",
-   "scene": "Near the store entrance, Jiwoo opens an empty wallet with a worried face and asks the clerk; the clerk smiles and points with an open hand toward a plain grey machine in the corner.",
+   "scene": "Near the store entrance, Jiwoo opens an empty wallet with a worried face and asks the clerk; the clerk smiles and points with an open hand toward a plain grey machine with a blank screen in the corner.",
    "bubble": "tl"
   },
   {
@@ -120,7 +120,7 @@
    "when": "The clerk asks if you need a bag. If you don't, answer like this.",
    "tip": "If you do want one, say fukuro o kudasai. Bags at convenience stores usually cost a little extra.",
    "hear": "袋はご利用ですか？ (Fukuro wa goriyou desu ka?) = Do you need a bag?",
-   "scene": "At the counter, the clerk holds up a folded plastic bag with a questioning look; Jiwoo smiles, shakes her hand gently and opens her own cloth tote bag.",
+   "scene": "At the counter, the clerk holds up a folded plain white plastic bag (no print) with a questioning look; Jiwoo smiles, shakes her hand gently and opens her own cloth tote bag.",
    "bubble": "tl"
   },
   {
@@ -130,7 +130,7 @@
    "ko": "By card, please.",
    "when": "To pay by card, say this.",
    "tip": "Most convenience stores take cards and transit IC cards.",
-   "scene": "At the register, Jiwoo holds out a credit card toward a small card reader on the counter; the clerk gestures toward the reader with an open hand.",
+   "scene": "At the register, Jiwoo holds out a plain blank card (no numbers, no logos) toward a small card reader with a blank screen on the counter; the clerk gestures toward the reader with an open hand.",
    "bubble": "tl"
   }
  ],
