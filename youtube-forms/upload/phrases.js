@@ -68,6 +68,9 @@ if (flag('next') && P.comic) {
 }
 const DATE = opt('date');   // with --next: the publish date (KST)
 let BUDGET = opt('budget') != null ? Number(opt('budget')) : 99;   // uploads left today (shared YouTube quota)
+// a second run for the same date (hand run + late scheduled run, 2026-11-30) must not add more quiz Shorts to that day
+if (QUIZ && DATE) { const made = Object.values(shortsMap).filter((v) => v.date === DATE && v.idx != null && String(v.form).startsWith('phrases:')).length;
+  if (made) { BUDGET = Math.min(BUDGET, Number(opt('max') || 2) - made); console.log(`QUIZ ${DATE}: ${made} phrase Short(s) already scheduled for this date`); } }
 if ((flag('next') || QUIZ) && BUDGET < 1) { console.log(`PHRASES skipped ${P.id}: no upload budget left today`); process.exit(0); }
 const OUT = path.join(ROOT, 'out', 'phrases', P.id); fs.mkdirSync(OUT, { recursive: true });
 const TMP = path.join(OUT, '_tmp'); fs.mkdirSync(TMP, { recursive: true });
