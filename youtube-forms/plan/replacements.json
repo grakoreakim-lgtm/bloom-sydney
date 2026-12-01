@@ -132,13 +132,15 @@
   "old": "https://youtu.be/sn7sXGKDnjs",
   "new": "https://youtu.be/gh0ssCEp3zQ",
   "uploaded": "2026-12-01T08:59:48.079Z",
-  "sync": "PASS — 18 steps, 29 cues, 18 on-screen checks, sync 29/29 (max shift 51.7 s)"
+  "sync": "PASS — 18 steps, 29 cues, 18 on-screen checks, sync 29/29 (max shift 51.7 s)",
+  "swapped": "2026-12-01T09:00:47.927Z"
  },
  "grab:en": {
   "channel": "en",
   "old": "https://youtu.be/gSK27VswUug",
   "new": "https://youtu.be/PFkEANuJGWM",
   "uploaded": "2026-12-01T08:59:52.102Z",
-  "sync": "PASS — 18 steps, 29 cues, 18 on-screen checks, sync 29/29 (max shift 46.7 s)"
+  "sync": "PASS — 18 steps, 29 cues, 18 on-screen checks, sync 29/29 (max shift 46.7 s)",
+  "swapped": "2026-12-01T09:00:51.708Z"
  }
 }
