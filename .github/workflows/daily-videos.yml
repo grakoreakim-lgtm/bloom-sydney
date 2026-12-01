@@ -4,7 +4,7 @@ name: daily-videos
 
 on:
   schedule:
-    - cron: '0 11 * * *'          # 11:00 UTC = 20:00 KST — builds TOMORROW's videos the evening before;
+    - cron: '17 11 * * *'         # 11:17 UTC = 20:17 KST (off the hour: on-the-hour crons are often skipped) — builds TOMORROW's videos the evening before;
                                   # they go public at a random time 06:00–10:00 (publishWindow in config.ci.json)
   workflow_dispatch:
     inputs:
