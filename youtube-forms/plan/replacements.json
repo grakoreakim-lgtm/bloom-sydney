@@ -156,13 +156,15 @@
   "old": "https://youtu.be/71N5LTb34TQ",
   "new": "https://youtu.be/2aXCdezlmgg",
   "uploaded": "2026-12-02T08:50:32.195Z",
-  "sync": "PASS — 24 steps, 36 cues, 24 on-screen checks, sync 36/36 (max shift 47.1 s)"
+  "sync": "PASS — 24 steps, 36 cues, 24 on-screen checks, sync 36/36 (max shift 47.1 s)",
+  "swapped": "2026-12-02T08:51:22.219Z"
  },
  "vjw:en": {
   "channel": "en",
   "old": "https://youtu.be/MTBmzVyJkLQ",
   "new": "https://youtu.be/hdrrJdiMf-Q",
   "uploaded": "2026-12-02T08:50:38.412Z",
-  "sync": "PASS — 24 steps, 36 cues, 24 on-screen checks, sync 36/36 (max shift 41.5 s)"
+  "sync": "PASS — 24 steps, 36 cues, 24 on-screen checks, sync 36/36 (max shift 41.5 s)",
+  "swapped": "2026-12-02T08:51:24.791Z"
  }
 }
