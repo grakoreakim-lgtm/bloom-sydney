@@ -3,9 +3,9 @@
 name: daily-videos
 
 on:
-  schedule:
-    - cron: '17 11 * * *'         # 11:17 UTC = 20:17 KST (off the hour: on-the-hour crons are often skipped) — builds TOMORROW's videos the evening before;
-                                  # they go public at a random time 06:00–10:00 (publishWindow in config.ci.json)
+  # No GitHub cron: its runs came 7-13 hours late or not at all (2026-11-27…12-02). The owner's assistant session starts this
+  # workflow every day at 11:20 UTC (20:20 KST) and the morning report starts it again if that was missed.
+  # It builds TOMORROW's videos; they go public at a random time 06:00–10:00 (publishWindow in config.ci.json).
   workflow_dispatch:
     inputs:
       redo: { description: 'rebuild topics already on YouTube (with forms)', type: boolean, default: false }
