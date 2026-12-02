@@ -166,5 +166,12 @@
   "uploaded": "2026-12-02T08:50:38.412Z",
   "sync": "PASS — 24 steps, 36 cues, 24 on-screen checks, sync 36/36 (max shift 41.5 s)",
   "swapped": "2026-12-02T08:51:24.791Z"
+ },
+ "vjw:en:short": {
+  "channel": "en",
+  "old": "https://youtu.be/HEFR6Bpm4XM",
+  "new": "https://youtu.be/-rZgs_jnreE",
+  "main": "https://youtu.be/hdrrJdiMf-Q",
+  "uploaded": "2026-12-02T08:53:04.246Z"
  }
 }
