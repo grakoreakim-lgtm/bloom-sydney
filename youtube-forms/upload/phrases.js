@@ -245,7 +245,7 @@ function comicPage(filled, title) {
     <div style="position:absolute;left:6px;top:6px;background:#ffe100;color:#111;font-weight:900;font-size:20px;padding:0 9px;border-radius:7px">${p.bonus ? '+' : i + 1}</div>
     <div style="position:absolute;left:8px;right:8px;bottom:6px;background:rgba(255,255,255,.94);color:#111;border:3px solid #111;border-radius:14px;padding:2px 10px;font-weight:900;font-size:${filled ? 20 : 26}px;text-align:center">${filled ? esc(p.pron) : '?'}</div></div>`).join('');
   return `<body style="margin:0;width:1280px;height:720px;background:#0a0f1f;color:#fff;font-family:${FONT};position:relative">
-  <div style="height:96px;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900">${bold(title).replace(/<b>/g, '<b style="color:#ffe100">')}</div>
+  <div style="height:96px;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900"><span>${bold(title).replace(/<b>/g, '<b style="color:#ffe100">')}</span></div>
   <div style="display:grid;grid-template-columns:repeat(${cols},${cw}px);gap:12px;justify-content:center">${cells}</div></body>`;
 }
 // vertical Short: the panel on top, a quiz beat, then the answer below it
@@ -255,7 +255,8 @@ function comicShort(p, i, state) {
   return `${COMIC_CSS}<body style="margin:0;width:1080px;height:1920px;background:#0a0f1f;color:#fff;font-family:${FONT};position:relative;overflow:hidden">
   <div style="position:absolute;left:0;right:0;top:150px;text-align:center;font-size:58px;font-weight:900;padding:0 50px;line-height:1.25">${esc(p.short || p.label)}</div>
   <div style="position:absolute;left:0;top:420px;width:1080px;height:608px"><img src="${img64(artOf(i))}" style="width:100%;height:100%;object-fit:cover">
-    ${hidden ? `<div class="bub ${p.bubble || 'tl'}" style="${bubblePos(p, true)};font-size:90px;font-weight:900;padding:4px 48px">?</div>` : ''}</div>
+    ${hidden ? `<div class="bub ${p.bubble || 'tl'}" style="${bubblePos(p, true)};font-size:90px;font-weight:900;padding:4px 48px">?</div>` : ''}
+    ${p.hear && state !== 'repeat' ? `<div class="bub staff tr" style="right:30px;top:30px;max-width:52%;font-size:30px">${P.comic?.staffIcon || '👩‍🍳'} <span lang="ja" class="ja" style="font-weight:700">${esc(p.hear)}</span></div>` : ''}</div>
   <div style="position:absolute;left:60px;right:60px;top:1090px;text-align:center">
     ${hidden ? `<div style="font-size:64px;font-weight:900;color:#ffe100">${esc(p.ko)}</div><div style="font-size:46px;font-weight:800;opacity:.85;margin-top:20px">${UI.inTarget}</div>`
       : `<div class="ja" lang="ja" style="font-size:${p.ja.length > 12 ? 70 : 92}px">${esc(p.ja)}</div><div style="font-size:74px;font-weight:900;color:#ffe100;margin-top:18px">${esc(p.pron)}</div><div style="font-size:50px;font-weight:700;margin-top:14px">= ${esc(p.ko)}</div>`}
