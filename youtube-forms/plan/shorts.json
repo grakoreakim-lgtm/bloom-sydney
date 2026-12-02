@@ -193,5 +193,21 @@
   "date": "2026-11-26",
   "relink": true,
   "replaced": "HEFR6Bpm4XM"
+ },
+ "MdO0-suE8QI": {
+  "main": "UIm8_ie1HHg",
+  "channel": "en",
+  "lang": "en",
+  "form": "phrases:jp-convenience-comic-en",
+  "idx": 3,
+  "date": "2026-12-04"
+ },
+ "QBQH-snpLYY": {
+  "main": "UIm8_ie1HHg",
+  "channel": "en",
+  "lang": "en",
+  "form": "phrases:jp-convenience-comic-en",
+  "idx": 4,
+  "date": "2026-12-04"
  }
 }
