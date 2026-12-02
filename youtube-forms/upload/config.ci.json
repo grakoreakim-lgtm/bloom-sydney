@@ -217,10 +217,8 @@
     "enabled": true
   },
   "_shorts": "One vertical Shorts clip (common-mistake moments) per main video, uploaded 1.5 h after it, within uploadsPerDay.",
-  "uploadsPerDay": 2,
-  "pauseTutorials": true,
-  "_pauseTutorials": "Set 2026-11-26 while the sync-drifted tutorials are re-made and replaced. When done: remove this and set uploadsPerDay to 4 (KO main + EN main + Shorts), per tutorialRules.",
-  "_uploadsPerDay": "YouTube Data API default quota (10,000 units) ≈ 6 uploads/day per Google Cloud project. Raise after a quota increase.",
+  "uploadsPerDay": 4,
+  "_uploadsPerDay": "Set 2026-12-02 when the sync replacement finished: 4/day per OWNER-RULES 6b (KO main + EN main + Shorts/phrases share the rest). Owner was offered 5; change here if approved. YouTube Data API default quota ≈ 6 uploads/day per Google Cloud project.",
   "fillEmptySlots": true,
   "_fillEmptySlots": "Calendar slots whose form is not defined yet get the next not-yet-produced video (plan/produced.json).",
   "channelIds": {
