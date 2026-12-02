@@ -15,14 +15,6 @@
   "date": "2026-11-26",
   "relink": true
  },
- "HEFR6Bpm4XM": {
-  "main": "hdrrJdiMf-Q",
-  "channel": "en",
-  "lang": "en",
-  "form": "vjw",
-  "date": "2026-11-26",
-  "relink": true
- },
  "B6LL0qpzFH4": {
   "main": "COIISRrcTVQ",
   "channel": "ko",
@@ -192,5 +184,14 @@
   "form": "phrases:jp-convenience-comic",
   "idx": 3,
   "date": "2026-12-03"
+ },
+ "-rZgs_jnreE": {
+  "main": "hdrrJdiMf-Q",
+  "channel": "en",
+  "lang": "en",
+  "form": "vjw",
+  "date": "2026-11-26",
+  "relink": true,
+  "replaced": "HEFR6Bpm4XM"
  }
 }
