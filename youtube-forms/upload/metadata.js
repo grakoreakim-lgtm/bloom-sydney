@@ -60,6 +60,7 @@ function buildMetadata(row, form, timeline, aff, cfg) {
     t.outro,
     subLine(cfg, form?.channel || lang, lang),
     t.sample,
+    (cfg.liveForms || []).includes(form?.id) ? null : (lang === 'ko' ? '영상 속 화면은 연습용이라 실제 사이트와 칸 이름·순서가 조금 다를 수 있습니다.' : 'The screen in this video is a practice page; labels and order on the real site may differ slightly.'),
     t.ai || null,
     '',
     searchTerms.length ? `${t.search}: ${searchTerms.join(' · ')}` : null,
