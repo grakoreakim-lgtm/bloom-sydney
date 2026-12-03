@@ -414,7 +414,8 @@ const recapCard = () => { const n = WORDS.length, cols = n > 16 ? 3 : 2, fs = n 
 
   // ---------- metadata + upload (PRIVATE unless scheduled with --date; publishing needs the owner's OK) ----------
   const { subLine, localToIso } = require('./metadata');
-  const related = (P.related || []).map((id) => [id, cfg.comicMains?.[id]]).filter(([, u]) => u);
+  const PROD = path.join(ROOT, 'plan', 'produced.json'), produced = fs.existsSync(PROD) ? JSON.parse(fs.readFileSync(PROD, 'utf8')) : {};
+  const related = (P.related || []).map((id) => [id, cfg.comicMains?.[id] || produced[`phrases:${id}`]?.url]).filter(([, u]) => u);   // same lookup as phrases.js (mainOf)
   const tags = P.hashtags.map((h) => `#${h}`).join(' ');
   const description = [
     P.lead, '',
