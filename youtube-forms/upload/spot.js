@@ -22,7 +22,7 @@ const flag = (k) => argv.includes(`--${k}`);
 const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : null; };
 const cfg = JSON.parse(fs.readFileSync(opt('config') || path.join(__dirname, 'config.ci.json'), 'utf8'));
 const ROOT = path.join(__dirname, '..');
-const file = argv.find((a) => !a.startsWith('--') && ![opt('config'), opt('date')].includes(a));
+const file = argv.find((a) => !a.startsWith('--') && ![opt('config'), opt('date'), opt('main-url'), opt('short-skip'), opt('short-limit')].includes(a));
 const P = JSON.parse(fs.readFileSync(path.resolve(file), 'utf8'));
 const DATE = opt('date');   // with --upload: schedule for that date's publish window instead of private
 const LANG = P.lang || 'ko';
@@ -436,10 +436,13 @@ const recapCard = () => { const n = WORDS.length, cols = n > 16 ? 3 : 2, fs = n 
     pubAt = Math.max(Date.parse(localToIso(DATE, Math.floor(mod / 60), cfg.timezone?.[LANG] || 'Asia/Seoul', mod % 60)), Date.now() + 30 * 60000);
   }
   const opts = { review: !DATE, ...guard }, when = (k) => (DATE ? { publishAt: new Date(pubAt + k * 90 * 60000).toISOString() } : {});
-  const up = await upload(P.channel, { title: P.title.slice(0, 100), description, tags: P.tags, categoryId: '19', defaultLanguage: LANG, ...when(0) }, main, thumb, opts);
+  // --main-url <url>: the main video is already up — upload only the Shorts (optionally --short-limit N / --short-skip N to spread them over days)
+  const up = opt('main-url') ? { url: opt('main-url') } : await upload(P.channel, { title: P.title.slice(0, 100), description, tags: P.tags, categoryId: '19', defaultLanguage: LANG, ...when(0) }, main, thumb, opts);
   console.log(`✔ main (${DATE ? 'scheduled ' + new Date(pubAt).toISOString() : 'private'}) ${up.url}`);
   const res = { main: up.url, shorts: [] };
+  const skipN = +(opt('short-skip') || 0), limN = +(opt('short-limit') || 99);
   for (const [k, s] of shorts.entries()) {
+    if (k < skipN || k >= skipN + limN) continue;
     const t = `${s.pz.short} #Shorts`.slice(0, 100);
     const d = [`▶ 전체 ${NQ}문제: ${up.url}`, '', ...shown(s.pz).map((x) => `${x.ja}  ${word(x).pron} — ${word(x).ko}`), '', subLine(cfg, P.channel, LANG), '', tags].filter(Boolean).join('\n');
     const u = await upload(P.channel, { title: t, description: d, tags: P.tags, categoryId: '19', defaultLanguage: LANG, ...when(k + 1) }, s.file, null, opts);
