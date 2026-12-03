@@ -67,7 +67,7 @@
    "when": "며칠 머무르냐고 물으면 이렇게 답해요.",
    "tip": "사흘은 밋카칸, 일주일은 잇슈-칸이에요. 손가락으로 보여 줘도 돼요.",
    "hear": "滞在は何日間ですか？ (타이자이와 난니치칸데스카) = 며칠 머무세요?",
-   "scene": "At the same immigration booth, the officer asks another question; Jiwoo holds up five fingers with her other hand on the booth counter.",
+   "scene": "At the same immigration booth, the officer asks another question; Jiwoo holds up one open hand showing all five fingers (thumb included), her other hand on the booth counter.",
    "bubble": "tl"
   },
   {
@@ -150,7 +150,7 @@
  },
  "comic": {
   "style": "Korean essay-comic (life diary webtoon) look drawn with a black ink pen: confident but slightly wobbly hand-inked lines, simple flat fills in only three colours (warm grey, mustard, indigo) plus white, a little hatching for shadows, off-white paper. Like a travel diary comic, charming and minimal. No 3D shading, no gradients. Single wide panel filling the whole frame (no panel borders, no split frames, no notebook).",
-  "setting": "A bright, modern Japanese airport arrival area: immigration booths, a baggage carousel, a customs counter, an arrivals hall and the airport train station, with pictogram-only signs and no readable writing.",
+  "setting": "A bright, modern Japanese airport arrival area: immigration booths, a baggage carousel, a customs counter, an arrivals hall and the airport train station, kept simple and uncluttered. Every sign is a plain coloured board with at most one simple icon; there are absolutely no letters, words or numbers anywhere in the picture (no 'Arrivals', no 'WC', no station names). Jiwoo always has a short BLACK bob and Minjun always has wavy BROWN hair, exactly as on the character sheet.",
   "cast": [
    {
     "id": "me",
