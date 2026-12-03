@@ -113,6 +113,20 @@ function planDay(all, date) {
     console.log(`  ＋ extra slot → ${b.c}`);
     out.push({ ...b.row, '날짜': date, '슬롯': String(out.length + 1), '_filled': true });
   }
+  // tutorialRules: make sure each language still gets its daily main (perLang) when the day's own rows are filtered out
+  const TRq = cfg.tutorialRules;
+  if (TRq?.perLang) {
+    const ok = (l, f) => !(TRq.skipLangs || []).includes(l) && !(l === 'en' && TRq.enForms && !TRq.enForms.includes(f));
+    for (const [l, quota] of Object.entries(TRq.perLang)) {
+      let have = out.filter((r) => r['언어'].toLowerCase() === l && ok(l, FORM_MAP[r['서식/주제']]) && FORM_MAP[r['서식/주제']]).length;
+      for (const b of backlog) {
+        if (have >= quota) break;
+        const [bf, bl] = b.c.split(':'); if (bl !== l || taken.has(b.c) || !ok(bl, bf)) continue;
+        taken.add(b.c); have++; console.log(`  ＋ ${l} main for today → ${b.c}`);
+        out.unshift({ ...b.row, '날짜': date, '슬롯': String(out.length + 1), '_filled': true });   // in front: the day is cut to maxVideosPerDay
+      }
+    }
+  }
   return out;
 }
 
@@ -170,6 +184,7 @@ function planChannels(date, startSlot) {
     const per = {}; const before = rows.length;
     rows = rows.filter((r) => {
       const l = r['언어'].toLowerCase(), f = FORM_MAP[r['서식/주제']];
+      if (!f) return false;   // no definition yet → nothing to build, and it must not use up the language's daily slot
       if ((TR.skipLangs || []).includes(l)) return false;
       if (l === 'en' && TR.enForms && !TR.enForms.includes(f)) return false;
       per[l] = (per[l] || 0) + 1; return !TR.perLang?.[l] || per[l] <= TR.perLang[l];
