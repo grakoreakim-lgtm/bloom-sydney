@@ -47,6 +47,6 @@
 ## 맥북 처음 설정
 1. 맥북에 Claude 데스크톱 앱 설치 → 이 저장소 폴더 열기
 2. Claude에게: "youtube-forms/ops/RUNBOOK.md의 First-day checklist대로 설정해줘"
-3. 열리는 크롬 창에서 YouTube(grakorea.kim)와 Travelpayouts에 로그인
+3. 열리는 크롬 창에서 YouTube(grakorea.js@gmail.com)와 Travelpayouts에 로그인
    - AI 시연 영상용: 같은 창에서 ChatGPT·Claude·Gemini에도 로그인 (시연 전용 계정 권장 — 개인 대화 기록이 화면에 나오지 않게)
 4. 맥북 설정: 잠자기 방지(전원 연결 시), 자동 로그인 화면 잠금은 그대로 두셔도 됩니다

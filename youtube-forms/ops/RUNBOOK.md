@@ -38,6 +38,7 @@ The owner speaks Korean: write every report, approval request and chat message i
 | Mon 11:30 | Weekly numbers | YouTube Studio analytics per channel: views, CTR, avg view %, top search terms; Travelpayouts clicks/earnings |
 | Mon 11:45 | Experiment numbers | for `ops/experiments/*.md`: fill the Studio-only numbers (avg view %, CTR, subs per 1,000 views) at the same video age (day 7 / 14) |
 | After new uploads | End screens | YouTube Studio → end screen: link the next episode of the series / the matching main video (no API for this). Counts toward the 10-videos-a-day limit |
+| After new uploads on wren / testhub | Pin the channel comment | YouTube Studio → the new video → Comments → post and pin the text from `ops/pins/<channel>.md` (`wren.md`, `testhub.md`). No API for pinning; counts toward the 10-videos-a-day limit |
 | Weekly, only if the owner asks | Community quiz post | post the text the planner wrote in `ops/community/<yyyy-Www>.md` on the Korean channel. Otherwise the owner posts it from the phone app |
 | Fri 15:00 | Weekly report | write `ops/reports/YYYY-Www.md` (what changed, results, 3 proposals) |
 | When asked | Record sites the cloud cannot reach | `node record.js <form> --target live` on this Mac (e.g. MDAC) → test, QA, pull request |
@@ -116,7 +117,7 @@ from what actually happened. Never script a feature you have not seen work in th
 
 ## First-day checklist
 1. `cd youtube-forms && npm install && npx playwright install chromium`
-2. Create the Chrome profile `follow-done`; ask the owner to sign in to YouTube (grakorea.kim) and Travelpayouts once.
+2. Create the Chrome profile `follow-done`; ask the owner to sign in to YouTube (grakorea.js@gmail.com) and Travelpayouts once.
 3. Run `node upload/link-shorts-pc.js` (visible) and confirm one Short gets its related video.
 4. Schedule the daily/weekly tasks above (launchd or the app's scheduled tasks). Wake at task times only.
 5. Write the first `ops/approvals/<today>.md` (even if empty) and tell the owner where to look.

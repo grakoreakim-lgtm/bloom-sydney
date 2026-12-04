@@ -4,12 +4,19 @@
 //
 //   cd youtube-forms
 //   git pull                        (gets the latest plan/shorts.json)
-//   node upload/link-shorts-pc.js            # first time: a browser opens → sign in to grakorea.kim once
+//   node upload/link-shorts-pc.js            # first time: a browser opens → sign in to grakorea.js@gmail.com once
 //   node upload/link-shorts-pc.js --headless # afterwards (also what the daily Windows task runs)
 //
-// Reads plan/shorts.json  { "<shortId>": { "main": "<videoId>", "channel": "ko"|"en" } }
+// Reads plan/shorts.json  { "<shortId>": { "main": "<videoId>", "channel": "ko"|"en"|"wren"|… } }
 // Remembers what is done in ~/.follow-done-studio/linked.json, so each Short is handled once.
 // It only sets the related video and saves — it never deletes, publishes or changes anything else.
+//
+// Brand channels: opening studio.youtube.com/channel/<id> in a fresh profile is refused ("권한이 없습니다"), so before each
+// Short the script switches the account on https://www.youtube.com/channel_switcher (clicks the ytd-account-item-renderer
+// of the target channel: by channel id, else @handle from config.channelHandles, else the name in config.channelTitles /
+// brands) and only then opens Studio. Mac note: the profile can be open in ONE process at a time — sign in from a normal
+// Chrome window (open -na "Google Chrome" --args --user-data-dir=$HOME/.follow-done-studio/browser --use-mock-keychain),
+// not a Playwright window, then run this script.
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -26,6 +33,30 @@ const T = { related: /관련 동영상|Related video|Related content/i, save: /^
 async function titleOf(id) {
   try { const r = await fetch(`https://www.youtube.com/oembed?url=https://youtu.be/${id}&format=json`); if (r.ok) return (await r.json()).title; } catch {}
   return null;
+}
+
+// switch the signed-in Google account to the YouTube channel <ch> via the channel switcher (once per channel change)
+let currentChannel = null;
+async function switchChannel(page, ch) {
+  if (currentChannel === ch) return;
+  const chId = cfg.channelIds?.[ch] || null, handle = cfg.channelHandles?.[ch] || null, name = cfg.channelTitles?.[ch] || cfg.brands?.[ch] || null;
+  if (!chId && !handle && !name) throw new Error(`channel "${ch}": no channelIds / channelHandles / channelTitles entry in config.ci.json`);
+  await page.goto('https://www.youtube.com/channel_switcher', { waitUntil: 'domcontentloaded' });
+  await page.waitForLoadState('networkidle').catch(() => {}); await sleep(2000);
+  const items = page.locator('ytd-account-item-renderer');
+  await items.first().waitFor({ timeout: 20000 });
+  let pick = null;
+  if (chId) { const byId = items.filter({ has: page.locator(`a[href*="${chId}"]`) }); if (await byId.count()) pick = byId.first(); }
+  if (!pick && (handle || name)) {
+    const texts = (await items.allInnerTexts()).map((t) => t.split('\n').map((x) => x.trim()).filter(Boolean));
+    let i = handle ? texts.findIndex((ls) => ls.some((l) => l.toLowerCase() === handle.toLowerCase())) : -1;   // exact @handle line
+    if (i < 0 && name) i = texts.findIndex((ls) => ls.includes(name));                                          // exact channel-name line
+    if (i < 0 && name) i = texts.findIndex((ls) => ls.some((l) => l.includes(name)));                            // name inside a line
+    if (i >= 0) pick = items.nth(i);
+  }
+  if (!pick) throw new Error(`channel_switcher: no account item for "${ch}" (${chId || handle || name})`);
+  await pick.click(); await page.waitForLoadState('networkidle').catch(() => {}); await sleep(2500);
+  currentChannel = ch; console.log(`  ↻ switched to channel ${ch}`);
 }
 
 (async () => {
@@ -45,19 +76,18 @@ async function titleOf(id) {
 
   await page.goto('https://studio.youtube.com', { waitUntil: 'domcontentloaded' });
   if (T.signin.test(page.url())) {
-    if (headless) { console.log('✖ Not signed in. Run once without --headless and sign in to grakorea.kim.'); await ctx.close(); process.exit(2); }
-    console.log('→ Sign in to grakorea.kim in the browser window (only needed once). Waiting up to 5 minutes…');
+    if (headless) { console.log('✖ Not signed in. Run once without --headless and sign in to grakorea.js@gmail.com (on a Mac: in a normal Chrome window on this profile, see the header comment).'); await ctx.close(); process.exit(2); }
+    console.log('→ Sign in to grakorea.js@gmail.com in the browser window (only needed once). Waiting up to 5 minutes…');
     await page.waitForURL(/studio\.youtube\.com/, { timeout: 300000 });
   }
 
   let ok = 0, fail = 0;
   for (const [sid, m] of todo) {
-    const chId = cfg.channelIds?.[m.channel];
     const mainTitle = await titleOf(m.main);
     console.log(`\n● Short ${sid} → main ${m.main} (${mainTitle || 'title unknown'}) [${m.channel}]`);
     try {
-      // open the Short's edit page as the owning channel
-      if (chId) { await page.goto(`https://studio.youtube.com/channel/${chId}`, { waitUntil: 'domcontentloaded' }); await sleep(2500); }
+      // open the Short's edit page as the owning channel: switch the account first (Studio's /channel/<id> URL is refused)
+      await switchChannel(page, m.channel);
       await page.goto(`https://studio.youtube.com/video/${sid}/edit`, { waitUntil: 'domcontentloaded' });
       await page.waitForLoadState('networkidle').catch(() => {}); await sleep(3000);
 

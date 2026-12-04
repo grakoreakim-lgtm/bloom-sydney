@@ -41,6 +41,19 @@ matches what the video says.
   asked where to buy. Disclosure stays whenever a link is pasted.
 - At most 1 in 5 replies of the day mentions a product at all; if in doubt, leave it out.
 
+**Own products (Wren, TestHub — `"kind": "own"` in offers.json, 2026-12-04)**
+- An own-product mention (link or name) counts toward the same 1-in-5 cap as any affiliate offer. Being our own site is
+  not a reason to mention it more often.
+- When an own-product link is pasted, the reply must contain that entry's own `disclosure` text from offers.json
+  ("Wren is our own product…" / "TestHub는 저희가 직접 만드는 서비스예요…") — the script refuses the reply otherwise.
+  Never the affiliate wording for an own product (there is no commission).
+- Never answer eligibility, application, appeal, registration, fee, test-date or result questions beyond what the
+  official page says: NSW Department of Education for OC/Selective, the test maker (IELTS / ETS / TOEIC / Pearson) for
+  the English tests. Link the official page, not ours, for those.
+- Wren, "are these official papers?" / "where are past papers?": say Wren's questions are Wren's own, not official
+  papers, and link the Department's free sample papers FIRST; Wren only if they also asked for more practice.
+- Practice scores are estimates (TestHub) and Wren does not predict placement results — never imply otherwise.
+
 **Not repetitive**
 - No fixed templates or stock openers/closers. Do not start replies the same way ("좋은 질문이에요", "감사합니다!")
   more than once a day; vary length (one line to four sentences) by what the comment needs.
