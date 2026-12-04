@@ -85,14 +85,14 @@
     "fallback": {
       "ko": {
         "languageCode": "ko-KR",
-        "name": "ko-KR-Chirp3-HD-Kore"
+        "name": "ko-KR-Chirp3-HD-Leda"
       },
       "en": {
         "languageCode": "en-US",
-        "name": "en-US-Chirp3-HD-Leda"
+        "name": "en-US-Chirp3-HD-Kore"
       }
     },
-    "_fallback": "If the main voice fails, the video is made with these voices instead and an issue is opened to notify the owner. Since 2026-12-04 the main KO/EN voices ARE these Google Cloud voices, so the fallback only matters if Cloud TTS itself errors.",
+    "_fallback": "If the main voice fails (quota, API error, a voice name withdrawn), the whole video is made with this second Google Cloud voice instead and an issue is opened to notify the owner (OWNER-RULES §5). 2026-12-04: main = Chirp 3 HD Kore (ko) / Leda (en), fallback = the other Chirp 3 HD voice of the same language; per channel see fallbackByChannel.",
     "_voices": "Owner decision 2026-12-04 (OWNER-RULES §5): free Google Cloud TTS Chirp 3 HD voices (ko-KR-Chirp3-HD-Kore, en-US-Chirp3-HD-Leda) instead of Gemini TTS + a billing cap. Free tier 1,000,000 characters/month; our need ≈ 270k–370k characters (≈ 12 KB/day, see §5). No 'provider' key = Google Cloud TTS (upload/narration.js). The Gemini voices are parked below and are NOT used by the code.",
     "_gemini_disabled_2026-12-04": {
       "ko": {
@@ -129,17 +129,17 @@
       "wren": {
         "en": {
           "languageCode": "en-AU",
-          "name": "en-AU-Chirp3-HD-Leda"
+          "name": "en-AU-Chirp3-HD-Kore"
         }
       },
       "testhub": {
         "ko": {
           "languageCode": "ko-KR",
-          "name": "ko-KR-Chirp3-HD-Kore"
+          "name": "ko-KR-Chirp3-HD-Leda"
         }
       }
     },
-    "_voicesByChannel": "2026-12-04: per-channel narrator, merged over tts.voices / tts.fallback for that channel only (run-day.js, phrases.js). wren = en-AU-Chirp3-HD-Leda (Australian English; listed on the Cloud TTS voices page, checked 2026-12-04), fallback the same; testhub = ko-KR-Chirp3-HD-Kore like the KO channel. All free-tier Google Cloud voices (owner decision §5). Owner rule: TTS only in month 1, no comic art for the new channels.",
+    "_voicesByChannel": "2026-12-04: per-channel narrator, merged over tts.voices / tts.fallback for that channel only (run-day.js, phrases.js). wren = en-AU-Chirp3-HD-Leda (Australian English; Leda and Kore are listed for en-AU on the Cloud TTS voices page, checked 2026-12-04), fallback en-AU-Chirp3-HD-Kore; testhub = ko-KR-Chirp3-HD-Kore like the KO channel, fallback ko-KR-Chirp3-HD-Leda. All free-tier Google Cloud voices (owner decision §5). Owner rule: TTS only in month 1, no comic art for the new channels.",
     "_filler": "Removed 2026-11-28 (owner approved): the fake '음…/Hmm…' hesitation sounded artificial."
   },
   "bgm": "assets/bgm",
@@ -281,8 +281,8 @@
     "enabled": true
   },
   "_shorts": "One vertical Shorts clip (common-mistake moments) per main video, uploaded 1.5 h after it, within uploadsPerDay.",
-  "uploadsPerDay": 6,
-  "_uploadsPerDay": "Owner decision 2026-12-04 (OWNER-RULES §11): 6/day = KO 따라하면 끝 1 main + 1 Short, wren 1 + 1, testhub 1 + 1; EN Copy My Screen 0 until the 2027-01-27 review (tutorialRules.perLang.en). YouTube Data API default quota ≈ 6 uploads/day per Google Cloud project — same project for all channels. (Was 4 from 2026-12-02.)",
+  "uploadsPerDay": 4,
+  "_uploadsPerDay": "2026-12-04: stays 4 until the new channel secrets exist → set to 6 when YT_REFRESH_TOKEN_WREN/TESTHUB exist (owner decision OWNER-RULES §11: 6/day = KO 따라하면 끝 1 main + 1 Short, wren 1 + 1, testhub 1 + 1; EN Copy My Screen 0 until the 2027-01-27 review via tutorialRules.perLang.en). YouTube Data API default quota ≈ 6 uploads/day per Google Cloud project — same project for all channels.",
   "fillEmptySlots": true,
   "_fillEmptySlots": "Calendar slots whose form is not defined yet get the next not-yet-produced video (plan/produced.json).",
   "channelIds": {

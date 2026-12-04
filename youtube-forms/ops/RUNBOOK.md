@@ -117,7 +117,7 @@ from what actually happened. Never script a feature you have not seen work in th
 
 ## First-day checklist
 1. `cd youtube-forms && npm install && npx playwright install chromium`
-2. Create the Chrome profile `follow-done`; ask the owner to sign in to YouTube (grakorea.js@gmail.com) and Travelpayouts once.
+2. Create the Chrome profile `follow-done`; ask the owner to sign in to YouTube (grakorea.kim@gmail.com) and Travelpayouts once.
 3. Run `node upload/link-shorts-pc.js` (visible) and confirm one Short gets its related video.
 4. Schedule the daily/weekly tasks above (launchd or the app's scheduled tasks). Wake at task times only.
 5. Write the first `ops/approvals/<today>.md` (even if empty) and tell the owner where to look.

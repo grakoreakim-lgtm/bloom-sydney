@@ -25,7 +25,7 @@ index 1febc66..55d2a04 100644
            YT_REFRESH_TOKEN_APPS: ${{ secrets.YT_REFRESH_TOKEN_APPS }}
          run: node upload/secrets-from-env.js
 diff --git a/.github/workflows/daily-videos.yml b/.github/workflows/daily-videos.yml
-index 4cba4ea..10d1332 100644
+index 4cba4ea..9e3e135 100644
 --- a/.github/workflows/daily-videos.yml
 +++ b/.github/workflows/daily-videos.yml
 @@ -71,6 +71,8 @@ jobs:
@@ -37,7 +37,7 @@ index 4cba4ea..10d1332 100644
            YT_REFRESH_TOKEN_GOV: ${{ secrets.YT_REFRESH_TOKEN_GOV }}
            YT_REFRESH_TOKEN_APPS: ${{ secrets.YT_REFRESH_TOKEN_APPS }}
          run: node upload/secrets-from-env.js
-@@ -126,11 +128,27 @@ jobs:
+@@ -126,21 +128,37 @@ jobs:
            LEFT=$(( $(node -e "console.log(require('./upload/config.ci.json').uploadsPerDay||6)") - USED ))
            node upload/phrases.js --quiz-next --upload --date "$DATE" --budget "$LEFT" --max 2 --config upload/config.ci.json | tee quiz.log
  
@@ -65,7 +65,20 @@ index 4cba4ea..10d1332 100644
 +          grep -qE '✔ (https://youtu\.be|main|short)' run.log phrases.log quiz.log testhub.log 2>/dev/null && exit 0
            gh issue create -R "$GITHUB_REPOSITORY" --title "제작 0건 ($(date +%F))" --body "$(printf '오늘 밤 만든 영상이 없습니다. 준비된 주제가 바닥났거나 모두 건너뛰었을 수 있습니다.\n\nRun: %s' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID")"
  
-       - name: Notify if the voice fell back (e.g. Gemini credits used up)
+-      - name: Notify if the voice fell back (e.g. Gemini credits used up)
++      - name: Notify if the voice fell back (main Chirp 3 HD voice failed → second Google voice)
+         if: always()
+         env: { GH_TOKEN: '${{ github.token }}' }
+         run: |
+           [ -f run.log ] && grep -q '^VOICE_FALLBACK' run.log || exit 0
+-          BODY=$(printf 'Gemini Leda 음성을 쓸 수 없어 오늘 영상은 Kore 음성(쉼표마다 작은 음)으로 만들었습니다.\n\n가장 흔한 원인: AI Studio 선불 크레딧 소진 → https://ai.studio/projects 에서 follow-done 충전.\n\n```\n%s\n```\n\nRun: %s' "$(grep '^VOICE_FALLBACK' run.log | head -20)" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID")
++          BODY=$(printf '기본 목소리(Google Cloud TTS Chirp 3 HD: 한국어 Kore · 영어 Leda · wren en-AU Leda)를 쓸 수 없어 오늘 영상은 예비 목소리(같은 언어의 다른 Chirp 3 HD 목소리)로 만들었습니다. 2026-12-04부터 Gemini 목소리는 쓰지 않습니다(OWNER-RULES 5장).\n\n확인할 것: ① Cloud TTS 무료 범위(월 100만 자, 우리 사용량 약 30만 자)를 넘었는지 → Google Cloud 콘솔 할당량/결제 ② GOOGLE_TTS_API_KEY가 유효하고 Text-to-Speech API가 켜져 있는지 ③ Cloud TTS 장애 여부. 아래 줄에 실제 오류가 있습니다.\n\n```\n%s\n```\n\nRun: %s' "$(grep '^VOICE_FALLBACK' run.log | head -20)" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID")
+           N=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "음성 대체 in:title" --json number -q '.[0].number')
+-          if [ -n "$N" ]; then gh issue comment "$N" -R "$GITHUB_REPOSITORY" --body "$BODY"; else gh issue create -R "$GITHUB_REPOSITORY" --title "음성 대체: Gemini → Kore ($(date +%F))" --body "$BODY"; fi
++          if [ -n "$N" ]; then gh issue comment "$N" -R "$GITHUB_REPOSITORY" --body "$BODY"; else gh issue create -R "$GITHUB_REPOSITORY" --title "음성 대체: 기본 Chirp 3 HD → 예비 목소리 ($(date +%F))" --body "$BODY"; fi
+ 
+       - name: Playlists & disclosure
+         if: success() && github.event.inputs.dry != 'true'
 diff --git a/.github/workflows/fix-thumbnails.yml b/.github/workflows/fix-thumbnails.yml
 index e8b8258..6ff7c36 100644
 --- a/.github/workflows/fix-thumbnails.yml

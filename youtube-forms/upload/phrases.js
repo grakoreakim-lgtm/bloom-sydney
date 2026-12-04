@@ -70,6 +70,8 @@ if (QUIZ) {
 const P = JSON.parse(fs.readFileSync(path.resolve(file), 'utf8'));
 // a new channel whose token is not in GitHub Secrets yet: skip before rendering costs anything (same as run-day.js)
 if (flag('upload') && P.channel && !fs.existsSync(path.join(__dirname, 'secrets', `token-${P.channel}.json`))) { console.log(`PHRASES skipped ${P.id}: no token for channel ${P.channel} yet (add secret YT_REFRESH_TOKEN_${P.channel.toUpperCase()})`); process.exit(0); }
+// never upload without a verified channel id: the upload guard (expectChannel) needs cfg.channelIds[<channel>] from check-tokens
+if (flag('upload') && P.channel && !cfg.channelIds?.[P.channel]) { console.log(`PHRASES skipped ${P.id}: channelIds.${P.channel} is empty — run the check-tokens workflow and fill it in config.ci.json (no upload without a verified channel id)`); process.exit(0); }
 // the language being taught, for on-screen and spoken labels (P.target.label; default Japanese as in the first series)
 const TL = P.target?.label?.[P.lang || 'ko'] || ((P.lang || 'ko') === 'ko' ? '일본어' : 'Japanese');
 // daily mode: a comic episode waits until its reviewed art is committed (never ship it as plain cards by accident)
@@ -420,7 +422,8 @@ function comicShort(p, i, state) {
   if (!flag('upload')) return;
   if (!qa.ok) { console.log('not uploading: QA failed'); process.exit(1); }
   const { upload } = require('./upload');
-  const guard = { expectChannel: cfg.channelIds?.[P.channel] || null };
+  if (!cfg.channelIds?.[P.channel]) { console.log(`PHRASES not uploading ${P.id}: channelIds.${P.channel} is empty (fill it from check-tokens first)`); process.exit(0); }   // belt and braces: the early gate above already skips
+  const guard = { expectChannel: cfg.channelIds[P.channel] };
   // scheduled (daily production) or private (one-off, owner reviews first)
   const sched = (flag('next') || QUIZ) && DATE;
   let pubAt = null;

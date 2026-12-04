@@ -50,6 +50,8 @@
   - **무료 범위 확인(2026-12-04):** Google 공식 가격표 기준 Chirp 3 HD는 **매월 100만 자(characters)까지 무료**, 그 뒤 100만 자당 US$30. (가격 페이지가 스크립트로 그려져 직접 읽기는 실패했고, 검색에 인용된 공식 가격표 항목(sku F977-2280-6F1B)으로 확인함. 결제 콘솔에서 한 번 더 확인 권장.)
   - **우리 사용량 추정(실제 대본으로 계산):** 따라하기 본편 1편 평균 3,604자(한글 포함 4,751바이트, 최대 6,377바이트), 회화 카드 1편 평균 1,458자(2,546바이트). 하루 = 한국어 본편 1 + wren 본편 1 + testhub 카드 1 + 퀴즈 쇼츠 문장 ≈ 9,100자(12,400바이트) → **한 달 ≈ 27만 자(37만 바이트), 최악 ≈ 49만 바이트**. 쇼츠는 본편 소리를 잘라 쓰므로 추가 비용 없음. 재제작이 두 배로 늘어도 100만 자 안.
   - **결론: 무료 범위 안 → 목소리 비용 0원.** Google 결제 상한을 목소리 때문에 맞출 필요는 없다(9장 할 일에서 뺌). 그림(만화) 비용만 6c대로 남는다.
+  - **예비 목소리(같은 날):** 기본 목소리가 실패하면(한도·API 오류·목소리 이름 변경) 영상 전체를 같은 언어의 다른 Chirp 3 HD 목소리로 만들고 이슈로 알린다 — 한국어 Kore → **Leda**, 영어 Leda → **Kore**, wren en-AU Leda → **en-AU Kore**, testhub Kore → **Leda**(설정 `tts.fallback`, `tts.fallbackByChannel`). 한 영상에 두 목소리가 섞이지 않게 문장 단위가 아니라 영상 단위로 바꾼다(기존 규칙 그대로).
+  - 하루 업로드 수는 새 채널 토큰(`YT_REFRESH_TOKEN_WREN/TESTHUB`)이 들어오기 전까지 **4로 둔다**; 들어오면 6으로 올린다(설정 `_uploadsPerDay` 메모).
 - ~~개선 방향: 대표님이 AI Studio 결제 등급을 확인해 Leda가 매번 나오게 하는 것이 1순위. 엘레븐랩스는 그다음 선택지(제안만).~~ (2026-12-04 위 결정으로 종료)
 - 해외 노출은 유튜브 **자동 더빙**(대표님이 PC에서 켜기)으로 한다.
 
@@ -180,7 +182,7 @@
   토큰이 들어오기 전에는 두 채널 제작이 자동으로 건너뛰어지고(로그에 "no token yet"), 기존 채널은 그대로 돈다.
   - **워크플로 파일(`.github/workflows/*.yml`) 변경은 패치로 둠:** 이 세션의 GitHub 토큰에 `workflow` 권한이 없어 올릴 수 없었다. `youtube-forms/ops/plans/2026-12-04-workflows-wren-testhub.patch`를 `workflow` 권한이 있는 토큰(또는 GitHub 웹 편집기)으로 적용해야 새 채널 토큰이 워크플로에 전달되고 TestHub 밤 제작 단계가 생긴다(`git apply youtube-forms/ops/plans/2026-12-04-workflows-wren-testhub.patch`). 적용 전까지 새 채널 토큰을 넣어도 워크플로가 읽지 못한다.
 - **맥북·로그인(2026-12-04):**
-  - 유튜브 로그인 계정은 **grakorea.js@gmail.com** 이다(grakorea.kim이 아님). 문서·스크립트의 안내도 이 계정으로 고쳤다.
+  - ~~유튜브 로그인 계정은 grakorea.js@gmail.com 이다(grakorea.kim이 아님).~~ **바로잡음(2026-12-04, 맥북 세션 확인):** 따라하면 끝·Copy My Screen을 소유한 유튜브 Google 계정은 **grakorea.kim@gmail.com** 이다. grakorea.js는 복구·연락용 메일일 뿐이다. 문서·스크립트의 로그인 안내는 grakorea.kim 그대로 둔다.
   - 맥북의 follow-done 크롬 프로필은 **한 번에 한 프로그램에서만** 열 수 있다. 로그인은 Playwright 창이 아니라 일반 크롬 창에서 한다:
     `open -na "Google Chrome" --args --user-data-dir=$HOME/.follow-done-studio/browser --use-mock-keychain`
   - 브랜드 채널로 바꿀 때 Studio의 `studio.youtube.com/channel/<id>` 주소는 새 프로필에서 "권한이 없습니다"로 막힌다. 쇼츠 연결 스크립트(`upload/link-shorts-pc.js`)는 먼저 https://www.youtube.com/channel_switcher 에서 채널을 고른 뒤 Studio로 간다.

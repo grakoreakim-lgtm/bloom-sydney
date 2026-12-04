@@ -4,7 +4,7 @@
 //
 //   cd youtube-forms
 //   git pull                        (gets the latest plan/shorts.json)
-//   node upload/link-shorts-pc.js            # first time: a browser opens → sign in to grakorea.js@gmail.com once
+//   node upload/link-shorts-pc.js            # first time: a browser opens → sign in to grakorea.kim@gmail.com once
 //   node upload/link-shorts-pc.js --headless # afterwards (also what the daily Windows task runs)
 //
 // Reads plan/shorts.json  { "<shortId>": { "main": "<videoId>", "channel": "ko"|"en"|"wren"|… } }
@@ -13,8 +13,9 @@
 //
 // Brand channels: opening studio.youtube.com/channel/<id> in a fresh profile is refused ("권한이 없습니다"), so before each
 // Short the script switches the account on https://www.youtube.com/channel_switcher (clicks the ytd-account-item-renderer
-// of the target channel: by channel id, else @handle from config.channelHandles, else the name in config.channelTitles /
-// brands) and only then opens Studio. Mac note: the profile can be open in ONE process at a time — sign in from a normal
+// of the target channel: exact channel-id href first, else the exact @handle line from config.channelHandles, else the
+// EXACT channel-name line from config.channelTitles / brands — never a substring, so "Copy My Screen" cannot pick
+// "Copy My Screen: Gov Edition") and only then opens Studio. Mac note: the profile can be open in ONE process at a time — sign in from a normal
 // Chrome window (open -na "Google Chrome" --args --user-data-dir=$HOME/.follow-done-studio/browser --use-mock-keychain),
 // not a Playwright window, then run this script.
 const fs = require('fs');
@@ -46,15 +47,17 @@ async function switchChannel(page, ch) {
   const items = page.locator('ytd-account-item-renderer');
   await items.first().waitFor({ timeout: 20000 });
   let pick = null;
-  if (chId) { const byId = items.filter({ has: page.locator(`a[href*="${chId}"]`) }); if (await byId.count()) pick = byId.first(); }
+  // 1) exact channel id in the item's link (href ends with /channel/<id>)
+  if (chId) { const byId = items.filter({ has: page.locator(`a[href$="/channel/${chId}"], a[href*="/channel/${chId}?"], a[href*="/channel/${chId}/"]`) }); if (await byId.count() === 1) pick = byId.first(); }
+  // 2) exact @handle line, 3) exact channel-name line — whole line equality only, never a substring
   if (!pick && (handle || name)) {
     const texts = (await items.allInnerTexts()).map((t) => t.split('\n').map((x) => x.trim()).filter(Boolean));
-    let i = handle ? texts.findIndex((ls) => ls.some((l) => l.toLowerCase() === handle.toLowerCase())) : -1;   // exact @handle line
-    if (i < 0 && name) i = texts.findIndex((ls) => ls.includes(name));                                          // exact channel-name line
-    if (i < 0 && name) i = texts.findIndex((ls) => ls.some((l) => l.includes(name)));                            // name inside a line
+    const exact = (want) => { const hits = texts.map((ls, i) => (ls.some((l) => l.toLowerCase() === want.toLowerCase()) ? i : -1)).filter((i) => i >= 0); return hits.length === 1 ? hits[0] : -1; };
+    let i = handle ? exact(handle) : -1;
+    if (i < 0 && name) i = exact(name);
     if (i >= 0) pick = items.nth(i);
   }
-  if (!pick) throw new Error(`channel_switcher: no account item for "${ch}" (${chId || handle || name})`);
+  if (!pick) throw new Error(`channel_switcher: no single account item matches "${ch}" exactly (${chId || handle || name}) — fill channelIds/channelHandles in config.ci.json`);
   await pick.click(); await page.waitForLoadState('networkidle').catch(() => {}); await sleep(2500);
   currentChannel = ch; console.log(`  ↻ switched to channel ${ch}`);
 }
@@ -76,8 +79,8 @@ async function switchChannel(page, ch) {
 
   await page.goto('https://studio.youtube.com', { waitUntil: 'domcontentloaded' });
   if (T.signin.test(page.url())) {
-    if (headless) { console.log('✖ Not signed in. Run once without --headless and sign in to grakorea.js@gmail.com (on a Mac: in a normal Chrome window on this profile, see the header comment).'); await ctx.close(); process.exit(2); }
-    console.log('→ Sign in to grakorea.js@gmail.com in the browser window (only needed once). Waiting up to 5 minutes…');
+    if (headless) { console.log('✖ Not signed in. Run once without --headless and sign in to grakorea.kim@gmail.com (on a Mac: in a normal Chrome window on this profile, see the header comment).'); await ctx.close(); process.exit(2); }
+    console.log('→ Sign in to grakorea.kim@gmail.com in the browser window (only needed once). Waiting up to 5 minutes…');
     await page.waitForURL(/studio\.youtube\.com/, { timeout: 300000 });
   }
 
