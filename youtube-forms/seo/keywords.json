@@ -143,7 +143,7 @@
   "esta": {
     "ko": {
       "primary": "미국 ESTA 신청 방법",
-      "hook": "공식 사이트 따라하기",
+      "hook": "화면 따라하기",
       "titles": [
         "{primary} {year} | {hook}",
         "{year} 미국 ESTA 발급, 화면 그대로 따라 하면 끝 (대행 사이트 주의)",
@@ -217,7 +217,7 @@
   "vn-evisa": {
     "ko": {
       "primary": "베트남 e-Visa 신청 방법",
-      "hook": "공식 사이트 따라하기",
+      "hook": "화면 따라하기",
       "titles": [
         "{primary} {year} | {hook}",
         "{year} 베트남 전자비자, 화면 그대로 따라 하면 끝 (대행 사이트 주의)",
@@ -899,7 +899,7 @@
   "uk-eta": {
     "ko": {
       "primary": "영국 ETA 신청 방법",
-      "hook": "GOV.UK 공식 사이트 따라하기",
+      "hook": "화면 따라하기",
       "titles": [
         "{primary} {year} | {hook}",
         "{year} 영국 전자여행허가 ETA, 화면 그대로 따라 하면 끝 (대행 사이트 주의)",

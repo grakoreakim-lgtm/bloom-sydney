@@ -139,6 +139,17 @@ async function affiliate(yt, videos, lang, seo, ch) {
   }
   console.log(`  affiliate: ${n} video(s) updated`);
 }
+// paidlabel (only with --only paidlabel; owner OK 2026-12-04): a form with a fee must not say "(무료)"/"(free)" on its official-site line
+async function paidLabel(yt, videos) {
+  const re = new RegExp(cfg.paidTitlePattern || 'ESTA|UK ETA|영국 ETA|e-?Visa|전자비자', 'i'); let n = 0;
+  for (const v of videos) {
+    const sn = v.snippet; if (!re.test(sn.title)) continue;
+    const d = sn.description.replace(/^(📌 공식 사이트)\s*\(무료\)/m, '$1').replace(/^(📌 Official site)\s*\(free\)/im, '$1'); if (d === sn.description) continue;
+    await yt.videos.update({ part: ['snippet'], requestBody: { id: v.id, snippet: { title: sn.title, description: d, tags: sn.tags, categoryId: sn.categoryId, defaultLanguage: sn.defaultLanguage } } });
+    sn.description = d; n++; console.log(`  ✔ paid label → ${v.id} (${v.status.privacyStatus})  ${sn.title.slice(0, 50)}`);
+  }
+  console.log(`  paidlabel: ${n} video(s) updated`);
+}
 // subscribe: add the one-tap subscribe link to descriptions that lack it (after the "subscribe" sentence, else before hashtags)
 async function subscribeLink(yt, videos, ch, lang) {
   const { subLine } = require('./metadata'); let n = 0;
@@ -199,6 +210,7 @@ async function checkLinks() {
       if (want('playlists')) await playlists(yt, videos, lang, seo, ch);
       if (want('affiliate')) await affiliate(yt, videos, lang, seo, ch);
       if (want('subscribe')) await subscribeLink(yt, videos, ch, lang);
+      if (only && want('paidlabel')) await paidLabel(yt, videos);
       if (only && want('watermark')) await watermark(yt, ch);
     } catch (e) { console.error(`  ✖ ${ch}: ${e?.response?.data?.error?.message || e.message}`); process.exitCode = 1; }
   }

@@ -53,7 +53,7 @@ module.exports = {
   fee: '20파운드 (GBP, 2026.4.8~)', when: '출국 3영업일 전까지 권장', captcha: false,
   title: { ko: '영국 전자여행허가 (UK ETA)', en: 'UK Electronic Travel Authorisation (ETA)' },
   shortTitle: { ko: '영국 ETA', en: 'UK ETA' },
-  videoTitle: { ko: '영국 ETA 신청 방법 {year} | GOV.UK 공식 사이트 화면 그대로 따라하기', en: 'How to Apply for a UK ETA {year} | Official GOV.UK Step-by-Step | Copy My Screen' },
+  videoTitle: { ko: '영국 ETA 신청 방법 {year} | 화면 따라하기 (GOV.UK 신청 순서)', en: 'How to Apply for a UK ETA {year} | Official GOV.UK Step-by-Step | Copy My Screen' },
 
   url: {
     mock: 'file://' + path.join(__dirname, '..', 'mock', 'uk-eta-form.html'),
@@ -81,8 +81,8 @@ module.exports = {
   steps: [
     // ---------- INTRO (ticket) ----------
     { type: 'card', hold: 5000, card: {
-      ko: { id: 'intro', speech: '영국 가시죠? 이제 한국 여권도, 영국에 가려면 이티에이라는 전자여행허가가 있어야 비행기를 탈 수 있어요. 공식 비용은 한 사람에 이십 파운드예요. 그런데 검색하면, 더 비싸게 받는 대행 사이트가 먼저 나와요. 오늘은 거브 점 유케이 공식 신청 화면 그대로, 결제 직전까지 같이 가 볼게요.',
-            route, title: '영국 ETA,\n**화면 그대로 따라 하면 끝**', subtitle: 'GOV.UK 공식 신청 화면 그대로. 틀리기 쉬운 곳에서 멈춥니다.',
+      ko: { id: 'intro', speech: '영국 가시죠? 이제 한국 여권도, 영국에 가려면 이티에이라는 전자여행허가가 있어야 비행기를 탈 수 있어요. 공식 비용은 한 사람에 이십 파운드예요. 그런데 검색하면, 더 비싸게 받는 대행 사이트가 먼저 나와요. 오늘은 거브 점 유케이 공식 신청 순서 그대로, 연습 화면으로 결제 직전까지 같이 가 볼게요.',
+            route, title: '영국 ETA,\n**화면 그대로 따라 하면 끝**', subtitle: 'GOV.UK 신청 순서 그대로 (연습 화면). 틀리기 쉬운 곳에서 멈춥니다.',
             meta: [{ k: '소요', v: '15분' }, { k: '비용', v: '£20' }, { k: '유효', v: '2년' }, { k: '기준', v: '2026' }], stamp: '따라\n하면\n끝', flag: '🇬🇧',
             rightTitle: 'UK ETA', rightText: '준비물: 여권 · 이메일 · 얼굴 사진 · 결제 카드\n공식 신청은 GOV.UK(또는 공식 UK ETA 앱)뿐', brand: '▶ 따라하면 끝 · 입국신고서·비자' },
       en: { id: 'intro', speech: 'Flying to the UK without a visa? You now need an ETA, an electronic travel authorisation, before you can board. The official fee is twenty pounds per person, but search results are full of agency sites charging more. Today we go through the official GOV.UK form, screen by screen, right up to the payment page.',
