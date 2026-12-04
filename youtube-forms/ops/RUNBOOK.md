@@ -31,7 +31,7 @@ The owner speaks Korean: write every report, approval request and chat message i
 ## No-approval tasks (safe, do them on schedule)
 | When | Task | How |
 |---|---|---|
-| Daily 09:30 | Link new Shorts to their full video | `node upload/link-shorts-pc.js --headless` (see `pc/README.md`) |
+| Daily 09:30 | Link new Shorts to their full video | `node upload/link-shorts-pc.js` in a visible window — on macOS Studio rejects headless Chrome as "unsupported browser" (2026-12-04); `--headless` only on Windows (see `pc/README.md`) |
 | Daily 10:00 | Check last night's run | GitHub Actions `daily-videos`: QA results, uploads, voice fallback issues → summarize |
 | Daily 10:15 | Collect new comments on all channels | read only; draft replies into today's approval file |
 | Mon 11:00 | Form-change check | open each official site in `forms/*.js` (`url.live`), compare fields with the form definition, list differences |
