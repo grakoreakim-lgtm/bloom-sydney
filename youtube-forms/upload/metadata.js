@@ -54,9 +54,12 @@ function buildMetadata(row, form, timeline, aff, cfg) {
   const common = (CT.hashtags || cfg.hashtags?.[lang] || cfg.hashtags?.en || []).filter((h) => !(cfg.entryFormHashtags?.[lang] || []).includes(h) || !cfg.entryForms || cfg.entryForms.includes(form?.id));
   const hashtags = [...new Set([...(kw?.hashtags || []), ...common])].slice(0, 8);
   const searchTerms = kw ? [...new Set([...(kw.learned || []), ...(kw.secondary || [])])].slice(0, 12) : [];
+  // "(무료)" / "(free)" on the official-site line only when the form itself is free: a paid form (UK ETA £20, ESTA $40 …) must not read "free"
+  const cost = String(row['비용'] || '').trim();
+  const paid = cost !== '' && cost !== '-' && !/^(무료|free)$/i.test(cost);
   const description = [
     lead,                                   // first ~150 chars show in search results: keyword first
-    /^https?:/.test(official) && !(aff.cta && sameHost(official, aff.cta)) ? `${t.official}: ${official}` : null,   // the CTA line carries the link when it is the same site
+    /^https?:/.test(official) && !(aff.cta && sameHost(official, aff.cta)) ? `${paid ? t.official.replace(/\s*\((무료|free)\)/i, '') : t.official}: ${official}` : null,   // the CTA line carries the link when it is the same site
     ...ctaLines,
     affLines.length ? t.disclosure : null,   // commission disclosure only when there are commission links
     ...affLines,
