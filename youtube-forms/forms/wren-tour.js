@@ -1,9 +1,9 @@
-// WREN-TOUR — Wren (vocabmap-au.vercel.app): the 7-screen "Get started" page, from the first child to the first free test.
+// WREN-TOUR — Wren (wrenprep.com): the 7-screen "Get started" page, from the first child to the first free test.
 // First definition for the English channel "Wren Practice Room — OC & Selective" (owner decision 2026-12-04, OWNER-RULES §11):
 // Australian parents whose child sits the NSW Opportunity Class (Year 4) or Selective High School (Year 6) test.
 // ENGLISH ONLY: every text object has just an `en` key. Format A (live walkthrough of our own site), TTS only, no comic art.
 //
-// Recorded LIVE on https://vocabmap-au.vercel.app/start/ (config liveForms). The page is our own product, so there is
+// Recorded LIVE on https://wrenprep.com/start/ (config liveForms). The page is our own product, so there is
 // no practice copy: `url.mock` and `selectors.mock` point at the same page. Sample family: parent "Alex Sample", child
 // "Sam" — obviously fictional. The last step (Done) is a `stop`: nothing is created, nothing is paid, and the free first
 // test needs no card anyway (home page: "No card needed").
@@ -18,7 +18,7 @@
 // Rules: Wren is independent and not affiliated with the NSW Department of Education; the questions shown by Wren are
 // Wren's own, not official papers — said in the intro and the outro (metadata adds the channel disclaimer line).
 
-const SITE = 'https://vocabmap-au.vercel.app/start/';
+const SITE = 'https://wrenprep.com/start/';
 
 // Sample family — obviously fictional. Never use real names or a real email on camera.
 const S = { child: 'Sam', email: 'alex.sample@example.com' };

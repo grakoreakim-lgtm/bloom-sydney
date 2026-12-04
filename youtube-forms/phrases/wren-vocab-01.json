@@ -1,0 +1,249 @@
+{
+ "id": "wren-vocab-01",
+ "channel": "wren",
+ "lang": "en",
+ "categoryId": "27",
+ "country": "OC & Selective",
+ "topic": "Reading · 20 words",
+ "flag": "🎓",
+ "target": {
+  "lang": "en",
+  "label": {
+   "en": "English"
+  },
+  "voice": {
+   "languageCode": "en-AU",
+   "name": "en-AU-Chirp3-HD-Leda"
+  },
+  "fallbackVoice": {
+   "languageCode": "en-AU",
+   "name": "en-AU-Chirp3-HD-Kore"
+  }
+ },
+ "checkedOn": "2026-12-05",
+ "thumbYear": "2027",
+ "compactCards": true,
+ "_note": "Wren channel card episode (OWNER-RULES §11, 2026-12-05 owner-approved topic list). English narration (en-AU Leda via tts.voicesByChannel.wren); the key line on each card is spoken by the same voice. TTS only, no comic art. No offers or prices in the narration; the only product link is the description CTA (own ?src tag per video) and the matching guide. Description adds channelText.wren.disclaimer. Words only from Wren's FREE Reading papers (data/test-plan.json free ids: oc-reading-1, selective-reading-1): the 8 cloze answers of each paper with Wren's own rationale wording, plus the glossed words (swell, bollard, agistment) and question 1's 'particular'. No paid or official material.",
+ "title": "20 Words from OC & Selective Reading Practice Tests (Cloze Phrases + Meanings) 2027",
+ "lead": "20 words and phrases from Wren's two free Reading practice papers (OC Reading 1 and Selective Reading 1): the eight cloze answers from each paper, plus the words the papers explain in a note. Hear each one, say it, and learn what it means in the passage. All passages are Wren's own, not official papers.",
+ "thumb": [
+  "OC & SELECTIVE READING",
+  "20 WORDS",
+  "FROM THE FREE PAPERS"
+ ],
+ "cta": "https://wrenprep.com/free/?src=yt-wren-wren-vocab-01",
+ "links": [
+  "📖 Full guide: https://wrenprep.com/guides/selective-reading-five-tasks/?src=yt-wren-wren-vocab-01"
+ ],
+ "ui": {
+  "listen": "Listen",
+  "repeat": "Say it with me",
+  "tip": "Meaning",
+  "phrasesHead": "📋 The 20 words",
+  "subscribe": "🔔 Subscribe for the next practice video",
+  "ask4comments": "💬 Tell us your child's year and test (OC or Selective) in the comments and we will answer.",
+  "aiNote": "🎙 Narration is an AI voice (Google Cloud TTS). Facts are taken from the NSW Department of Education's pages and Wren's published guides.",
+  "fullN": "▶ Full video: link below",
+  "shortEnd": "The full video is linked below. Subscribe for the next one.",
+  "hookCard": "{short}",
+  "chapters": "⏱ Chapters",
+  "recap": "Recap",
+  "start": "Start"
+ },
+ "tags": [
+  "selective test vocabulary",
+  "OC test vocabulary",
+  "selective reading cloze",
+  "reading practice test year 6",
+  "OC reading practice",
+  "selective test 2027",
+  "cloze practice",
+  "OC test",
+  "Selective test",
+  "NSW selective school test",
+  "opportunity class test",
+  "Year 4",
+  "Year 6",
+  "Wren"
+ ],
+ "hashtags": [
+  "Vocabulary",
+  "SelectiveReading",
+  "OCtest",
+  "SelectiveTest",
+  "NSWSelective"
+ ],
+ "intro": {
+  "title": "OC & Selective Reading\n**20 words**",
+  "sub": "From Wren's two free Reading papers",
+  "say": "Here are twenty words and phrases from Wren's two free Reading papers, one OC and one Selective. Hear each one, say it with us, then hear what it means in the passage."
+ },
+ "phrases": [
+  {
+   "label": "OC paper · cloze",
+   "ja": "take it for granted",
+   "pron": "for granted",
+   "ko": "always expect it",
+   "when": "From the OC paper. The people of Merrin Creek have taken their post office clock for granted for most of a century.",
+   "tip": "To take something for granted is to expect it always to be there, without thinking about it.",
+   "short": "OC Reading cloze: take it for what?"
+  },
+  {
+   "label": "OC paper · cloze",
+   "ja": "the clock loses time",
+   "pron": "loses",
+   "ko": "runs slow",
+   "when": "Even when it is wound, the clock loses about two minutes every week.",
+   "tip": "A clock that loses time runs slow, so the volunteer nudges the minute hand forward."
+  },
+  {
+   "label": "OC paper · cloze",
+   "ja": "set your watch by it",
+   "pron": "set by",
+   "ko": "copy its time",
+   "when": "Farmers once set their watches by it on their way to the sale yards.",
+   "tip": "To set your watch by a clock is to make your watch show the same time, because you trust it."
+  },
+  {
+   "label": "OC paper · cloze",
+   "ja": "take turns",
+   "pron": "take turns",
+   "ko": "share a job in turn",
+   "when": "In the 1960s, six families took turns at the job, a month each.",
+   "tip": "People take turns when each one has the job for a while, then passes it on."
+  },
+  {
+   "label": "OC paper · cloze",
+   "ja": "keep track of",
+   "pron": "keep track",
+   "ko": "keep knowing where",
+   "when": "Nobody wrote the roster down, and it was hard to keep track of whose month it was.",
+   "tip": "To keep track of something is to keep knowing where it is up to."
+  },
+  {
+   "label": "OC paper · cloze",
+   "ja": "make a point of doing it",
+   "pron": "make a point",
+   "ko": "do it on purpose",
+   "when": "After that, Ida Ladd made a point of doing it herself.",
+   "tip": "To make a point of doing something is to do it on purpose, every time, because you have decided it matters."
+  },
+  {
+   "label": "OC paper · cloze",
+   "ja": "even in the flood",
+   "pron": "even",
+   "ko": "surprisingly, too",
+   "when": "She climbed the tower every Monday for thirty-one years, even in the flood of 1974.",
+   "tip": "Even tells us something surprising was true as well. A flood would stop most people."
+  },
+  {
+   "label": "OC paper · cloze",
+   "ja": "lose count",
+   "pron": "lose count",
+   "ko": "too many to count",
+   "when": "So many people have signed the roster that the town has lost count of them all.",
+   "tip": "When there are too many to keep counting, you lose count."
+  },
+  {
+   "label": "OC paper · prose",
+   "ja": "swell",
+   "pron": "swell",
+   "ko": "long, low sea waves",
+   "when": "From the OC story, The Boat Shed. Grandad looks at the water and says: swell's up, came in overnight.",
+   "tip": "The paper explains this word in a note. From the car park, you cannot see the swell at all."
+  },
+  {
+   "label": "OC paper · prose",
+   "ja": "bollard",
+   "pron": "bollard",
+   "ko": "post for boat ropes",
+   "when": "Nell carries the sign down and wedges it against the bollard.",
+   "tip": "Another word with a note. When a word has a note, read the note before the questions."
+  },
+  {
+   "label": "Selective paper · cloze",
+   "ja": "beyond the reach of",
+   "pron": "beyond reach",
+   "ko": "can't afford or get",
+   "when": "From the Selective paper. At first, ice was a luxury, priced well beyond the reach of ordinary families.",
+   "tip": "Beyond the reach of someone is the set phrase for something they cannot afford, or cannot get."
+  },
+  {
+   "label": "Selective paper · cloze",
+   "ja": "worth the risk",
+   "pron": "worth",
+   "ko": "the gain justifies it",
+   "when": "Merchants found prices that made a long voyage worth the risk.",
+   "tip": "Worth the risk is a set phrase. Worth takes a noun straight after it, so worthy does not fit.",
+   "short": "Selective cloze: worth or worthy?"
+  },
+  {
+   "label": "Selective paper · cloze",
+   "ja": "at the mercy of the weather",
+   "pron": "at the mercy of",
+   "ko": "helpless against it",
+   "when": "Every shipment was at the mercy of the weather.",
+   "tip": "Once a ship full of ice had sailed, nobody could do anything about the heat."
+  },
+  {
+   "label": "Selective paper · cloze",
+   "ja": "too thin to cut",
+   "pron": "thin",
+   "ko": "not frozen deeply",
+   "when": "In a mild winter, the ice stayed too thin to cut safely.",
+   "tip": "A mild winter does not freeze a lake deeply, and thin ice will not hold workers and horses."
+  },
+  {
+   "label": "Selective paper · cloze",
+   "ja": "contaminated",
+   "pron": "contaminated",
+   "ko": "made dirty or unsafe",
+   "when": "Natural ice was also often contaminated.",
+   "tip": "Leaves, grit and even small fish were frozen inside the blocks: things that should not be there."
+  },
+  {
+   "label": "Selective paper · cloze",
+   "ja": "slow to catch on",
+   "pron": "catch on",
+   "ko": "become popular",
+   "when": "The first ice-making machines were expensive and slow to catch on.",
+   "tip": "To catch on is to become popular. Slow to catch on means they took a long time to be widely used."
+  },
+  {
+   "label": "Selective paper · cloze",
+   "ja": "spell the end of",
+   "pron": "spell the end",
+   "ko": "bring about its end",
+   "when": "The arrival of factory ice spelled the end of the natural trade.",
+   "tip": "To spell the end of something is to bring it to an end, or to show that its end is coming."
+  },
+  {
+   "label": "Selective paper · cloze",
+   "ja": "all but died out",
+   "pron": "die out",
+   "ko": "disappear completely",
+   "when": "A trade that once employed thousands had all but died out.",
+   "tip": "To die out is to disappear, little by little. All but means very nearly."
+  },
+  {
+   "label": "Selective paper · prose",
+   "ja": "agistment",
+   "pron": "agistment",
+   "ko": "renting a paddock",
+   "when": "From the Selective story, The Last Paddock, set on a sheep property in a long drought.",
+   "tip": "Four hundred ewes went on a truck to rented grass. The paper explains agistment in a note."
+  },
+  {
+   "label": "Selective paper · prose",
+   "ja": "a silence so particular",
+   "pron": "particular",
+   "ko": "its own character",
+   "when": "The meal went past in a silence so particular that Tessa could have described its shape.",
+   "tip": "Particular here means having its own character, not deeper or heavier. It is the first question on the paper."
+  }
+ ],
+ "outro": {
+  "title": "Recap: **20 words**",
+  "say": "That is twenty words from the two free papers. Which one was new for your child? Tell us in the comments, and subscribe for the next practice video."
+ }
+}

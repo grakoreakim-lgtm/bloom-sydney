@@ -1,0 +1,144 @@
+{
+ "id": "wren-ts-01",
+ "channel": "wren",
+ "lang": "en",
+ "categoryId": "27",
+ "country": "OC & Selective",
+ "topic": "Thinking Skills · two speakers",
+ "flag": "🎓",
+ "target": {
+  "lang": "en",
+  "label": {
+   "en": "English"
+  },
+  "voice": {
+   "languageCode": "en-AU",
+   "name": "en-AU-Chirp3-HD-Leda"
+  },
+  "fallbackVoice": {
+   "languageCode": "en-AU",
+   "name": "en-AU-Chirp3-HD-Kore"
+  }
+ },
+ "checkedOn": "2026-12-05",
+ "thumbYear": "2027",
+ "compactCards": true,
+ "_note": "Wren channel card episode (OWNER-RULES §11, 2026-12-05 owner-approved topic list). English narration (en-AU Leda via tts.voicesByChannel.wren); the key line on each card is spoken by the same voice. TTS only, no comic art. No offers or prices in the narration; the only product link is the description CTA (own ?src tag per video) and the matching guide. Description adds channelText.wren.disclaimer. The only question used is tsp-201 ('Late to class') from Wren's FREE practice bank (data/practice/think.two-speaker.json, free: true; web/data/practice/think.two-speaker.js, worked in the guide selective-thinking-skills-practice). Answer C. No official/Department items.",
+ "title": "Thinking Skills Practice: Two-Speaker Questions Explained (OC & Selective 2027)",
+ "lead": "Thinking Skills practice for the OC and Selective tests: the two-speaker question type ('whose reasoning is correct?'), solved step by step. The question is Wren's own, from Wren's free practice bank (item tsp-201) — not an official paper.",
+ "thumb": [
+  "THINKING SKILLS",
+  "TWO-SPEAKER QUESTIONS",
+  "SOLVED STEP BY STEP"
+ ],
+ "cta": "https://wrenprep.com/free/?src=yt-wren-wren-ts-01",
+ "links": [
+  "📖 Full guide: https://wrenprep.com/guides/selective-thinking-skills-practice/?src=yt-wren-wren-ts-01"
+ ],
+ "ui": {
+  "listen": "Step",
+  "repeat": "Your turn: think",
+  "tip": "Why it matters",
+  "phrasesHead": "📋 In this video",
+  "subscribe": "🔔 Subscribe for the next practice video",
+  "ask4comments": "💬 Tell us your child's year and test (OC or Selective) in the comments and we will answer.",
+  "aiNote": "🎙 Narration is an AI voice (Google Cloud TTS). Facts are taken from the NSW Department of Education's pages and Wren's published guides.",
+  "fullN": "▶ Full video: link below",
+  "shortEnd": "The full video is linked below. Subscribe for the next one.",
+  "hookCard": "{short}.",
+  "chapters": "⏱ Chapters",
+  "recap": "Recap",
+  "start": "Start"
+ },
+ "tags": [
+  "thinking skills practice",
+  "thinking skills test",
+  "selective thinking skills",
+  "OC thinking skills",
+  "thinking skills two speakers",
+  "selective test 2027",
+  "critical thinking practice year 6",
+  "OC test",
+  "Selective test",
+  "NSW selective school test",
+  "opportunity class test",
+  "Year 4",
+  "Year 6",
+  "Wren"
+ ],
+ "hashtags": [
+  "ThinkingSkills",
+  "OCtest",
+  "SelectiveTest",
+  "NSWSelective"
+ ],
+ "intro": {
+  "title": "Thinking Skills\n**Two speakers**",
+  "sub": "Whose reasoning is correct?",
+  "say": "Two-speaker questions come up again and again in the OC and Selective Thinking Skills papers. We will solve one from Wren's free practice bank, step by step."
+ },
+ "phrases": [
+  {
+   "label": "The question type",
+   "ja": "Whose reasoning is correct?",
+   "pron": "Two-speaker",
+   "ko": "X only, Y only, both, or neither",
+   "when": "In the Department's practice papers, about one Thinking Skills question in ten looks like this.",
+   "tip": "A box of facts, then two speakers who each draw a conclusion. The four answer options are always the same."
+  },
+  {
+   "label": "Rule 1",
+   "ja": "Late three times means kept in for one lunchtime.",
+   "pron": "Late ×3 → kept in",
+   "ko": "At Corella Primary",
+   "when": "Here is the box. Chess club meets in the library every lunchtime, and any student late to school three times in a term must stay in class for one lunchtime that term.",
+   "tip": "Everything the speakers say must follow from the box, and nothing else."
+  },
+  {
+   "label": "Rule 2",
+   "ja": "Kept in class means no chess club.",
+   "pron": "Kept in → no chess",
+   "ko": "Chess club meets every lunchtime",
+   "when": "The box has a second rule, and it joins on to the first one.",
+   "tip": "Chain them: late three times leads to being kept in, and being kept in leads to missing chess club."
+  },
+  {
+   "label": "Aiden says",
+   "ja": "Mia was late three times, so she misses chess club at least once.",
+   "pron": "Aiden: forwards",
+   "ko": "Rule 1, then rule 2",
+   "when": "Now judge each speaker on their own. Aiden first.",
+   "tip": "Late three times means Mia is kept in for one lunchtime, and kept in means no chess club that day. Two steps, both from the box. Aiden is certain."
+  },
+  {
+   "label": "Rosa says",
+   "ja": "Dev went every lunchtime, so he was not late three times.",
+   "pron": "Rosa: backwards",
+   "ko": "The result never happened",
+   "when": "Now Rosa. She works backwards, from what happened.",
+   "tip": "If Dev had been late three times, he would have missed a chess club. He never missed one, so he was not late three times. Rosa is certain too.",
+   "short": "Thinking Skills: is Rosa right?"
+  },
+  {
+   "label": "The answer",
+   "ja": "C: both Aiden and Rosa.",
+   "pron": "Answer: C",
+   "ko": "Both conclusions are certain",
+   "when": "So both speakers are correct.",
+   "tip": "Aiden only is the trap. Children who have learned that reversing a rule is a mistake apply it here, but Rosa does something different."
+  },
+  {
+   "label": "The rule to keep",
+   "ja": "If the result never happened, neither did the cause.",
+   "pron": "No result → no cause",
+   "ko": "When the cause must lead to it",
+   "when": "Here is the rule to take away.",
+   "tip": "Mark each speaker on their own before you read the options, and only call a sentence correct when the box makes it certain. Probably is not enough.",
+   "short": "Thinking Skills: the two-speaker rule"
+  }
+ ],
+ "outro": {
+  "title": "Recap: **two speakers**",
+  "say": "That is the two-speaker question type. The full Thinking Skills guide is linked below. Subscribe for the next question type, and tell us in the comments which one your child finds hardest."
+ }
+}
