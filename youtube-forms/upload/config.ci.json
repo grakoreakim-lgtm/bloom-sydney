@@ -799,6 +799,8 @@
   ],
   "_parkedTopics": "Finished tutorials that are not scheduled (the Apps & AI channel changed focus to AI assistants). Move back into extraTopics to publish.",
   "tutorialRules": {
+    "liveOnly": true,
+    "_liveOnly": "2026-12-04 owner: 5-minute tutorials are made from the real page only. Forms not in liveForms are not built until a real-site recording (Mac) exists.",
     "skipLangs": [
       "hi",
       "es",
