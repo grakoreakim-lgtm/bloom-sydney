@@ -186,3 +186,10 @@
   - 맥북의 follow-done 크롬 프로필은 **한 번에 한 프로그램에서만** 열 수 있다. 로그인은 Playwright 창이 아니라 일반 크롬 창에서 한다:
     `open -na "Google Chrome" --args --user-data-dir=$HOME/.follow-done-studio/browser --use-mock-keychain`
   - 브랜드 채널로 바꿀 때 Studio의 `studio.youtube.com/channel/<id>` 주소는 새 프로필에서 "권한이 없습니다"로 막힌다. 쇼츠 연결 스크립트(`upload/link-shorts-pc.js`)는 먼저 https://www.youtube.com/channel_switcher 에서 채널을 고른 뒤 Studio로 간다.
+
+## 12. 2026-12-04 저녁 결정 (클라우드 세션, 검수 보고에 대한 대표님 답)
+- **유료 서식 설명란의 "(무료)" 삭제 승인.** 이미 공개된 유료 서식 영상(ESTA 등) 설명란의 "공식 사이트(무료)"에서 "(무료)"만 지운다(`maintain --only paidlabel`). 새 영상은 비용 칸이 유료면 자동으로 빠진다.
+- **연습 화면으로 찍은 영상 제목은 "화면 따라하기".** "공식 사이트 따라하기"라고 쓰지 않는다(실제 사이트를 찍은 `liveForms`만 "실제 화면"이라고 쓸 수 있다). 다음 영상부터 적용, 이미 공개된 영상 제목은 그대로.
+- **공항 만화 6번 그림**: 지금 그대로 내보내고, 그림 지출 상한이 풀리면 6번만 다시 그려 이후 제작분에 쓴다.
+- **TestHub 링크는 정식 주소로 바꾼다**(`th-staging…` 금지). 정식 주소는 대표님이 알려 주시면 `affiliate.default.testhub.cta`와 11장에 반영. 그 전에는 testhub 채널을 열지 않는다.
+- **Wren 첫 영상(wren-tour)**: 채널 열기 전에 싱크 검사를 돌려 46초 어긋남 기록을 확인한다(클라우드 세션 담당).
