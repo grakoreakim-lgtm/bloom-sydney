@@ -723,7 +723,7 @@
     "wren": "Wren Practice Room — OC & Selective",
     "testhub": "테스트허브 영어시험 연습실"
   },
-  "channelHandles": {},
+  "channelHandles": { "ko": "@followanddone", "en": "@CopyMyScreen" },
   "_channelTitles": "Channel names as shown on youtube.com/channel_switcher (upload/link-shorts-pc.js picks the account item by channelIds, else by @handle in channelHandles, else by this name). Fill channelHandles ({\"wren\": \"@…\"}) from the channel page once the channels exist.",
   "channelText": {
     "wren": {
