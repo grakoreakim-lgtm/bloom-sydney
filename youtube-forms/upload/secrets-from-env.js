@@ -4,6 +4,7 @@
 //   YT_CLIENT_SECRET_JSON → secrets/client_secret.json  (full JSON; used when YT_CLIENT_SECRET is not set)
 //   YT_TOKEN_<CH>_JSON    → secrets/token-<ch>.json   (e.g. YT_TOKEN_KO_JSON → token-ko.json)
 //   YT_REFRESH_TOKEN_<CH> → secrets/token-<ch>.json   (just the refresh token string, from OAuth Playground)
+//                            CH = KO, EN, GOV, APPS, WREN, TESTHUB … (any suffix; the file name is the lower-cased suffix)
 // GOOGLE_TTS_API_KEY stays in the environment (narration.js reads it directly).
 const fs = require('fs');
 const path = require('path');

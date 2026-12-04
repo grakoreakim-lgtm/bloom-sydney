@@ -969,5 +969,80 @@
         "ETA"
       ]
     }
+  },
+  "wren-tour": {
+    "en": {
+      "primary": "OC and Selective practice test setup",
+      "hook": "Wren Start Page in 3 Minutes",
+      "titles": [
+        "{primary} {year} | {hook}, First Reading Test Free",
+        "How to Set Up OC & Selective Practice in 3 Minutes {year} — Wren Start Page Walkthrough",
+        "Selective Test Practice at Home {year}: Wren Start Page, Saturday Test, 20 Minutes a Day"
+      ],
+      "secondary": [
+        "selective test practice",
+        "OC test practice",
+        "opportunity class test practice",
+        "NSW selective school test",
+        "selective high school placement test",
+        "OC placement test",
+        "selective reading practice test",
+        "thinking skills practice",
+        "mathematical reasoning practice",
+        "selective test preparation at home",
+        "Wren practice tests",
+        "Year 6 selective test 2027"
+      ],
+      "questions": [
+        "Is the first practice test free? (yes — no card needed)",
+        "Which year do I choose? (the year the child is in when the test is held)",
+        "Can I change the test day later? (yes, any time in Parents)",
+        "Does Wren predict placement results? (no — the goal only sets the tone of the parent page)",
+        "Are Wren's questions official papers? (no — Wren's own questions; the Department publishes free sample papers)"
+      ],
+      "hashtags": [
+        "OCtest",
+        "SelectiveTest",
+        "NSWSelective"
+      ],
+      "lead": "OC and Selective practice test setup — Wren's start page in 3 minutes: add the child, pick the test day and the daily minutes, and the first Reading practice test is free. Wren is independent and not affiliated with the NSW Department of Education."
+    }
+  },
+  "th-formats": {
+    "ko": {
+      "primary": "IELTS 토플 토익 PTE 비교",
+      "hook": "8장으로 영어 시험 고르기",
+      "titles": [
+        "{primary} {year} | {hook}",
+        "영어 시험 뭘 볼까? IELTS·토플·토익·PTE 차이 {year} (영역·점수·방식 비교)",
+        "유학·이민·취업 영어 시험 고르는 법 {year}: IELTS vs 토플 vs 토익 vs PTE"
+      ],
+      "secondary": [
+        "영어 시험 종류",
+        "영어 시험 비교",
+        "아이엘츠 토플 차이",
+        "아이엘츠 PTE 차이",
+        "토익 토플 차이",
+        "유학 영어 시험",
+        "이민 영어 시험",
+        "취업 영어 시험",
+        "IELTS Academic General 차이",
+        "PTE Academic",
+        "영어 시험 점수 체계",
+        "영어 시험 샘플 테스트"
+      ],
+      "questions": [
+        "유학에는 어떤 영어 시험이 필요한가요? (학교의 인정 시험·점수를 먼저 확인)",
+        "IELTS Academic과 General Training은 뭐가 다른가요?",
+        "토익 점수는 몇 점까지인가요? (10~990점)",
+        "PTE는 왜 결과가 빨리 나오나요? (컴퓨터 채점; 기간은 공식 사이트 확인)",
+        "가입 없이 샘플 테스트를 해 볼 수 있나요? (TestHub 샘플 15분·10문제)"
+      ],
+      "hashtags": [
+        "영어시험",
+        "IELTS",
+        "토익"
+      ]
+    }
   }
 }

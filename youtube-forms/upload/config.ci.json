@@ -19,8 +19,17 @@
     "es": "Asia/Seoul",
     "id": "Asia/Seoul",
     "ja": "Asia/Seoul",
+    "wren": "Australia/Sydney",
+    "testhub": "Asia/Seoul",
     "default": "Asia/Seoul"
   },
+  "channelLang": {
+    "gov": "en",
+    "apps": "en",
+    "wren": "en",
+    "testhub": "ko"
+  },
+  "_channelLang": "Extra channel key → description language (maintain.js). ko/en channels: the key is the language.",
   "publishHours": {
     "ko": [
       7,
@@ -49,18 +58,12 @@
     "speakingRate": 1,
     "voices": {
       "ko": {
-        "provider": "gemini",
-        "name": "Leda",
-        "model": "gemini-2.5-pro-preview-tts",
-        "split": false,
-        "prompt": "친근하고 차분한 여행 가이드처럼, 또렷하고 자연스럽게, 너무 빠르지 않게 한국어로 읽어 주세요. 지시문은 읽지 말고 아래 문장만 읽으세요:"
+        "languageCode": "ko-KR",
+        "name": "ko-KR-Chirp3-HD-Kore"
       },
       "en": {
-        "provider": "gemini",
-        "name": "Leda",
-        "model": "gemini-2.5-pro-preview-tts",
-        "split": false,
-        "prompt": "Read the following like a friendly, calm travel guide: clear, natural and not too fast. Do not read this instruction, only the text below:"
+        "languageCode": "en-US",
+        "name": "en-US-Chirp3-HD-Leda"
       },
       "hi": {
         "languageCode": "hi-IN",
@@ -82,14 +85,61 @@
     "fallback": {
       "ko": {
         "languageCode": "ko-KR",
-        "name": "ko-KR-Chirp3-HD-Kore"
+        "name": "ko-KR-Chirp3-HD-Leda"
       },
       "en": {
         "languageCode": "en-US",
-        "name": "en-US-Chirp3-HD-Leda"
+        "name": "en-US-Chirp3-HD-Kore"
       }
     },
-    "_fallback": "If Gemini TTS fails (e.g. prepaid credits used up), the video is made with these voices instead and an issue is opened to notify the owner.",
+    "_fallback": "If the main voice fails (quota, API error, a voice name withdrawn), the whole video is made with this second Google Cloud voice instead and an issue is opened to notify the owner (OWNER-RULES §5). 2026-12-04: main = Chirp 3 HD Kore (ko) / Leda (en), fallback = the other Chirp 3 HD voice of the same language; per channel see fallbackByChannel.",
+    "_voices": "Owner decision 2026-12-04 (OWNER-RULES §5): free Google Cloud TTS Chirp 3 HD voices (ko-KR-Chirp3-HD-Kore, en-US-Chirp3-HD-Leda) instead of Gemini TTS + a billing cap. Free tier 1,000,000 characters/month; our need ≈ 270k–370k characters (≈ 12 KB/day, see §5). No 'provider' key = Google Cloud TTS (upload/narration.js). The Gemini voices are parked below and are NOT used by the code.",
+    "_gemini_disabled_2026-12-04": {
+      "ko": {
+        "provider": "gemini",
+        "name": "Leda",
+        "model": "gemini-2.5-pro-preview-tts",
+        "split": false,
+        "prompt": "친근하고 차분한 여행 가이드처럼, 또렷하고 자연스럽게, 너무 빠르지 않게 한국어로 읽어 주세요. 지시문은 읽지 말고 아래 문장만 읽으세요:"
+      },
+      "en": {
+        "provider": "gemini",
+        "name": "Leda",
+        "model": "gemini-2.5-pro-preview-tts",
+        "split": false,
+        "prompt": "Read the following like a friendly, calm travel guide: clear, natural and not too fast. Do not read this instruction, only the text below:"
+      },
+      "_note": "Former tts.voices (Gemini TTS via AI Studio key, paid). Move an entry back into tts.voices to re-enable; the code never reads this key."
+    },
+    "voicesByChannel": {
+      "wren": {
+        "en": {
+          "languageCode": "en-AU",
+          "name": "en-AU-Chirp3-HD-Leda"
+        }
+      },
+      "testhub": {
+        "ko": {
+          "languageCode": "ko-KR",
+          "name": "ko-KR-Chirp3-HD-Kore"
+        }
+      }
+    },
+    "fallbackByChannel": {
+      "wren": {
+        "en": {
+          "languageCode": "en-AU",
+          "name": "en-AU-Chirp3-HD-Kore"
+        }
+      },
+      "testhub": {
+        "ko": {
+          "languageCode": "ko-KR",
+          "name": "ko-KR-Chirp3-HD-Leda"
+        }
+      }
+    },
+    "_voicesByChannel": "2026-12-04: per-channel narrator, merged over tts.voices / tts.fallback for that channel only (run-day.js, phrases.js). wren = en-AU-Chirp3-HD-Leda (Australian English; Leda and Kore are listed for en-AU on the Cloud TTS voices page, checked 2026-12-04), fallback en-AU-Chirp3-HD-Kore; testhub = ko-KR-Chirp3-HD-Kore like the KO channel, fallback ko-KR-Chirp3-HD-Leda. All free-tier Google Cloud voices (owner decision §5). Owner rule: TTS only in month 1, no comic art for the new channels.",
     "_filler": "Removed 2026-11-28 (owner approved): the fake '음…/Hmm…' hesitation sounded artificial."
   },
   "bgm": "assets/bgm",
@@ -153,6 +203,12 @@
       },
       "gov-au": {},
       "apps": {},
+      "wren": {
+        "cta": "https://vocabmap-au.vercel.app/start/?src=yt-wren&utm_source=youtube&utm_campaign=wren"
+      },
+      "testhub": {
+        "cta": "https://th-staging.studymec.com/sample/ielts_academic?src=yt-ko"
+      },
       "영국": {
         "esim": "https://airalo.tpk.lv/h6d3oVBn",
         "pickup": "https://klook.tpk.lv/d4yQTZBG",
@@ -165,7 +221,7 @@
       }
     }
   },
-  "_affiliate": "Travelpayouts / Impact tracking links per country. Keys are the 국가 column without the flag.",
+  "_affiliate": "Travelpayouts / Impact tracking links per country. Keys are the 국가 column without the flag. Keys 'wren' / 'testhub' (own-product channels, 2026-12-04) hold only { cta }: the channel's own site → description line '🎓 …' + 'run by the makers' note, no commission disclosure.",
   "hashtags": {
     "ko": [
       "입국신고서",
@@ -203,9 +259,17 @@
     "default": {
       "from": 6,
       "to": 10
+    },
+    "wren": {
+      "from": 19,
+      "to": 21
+    },
+    "testhub": {
+      "from": 7,
+      "to": 9
     }
   },
-  "_publishWindow": "Each video goes public at a random time between from:00 and to:00 in its channel timezone (KO: Asia/Seoul, EN: America/New_York).",
+  "_publishWindow": "Each video goes public at a random time between from:00 and to:00 in its channel timezone. Looked up by channel key first (wren 19–21 Australia/Sydney = parents' evening; testhub 07–09 KST = commute), then by language, then default (KO/EN 06–10 KST).",
   "_timezone": "All channels publish on Korean time (06:00-10:00 KST window).",
   "seo": {
     "keywords": "seo/keywords.json",
@@ -218,14 +282,16 @@
   },
   "_shorts": "One vertical Shorts clip (common-mistake moments) per main video, uploaded 1.5 h after it, within uploadsPerDay.",
   "uploadsPerDay": 4,
-  "_uploadsPerDay": "Set 2026-12-02 when the sync replacement finished: 4/day per OWNER-RULES 6b (KO main + EN main + Shorts/phrases share the rest). Owner was offered 5; change here if approved. YouTube Data API default quota ≈ 6 uploads/day per Google Cloud project.",
+  "_uploadsPerDay": "2026-12-04: stays 4 until the new channel secrets exist → set to 6 when YT_REFRESH_TOKEN_WREN/TESTHUB exist (owner decision OWNER-RULES §11: 6/day = KO 따라하면 끝 1 main + 1 Short, wren 1 + 1, testhub 1 + 1; EN Copy My Screen 0 until the 2027-01-27 review via tutorialRules.perLang.en). YouTube Data API default quota ≈ 6 uploads/day per Google Cloud project — same project for all channels.",
   "fillEmptySlots": true,
   "_fillEmptySlots": "Calendar slots whose form is not defined yet get the next not-yet-produced video (plan/produced.json).",
   "channelIds": {
     "ko": "UCWt28PFPArz9jolzvIpV36g",
-    "en": "UC6PzEDfx5u_jXzGP9rKCEVQ"
+    "en": "UC6PzEDfx5u_jXzGP9rKCEVQ",
+    "wren": "",
+    "testhub": ""
   },
-  "_channelIds": "Token → YouTube channel id. A token without an id here must NOT point to any listed channel (stops EN videos landing on the KO channel). Add en once its token is verified.",
+  "_channelIds": "Token → YouTube channel id. wren / testhub (2026-12-04): fill from check-tokens — after the owner adds YT_REFRESH_TOKEN_WREN / YT_REFRESH_TOKEN_TESTHUB, run the check-tokens workflow and paste the UC… id here. Empty id = channel not set up yet: run-day.js and phrases.js refuse to upload for it ('channelIds.<ch> is empty — run check-tokens and fill it'), and maintain/comments skip it with a log line. A SET id with a missing token file is an error in maintain/comments (established channel).",
   "bgmVolume": 0.14,
   "_bgm": "Folder of background tracks (see assets/bgm/README.md). Empty folder = no music.",
   "extraTopics": [
@@ -273,9 +339,29 @@
         "en"
       ],
       "channel": "gov"
-    }
+    },
+    { "form": "wren-tour", "kind": "form", "topic": "Wren: 3-minute start page tour (OC & Selective)", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren" },
+    { "form": "wren-timeline", "kind": "form", "topic": "OC & Selective 2027: what happens when (test, results, offers)", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren", "needs": "forms/wren-timeline.js (not written yet → skipped by the planner)" },
+    { "form": "wren-ts-01", "kind": "form", "topic": "Thinking Skills practice: 5 question types, explained", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren", "needs": "forms/wren-ts-01.js (not written yet)" },
+    { "form": "wren-report", "kind": "form", "topic": "Reading the Wren parent report: score by question type", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren", "needs": "forms/wren-report.js (not written yet)" },
+    { "form": "wren-mr-01", "kind": "form", "topic": "Mathematical Reasoning practice: the 5 most-missed question types", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren", "needs": "forms/wren-mr-01.js (not written yet)" },
+    { "form": "wren-writing", "kind": "form", "topic": "Selective Writing: the marking criteria and a model answer", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren", "needs": "forms/wren-writing.js (not written yet)" },
+    { "form": "wren-reading-01", "kind": "form", "topic": "Reading practice test 1: 5 questions from Wren's free paper, explained", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren", "needs": "forms/wren-reading-01.js (not written yet; questions only from Wren's free paper)" },
+    { "form": "wren-vocab-01", "kind": "form", "topic": "Word meaning in context: 8 words from the free Reading paper", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren", "needs": "forms/wren-vocab-01.js (not written yet)" },
+    { "form": "wren-weekly", "kind": "form", "topic": "A Wren week: Saturday test, 20-minute school days, Friday check-up quiz", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren", "needs": "forms/wren-weekly.js (not written yet)" },
+    { "form": "wren-changed", "kind": "form", "topic": "What changed for 2027 entry: the 8-blank drop-down cloze", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren", "needs": "forms/wren-changed.js (not written yet)" },
+    { "form": "th-sample", "kind": "phrases", "topic": "TestHub 무료 샘플 테스트 15분 체험 (가입 없음)", "country": "📝 영어 시험", "langs": ["ko"], "channel": "testhub", "needs": "phrases/th-sample.json (not written yet → phrases.js --channel testhub skips it)" },
+    { "form": "th-report", "kind": "phrases", "topic": "연습 결과 읽는 법: 영역별 점수와 추정치의 뜻", "country": "📝 영어 시험", "langs": ["ko"], "channel": "testhub", "needs": "phrases/th-report.json (not written yet)" },
+    { "form": "th-reading-01", "kind": "phrases", "topic": "IELTS 리딩 샘플 문제 풀이 (공개 샘플 문항만)", "country": "📝 영어 시험", "langs": ["ko"], "channel": "testhub", "needs": "phrases/th-reading-01.json (not written yet; questions only from the public sample)" },
+    { "form": "th-listening-01", "kind": "phrases", "topic": "IELTS 리스닝 샘플 문제 풀이 (공개 샘플 문항만)", "country": "📝 영어 시험", "langs": ["ko"], "channel": "testhub", "needs": "phrases/th-listening-01.json (not written yet)" },
+    { "form": "th-speaking-10", "kind": "phrases", "topic": "스피킹 자주 나오는 질문 10개, 답 틀 잡기", "country": "📝 영어 시험", "langs": ["ko"], "channel": "testhub", "needs": "phrases/th-speaking-10.json (not written yet)" },
+    { "form": "th-formats", "kind": "phrases", "topic": "IELTS·TOEFL·TOEIC·PTE 비교: 어떤 시험을 볼까", "country": "📝 영어 시험", "langs": ["ko"], "channel": "testhub" },
+    { "form": "th-toeic-01", "kind": "phrases", "topic": "토익 L&R 파트별 시간 배분 (공개 샘플 기준)", "country": "📝 영어 시험", "langs": ["ko"], "channel": "testhub", "needs": "phrases/th-toeic-01.json (not written yet)" },
+    { "form": "th-writing-tips", "kind": "phrases", "topic": "라이팅 Task 1·2 자주 깎이는 5가지", "country": "📝 영어 시험", "langs": ["ko"], "channel": "testhub", "needs": "phrases/th-writing-tips.json (not written yet)" },
+    { "form": "th-mock-plan", "kind": "phrases", "topic": "시험 D-30 모의시험 계획표", "country": "📝 영어 시험", "langs": ["ko"], "channel": "testhub", "needs": "phrases/th-mock-plan.json (not written yet)" },
+    { "form": "th-mistakes", "kind": "phrases", "topic": "영어 시험 당일 실수 TOP 7", "country": "📝 영어 시험", "langs": ["ko"], "channel": "testhub", "needs": "phrases/th-mistakes.json (not written yet)" }
   ],
-  "_extraTopics": "Tutorials outside the calendar (\"after you arrive\" series). Produced before the calendar backlog; skipped until forms/<form>.js exists.",
+  "_extraTopics": "Tutorials outside the calendar (\"after you arrive\" series) and the own-channel topic lists. Produced before the calendar backlog; a form topic is skipped until forms/<form>.js exists. 2026-12-04 (OWNER-RULES §11): wren (10 topics, kind form, EN, planChannels) and testhub (10 topics, kind phrases = card episodes made by phrases.js --next --channel testhub from phraseQueue; the planner ignores kind phrases). 'needs' marks topics whose definition is not written yet. Video questions only from Wren's free papers / TestHub public sample.",
   "maxVideosPerDay": 3,
   "_maxVideosPerDay": "Cap on main videos per day (quality over volume until monetization review). Raise later.",
   "playlists": {
@@ -390,9 +476,10 @@
   "_playlistDescription": "ko/en: trip-prep playlists. A key equal to a playlist title overrides it for that playlist (review 2026-11-30: the phrase playlist must not get the arrival-form/eSIM text). Used only when maintain.js creates the playlist.",
   "_playlists": "Per-channel \"trip prep\" playlists, videos in this order (upload/maintain.js). '일본 여행 회화 첫걸음' (planner 2026-W49): the 4 basic episodes in series order — restaurant comic + the public card episodes (convenience, transport, hotel) that the KO Shorts point to.",
   "liveForms": [
-    "sgac"
+    "sgac",
+    "wren-tour"
   ],
-  "_liveForms": "Forms recorded on the real website (form.stepsLive). Others use the practice page.",
+  "_liveForms": "Forms recorded on the real website (form.stepsLive). Others use the practice page. wren-tour: our own site (vocabmap-au.vercel.app/start/), recorded live with sample data, stops before Done.",
   "affiliateByForm": {
     "sgac": "싱가포르",
     "mdac": "말레이시아",
@@ -408,9 +495,53 @@
     "au-tfn": "gov-au",
     "au-vevo": "gov-au",
     "sheet-xlookup": "apps",
-    "sheet-sumifs": "apps"
+    "sheet-sumifs": "apps",
+    "wren-tour": "wren",
+    "wren-timeline": "wren",
+    "wren-ts-01": "wren",
+    "wren-report": "wren",
+    "wren-mr-01": "wren",
+    "wren-writing": "wren",
+    "wren-reading-01": "wren",
+    "wren-vocab-01": "wren",
+    "wren-weekly": "wren",
+    "wren-changed": "wren",
+    "th-sample": "testhub",
+    "th-report": "testhub",
+    "th-reading-01": "testhub",
+    "th-listening-01": "testhub",
+    "th-speaking-10": "testhub",
+    "th-formats": "testhub",
+    "th-toeic-01": "testhub",
+    "th-writing-tips": "testhub",
+    "th-mock-plan": "testhub",
+    "th-mistakes": "testhub"
   },
   "channelSchedule": {
+    "wren": {
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "perDay": 1
+    },
+    "testhub": {
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "perDay": 1
+    },
     "gov": {
       "days": [
         1,
@@ -428,7 +559,7 @@
       "perDay": 1
     }
   },
-  "_channelSchedule": "Extra channels: weekdays (0=Sun) and videos per day. gov = \"Copy My Screen: Gov Edition\" (secret YT_REFRESH_TOKEN_GOV), apps = \"Copy My Screen: Apps & AI\" (secret YT_REFRESH_TOKEN_APPS).",
+  "_channelSchedule": "Extra channels: weekdays (0=Sun) and videos per day. gov = \"Copy My Screen: Gov Edition\" (secret YT_REFRESH_TOKEN_GOV), apps = \"Copy My Screen: Apps & AI\" (secret YT_REFRESH_TOKEN_APPS). 2026-12-04: wren (YT_REFRESH_TOKEN_WREN) and testhub (YT_REFRESH_TOKEN_TESTHUB) every day, 1 main (+1 Short) each; a channel without its token file is skipped with a log line.",
   "phraseQueue": [
     "jp-restaurant",
     "jp-convenience",
@@ -451,9 +582,10 @@
     "jp-shopping",
     "jp-shopping-en",
     "jp-pharmacy",
-    "jp-pharmacy-en"
+    "jp-pharmacy-en",
+    "th-formats"
   ],
-  "_phraseQueue": "One episode per night (phrases.js --next) within the upload budget. Comic episodes wait until their reviewed art is in phrases/art/<id> (EN editions reuse the KO art via comic.artFrom).",
+  "_phraseQueue": "One episode per night (phrases.js --next) within the upload budget. Comic episodes wait until their reviewed art is in phrases/art/<id> (EN editions reuse the KO art via comic.artFrom). Episodes whose channel is an extra channel (th-* → testhub) are ignored by the main pass and taken only by `--next --channel testhub` (own step in daily-videos).",
   "thumbText": {
     "_": "Thumbnail text per form:language = [where (white), what (yellow, biggest), why click (red chip)]. Keep each line short; every claim must be true for the video.",
     "mdac:ko": [
@@ -570,12 +702,81 @@
       "VIETNAM",
       "e-VISA",
       "OFFICIAL SITE · $25"
+    ],
+    "wren-tour:en": [
+      "OC & SELECTIVE",
+      "WREN START PAGE",
+      "3 MIN · FIRST TEST FREE"
     ]
   },
   "brands": {
     "gov": "Copy My Screen: Gov Edition",
-    "apps": "Copy My Screen: Apps & AI"
+    "apps": "Copy My Screen: Apps & AI",
+    "wren": "Wren Practice Room — OC & Selective",
+    "testhub": "테스트허브 영어시험 연습실"
   },
+  "channelTitles": {
+    "ko": "따라하면 끝",
+    "en": "Copy My Screen",
+    "gov": "Copy My Screen: Gov Edition",
+    "apps": "Copy My Screen: Apps & AI",
+    "wren": "Wren Practice Room — OC & Selective",
+    "testhub": "테스트허브 영어시험 연습실"
+  },
+  "channelHandles": {},
+  "_channelTitles": "Channel names as shown on youtube.com/channel_switcher (upload/link-shorts-pc.js picks the account item by channelIds, else by @handle in channelHandles, else by this name). Fill channelHandles ({\"wren\": \"@…\"}) from the channel page once the channels exist.",
+  "channelText": {
+    "wren": {
+      "outro": "💬 Tell us your child's year and test (OC or Selective) in the comments and we will answer. Subscribe for the next practice walkthrough.",
+      "sample": "All names and results on screen are fictional sample data (Alex Sample). Nothing was submitted or paid.",
+      "disclaimer": "Wren is independent and not affiliated with the NSW Department of Education; all questions are Wren's original questions, not official papers.",
+      "hashtags": [
+        "OCtest",
+        "SelectiveTest",
+        "NSWSelective",
+        "WrenPracticeRoom"
+      ],
+      "tags": [
+        "OC test",
+        "Selective test",
+        "NSW selective school test",
+        "opportunity class test",
+        "selective practice test",
+        "reading practice test",
+        "thinking skills",
+        "mathematical reasoning",
+        "Year 4",
+        "Year 6",
+        "Wren"
+      ],
+      "categoryId": "27"
+    },
+    "testhub": {
+      "outro": "💬 어떤 시험(IELTS·TOEFL·TOEIC·PTE)을 준비하시는지, 목표 점수를 댓글로 남겨 주시면 맞는 연습법을 답해 드려요. 구독하면 다음 연습 영상을 받아 보실 수 있어요.",
+      "disclaimer": "IELTS·TOEFL·TOEIC·PTE는 각 소유자의 상표이며, TestHub와 이 채널은 해당 기관과 관련이 없습니다. 연습 점수는 추정치입니다.",
+      "hashtags": [
+        "영어시험",
+        "IELTS",
+        "토익",
+        "토플",
+        "PTE"
+      ],
+      "tags": [
+        "영어 시험",
+        "IELTS",
+        "아이엘츠",
+        "토익",
+        "토플",
+        "PTE",
+        "영어 시험 연습",
+        "모의시험",
+        "영어 시험 준비",
+        "TestHub"
+      ],
+      "categoryId": "27"
+    }
+  },
+  "_channelText": "2026-12-04: per-channel description text (metadata.js, phrases.js): outro, sample, disclaimer (trademarks / not affiliated), hashtags, tags, categoryId (27 Education). Existing channels keep the language defaults.",
   "parkedTopics": [
     {
       "form": "sheet-xlookup",
@@ -606,7 +807,7 @@
     ],
     "perLang": {
       "ko": 1,
-      "en": 1
+      "en": 0
     },
     "enForms": [
       "tdac",
@@ -616,7 +817,7 @@
       "esta"
     ]
   },
-  "_tutorialRules": "Owner decision 2026-11-28: fewer uploads (KO 1 main/day + 1-2 Shorts), no hi/es/id/ja uploads (use auto dubbing instead), EN channel only fast-changing forms (re-evaluate 2027-01-27).",
+  "_tutorialRules": "Owner decision 2026-11-28: fewer uploads (KO 1 main/day + 1-2 Shorts), no hi/es/id/ja uploads (use auto dubbing instead), EN channel only fast-changing forms (re-evaluate 2027-01-27). 2026-12-04 (OWNER-RULES §11): perLang.en = 0 → no EN Copy My Screen tutorial mains until the 2027-01-27 review; the 6 daily uploads go to KO + wren + testhub. Set en back to 1 after the review if the owner decides so.",
   "imageMonthlyCap": 200,
   "_imageMonthlyCap": "Owner budget 2026-11-28: comic images per month (counted in plan/image-usage.json); comic-art stops at this number.",
   "comicMains": {

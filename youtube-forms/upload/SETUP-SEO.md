@@ -25,7 +25,7 @@ https://www.googleapis.com/auth/youtube.force-ssl
    ```
    https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube https://www.googleapis.com/auth/youtube.force-ssl https://www.googleapis.com/auth/yt-analytics.readonly
    ```
-4. grakorea.kim 계정을 고른 뒤 채널 **따라하면 끝**을 선택하고 모두 허용합니다. "확인되지 않은 앱" 경고가 나오면 **고급 → 이동**을 누르세요.
+4. grakorea.kim@gmail.com 계정을 고른 뒤 채널 **따라하면 끝**을 선택하고 모두 허용합니다. "확인되지 않은 앱" 경고가 나오면 **고급 → 이동**을 누르세요.
 5. **Exchange authorization code for tokens**를 누르고 Refresh token을 복사합니다. 채팅이나 스크린샷에는 남기지 마세요.
 6. https://github.com/grakoreakim-lgtm/bloom-sydney/settings/secrets/actions 에서 **YT_REFRESH_TOKEN_KO** 연필 아이콘을 누르고 값을 붙여 넣은 뒤 **Update secret**을 누릅니다.
 7. 1~6을 한 번 더 반복합니다. 이번에는 채널 **Copy My Screen**을 선택하고 **YT_REFRESH_TOKEN_EN**을 바꿉니다.

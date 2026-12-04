@@ -4,6 +4,7 @@
 // Every image is shown exactly as long as its own audio, so the screen and the voice cannot drift apart.
 //
 //   node upload/phrases.js phrases/jp-restaurant.json [--fake-tts] [--upload] [--no-shorts] [--config upload/config.ci.json]
+//   node upload/phrases.js --next --channel testhub --upload --date <D> --budget N   # an extra channel's own nightly episode
 //
 // Output: out/phrases/<id>/<id>.mp4, .png, .qa.json, <id>.short<n>.mp4; --upload sends everything PRIVATE.
 const fs = require('fs');
@@ -22,9 +23,16 @@ const ROOT = path.join(__dirname, '..');
 // (daily production; uploads are scheduled for that date's publish window instead of private)
 const PRODUCED = path.join(ROOT, 'plan', 'produced.json');
 const produced = fs.existsSync(PRODUCED) ? JSON.parse(fs.readFileSync(PRODUCED, 'utf8')) : {};
-let file = argv.find((a) => !a.startsWith('--') && ![opt('config'), opt('date'), opt('budget'), opt('max')].includes(a));
+let file = argv.find((a) => !a.startsWith('--') && ![opt('config'), opt('date'), opt('budget'), opt('max'), opt('channel')].includes(a));
+// --channel <ch>: only episodes of that channel (e.g. testhub). Without it, episodes of the extra channels
+// (keys of cfg.channelSchedule: gov, apps, wren, testhub …) are left out, so the main nightly pass (KO/EN) never
+// spends its one slot on them — each extra channel gets its own pass with --channel.
+const CH = opt('channel');
+const chCache = {};
+const channelOf = (id) => { if (!(id in chCache)) { try { chCache[id] = JSON.parse(fs.readFileSync(path.join(ROOT, 'phrases', `${id}.json`), 'utf8')).channel || 'ko'; } catch { chCache[id] = null; } } return chCache[id]; };
+const chOk = (id) => (CH ? channelOf(id) === CH : !(cfg.channelSchedule && channelOf(id) in cfg.channelSchedule));
 if (flag('next')) {
-  const id = (cfg.phraseQueue || []).find((x) => !produced[`phrases:${x}`]);
+  const id = (cfg.phraseQueue || []).find((x) => !produced[`phrases:${x}`] && chOk(x));
   if (!id) { console.log('PHRASES none left in config.phraseQueue'); process.exit(0); }
   file = path.join(ROOT, 'phrases', `${id}.json`);
 }
@@ -48,6 +56,7 @@ if (QUIZ) {
   const enDay = Number((opt('date') || new Date().toISOString()).slice(8, 10)) % 2 === 1;
   const ids = [...all.filter((x) => x.endsWith('-en') === enDay), ...all.filter((x) => x.endsWith('-en') !== enDay)];
   const pick = ids.find((id) => {
+    if (!chOk(id)) return false;
     const fp = path.join(ROOT, 'phrases', `${id}.json`); if (!fs.existsSync(fp) || !mainOf(id)) return false;
     const E = JSON.parse(fs.readFileSync(fp, 'utf8'));
     if (!E.comic) { if (!(cfg.quizCards || []).includes(id)) return false; }
@@ -59,6 +68,12 @@ if (QUIZ) {
   file = path.join(ROOT, 'phrases', `${pick}.json`);
 }
 const P = JSON.parse(fs.readFileSync(path.resolve(file), 'utf8'));
+// a new channel whose token is not in GitHub Secrets yet: skip before rendering costs anything (same as run-day.js)
+if (flag('upload') && P.channel && !fs.existsSync(path.join(__dirname, 'secrets', `token-${P.channel}.json`))) { console.log(`PHRASES skipped ${P.id}: no token for channel ${P.channel} yet (add secret YT_REFRESH_TOKEN_${P.channel.toUpperCase()})`); process.exit(0); }
+// never upload without a verified channel id: the upload guard (expectChannel) needs cfg.channelIds[<channel>] from check-tokens
+if (flag('upload') && P.channel && !cfg.channelIds?.[P.channel]) { console.log(`PHRASES skipped ${P.id}: channelIds.${P.channel} is empty — run the check-tokens workflow and fill it in config.ci.json (no upload without a verified channel id)`); process.exit(0); }
+// the language being taught, for on-screen and spoken labels (P.target.label; default Japanese as in the first series)
+const TL = P.target?.label?.[P.lang || 'ko'] || ((P.lang || 'ko') === 'ko' ? '일본어' : 'Japanese');
 // daily mode: a comic episode waits until its reviewed art is committed (never ship it as plain cards by accident)
 if (flag('next') && P.comic) {
   const artDir = path.join(ROOT, 'phrases', 'art', P.comic.artFrom || P.id);
@@ -101,11 +116,11 @@ async function prepareKo(texts) {
   const uniq = [...new Set(texts.filter(Boolean))];
   if (fake) { for (const t of uniq) koDone[t] = silence(Math.max(1.2, t.length / 7)); return; }
   setBudget(cfg.tts?.maxMinutesPerVideo || 15);   // one budget for the whole video
-  try { for (const t of uniq) koDone[t] = await cachedTts(t, LANG, cfg.tts.voices, cfg.tts?.speakingRate); }
+  try { for (const t of uniq) koDone[t] = await cachedTts(t, LANG, VOICES, cfg.tts?.speakingRate); }
   catch (e) {
-    if (!cfg.tts?.fallback?.[LANG]) throw e;
+    if (!FALLBACK[LANG]) throw e;
     console.log(`VOICE_FALLBACK phrases:${P.id} — ${e.message.replace(/\s+/g, ' ').slice(0, 160)}`); fellBack = true;
-    for (const t of uniq) koDone[t] = await cachedTts(t, LANG, { [LANG]: { ...cfg.tts.fallback[LANG], filler: undefined } }, cfg.tts?.speakingRate);
+    for (const t of uniq) koDone[t] = await cachedTts(t, LANG, { [LANG]: { ...FALLBACK[LANG], filler: undefined } }, cfg.tts?.speakingRate);
   } finally { setBudget(0); }
   console.log(`  narration voice (${LANG}): ${fellBack ? 'fallback' : 'main'} (${uniq.length} lines)`);
 }
@@ -137,30 +152,37 @@ const qLead = (p) => { const l = String(p.short || p.label || '').trim(); const 
 // ("예약했어요. 예약했어요. 김이에요…") → "일본 호텔에 짐 맡길 때 이 한마디. 짐 좀 맡아 주실 수 있어요? 일본어로는 이렇게 말해요."
 const hookCardKo = (p) => { const k = String(p.ko).trim(), l = String(p.short || p.label || '').trim(), n = (x) => x.replace(/[\s.?!,]/g, '');
   const lead = l && !n(k).startsWith(n(l)) ? `${l}${/[.?!]$/.test(l) ? '' : '.'} ` : '';
-  return `${lead}${k}${/[.?!]$/.test(k) ? '' : '.'} 일본어로는 이렇게 말해요.`; };
+  return `${lead}${k}${/[.?!]$/.test(k) ? '' : '.'} ${TL}로는 이렇게 말해요.`; };
 // on-screen and description wording per narration language (P.lang: "ko" default, "en" for the Copy My Screen edition)
 const LANG = P.lang || 'ko';
+// narrator voice for the episode's channel: tts.voicesByChannel[<channel>] over tts.voices (same for the fallback)
+const VOICES = { ...(cfg.tts?.voices || {}), ...(cfg.tts?.voicesByChannel?.[P.channel] || {}) };
+const FALLBACK = { ...(cfg.tts?.fallback || {}), ...(cfg.tts?.fallbackByChannel?.[P.channel] || {}) };
 const UI = {
   ko: { bonus: '보너스', topic: '식당 회화', listen: '들어 보세요', repeat: '따라 말해 보세요', tip: '알아 두면 좋아요', staffFirst: '직원이 먼저:',
     fullN: (n) => `▶ 전체 ${n}문장은 설명란 링크`, fullComic: '▶ 전체 만화 회화는 설명란 링크', subscribe: '🔔 구독하면 다음 회화도 받아 보세요',
-    ask: (h) => `🤔 ${h}는 뭐라고 말할까요?`, askShort: '🤔 뭐라고 말할까요?', quiz: '⏱ 3초 안에 먼저 말해 보세요', inTarget: '일본어로?',
-    hookComic: (p) => `${qLead(p)}${p.ko}, 일본어로 뭐라고 할까요?`, hookCard: (p) => hookCardKo(p), shortEnd: (n) => `전체 ${n}문장은 아래 링크에서 보고, 다음 문장은 구독하고 받아 보세요.`,
+    ask: (h) => `🤔 ${h}는 뭐라고 말할까요?`, askShort: '🤔 뭐라고 말할까요?', quiz: '⏱ 3초 안에 먼저 말해 보세요', inTarget: `${TL}로?`,
+    hookComic: (p) => `${qLead(p)}${p.ko}, ${TL}로 뭐라고 할까요?`, hookCard: (p) => hookCardKo(p), shortEnd: (n) => `전체 ${n}문장은 아래 링크에서 보고, 다음 문장은 구독하고 받아 보세요.`,
     recallSay: '이제 기억 테스트예요. 그림을 보고 먼저 말해 보세요. 정답은 3초 뒤에 나와요.', recallTitle: '기억 테스트: **먼저 말해 보세요**',
     start: '시작', recall: '기억 테스트', recap: '정리', brand: '따라하면 끝', heroDefault: '나',
     phrasesHead: '🗣 오늘의 문장 (한글 발음)', affNote: '※ 아래 링크로 구매하시면 채널에 수수료가 지급될 수 있습니다. 가격은 동일합니다.', esim: '📱 eSIM', tour: '🎟 투어·입장권',
+    cta: '🎓 연습 시험 시작(무료)', ctaNote: '※ 이 채널은 TestHub를 만드는 사람들이 운영합니다.',
     chapters: '⏱ 구간', ask4comments: '💬 이런 상황엔 뭐라고 해요? 궁금한 표현을 댓글로 남겨 주시면 답해 드려요.',
-    aiNote: '🎙 내레이션과 현지어 발음은 AI 음성입니다. 문장은 일반적인 여행 회화 표현으로 확인했습니다.', fullVideo: (n) => `▶ 전체 ${n}문장 영상`, quizTitle: (p) => `일본어로 "${p.ko}"는? | ${p.pron}`, category: '19' },
+    aiNote: '🎙 내레이션과 현지어 발음은 AI 음성입니다. 문장은 일반적인 여행 회화 표현으로 확인했습니다.', fullVideo: (n) => `▶ 전체 ${n}문장 영상`, quizTitle: (p) => `${TL}로 "${p.ko}"는? | ${p.pron}`, category: '19' },
   en: { bonus: 'Bonus', topic: 'Restaurant phrases', listen: 'Listen', repeat: 'Say it with me', tip: 'Good to know', staffFirst: 'Staff says first:',
     fullN: (n) => `▶ All ${n} phrases: link in description`, fullComic: '▶ Full comic lesson: link in description', subscribe: '🔔 Subscribe for the next lesson',
-    ask: (h) => `🤔 What would ${h} say?`, askShort: '🤔 What would you say?', quiz: '⏱ Say it before the answer (3 s)', inTarget: 'in Japanese?',
-    hookComic: (p) => `${qLead(p)}How do you say "${qMeaning(p)}" in Japanese?`, hookCard: (p) => `${p.short || p.label}. Here is how to say it.`, shortEnd: (n) => `All ${n} phrases are in the full video below. Subscribe for the next one.`,
+    ask: (h) => `🤔 What would ${h} say?`, askShort: '🤔 What would you say?', quiz: '⏱ Say it before the answer (3 s)', inTarget: `in ${TL}?`,
+    hookComic: (p) => `${qLead(p)}How do you say "${qMeaning(p)}" in ${TL}?`, hookCard: (p) => `${p.short || p.label}. Here is how to say it.`, shortEnd: (n) => `All ${n} phrases are in the full video below. Subscribe for the next one.`,
     recallSay: "Memory test time. Look at each picture and say the line first. The answer comes after three seconds.", recallTitle: 'Memory test: **say it first**',
     start: 'Start', recall: 'Memory test', recap: 'Recap', brand: 'Copy My Screen', heroDefault: 'you',
     phrasesHead: "🗣 Today's phrases (with romaji)", affNote: '※ Affiliate links: the channel may earn a commission at no extra cost to you.', esim: '📱 eSIM', tour: '🎟 Tours & tickets',
+    cta: '🎓 Try a free practice test', ctaNote: '※ This channel is run by the people who make Wren.',
     chapters: '⏱ Chapters', ask4comments: '💬 What would you like to say in Japan? Ask in the comments and we will answer.',
-    aiNote: '🎙 Narration and Japanese audio are AI voices. Phrases are standard travel Japanese.', fullVideo: (n) => `▶ Full video (${n} phrases)`, quizTitle: (p) => `"${qMeaning(p)}" in Japanese? | ${p.pron}`, category: '19' },
+    aiNote: `🎙 Narration and ${TL} audio are AI voices. Phrases are standard travel ${TL}.`, fullVideo: (n) => `▶ Full video (${n} phrases)`, quizTitle: (p) => `"${qMeaning(p)}" in ${TL}? | ${p.pron}`, category: '19' },
 }[LANG];
-const BRAND = LANG === 'ko' ? (cfg.brandsKo || '따라하면 끝 · 도착 후 가이드') : UI.brand;
+// brand on cards/thumbnail: cfg.brands[<channel>] (wren, testhub …), else the language default
+const BRAND = cfg.brands?.[P.channel] || (LANG === 'ko' ? (cfg.brandsKo || '따라하면 끝 · 도착 후 가이드') : UI.brand);
+const CATEGORY = P.categoryId || UI.category;   // YouTube category: 19 Travel (default), 27 Education for the exam channels
 const STATE = { listen: ['🔊', UI.listen, '#2f6bff'], repeat: ['🗣', UI.repeat, '#ff2d2d'], tip: ['💡', UI.tip, '#11a36a'] };
 function phraseCard(p, i, state, vertical) {
   const [ic, word, col] = STATE[state];
@@ -353,7 +375,7 @@ function comicShort(p, i, state) {
   console.log(`QA ${qa.ok ? 'PASS' : 'FAIL'} — ${all.length} phrases, ${Math.round(m.video)} s`); qaP.forEach((x) => console.log('  ✖ ' + x));
 
   // thumbnail
-  try { const { thumbnail } = require('./thumbnail'); thumb = await thumbnail({ flag: P.flag, lang: LANG, year: P.checkedOn.slice(0, 4), shot: firstCard, lines: P.thumb, brand: UI.brand }, path.join(OUT, `${P.id}.png`)); } catch (e) { console.log('  thumbnail skipped:', e.message.split('\n')[0]); }
+  try { const { thumbnail } = require('./thumbnail'); thumb = await thumbnail({ flag: P.flag, lang: LANG, year: P.checkedOn.slice(0, 4), shot: firstCard, lines: P.thumb, brand: cfg.brands?.[P.channel] || UI.brand }, path.join(OUT, `${P.id}.png`)); } catch (e) { console.log('  thumbnail skipped:', e.message.split('\n')[0]); }
   }
 
   // Shorts: one phrase each, vertical
@@ -380,16 +402,19 @@ function comicShort(p, i, state) {
 
   // ---------- metadata + upload (PRIVATE; publishing needs the owner's OK) ----------
   const { subLine } = require('./metadata');
-  const aff = cfg.affiliate?.default?.[P.affCountry || P.country] || cfg.affiliate?.fallback || {};
+  // links: by country (travel series) → by channel (own-product channels: { cta }) → fallback
+  const aff = cfg.affiliate?.default?.[P.affCountry || P.country] || cfg.affiliate?.default?.[P.channel] || cfg.affiliate?.fallback || {};
   const description = [
     P.lead, '',
     UI.phrasesHead,
     ...P.phrases.map((p, i) => `${i + 1}. ${p.ja}  ${p.pron} — ${p.ko}`),
     ...(P.bonus ? [`+ ${P.bonus.ja}  ${P.bonus.pron} — ${P.bonus.ko}`] : []), '',
+    ...(aff.cta ? [`${UI.cta}: ${aff.cta}`, UI.ctaNote, ''] : []),   // own product: link + "run by the makers" note, no commission line
     ...(aff.esim || aff.tour ? [UI.affNote, ...(aff.esim ? [`${UI.esim}: ${aff.esim}`] : []), ...(aff.tour ? [`${UI.tour}: ${aff.tour}`] : []), ''] : []),
     UI.chapters, ...chapters.map((c) => `${mmss(c.t)} ${c.label}`), '',
     UI.ask4comments,
     subLine(cfg, P.channel, LANG),
+    cfg.channelText?.[P.channel]?.disclaimer || null,   // e.g. testhub: trademark / "not affiliated" / "practice scores are estimates"
     UI.aiNote, '',
     P.hashtags.map((h) => `#${h}`).join(' '),
   ].filter((x) => x !== null).join('\n').slice(0, 4900);
@@ -397,18 +422,20 @@ function comicShort(p, i, state) {
   if (!flag('upload')) return;
   if (!qa.ok) { console.log('not uploading: QA failed'); process.exit(1); }
   const { upload } = require('./upload');
-  const guard = { expectChannel: cfg.channelIds?.[P.channel] || null };
+  if (!cfg.channelIds?.[P.channel]) { console.log(`PHRASES not uploading ${P.id}: channelIds.${P.channel} is empty (fill it from check-tokens first)`); process.exit(0); }   // belt and braces: the early gate above already skips
+  const guard = { expectChannel: cfg.channelIds[P.channel] };
   // scheduled (daily production) or private (one-off, owner reviews first)
   const sched = (flag('next') || QUIZ) && DATE;
   let pubAt = null;
   if (sched) {
-    const { localToIso } = require('./metadata'); const win = cfg.publishWindow?.[LANG] || cfg.publishWindow?.default || { from: 6, to: 10 };
+    // publish window / timezone: channel key first (testhub 07–09 KST, wren 19–21 Sydney), then language, then default
+    const { localToIso } = require('./metadata'); const win = cfg.publishWindow?.[P.channel] || cfg.publishWindow?.[LANG] || cfg.publishWindow?.default || { from: 6, to: 10 };
     const seed = [...`${DATE}|phrases|${P.id}`].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7); const mod = win.from * 60 + (seed % ((win.to - win.from) * 60));
-    pubAt = Date.parse(localToIso(DATE, Math.floor(mod / 60), cfg.timezone?.[LANG] || 'Asia/Seoul', mod % 60)); pubAt = Math.max(pubAt, Date.now() + 30 * 60000);
+    pubAt = Date.parse(localToIso(DATE, Math.floor(mod / 60), cfg.timezone?.[P.channel] || cfg.timezone?.[LANG] || 'Asia/Seoul', mod % 60)); pubAt = Math.max(pubAt, Date.now() + 30 * 60000);
   }
   const opts = (k) => ({ review: !sched, ...guard, ...(flag('new-copy') ? { allowDuplicate: true } : {}) });   // --new-copy: upload even if a video with this title exists (e.g. a redrawn edition)
   const when = (k) => (sched ? { publishAt: new Date(pubAt + k * 90 * 60000).toISOString() } : {});
-  const up = QUIZ ? { url: mainOf(P.id) } : await upload(P.channel, { title: (COMIC && CM.title ? CM.title : P.title).slice(0, 100), description, tags: P.tags, categoryId: '19', defaultLanguage: LANG, ...when(0) }, main, thumb, opts(0));
+  const up = QUIZ ? { url: mainOf(P.id) } : await upload(P.channel, { title: (COMIC && CM.title ? CM.title : P.title).slice(0, 100), description, tags: P.tags, categoryId: CATEGORY, defaultLanguage: LANG, ...when(0) }, main, thumb, opts(0));
   if (!QUIZ) BUDGET--; if (!QUIZ) console.log(`✔ main (${sched ? 'scheduled ' + new Date(pubAt).toISOString() : 'private'}) ${up.url}`);
   const res = { main: up.url, shorts: [] };
   if (!QUIZ && sched && /youtu\.be\//.test(up.url)) { produced[`phrases:${P.id}`] = { date: DATE, url: up.url }; fs.writeFileSync(PRODUCED, JSON.stringify(produced, null, 1)); }
@@ -416,7 +443,7 @@ function comicShort(p, i, state) {
     if (BUDGET < 1) { console.log(`  ⏭ short ${s.p.label}: no upload budget left today`); continue; }
     const t = `${(QUIZ && COMIC) || !s.p.short ? UI.quizTitle(s.p) : `${s.p.short} | ${s.p.pron}`} #Shorts`.slice(0, 100);
     const d = [`${UI.fullVideo(N)}: ${up.url}`, '', `${s.p.ja}  ${s.p.pron} — ${s.p.ko}`, '', subLine(cfg, P.channel, LANG), '', P.hashtags.map((h) => `#${h}`).join(' ')].filter(Boolean).join('\n');
-    const u = await upload(P.channel, { title: t, description: d, tags: P.tags, categoryId: '19', defaultLanguage: LANG, ...when(k + 1) }, s.file, null, opts(k + 1));
+    const u = await upload(P.channel, { title: t, description: d, tags: P.tags, categoryId: CATEGORY, defaultLanguage: LANG, ...when(k + 1) }, s.file, null, opts(k + 1));
     BUDGET--; console.log(`✔ short (${sched ? 'scheduled' : 'private'}) ${u.url}  ${t}`); res.shorts.push(u.url);
     if (sched && /youtu\.be\//.test(u.url)) {   // remember Short → main so the Mac helper can set the related-video link
       const SH = path.join(ROOT, 'plan', 'shorts.json'); const map = fs.existsSync(SH) ? JSON.parse(fs.readFileSync(SH, 'utf8')) : {};

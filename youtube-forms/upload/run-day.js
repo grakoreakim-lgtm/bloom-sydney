@@ -81,6 +81,7 @@ function planDay(all, date) {
   const extras = [];
   for (const x of cfg.extraTopics || []) {
     if (x.channel) continue;   // own channel → own schedule (planChannels)
+    if (x.kind && x.kind !== 'form') continue;   // e.g. kind "phrases" (card episodes) are made by phrases.js, not here
     if (!fs.existsSync(path.join(ROOT, 'forms', `${x.form}.js`))) continue;
     FORM_MAP[x.topic] = x.form;
     const form = require(path.join(ROOT, 'forms', `${x.form}.js`));
@@ -142,7 +143,8 @@ function planChannels(date, startSlot) {
     let n = 0;
     for (const x of (cfg.extraTopics || []).filter((t) => t.channel === ch)) {
       if (n >= (sch.perDay || 1)) break;
-      if (!fs.existsSync(path.join(ROOT, 'forms', `${x.form}.js`))) continue;
+      if (x.kind && x.kind !== 'form') continue;   // phrases-type topics (kind "phrases") are made by phrases.js --channel <ch>
+      if (!fs.existsSync(path.join(ROOT, 'forms', `${x.form}.js`))) continue;   // planned topic, definition not written yet → skipped
       const form = require(path.join(ROOT, 'forms', `${x.form}.js`));
       for (const lang of x.langs || ['en']) {
         if (n >= (sch.perDay || 1)) break;
@@ -165,8 +167,8 @@ function planChannels(date, startSlot) {
     for (const f of onlyForms) for (const l of ['ko', 'en']) {
       if (produced[`${f}:${l}`] && !flag('redo')) continue;   // --redo: rebuild topics already on YouTube (e.g. to fix them)
       let r = all.find((x) => FORM_MAP[x['서식/주제']] === f && x['언어'].toLowerCase() === l && x['유형'].startsWith('본편'));
-      // forms that only exist as config.extraTopics (esim, grab, …) have no calendar row → make one the same way planDay does
-      const x = !r && (cfg.extraTopics || []).find((t) => t.form === f && !t.channel && (t.langs || ['ko', 'en']).includes(l));
+      // forms that only exist as config.extraTopics (esim, grab, own-channel topics like wren-tour …) have no calendar row → make one the same way planDay does
+      const x = !r && (cfg.extraTopics || []).find((t) => t.form === f && (!t.kind || t.kind === 'form') && (t.langs || (t.channel ? ['en'] : ['ko', 'en'])).includes(l));
       if (x) {
         FORM_MAP[x.topic] = x.form; const fm = require(path.join(ROOT, 'forms', `${f}.js`));
         if (fm.strings?.[l]) r = { '유형': '본편(5-8분)', '등급': 'S', '국가': x.country, '서식/주제': x.topic, '언어': l.toUpperCase(), '제목(초안)': (fm.videoTitle?.[l] || fm.title?.[l] || x.topic).replace('{year}', date.slice(0, 4)), '공식 URL(설명란 1줄)': '', '비용': l === 'ko' ? (fm.fee || '-') : '-', '제출 시점·유효': l === 'ko' ? (fm.when || '-') : '-' };
@@ -187,7 +189,7 @@ function planChannels(date, startSlot) {
       if (!f) return false;   // no definition yet → nothing to build, and it must not use up the language's daily slot
       if ((TR.skipLangs || []).includes(l)) return false;
       if (l === 'en' && TR.enForms && !TR.enForms.includes(f)) return false;
-      per[l] = (per[l] || 0) + 1; return !TR.perLang?.[l] || per[l] <= TR.perLang[l];
+      per[l] = (per[l] || 0) + 1; return TR.perLang?.[l] == null || per[l] <= TR.perLang[l];   // 0 = no mains for that language (EN tutorials paused until 2027-01-27)
     });
     if (rows.length < before) console.log(`  tutorialRules: ${before - rows.length} row(s) left out`);
   }
@@ -217,14 +219,18 @@ function planChannels(date, startSlot) {
       // 1) narration first, so the recorder can hold each cue for the clip length
       const target = (cfg.liveForms || []).includes(formId) ? 'live' : (cfg.target || 'mock');   // real site where mapped
       let clips;
+      // voices for the channel this video goes to: tts.voicesByChannel[<ch>] (e.g. wren → Australian English) over tts.voices
+      const ch = chOf(form, lang);
+      const voices = { ...(cfg.tts?.voices || {}), ...(cfg.tts?.voicesByChannel?.[ch] || {}) };
+      const fallback = { ...(cfg.tts?.fallback || {}), ...(cfg.tts?.fallbackByChannel?.[ch] || {}) };
       setBudget(cfg.tts?.maxMinutesPerVideo || 0);
-      try { if (voiceFellBack) throw new Error('main voice already failed earlier tonight'); clips = await narrate(form, lang, path.join(ROOT, 'out', 'tts-cache'), { dryRun: fakeTts, voices: cfg.tts?.voices, speakingRate: cfg.tts?.speakingRate, target }); }
+      try { if (voiceFellBack) throw new Error('main voice already failed earlier tonight'); clips = await narrate(form, lang, path.join(ROOT, 'out', 'tts-cache'), { dryRun: fakeTts, voices, speakingRate: cfg.tts?.speakingRate, target }); }
       catch (e) {   // e.g. no GEMINI_API_KEY yet → fall back to the Google voice so the day still ships
-        if (!cfg.tts?.fallback?.[lang]) throw e;
+        if (!fallback[lang]) throw e;
         console.warn(`    voice fallback (${e.message.slice(0, 120)})`);
         console.log(`VOICE_FALLBACK ${formId}:${lang} — ${e.message.replace(/\s+/g, ' ').slice(0, 160)}`);   // picked up by the workflow → notification
         setBudget(0); voiceFellBack = true;
-        clips = await narrate(form, lang, path.join(ROOT, 'out', 'tts-cache'), { dryRun: fakeTts, voices: cfg.tts.fallback, speakingRate: cfg.tts?.speakingRate, target });
+        clips = await narrate(form, lang, path.join(ROOT, 'out', 'tts-cache'), { dryRun: fakeTts, voices: fallback, speakingRate: cfg.tts?.speakingRate, target });
       }
       const narration = Object.fromEntries(Object.entries(clips).map(([k, v]) => [k, v.durationMs]));
       // 2) record
@@ -250,6 +256,12 @@ function planChannels(date, startSlot) {
       const meta = buildMetadata(row, form, r.timeline, aff, cfg);
       fs.writeFileSync(`${base}.meta.json`, JSON.stringify(meta, null, 1));
       // 6) upload (private + publishAt)
+      // never upload without a verified channel id: guardFor() only forbids *other* listed channels, so a token for a
+      // channel whose channelIds entry is empty (wren/testhub before check-tokens) is refused here outright
+      if (!dry && !cfg.channelIds?.[ch]) {
+        console.log(`    ⏭ skipped ${formId}:${lang} upload: channelIds.${ch} is empty — run check-tokens and fill it (no upload without a verified channel id)`);
+        log.push({ row, status: 'skipped: no channel id', qa: check, video: final }); continue;
+      }
       const hold = review || !check.ok;   // never auto-publish a video that failed QA
       const up = await upload(chOf(form, lang), meta, final, thumb, { dryRun: dry, review: hold, allowDuplicate: flag('redo'), publishNow: publishNow && !hold, ...guardFor(chOf(form, lang)) });
       if (!up.duplicate && !dry) uploads++;

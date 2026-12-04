@@ -17,7 +17,15 @@ const cfg = JSON.parse(fs.readFileSync(opt('config') || path.join(__dirname, 'co
 const ROOT = path.join(__dirname, '..');
 const DIR = path.join(ROOT, 'ops', 'comments');
 const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);   // KST date
-const chans = Object.keys(cfg.channelIds || { ko: 1, en: 1 });
+// channels with a token file. Missing token: an ESTABLISHED channel (channelIds entry set, e.g. ko/en) is an error (exit 1);
+// a channel not set up yet (channelIds entry empty, e.g. wren/testhub before check-tokens) is skipped with one log line
+const hasToken = (c) => fs.existsSync(path.join(__dirname, 'secrets', `token-${c}.json`));
+const ids = cfg.channelIds || { ko: 'x', en: 'x' };
+const chans = Object.keys(ids).filter(hasToken);
+for (const c of Object.keys(ids).filter((c) => !hasToken(c))) {
+  if (ids[c]) { console.error(`✖ channel ${c}: token file missing (secret YT_REFRESH_TOKEN_${c.toUpperCase()}) although channelIds.${c} is set — established channel, not skipping silently`); process.exitCode = 1; }
+  else console.log(`⏭ channel ${c}: skipped (not set up yet — no token and channelIds.${c} is empty; add the secret, run check-tokens, fill channelIds)`);
+}
 const MAX_POST = 20, MAX_LEN = 600;
 
 async function scopes() {
@@ -68,7 +76,9 @@ async function fetchInbox() {
 
 async function post(file) {
   const offers = JSON.parse(fs.readFileSync(path.join(__dirname, 'offers.json'), 'utf8'));
-  const allowed = new Set(offers.offers.flatMap((o) => Object.values(o.link)));
+  const offerOf = new Map(offers.offers.flatMap((o) => Object.values(o.link).map((u) => [u, o])));   // link → offer
+  const allowed = new Set(offerOf.keys());
+  const tidy = (l) => l.replace(/[).,]+$/, '');
   const j = JSON.parse(fs.readFileSync(path.resolve(file), 'utf8'));
   // owner's rules: not pushy, not repetitive — checked against this file and every earlier replies-*.json
   const PUSHY = /지금 바로|놓치지|강추|무조건|최저가|한정|서두르|대박|buy now|don't miss|hurry|limited time|best deal|must[- ]have/i;
@@ -90,8 +100,13 @@ async function post(file) {
     const problems = [];
     if (r.reply.length > MAX_LEN) problems.push(`longer than ${MAX_LEN} characters`);
     if (links.length > 1) problems.push('more than one link');
-    if (links.some((l) => !allowed.has(l.replace(/[).,]+$/, '')) && !/youtu\.be\/|youtube\.com\//.test(l))) problems.push('link not in offers.json');
-    if (links.some((l) => allowed.has(l.replace(/[).,]+$/, ''))) && !/제휴|affiliate|commission|수수료/i.test(r.reply)) problems.push('affiliate link without disclosure');
+    if (links.some((l) => !allowed.has(tidy(l)) && !/youtu\.be\/|youtube\.com\//.test(l))) problems.push('link not in offers.json');
+    // disclosure: an affiliate link needs the commission wording; an own-product offer ("kind": "own", e.g. Wren / TestHub)
+    // carries its own disclosure text in offers.json and the reply must include that text instead
+    for (const o of links.map(tidy).filter((l) => allowed.has(l)).map((l) => offerOf.get(l))) {
+      if (o.kind === 'own') { const txt = Object.values(o.disclosure || {}); if (!txt.length || !txt.some((d) => r.reply.includes(d))) problems.push(`own-product link without its disclosure (offers.json → ${o.id}.disclosure)`); }
+      else if (!/제휴|affiliate|commission|수수료/i.test(r.reply)) problems.push('affiliate link without disclosure');
+    }
     if (PUSHY.test(r.reply)) problems.push('pushy wording');
     const ss = sentences(r.reply);
     if (ss.length && firsts[norm(ss[0])] > 1) problems.push('same opening as another reply');

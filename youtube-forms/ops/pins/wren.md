@@ -1,0 +1,19 @@
+# Pinned comment — Wren Practice Room — OC & Selective (channel `wren`)
+
+Post this as the channel's own comment on every new video and pin it (YouTube Studio → video → Comments → ⋮ → Pin).
+No API can pin a comment, so this is a Mac / owner task (RUNBOOK, no-approval table). One link only; keep the disclosure line.
+Replace the `{…}` parts per video. Do not add discounts, prices or promises that are not on the site.
+
+```
+📌 Try the first Reading practice test free (no card needed): https://vocabmap-au.vercel.app/start/?src=yt-wren-pin
+(Wren is our own product. The first practice test is free; no card needed.)
+
+Wren is independent and not affiliated with the NSW Department of Education. The questions in Wren and in this video are Wren's own, not official papers — the Department publishes free sample papers on its website.
+
+Tell us your child's year and test (OC or Selective) below and we will answer. {one line about what the next video covers}
+```
+
+Variants (rotate so every pin is not identical):
+- Tour / setup videos: first line as above.
+- Practice-question videos (`wren-reading-01`, `wren-ts-01`, `wren-mr-01`, `wren-vocab-01`): add "The questions in this video come from Wren's free Reading paper — the same paper you get on the start page."
+- "What changed" videos: add "Checked on {date}; the Department's page is the source for dates and rules."

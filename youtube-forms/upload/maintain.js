@@ -69,8 +69,8 @@ async function disclosure(yt, videos, lang) {
   console.log(`  disclosure: ${n} video(s) updated`);
 }
 
-async function playlists(yt, videos, lang, seo) {
-  const plan = cfg.playlists?.[lang]; if (!plan) return;
+async function playlists(yt, videos, lang, seo, ch = lang) {
+  const plan = cfg.playlists?.[ch]; if (!plan) return;   // playlists are per channel key (ko, en, wren …)
   const mine = []; let pageToken;
   do { const r = await yt.playlists.list({ part: ['snippet'], mine: true, maxResults: 50, pageToken }); mine.push(...r.data.items); pageToken = r.data.nextPageToken; } while (pageToken);
   // videos by form (newest first; Shorts excluded)
@@ -107,10 +107,14 @@ async function playlists(yt, videos, lang, seo) {
 }
 
 const AFF = {
-  ko: { disclosure: '※ 아래 링크로 구매하시면 채널에 수수료가 지급될 수 있습니다. 가격은 동일합니다.', esim: '📱 eSIM', pickup: '🚆 공항 픽업·교통', hotel: '🏨 호텔', tour: '🎟 투어·입장권' },
-  en: { disclosure: '※ Links below may earn this channel a commission at no extra cost to you.', esim: '📱 eSIM', pickup: '🚆 Airport transfer', hotel: '🏨 Hotels', tour: '🎟 Tours & tickets' },
+  ko: { disclosure: '※ 아래 링크로 구매하시면 채널에 수수료가 지급될 수 있습니다. 가격은 동일합니다.', esim: '📱 eSIM', pickup: '🚆 공항 픽업·교통', hotel: '🏨 호텔', tour: '🎟 투어·입장권',
+        cta: '🎓 연습 시험 시작(무료)', ctaNote: '※ 이 채널은 TestHub를 만드는 사람들이 운영합니다.' },
+  en: { disclosure: '※ Links below may earn this channel a commission at no extra cost to you.', esim: '📱 eSIM', pickup: '🚆 Airport transfer', hotel: '🏨 Hotels', tour: '🎟 Tours & tickets',
+        cta: '🎓 Try a free practice test', ctaNote: '※ This channel is run by the people who make Wren.' },
 };
-async function affiliate(yt, videos, lang, seo) {
+const hostOf = (u) => { try { return new URL(u).host; } catch { return ''; } };
+// own-product channels (wren, testhub): cfg.affiliate.default[<channel>] = { cta } — the channel's own site, no commission
+async function affiliate(yt, videos, lang, seo, ch) {
   let n = 0;
   for (const v of videos) {
     const sn = v.snippet;
@@ -122,12 +126,14 @@ async function affiliate(yt, videos, lang, seo) {
     const l = (sn.defaultLanguage || lang).slice(0, 2); const t = AFF[l] || AFF.en;
     const form = guessForm(seo, l, `${sn.title} ${(sn.tags || []).join(' ')}`);
     const country = form && cfg.affiliateByForm?.[form];
-    const aff = (country && cfg.affiliate?.default?.[country]) || cfg.affiliate?.fallback || {};
-    const lines = ['esim', 'pickup', 'hotel', 'tour'].filter((k) => aff[k]).map((k) => `${t[k]}: ${aff[k]}`);
+    const aff = (country && cfg.affiliate?.default?.[country]) || (ch && cfg.affiliate?.default?.[ch]) || cfg.affiliate?.fallback || {};
+    if (aff.cta && hostOf(aff.cta) && sn.description.includes(hostOf(aff.cta))) continue;   // already links the channel's own site
+    const comm = ['esim', 'pickup', 'hotel', 'tour'].filter((k) => aff[k]).map((k) => `${t[k]}: ${aff[k]}`);
+    const lines = [...(aff.cta ? [`${t.cta}: ${aff.cta}`, t.ctaNote] : []), ...(comm.length ? [t.disclosure, ...comm] : [])];   // own-product note instead of the commission disclosure when only cta is present
     if (!lines.length) continue;
     const d = sn.description.split('\n');
     const at = Math.max(0, d.findIndex((x) => /^📌/.test(x)) + 1) || Math.min(2, d.length);   // right after the official-site line
-    d.splice(at, 0, t.disclosure, ...lines, '');
+    d.splice(at, 0, ...lines, '');
     await yt.videos.update({ part: ['snippet'], requestBody: { id: v.id, snippet: { title: sn.title, description: d.join('\n').slice(0, 4990), tags: sn.tags, categoryId: sn.categoryId, defaultLanguage: sn.defaultLanguage } } });
     n++; console.log(`  ✔ affiliate → ${v.id} (${form || 'general'})  ${sn.title.slice(0, 40)}`);
   }
@@ -170,7 +176,14 @@ async function checkLinks() {
   if (want('links')) await checkLinks();
   const chans = Object.entries(cfg.channelIds || { ko: null, en: null });
   for (const [ch] of chans) {
-    const lang = ch;   // token key == primary language of that channel
+    // token file missing: an ESTABLISHED channel (channelIds entry set, e.g. ko/en) → error (exit 1); a channel not set up yet
+    // (channelIds entry empty, e.g. wren/testhub before check-tokens) → skipped with one log line
+    if (!fs.existsSync(path.join(__dirname, 'secrets', `token-${ch}.json`))) {
+      if (cfg.channelIds?.[ch]) { console.error(`  ✖ channel ${ch}: token file missing (secret YT_REFRESH_TOKEN_${ch.toUpperCase()}) although channelIds.${ch} is set — established channel, not skipping silently`); process.exitCode = 1; }
+      else console.log(`▶ channel ${ch}: skipped (not set up yet — no token and channelIds.${ch} is empty; add secret YT_REFRESH_TOKEN_${ch.toUpperCase()}, run check-tokens, fill channelIds)`);
+      continue;
+    }
+    const lang = cfg.channelLang?.[ch] || (['ko', 'en'].includes(ch) ? ch : 'en');   // description language of that channel (ko/en: token key == language)
     console.log(`▶ channel ${ch}`);
     try {
       const yt = google.youtube({ version: 'v3', auth: await authorize(ch) });
@@ -183,8 +196,8 @@ async function checkLinks() {
         try { const st = (await yt.channels.list({ part: ['statistics'], mine: true })).data.items?.[0]?.statistics || {}; console.log(`  STAT ${ch} CHANNEL subscribers ${st.hiddenSubscriberCount ? 'hidden' : st.subscriberCount} · all-time views ${st.viewCount}`); } catch (e) { console.log(`  STAT ${ch} CHANNEL (subscribers unavailable: ${e.message.slice(0, 80)})`); }
       }
       if (want('disclosure')) await disclosure(yt, videos, lang);
-      if (want('playlists')) await playlists(yt, videos, lang, seo);
-      if (want('affiliate')) await affiliate(yt, videos, lang, seo);
+      if (want('playlists')) await playlists(yt, videos, lang, seo, ch);
+      if (want('affiliate')) await affiliate(yt, videos, lang, seo, ch);
       if (want('subscribe')) await subscribeLink(yt, videos, ch, lang);
       if (only && want('watermark')) await watermark(yt, ch);
     } catch (e) { console.error(`  ✖ ${ch}: ${e?.response?.data?.error?.message || e.message}`); process.exitCode = 1; }
