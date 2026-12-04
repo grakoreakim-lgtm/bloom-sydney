@@ -37,7 +37,7 @@ index 4cba4ea..23ed183 100644
            YT_REFRESH_TOKEN_GOV: ${{ secrets.YT_REFRESH_TOKEN_GOV }}
            YT_REFRESH_TOKEN_APPS: ${{ secrets.YT_REFRESH_TOKEN_APPS }}
          run: node upload/secrets-from-env.js
-@@ -126,21 +128,54 @@ jobs:
+@@ -126,21 +128,55 @@ jobs:
            LEFT=$(( $(node -e "console.log(require('./upload/config.ci.json').uploadsPerDay||6)") - USED ))
            node upload/phrases.js --quiz-next --upload --date "$DATE" --budget "$LEFT" --max 2 --config upload/config.ci.json | tee quiz.log
  
@@ -84,7 +84,9 @@ index 4cba4ea..23ed183 100644
  
 -      - name: Notify if the voice fell back (e.g. Gemini credits used up)
 +      - name: Notify if the voice fell back (main Chirp 3 HD voice failed → second Google voice)
-         if: always()
+-        if: always()
++        # not on dry runs: a test build must not comment on the owner's "음성 대체" issue
++        if: always() && github.event.inputs.dry != 'true'
          env: { GH_TOKEN: '${{ github.token }}' }
          run: |
            [ -f run.log ] && grep -q '^VOICE_FALLBACK' run.log || exit 0
