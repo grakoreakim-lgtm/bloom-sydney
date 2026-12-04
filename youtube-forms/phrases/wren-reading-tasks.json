@@ -1,0 +1,144 @@
+{
+ "id": "wren-reading-tasks",
+ "channel": "wren",
+ "lang": "en",
+ "categoryId": "27",
+ "country": "OC & Selective",
+ "topic": "Reading · the 5 tasks",
+ "flag": "🎓",
+ "target": {
+  "lang": "en",
+  "label": {
+   "en": "English"
+  },
+  "voice": {
+   "languageCode": "en-AU",
+   "name": "en-AU-Chirp3-HD-Leda"
+  },
+  "fallbackVoice": {
+   "languageCode": "en-AU",
+   "name": "en-AU-Chirp3-HD-Kore"
+  }
+ },
+ "checkedOn": "2026-12-05",
+ "thumbYear": "2027",
+ "compactCards": true,
+ "_note": "Wren channel card episode (OWNER-RULES §11, 2026-12-05 owner-approved topic list). English narration (en-AU Leda via tts.voicesByChannel.wren); the key line on each card is spoken by the same voice. TTS only, no comic art. No offers or prices in the narration; the only product link is the description CTA (own ?src tag per video) and the matching guide. Description adds channelText.wren.disclaimer. Facts from Wren's guide selective-reading-five-tasks (task shapes and counts measured from the Department's practice papers, 2026 entry; drop-down cloze for 2027 entry). No question text from any paper is shown.",
+ "title": "Selective Reading Test: The 5 Tasks and How to Work Each One (2027)",
+ "lead": "Selective Reading test, 2028 entry: 45 minutes, 38 questions, five tasks in a fixed order — prose, cloze, poem, sentence insertion and four extracts on one theme. Here is each task, its trap and the move that beats it. Counts are measured from the Department's practice papers; the Department's page is the authority on the format.",
+ "thumb": [
+  "SELECTIVE READING",
+  "THE 5 TASKS",
+  "TRAPS · HOW TO WORK EACH"
+ ],
+ "cta": "https://wrenprep.com/free/?src=yt-wren-wren-reading-tasks",
+ "links": [
+  "📖 Full guide: https://wrenprep.com/guides/selective-reading-five-tasks/?src=yt-wren-wren-reading-tasks"
+ ],
+ "ui": {
+  "listen": "Key point",
+  "repeat": "Think about it",
+  "tip": "Why it matters",
+  "phrasesHead": "📋 In this video",
+  "subscribe": "🔔 Subscribe for the next practice video",
+  "ask4comments": "💬 Tell us your child's year and test (OC or Selective) in the comments and we will answer.",
+  "aiNote": "🎙 Narration is an AI voice (Google Cloud TTS). Facts are taken from the NSW Department of Education's pages and Wren's published guides.",
+  "fullN": "▶ Full video: link below",
+  "shortEnd": "The full video is linked below. Subscribe for the next one.",
+  "hookCard": "{short}.",
+  "chapters": "⏱ Chapters",
+  "recap": "Recap",
+  "start": "Start"
+ },
+ "tags": [
+  "selective reading test",
+  "selective reading practice",
+  "selective test 2027",
+  "selective reading cloze",
+  "selective test reading tips",
+  "OC reading test",
+  "selective test format",
+  "OC test",
+  "Selective test",
+  "NSW selective school test",
+  "opportunity class test",
+  "Year 4",
+  "Year 6",
+  "Wren"
+ ],
+ "hashtags": [
+  "SelectiveReading",
+  "OCtest",
+  "SelectiveTest",
+  "NSWSelective"
+ ],
+ "intro": {
+  "title": "Selective Reading\n**The 5 tasks**",
+  "sub": "45 min · 38 questions · fixed order",
+  "say": "The Selective Reading paper is forty-five minutes and thirty-eight questions, in five tasks. Here is each task, its trap, and the move that beats it."
+ },
+ "phrases": [
+  {
+   "label": "The paper",
+   "ja": "45 minutes, 38 questions, five tasks.",
+   "pron": "Reading · 45 min · 38 Q",
+   "ko": "Always in the same order",
+   "when": "First, the shape of the whole paper. These counts are measured from the Department's practice papers, and they can vary by a question or two.",
+   "tip": "The order is prose, cloze, poem, sentence insertion, then four extracts to compare. Budget about a minute a question, and keep the last ten minutes for task five."
+  },
+  {
+   "label": "Task 1 · Prose",
+   "ja": "Read the whole sentence around the bold word.",
+   "pron": "Prose · about 8 Q",
+   "ko": "700 to 950 words, or extracts A and B",
+   "when": "Task one is a prose extract from a story, with a context line above it.",
+   "tip": "The trap is reading a word on its own. A question about a word is answered by the sentence it sits in, not by what the word usually means."
+  },
+  {
+   "label": "Task 2 · Cloze",
+   "ja": "Read three words either side of the gap.",
+   "pron": "Cloze · 8 gaps",
+   "ko": "Four close choices at each gap",
+   "when": "Task two is a cloze: about two hundred words with eight gaps.",
+   "tip": "The four options are close in meaning. The phrase around the gap decides it, like take it for granted. From 2027 entry, the Selective cloze is answered from a drop-down at each gap.",
+   "short": "Selective Reading cloze: the one habit that works"
+  },
+  {
+   "label": "Task 3 · Poem",
+   "ja": "Check each option against lines you can point to.",
+   "pron": "Poem · about 6 Q",
+   "ko": "A real poem, 100 to 200 words",
+   "when": "Task three is a real poem, with questions about the title, a verse or a repeated line.",
+   "tip": "No question asks for the name of a device; the paper wants the effect. The trap is the option that sounds beautiful but is not anchored to the lines."
+  },
+  {
+   "label": "Task 4 · Sentence insertion",
+   "ja": "Find the anchor before you read the bank.",
+   "pron": "Insertion · 6 gaps",
+   "ko": "Seven sentences, one not needed",
+   "when": "Task four is an information text with six sentences taken out.",
+   "tip": "Every removed sentence links to a neighbour: a pronoun, a this, a however. The spare sentence fits the topic but links to nothing."
+  },
+  {
+   "label": "Task 5 · Four extracts",
+   "ja": "Which extract? Match every word in the question.",
+   "pron": "Compare · about 10 Q",
+   "ko": "Four writers, one theme",
+   "when": "Task five is four short extracts by four writers, on one theme.",
+   "tip": "It has the most questions and comes last. If the question names two things, like odd or impolite, the right extract must contain both.",
+   "short": "Selective Reading task 5: the trap most children fall into"
+  },
+  {
+   "label": "How to practise",
+   "ja": "One task at a time, then whole papers on the clock.",
+   "pron": "By task → by paper",
+   "ko": "Read the reason after every question",
+   "when": "Finally, how to practise.",
+   "tip": "Spend a week on one task, reading the reason after each question, right or wrong. Then sit whole papers on the real clock, and keep reading real books every day."
+  }
+ ],
+ "outro": {
+  "title": "Recap: **the 5 Reading tasks**",
+  "say": "Those are the five tasks. The full guide, with a worked question, is linked below. Subscribe for the next one, and tell us in the comments which task your child finds hardest."
+ }
+}

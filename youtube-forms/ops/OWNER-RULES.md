@@ -159,7 +159,7 @@
 
 ## 11. 새 채널 2개 (Wren·TestHub) — 2026-12-04 대표님 결정
 - **채널 2개를 새로 만든다.** 같은 저장소, 같은 Google Cloud 프로젝트를 쓴다(API 한도도 같이 쓴다. 3장 "여러 프로젝트로 우회하지 않는다" 그대로).
-  - `wren` — 영어, 호주 학부모(OC·Selective 시험 준비). 소개하는 우리 제품: https://vocabmap-au.vercel.app (Wren).
+  - `wren` — 영어, 호주 학부모(OC·Selective 시험 준비). 소개하는 우리 제품: ~~https://vocabmap-au.vercel.app~~ → **https://wrenprep.com (Wren, 정식 도메인, 2026-12-05 대표님 승인)**. 설명란 `cta`는 `https://wrenprep.com/free/?src=yt-wren…`, 댓글 추천은 `?src=yt-wren-comment`, 고정 댓글은 `?src=yt-wren-pin`, 영상별 설명란은 `?src=yt-wren-<id>`로 출처를 나눈다.
     채널 이름 **"Wren Practice Room — OC & Selective"**.
   - `testhub` — 한국어, 영어 시험(IELTS·TOEFL·TOEIC·PTE) 준비하는 사람. 소개하는 우리 제품: https://th-staging.studymec.com (TestHub).
     채널 이름 **"테스트허브 영어시험 연습실"**.
@@ -178,6 +178,10 @@
 - **설정 위치:** `upload/config.ci.json`의 `brands`·`channelSchedule`·`channelIds`·`affiliate.default.wren/testhub(cta)`·`publishWindow`·`timezone`·`channelText`·`tts.voicesByChannel`·`extraTopics`(채널당 주제 10개; 정의 파일이 없는 주제는 써질 때까지 자동으로 건너뜀).
   첫 영상: `forms/wren-tour.js`(Wren 시작 페이지 3분 안내, 가상의 학부모 Alex Sample, 결제·완료 버튼은 누르지 않음), `phrases/th-formats.json`(IELTS·TOEFL·TOEIC·PTE 비교 카드).
   고정 댓글 문구: `ops/pins/wren.md`, `ops/pins/testhub.md`.
+  - **Wren 영상 주제 5개 추가(2026-12-05 대표님 승인):** 카드형(`phrases/*.json`, `channel: "wren"`, 영어, 학부모 대상)으로 `wren-timeline`(2028 입학 일정, 교육부 발표 기준) · `wren-reading-tasks`(Selective Reading 5가지 과제) · `wren-ts-01`(Thinking Skills 두 화자 문제, Wren 무료 연습 문제 tsp-201만) · `wren-vocab-01`(Wren 무료 Reading 시험지 2개에서 단어 20개 — 수학(MR)은 무료 시험지가 없어 단어편을 골랐다) · `wren-format-2027`(시험 형식).
+    `phraseQueue`에 넣었고 `phrases.js --next --channel wren`이 하루 1편씩 만든다(같은 날 run-day가 wren 영상을 만들었으면 건너뜀, `channelSchedule.wren`). `channelIds.wren`이 비어 있으면 올리지 않는다. 밤 제작 단계는 워크플로 패치에 추가해 두었다(아래 줄).
+    **영상 나레이션에는 판매 문구(가격·할인·SUMMER 출시가 등)를 넣지 않는다.** 우리 제품 링크는 설명란 CTA(`https://wrenprep.com/free/?src=yt-wren-<id>`)와 맞는 가이드 링크(`https://wrenprep.com/guides/<slug>/?src=yt-wren-<id>`)에만 둔다.
+    결과 발표 시기: 교육부 페이지 일정표는 Selective 8월·OC 9월이고, 같은 페이지의 설명회 녹취는 "OC는 Term 4"라고 해서 OC를 Term 3라고 말하지 않는다(영상은 "8월·9월, 공식 페이지 확인").
 - **대표님 할 일(9장에도 적음):** 브랜드 채널 2개 만들기 → 전화 인증 → 고급 기능 켜기 → 채널마다 refresh token 발급(`YT_REFRESH_TOKEN_WREN`, `YT_REFRESH_TOKEN_TESTHUB`) → `check-tokens` 실행해서 나온 채널 ID를 알려 주시면 `channelIds`에 적음. ~~Google 결제 월 상한 결정~~(같은 날 무료 목소리 결정으로 불필요, 5장).
   토큰이 들어오기 전에는 두 채널 제작이 자동으로 건너뛰어지고(로그에 "no token yet"), 기존 채널은 그대로 돈다.
   - **워크플로 파일(`.github/workflows/*.yml`) 변경은 패치로 둠:** 이 세션의 GitHub 토큰에 `workflow` 권한이 없어 올릴 수 없었다. `youtube-forms/ops/plans/2026-12-04-workflows-wren-testhub.patch`를 `workflow` 권한이 있는 토큰(또는 GitHub 웹 편집기)으로 적용해야 새 채널 토큰이 워크플로에 전달되고 TestHub 밤 제작 단계가 생긴다(`git apply youtube-forms/ops/plans/2026-12-04-workflows-wren-testhub.patch`). 적용 전까지 새 채널 토큰을 넣어도 워크플로가 읽지 못한다.

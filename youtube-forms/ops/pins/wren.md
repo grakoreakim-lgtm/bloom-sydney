@@ -5,7 +5,7 @@ No API can pin a comment, so this is a Mac / owner task (RUNBOOK, no-approval ta
 Replace the `{…}` parts per video. Do not add discounts, prices or promises that are not on the site.
 
 ```
-📌 Try the first Reading practice test free (no card needed): https://vocabmap-au.vercel.app/start/?src=yt-wren-pin
+📌 Try the first Reading practice test free (no card needed): https://wrenprep.com/free/?src=yt-wren-pin
 (Wren is our own product. The first practice test is free; no card needed.)
 
 Wren is independent and not affiliated with the NSW Department of Education. The questions in Wren and in this video are Wren's own, not official papers — the Department publishes free sample papers on its website.
@@ -15,5 +15,9 @@ Tell us your child's year and test (OC or Selective) below and we will answer. {
 
 Variants (rotate so every pin is not identical):
 - Tour / setup videos: first line as above.
-- Practice-question videos (`wren-reading-01`, `wren-ts-01`, `wren-mr-01`, `wren-vocab-01`): add "The questions in this video come from Wren's free Reading paper — the same paper you get on the start page."
+- Practice-question videos (`wren-reading-01`, `wren-mr-01`): add "The questions in this video come from Wren's free Reading paper — the same paper you get on the start page."
+- `wren-ts-01` (2026-12-05): add "The question in this video is from Wren's free practice bank — Wren's own, not an official paper."
+- `wren-vocab-01` (2026-12-05): add "The words in this video come from Wren's two free Reading papers (OC and Selective)."
+- Dates / format videos (`wren-timeline`, `wren-format-2027`, 2026-12-05): add "Dates and format are per Department announcement — the Department's page is the source; check it before you rely on them."
+- Keep exactly ONE link in the pin (the one above); the video's guide link lives in the description only. No prices or offers in the pin.
 - "What changed" videos: add "Checked on {date}; the Department's page is the source for dates and rules."

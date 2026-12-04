@@ -204,7 +204,7 @@
       "gov-au": {},
       "apps": {},
       "wren": {
-        "cta": "https://vocabmap-au.vercel.app/start/?src=yt-wren&utm_source=youtube&utm_campaign=wren"
+        "cta": "https://wrenprep.com/free/?src=yt-wren&utm_source=youtube&utm_campaign=wren"
       },
       "testhub": {
         "cta": "https://th-staging.studymec.com/sample/ielts_academic?src=yt-ko"
@@ -341,13 +341,15 @@
       "channel": "gov"
     },
     { "form": "wren-tour", "kind": "form", "topic": "Wren: 3-minute start page tour (OC & Selective)", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren" },
-    { "form": "wren-timeline", "kind": "form", "topic": "OC & Selective 2027: what happens when (test, results, offers)", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren", "needs": "forms/wren-timeline.js (not written yet → skipped by the planner)" },
-    { "form": "wren-ts-01", "kind": "form", "topic": "Thinking Skills practice: 5 question types, explained", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren", "needs": "forms/wren-ts-01.js (not written yet)" },
+    { "form": "wren-timeline", "kind": "phrases", "topic": "OC & Selective 2027 key dates (2028 entry, per Department announcement)", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren" },
+    { "form": "wren-reading-tasks", "kind": "phrases", "topic": "Selective Reading: the 5 tasks and how to work each one", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren" },
+    { "form": "wren-ts-01", "kind": "phrases", "topic": "Thinking Skills practice: two-speaker questions (free bank item tsp-201)", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren" },
     { "form": "wren-report", "kind": "form", "topic": "Reading the Wren parent report: score by question type", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren", "needs": "forms/wren-report.js (not written yet)" },
     { "form": "wren-mr-01", "kind": "form", "topic": "Mathematical Reasoning practice: the 5 most-missed question types", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren", "needs": "forms/wren-mr-01.js (not written yet)" },
     { "form": "wren-writing", "kind": "form", "topic": "Selective Writing: the marking criteria and a model answer", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren", "needs": "forms/wren-writing.js (not written yet)" },
     { "form": "wren-reading-01", "kind": "form", "topic": "Reading practice test 1: 5 questions from Wren's free paper, explained", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren", "needs": "forms/wren-reading-01.js (not written yet; questions only from Wren's free paper)" },
-    { "form": "wren-vocab-01", "kind": "form", "topic": "Word meaning in context: 8 words from the free Reading paper", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren", "needs": "forms/wren-vocab-01.js (not written yet)" },
+    { "form": "wren-vocab-01", "kind": "phrases", "topic": "20 words from the free OC & Selective Reading papers", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren" },
+    { "form": "wren-format-2027", "kind": "phrases", "topic": "OC & Selective test format 2027: papers, timings, what changed", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren" },
     { "form": "wren-weekly", "kind": "form", "topic": "A Wren week: Saturday test, 20-minute school days, Friday check-up quiz", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren", "needs": "forms/wren-weekly.js (not written yet)" },
     { "form": "wren-changed", "kind": "form", "topic": "What changed for 2027 entry: the 8-blank drop-down cloze", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren", "needs": "forms/wren-changed.js (not written yet)" },
     { "form": "th-sample", "kind": "phrases", "topic": "TestHub 무료 샘플 테스트 15분 체험 (가입 없음)", "country": "📝 영어 시험", "langs": ["ko"], "channel": "testhub", "needs": "phrases/th-sample.json (not written yet → phrases.js --channel testhub skips it)" },
@@ -361,7 +363,7 @@
     { "form": "th-mock-plan", "kind": "phrases", "topic": "시험 D-30 모의시험 계획표", "country": "📝 영어 시험", "langs": ["ko"], "channel": "testhub", "needs": "phrases/th-mock-plan.json (not written yet)" },
     { "form": "th-mistakes", "kind": "phrases", "topic": "영어 시험 당일 실수 TOP 7", "country": "📝 영어 시험", "langs": ["ko"], "channel": "testhub", "needs": "phrases/th-mistakes.json (not written yet)" }
   ],
-  "_extraTopics": "Tutorials outside the calendar (\"after you arrive\" series) and the own-channel topic lists. Produced before the calendar backlog; a form topic is skipped until forms/<form>.js exists. 2026-12-04 (OWNER-RULES §11): wren (10 topics, kind form, EN, planChannels) and testhub (10 topics, kind phrases = card episodes made by phrases.js --next --channel testhub from phraseQueue; the planner ignores kind phrases). 'needs' marks topics whose definition is not written yet. Video questions only from Wren's free papers / TestHub public sample.",
+  "_extraTopics": "Tutorials outside the calendar (\"after you arrive\" series) and the own-channel topic lists. Produced before the calendar backlog; a form topic is skipped until forms/<form>.js exists. 2026-12-04 (OWNER-RULES §11): wren (10 topics, kind form, EN, planChannels; 2026-12-05: wren-timeline, wren-reading-tasks, wren-ts-01, wren-vocab-01, wren-format-2027 are kind phrases = card episodes made by phrases.js --next --channel wren, one wren main a day counting run-day's wren video) and testhub (10 topics, kind phrases = card episodes made by phrases.js --next --channel testhub from phraseQueue; the planner ignores kind phrases). 'needs' marks topics whose definition is not written yet. Video questions only from Wren's free papers / TestHub public sample.",
   "maxVideosPerDay": 3,
   "_maxVideosPerDay": "Cap on main videos per day (quality over volume until monetization review). Raise later.",
   "playlists": {
@@ -479,7 +481,7 @@
     "sgac",
     "wren-tour"
   ],
-  "_liveForms": "Forms recorded on the real website (form.stepsLive). Others use the practice page. wren-tour: our own site (vocabmap-au.vercel.app/start/), recorded live with sample data, stops before Done.",
+  "_liveForms": "Forms recorded on the real website (form.stepsLive). Others use the practice page. wren-tour: our own site (wrenprep.com/start/), recorded live with sample data, stops before Done.",
   "affiliateByForm": {
     "sgac": "싱가포르",
     "mdac": "말레이시아",
@@ -498,12 +500,14 @@
     "sheet-sumifs": "apps",
     "wren-tour": "wren",
     "wren-timeline": "wren",
+    "wren-reading-tasks": "wren",
     "wren-ts-01": "wren",
     "wren-report": "wren",
     "wren-mr-01": "wren",
     "wren-writing": "wren",
     "wren-reading-01": "wren",
     "wren-vocab-01": "wren",
+    "wren-format-2027": "wren",
     "wren-weekly": "wren",
     "wren-changed": "wren",
     "th-sample": "testhub",
@@ -583,9 +587,14 @@
     "jp-shopping-en",
     "jp-pharmacy",
     "jp-pharmacy-en",
-    "th-formats"
+    "th-formats",
+    "wren-timeline",
+    "wren-reading-tasks",
+    "wren-ts-01",
+    "wren-format-2027",
+    "wren-vocab-01"
   ],
-  "_phraseQueue": "One episode per night (phrases.js --next) within the upload budget. Comic episodes wait until their reviewed art is in phrases/art/<id> (EN editions reuse the KO art via comic.artFrom). Episodes whose channel is an extra channel (th-* → testhub) are ignored by the main pass and taken only by `--next --channel testhub` (own step in daily-videos).",
+  "_phraseQueue": "One episode per night (phrases.js --next) within the upload budget. Comic episodes wait until their reviewed art is in phrases/art/<id> (EN editions reuse the KO art via comic.artFrom). Episodes whose channel is an extra channel (th-* → testhub) are ignored by the main pass and taken only by `--next --channel testhub` (own step in daily-videos). 2026-12-05: wren-* card episodes the same way with `--next --channel wren` (step in ops/plans/2026-12-04-workflows-wren-testhub.patch); that pass also honours channelSchedule.wren (1 a day, counting run-day's wren video) and uploads nothing until channelIds.wren is set.",
   "thumbText": {
     "_": "Thumbnail text per form:language = [where (white), what (yellow, biggest), why click (red chip)]. Keep each line short; every claim must be true for the video.",
     "mdac:ko": [
@@ -707,6 +716,31 @@
       "OC & SELECTIVE",
       "WREN START PAGE",
       "3 MIN · FIRST TEST FREE"
+    ],
+    "wren-timeline:en": [
+      "OC & SELECTIVE",
+      "TEST DATES 2027",
+      "PER DEPARTMENT · 2028 ENTRY"
+    ],
+    "wren-reading-tasks:en": [
+      "SELECTIVE READING",
+      "THE 5 TASKS",
+      "TRAPS · HOW TO WORK EACH"
+    ],
+    "wren-ts-01:en": [
+      "THINKING SKILLS",
+      "TWO-SPEAKER QUESTIONS",
+      "SOLVED STEP BY STEP"
+    ],
+    "wren-vocab-01:en": [
+      "OC & SELECTIVE READING",
+      "20 WORDS",
+      "FROM THE FREE PAPERS"
+    ],
+    "wren-format-2027:en": [
+      "OC & SELECTIVE",
+      "TEST FORMAT 2027",
+      "PAPERS · TIMINGS · CHANGES"
     ]
   },
   "brands": {

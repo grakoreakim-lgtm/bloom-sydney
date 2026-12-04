@@ -28,7 +28,7 @@
     },
     {
       "id": "wren", "kind": "own", "category": "course", "name": { "en": "Wren — OC & Selective practice tests" },
-      "link": { "default": "https://vocabmap-au.vercel.app/start/?src=yt-wren-comment" },
+      "link": { "default": "https://wrenprep.com/free/?src=yt-wren-comment" },
       "fits": ["parent asks where to practise OC or Selective Reading in the real format", "asks how to see which question types their child misses", "asks for a timed practice test with explanations"],
       "notFor": ["questions about eligibility, applications, appeals, test dates or placement results (point to the NSW Department of Education page only)", "asks for official past papers (link the Department's free sample papers first)", "children outside NSW OC/Selective"],
       "facts": { "en": "The first Reading practice test is free, no card needed. Wren's questions are its own original questions, not official papers. Wren is independent and not affiliated with the NSW Department of Education." },

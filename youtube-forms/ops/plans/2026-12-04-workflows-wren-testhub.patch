@@ -25,7 +25,7 @@ index 1febc66..55d2a04 100644
            YT_REFRESH_TOKEN_APPS: ${{ secrets.YT_REFRESH_TOKEN_APPS }}
          run: node upload/secrets-from-env.js
 diff --git a/.github/workflows/daily-videos.yml b/.github/workflows/daily-videos.yml
-index 4cba4ea..9e3e135 100644
+index 4cba4ea..23ed183 100644
 --- a/.github/workflows/daily-videos.yml
 +++ b/.github/workflows/daily-videos.yml
 @@ -71,6 +71,8 @@ jobs:
@@ -37,7 +37,7 @@ index 4cba4ea..9e3e135 100644
            YT_REFRESH_TOKEN_GOV: ${{ secrets.YT_REFRESH_TOKEN_GOV }}
            YT_REFRESH_TOKEN_APPS: ${{ secrets.YT_REFRESH_TOKEN_APPS }}
          run: node upload/secrets-from-env.js
-@@ -126,21 +128,37 @@ jobs:
+@@ -126,21 +128,55 @@ jobs:
            LEFT=$(( $(node -e "console.log(require('./upload/config.ci.json').uploadsPerDay||6)") - USED ))
            node upload/phrases.js --quiz-next --upload --date "$DATE" --budget "$LEFT" --max 2 --config upload/config.ci.json | tee quiz.log
  
@@ -57,17 +57,36 @@ index 4cba4ea..9e3e135 100644
 +          node upload/phrases.js --next --channel testhub --upload --date "$DATE" --budget "$LEFT" --config upload/config.ci.json | tee testhub.log
 +          grep '^VOICE_FALLBACK' testhub.log >> run.log || true
 +
++      # Wren Practice Room: its card episodes (phrases/wren-*.json) from phraseQueue (--channel wren), within the budget.
++      # One wren main a day: the pass counts a wren video run-day already made for this date (channelSchedule.wren.perDay).
++      # Skips itself until YT_REFRESH_TOKEN_WREN exists AND channelIds.wren is filled (no upload without a verified channel id).
++      - name: Wren episode (own channel, within the upload budget)
++        if: success() && steps.gate.outputs.work == 'true' && github.event.inputs.dry != 'true' && github.event.inputs.forms == ''
++        continue-on-error: true
++        env:
++          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
++          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
++          TZ: Asia/Seoul
++        run: |
++          DATE="${{ github.event.inputs.date }}"; [ -z "$DATE" ] && DATE=$(date -d tomorrow +%F)
++          USED=$(cat run.log phrases.log quiz.log testhub.log 2>/dev/null | grep -cE '✔ (https://youtu\.be|Shorts|main|short)' || true)
++          LEFT=$(( $(node -e "console.log(require('./upload/config.ci.json').uploadsPerDay||6)") - USED ))
++          node upload/phrases.js --next --channel wren --upload --date "$DATE" --budget "$LEFT" --config upload/config.ci.json | tee wren.log
++          grep '^VOICE_FALLBACK' wren.log >> run.log || true
++
        - name: Alert when nothing was made
          if: success() && steps.gate.outputs.work == 'true' && github.event.inputs.dry != 'true'
          env: { GH_TOKEN: '${{ github.token }}' }
          run: |
 -          grep -qE '✔ (https://youtu\.be|main|short)' run.log phrases.log quiz.log 2>/dev/null && exit 0
-+          grep -qE '✔ (https://youtu\.be|main|short)' run.log phrases.log quiz.log testhub.log 2>/dev/null && exit 0
++          grep -qE '✔ (https://youtu\.be|main|short)' run.log phrases.log quiz.log testhub.log wren.log 2>/dev/null && exit 0
            gh issue create -R "$GITHUB_REPOSITORY" --title "제작 0건 ($(date +%F))" --body "$(printf '오늘 밤 만든 영상이 없습니다. 준비된 주제가 바닥났거나 모두 건너뛰었을 수 있습니다.\n\nRun: %s' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID")"
  
 -      - name: Notify if the voice fell back (e.g. Gemini credits used up)
 +      - name: Notify if the voice fell back (main Chirp 3 HD voice failed → second Google voice)
-         if: always()
+-        if: always()
++        # not on dry runs: a test build must not comment on the owner's "음성 대체" issue
++        if: always() && github.event.inputs.dry != 'true'
          env: { GH_TOKEN: '${{ github.token }}' }
          run: |
            [ -f run.log ] && grep -q '^VOICE_FALLBACK' run.log || exit 0
