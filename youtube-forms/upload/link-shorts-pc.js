@@ -5,7 +5,8 @@
 //   cd youtube-forms
 //   git pull                        (gets the latest plan/shorts.json)
 //   node upload/link-shorts-pc.js            # first time: a browser opens → sign in to grakorea.kim@gmail.com once
-//   node upload/link-shorts-pc.js --headless # afterwards (also what the daily Windows task runs)
+//   node upload/link-shorts-pc.js            # daily run on macOS (visible window: Studio rejects headless Chrome there, 2026-12-04)
+//   node upload/link-shorts-pc.js --headless # Windows only (the daily Windows task)
 //
 // Reads plan/shorts.json  { "<shortId>": { "main": "<videoId>", "channel": "ko"|"en"|"wren"|… } }
 // Remembers what is done in ~/.follow-done-studio/linked.json, so each Short is handled once.
