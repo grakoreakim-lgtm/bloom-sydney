@@ -1,0 +1,1 @@
+1-wren-tour-en.mp4: video 447.6 s, last cue 419.2 s, recording drift check: 23 tip cues → 1-wren-tour-en.mp4.sheet.png (row n should show step n)
