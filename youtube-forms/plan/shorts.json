@@ -216,5 +216,29 @@
   "lang": "ko",
   "form": "china-arrival",
   "date": "2026-12-04"
+ },
+ "1GtViCTEwXc": {
+  "main": "B170eBBWtEA",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:jp-airport",
+  "idx": 0,
+  "date": "2026-12-05"
+ },
+ "PboFwJy7UIs": {
+  "main": "B170eBBWtEA",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:jp-airport",
+  "idx": 2,
+  "date": "2026-12-05"
+ },
+ "iGZoyKcXGmc": {
+  "main": "B170eBBWtEA",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:jp-airport",
+  "idx": 5,
+  "date": "2026-12-05"
  }
 }
