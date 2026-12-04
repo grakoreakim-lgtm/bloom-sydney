@@ -1,0 +1,159 @@
+diff --git a/.github/workflows/check-tokens.yml b/.github/workflows/check-tokens.yml
+index 189d56b..d5734c8 100644
+--- a/.github/workflows/check-tokens.yml
++++ b/.github/workflows/check-tokens.yml
+@@ -20,6 +20,8 @@ jobs:
+           YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
+           YT_REFRESH_TOKEN_KO: ${{ secrets.YT_REFRESH_TOKEN_KO }}
+           YT_REFRESH_TOKEN_EN: ${{ secrets.YT_REFRESH_TOKEN_EN }}
++          YT_REFRESH_TOKEN_WREN: ${{ secrets.YT_REFRESH_TOKEN_WREN }}
++          YT_REFRESH_TOKEN_TESTHUB: ${{ secrets.YT_REFRESH_TOKEN_TESTHUB }}
+           YT_REFRESH_TOKEN_GOV: ${{ secrets.YT_REFRESH_TOKEN_GOV }}
+           YT_REFRESH_TOKEN_APPS: ${{ secrets.YT_REFRESH_TOKEN_APPS }}
+         run: node upload/secrets-from-env.js
+diff --git a/.github/workflows/comments.yml b/.github/workflows/comments.yml
+index 1febc66..55d2a04 100644
+--- a/.github/workflows/comments.yml
++++ b/.github/workflows/comments.yml
+@@ -27,6 +27,8 @@ jobs:
+           YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
+           YT_REFRESH_TOKEN_KO: ${{ secrets.YT_REFRESH_TOKEN_KO }}
+           YT_REFRESH_TOKEN_EN: ${{ secrets.YT_REFRESH_TOKEN_EN }}
++          YT_REFRESH_TOKEN_WREN: ${{ secrets.YT_REFRESH_TOKEN_WREN }}
++          YT_REFRESH_TOKEN_TESTHUB: ${{ secrets.YT_REFRESH_TOKEN_TESTHUB }}
+           YT_REFRESH_TOKEN_GOV: ${{ secrets.YT_REFRESH_TOKEN_GOV }}
+           YT_REFRESH_TOKEN_APPS: ${{ secrets.YT_REFRESH_TOKEN_APPS }}
+         run: node upload/secrets-from-env.js
+diff --git a/.github/workflows/daily-videos.yml b/.github/workflows/daily-videos.yml
+index 4cba4ea..10d1332 100644
+--- a/.github/workflows/daily-videos.yml
++++ b/.github/workflows/daily-videos.yml
+@@ -71,6 +71,8 @@ jobs:
+           YT_TOKEN_EN_JSON: ${{ secrets.YT_TOKEN_EN_JSON }}
+           YT_REFRESH_TOKEN_KO: ${{ secrets.YT_REFRESH_TOKEN_KO }}
+           YT_REFRESH_TOKEN_EN: ${{ secrets.YT_REFRESH_TOKEN_EN }}
++          YT_REFRESH_TOKEN_WREN: ${{ secrets.YT_REFRESH_TOKEN_WREN }}
++          YT_REFRESH_TOKEN_TESTHUB: ${{ secrets.YT_REFRESH_TOKEN_TESTHUB }}
+           YT_REFRESH_TOKEN_GOV: ${{ secrets.YT_REFRESH_TOKEN_GOV }}
+           YT_REFRESH_TOKEN_APPS: ${{ secrets.YT_REFRESH_TOKEN_APPS }}
+         run: node upload/secrets-from-env.js
+@@ -126,11 +128,27 @@ jobs:
+           LEFT=$(( $(node -e "console.log(require('./upload/config.ci.json').uploadsPerDay||6)") - USED ))
+           node upload/phrases.js --quiz-next --upload --date "$DATE" --budget "$LEFT" --max 2 --config upload/config.ci.json | tee quiz.log
+ 
++      # TestHub (테스트허브 영어시험 연습실): its own card episode per night from phraseQueue (--channel testhub), within the budget.
++      # Skips itself with "PHRASES skipped … no token" until the owner adds YT_REFRESH_TOKEN_TESTHUB (OWNER-RULES §11).
++      - name: TestHub episode (own channel, within the upload budget)
++        if: success() && steps.gate.outputs.work == 'true' && github.event.inputs.dry != 'true' && github.event.inputs.forms == ''
++        continue-on-error: true
++        env:
++          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
++          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
++          TZ: Asia/Seoul
++        run: |
++          DATE="${{ github.event.inputs.date }}"; [ -z "$DATE" ] && DATE=$(date -d tomorrow +%F)
++          USED=$(cat run.log phrases.log quiz.log 2>/dev/null | grep -cE '✔ (https://youtu\.be|Shorts|main|short)' || true)
++          LEFT=$(( $(node -e "console.log(require('./upload/config.ci.json').uploadsPerDay||6)") - USED ))
++          node upload/phrases.js --next --channel testhub --upload --date "$DATE" --budget "$LEFT" --config upload/config.ci.json | tee testhub.log
++          grep '^VOICE_FALLBACK' testhub.log >> run.log || true
++
+       - name: Alert when nothing was made
+         if: success() && steps.gate.outputs.work == 'true' && github.event.inputs.dry != 'true'
+         env: { GH_TOKEN: '${{ github.token }}' }
+         run: |
+-          grep -qE '✔ (https://youtu\.be|main|short)' run.log phrases.log quiz.log 2>/dev/null && exit 0
++          grep -qE '✔ (https://youtu\.be|main|short)' run.log phrases.log quiz.log testhub.log 2>/dev/null && exit 0
+           gh issue create -R "$GITHUB_REPOSITORY" --title "제작 0건 ($(date +%F))" --body "$(printf '오늘 밤 만든 영상이 없습니다. 준비된 주제가 바닥났거나 모두 건너뛰었을 수 있습니다.\n\nRun: %s' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID")"
+ 
+       - name: Notify if the voice fell back (e.g. Gemini credits used up)
+diff --git a/.github/workflows/fix-thumbnails.yml b/.github/workflows/fix-thumbnails.yml
+index e8b8258..6ff7c36 100644
+--- a/.github/workflows/fix-thumbnails.yml
++++ b/.github/workflows/fix-thumbnails.yml
+@@ -36,6 +36,8 @@ jobs:
+           YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
+           YT_REFRESH_TOKEN_KO: ${{ secrets.YT_REFRESH_TOKEN_KO }}
+           YT_REFRESH_TOKEN_EN: ${{ secrets.YT_REFRESH_TOKEN_EN }}
++          YT_REFRESH_TOKEN_WREN: ${{ secrets.YT_REFRESH_TOKEN_WREN }}
++          YT_REFRESH_TOKEN_TESTHUB: ${{ secrets.YT_REFRESH_TOKEN_TESTHUB }}
+           YT_REFRESH_TOKEN_GOV: ${{ secrets.YT_REFRESH_TOKEN_GOV }}
+           YT_REFRESH_TOKEN_APPS: ${{ secrets.YT_REFRESH_TOKEN_APPS }}
+         run: node upload/secrets-from-env.js
+diff --git a/.github/workflows/maintain.yml b/.github/workflows/maintain.yml
+index 8787e96..a755820 100644
+--- a/.github/workflows/maintain.yml
++++ b/.github/workflows/maintain.yml
+@@ -23,6 +23,8 @@ jobs:
+           YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
+           YT_REFRESH_TOKEN_KO: ${{ secrets.YT_REFRESH_TOKEN_KO }}
+           YT_REFRESH_TOKEN_EN: ${{ secrets.YT_REFRESH_TOKEN_EN }}
++          YT_REFRESH_TOKEN_WREN: ${{ secrets.YT_REFRESH_TOKEN_WREN }}
++          YT_REFRESH_TOKEN_TESTHUB: ${{ secrets.YT_REFRESH_TOKEN_TESTHUB }}
+           YT_REFRESH_TOKEN_GOV: ${{ secrets.YT_REFRESH_TOKEN_GOV }}
+           YT_REFRESH_TOKEN_APPS: ${{ secrets.YT_REFRESH_TOKEN_APPS }}
+         run: node upload/secrets-from-env.js
+diff --git a/.github/workflows/phrases.yml b/.github/workflows/phrases.yml
+index d8082b3..910cfd1 100644
+--- a/.github/workflows/phrases.yml
++++ b/.github/workflows/phrases.yml
+@@ -38,6 +38,8 @@ jobs:
+           YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
+           YT_REFRESH_TOKEN_KO: ${{ secrets.YT_REFRESH_TOKEN_KO }}
+           YT_REFRESH_TOKEN_EN: ${{ secrets.YT_REFRESH_TOKEN_EN }}
++          YT_REFRESH_TOKEN_WREN: ${{ secrets.YT_REFRESH_TOKEN_WREN }}
++          YT_REFRESH_TOKEN_TESTHUB: ${{ secrets.YT_REFRESH_TOKEN_TESTHUB }}
+         run: node upload/secrets-from-env.js
+       - name: Build (and upload private)
+         env:
+diff --git a/.github/workflows/replace.yml b/.github/workflows/replace.yml
+index 28d989c..c847631 100644
+--- a/.github/workflows/replace.yml
++++ b/.github/workflows/replace.yml
+@@ -29,6 +29,8 @@ jobs:
+           YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
+           YT_REFRESH_TOKEN_KO: ${{ secrets.YT_REFRESH_TOKEN_KO }}
+           YT_REFRESH_TOKEN_EN: ${{ secrets.YT_REFRESH_TOKEN_EN }}
++          YT_REFRESH_TOKEN_WREN: ${{ secrets.YT_REFRESH_TOKEN_WREN }}
++          YT_REFRESH_TOKEN_TESTHUB: ${{ secrets.YT_REFRESH_TOKEN_TESTHUB }}
+         run: node upload/secrets-from-env.js
+       - name: Download builds
+         if: github.event.inputs.mode != 'swap'
+diff --git a/.github/workflows/seo-review.yml b/.github/workflows/seo-review.yml
+index 3ea264f..f592eb4 100644
+--- a/.github/workflows/seo-review.yml
++++ b/.github/workflows/seo-review.yml
+@@ -46,6 +46,8 @@ jobs:
+           YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
+           YT_REFRESH_TOKEN_KO: ${{ secrets.YT_REFRESH_TOKEN_KO }}
+           YT_REFRESH_TOKEN_EN: ${{ secrets.YT_REFRESH_TOKEN_EN }}
++          YT_REFRESH_TOKEN_WREN: ${{ secrets.YT_REFRESH_TOKEN_WREN }}
++          YT_REFRESH_TOKEN_TESTHUB: ${{ secrets.YT_REFRESH_TOKEN_TESTHUB }}
+           YT_REFRESH_TOKEN_GOV: ${{ secrets.YT_REFRESH_TOKEN_GOV }}
+           YT_REFRESH_TOKEN_APPS: ${{ secrets.YT_REFRESH_TOKEN_APPS }}
+         run: node upload/secrets-from-env.js
+diff --git a/.github/workflows/set-public.yml b/.github/workflows/set-public.yml
+index 60c4925..79401c3 100644
+--- a/.github/workflows/set-public.yml
++++ b/.github/workflows/set-public.yml
+@@ -23,6 +23,8 @@ jobs:
+           YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
+           YT_REFRESH_TOKEN_KO: ${{ secrets.YT_REFRESH_TOKEN_KO }}
+           YT_REFRESH_TOKEN_EN: ${{ secrets.YT_REFRESH_TOKEN_EN }}
++          YT_REFRESH_TOKEN_WREN: ${{ secrets.YT_REFRESH_TOKEN_WREN }}
++          YT_REFRESH_TOKEN_TESTHUB: ${{ secrets.YT_REFRESH_TOKEN_TESTHUB }}
+           YT_REFRESH_TOKEN_GOV: ${{ secrets.YT_REFRESH_TOKEN_GOV }}
+           YT_REFRESH_TOKEN_APPS: ${{ secrets.YT_REFRESH_TOKEN_APPS }}
+         run: node upload/secrets-from-env.js
+diff --git a/.github/workflows/spot.yml b/.github/workflows/spot.yml
+index 9093584..cc3143e 100644
+--- a/.github/workflows/spot.yml
++++ b/.github/workflows/spot.yml
+@@ -41,6 +41,8 @@ jobs:
+           YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
+           YT_REFRESH_TOKEN_KO: ${{ secrets.YT_REFRESH_TOKEN_KO }}
+           YT_REFRESH_TOKEN_EN: ${{ secrets.YT_REFRESH_TOKEN_EN }}
++          YT_REFRESH_TOKEN_WREN: ${{ secrets.YT_REFRESH_TOKEN_WREN }}
++          YT_REFRESH_TOKEN_TESTHUB: ${{ secrets.YT_REFRESH_TOKEN_TESTHUB }}
+         run: node upload/secrets-from-env.js
+       - name: Build (and upload private)
+         env:

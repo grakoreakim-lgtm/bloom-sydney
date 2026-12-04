@@ -66,6 +66,16 @@ Windows 작업 스케줄러 / macOS launchd / cron 에 아침 6시로 등록하�
 - **재생목록**: `playlists`의 `"phrases:<id>"` 줄 순서대로 시리즈 재생목록을 만듭니다(`maintain`).
 - 쇼츠 → 본편 연결은 `plan/shorts.json`. `replace.js`로 본편을 교체하면 옛 본편을 가리키던 쇼츠도 새 본편으로 고쳐집니다.
 
+## 새 채널 wren · testhub (2026-12-04, `ops/OWNER-RULES.md` 11장)
+
+- 같은 저장소·같은 Google Cloud 프로젝트. 채널 키 `wren`(영어, 호주 학부모, Wren 소개)·`testhub`(한국어, 영어 시험, TestHub 소개).
+  토큰은 `YT_REFRESH_TOKEN_WREN`·`YT_REFRESH_TOKEN_TESTHUB`; 토큰 파일이 없으면 `run-day`·`phrases`·`maintain`·`comments`가 그 채널만 건너뜁니다("no token yet").
+- 설정은 모두 채널 키로: `brands`·`channelTitles`·`channelSchedule`(매일 1편)·`channelIds`(check-tokens 결과로 채움)·`publishWindow`/`timezone`(채널 → 언어 → 기본 순으로 찾음)·
+  `channelText`(설명란 맺음말·해시태그·태그·면책·카테고리 27)·`tts.voicesByChannel`(채널별 목소리)·`affiliate.default.<채널>.cta`(우리 제품 링크: 공식 사이트 줄 뒤에 "🎓 …" + "이 채널은 ○○를 만드는 사람들이 운영합니다", 수수료 고지 없음).
+- 주제: `extraTopics`에 채널당 10개. `kind: "form"`은 `forms/<id>.js`가 생기면 `planChannels`가 만들고, `kind: "phrases"`는 `phraseQueue`에 넣고 `phrases.js --next --channel testhub`(daily-videos의 전용 단계)가 만듭니다. 정의 파일이 없는 주제는 자동으로 건너뜁니다.
+- 영상에 넣는 문제는 Wren 무료 시험지·TestHub 공개 샘플 문항만. 고정 댓글 문구는 `ops/pins/<채널>.md`.
+- 목소리(2026-12-04): 모든 채널이 무료 Google Cloud TTS Chirp 3 HD(ko Kore, en Leda, wren en-AU Leda). Gemini 목소리는 `tts._gemini_disabled_2026-12-04`에 보관만.
+
 ## 비용 줄이는 장치 (`ops/OWNER-RULES.md` 6c)
 
 - **목소리 저장**: 같은 대사·같은 목소리는 `out/tts-cache`에 저장해 다시 쓰고, `daily-videos`가 이 폴더를 캐시로 이어 갑니다.
