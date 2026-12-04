@@ -256,6 +256,12 @@ function planChannels(date, startSlot) {
       const meta = buildMetadata(row, form, r.timeline, aff, cfg);
       fs.writeFileSync(`${base}.meta.json`, JSON.stringify(meta, null, 1));
       // 6) upload (private + publishAt)
+      // never upload without a verified channel id: guardFor() only forbids *other* listed channels, so a token for a
+      // channel whose channelIds entry is empty (wren/testhub before check-tokens) is refused here outright
+      if (!dry && !cfg.channelIds?.[ch]) {
+        console.log(`    ⏭ skipped ${formId}:${lang} upload: channelIds.${ch} is empty — run check-tokens and fill it (no upload without a verified channel id)`);
+        log.push({ row, status: 'skipped: no channel id', qa: check, video: final }); continue;
+      }
       const hold = review || !check.ok;   // never auto-publish a video that failed QA
       const up = await upload(chOf(form, lang), meta, final, thumb, { dryRun: dry, review: hold, allowDuplicate: flag('redo'), publishNow: publishNow && !hold, ...guardFor(chOf(form, lang)) });
       if (!up.duplicate && !dry) uploads++;

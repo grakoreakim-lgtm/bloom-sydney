@@ -176,8 +176,13 @@ async function checkLinks() {
   if (want('links')) await checkLinks();
   const chans = Object.entries(cfg.channelIds || { ko: null, en: null });
   for (const [ch] of chans) {
-    // a channel listed in channelIds whose token is not in the secrets yet (new channel) is skipped, not an error
-    if (!fs.existsSync(path.join(__dirname, 'secrets', `token-${ch}.json`))) { console.log(`▶ channel ${ch}: skipped (no token yet — add secret YT_REFRESH_TOKEN_${ch.toUpperCase()})`); continue; }
+    // token file missing: an ESTABLISHED channel (channelIds entry set, e.g. ko/en) → error (exit 1); a channel not set up yet
+    // (channelIds entry empty, e.g. wren/testhub before check-tokens) → skipped with one log line
+    if (!fs.existsSync(path.join(__dirname, 'secrets', `token-${ch}.json`))) {
+      if (cfg.channelIds?.[ch]) { console.error(`  ✖ channel ${ch}: token file missing (secret YT_REFRESH_TOKEN_${ch.toUpperCase()}) although channelIds.${ch} is set — established channel, not skipping silently`); process.exitCode = 1; }
+      else console.log(`▶ channel ${ch}: skipped (not set up yet — no token and channelIds.${ch} is empty; add secret YT_REFRESH_TOKEN_${ch.toUpperCase()}, run check-tokens, fill channelIds)`);
+      continue;
+    }
     const lang = cfg.channelLang?.[ch] || (['ko', 'en'].includes(ch) ? ch : 'en');   // description language of that channel (ko/en: token key == language)
     console.log(`▶ channel ${ch}`);
     try {

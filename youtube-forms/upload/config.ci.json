@@ -291,7 +291,7 @@
     "wren": "",
     "testhub": ""
   },
-  "_channelIds": "Token → YouTube channel id. A token without an id here must NOT point to any listed channel (stops EN videos landing on the KO channel). wren / testhub (2026-12-04): fill from check-tokens — after the owner adds YT_REFRESH_TOKEN_WREN / YT_REFRESH_TOKEN_TESTHUB, run the check-tokens workflow and paste the UC… id here. Empty = no upload guard id yet (upload is still refused if the token points at a listed channel); maintain/comments skip a channel until its token file exists.",
+  "_channelIds": "Token → YouTube channel id. wren / testhub (2026-12-04): fill from check-tokens — after the owner adds YT_REFRESH_TOKEN_WREN / YT_REFRESH_TOKEN_TESTHUB, run the check-tokens workflow and paste the UC… id here. Empty id = channel not set up yet: run-day.js and phrases.js refuse to upload for it ('channelIds.<ch> is empty — run check-tokens and fill it'), and maintain/comments skip it with a log line. A SET id with a missing token file is an error in maintain/comments (established channel).",
   "bgmVolume": 0.14,
   "_bgm": "Folder of background tracks (see assets/bgm/README.md). Empty folder = no music.",
   "extraTopics": [

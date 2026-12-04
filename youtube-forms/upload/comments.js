@@ -17,10 +17,15 @@ const cfg = JSON.parse(fs.readFileSync(opt('config') || path.join(__dirname, 'co
 const ROOT = path.join(__dirname, '..');
 const DIR = path.join(ROOT, 'ops', 'comments');
 const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);   // KST date
-// channels with a token file; a new channel (wren, testhub) listed in channelIds before its secret exists is left out, with one log line each
+// channels with a token file. Missing token: an ESTABLISHED channel (channelIds entry set, e.g. ko/en) is an error (exit 1);
+// a channel not set up yet (channelIds entry empty, e.g. wren/testhub before check-tokens) is skipped with one log line
 const hasToken = (c) => fs.existsSync(path.join(__dirname, 'secrets', `token-${c}.json`));
-const chans = Object.keys(cfg.channelIds || { ko: 1, en: 1 }).filter(hasToken);
-for (const c of Object.keys(cfg.channelIds || {}).filter((c) => !hasToken(c))) console.log(`⏭ channel ${c}: skipped (no token yet — add secret YT_REFRESH_TOKEN_${c.toUpperCase()})`);
+const ids = cfg.channelIds || { ko: 'x', en: 'x' };
+const chans = Object.keys(ids).filter(hasToken);
+for (const c of Object.keys(ids).filter((c) => !hasToken(c))) {
+  if (ids[c]) { console.error(`✖ channel ${c}: token file missing (secret YT_REFRESH_TOKEN_${c.toUpperCase()}) although channelIds.${c} is set — established channel, not skipping silently`); process.exitCode = 1; }
+  else console.log(`⏭ channel ${c}: skipped (not set up yet — no token and channelIds.${c} is empty; add the secret, run check-tokens, fill channelIds)`);
+}
 const MAX_POST = 20, MAX_LEN = 600;
 
 async function scopes() {
