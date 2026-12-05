@@ -1,0 +1,148 @@
+{
+ "id": "th-listening-01",
+ "channel": "testhub",
+ "lang": "en",
+ "categoryId": "27",
+ "country": "English tests",
+ "topic": "IELTS Listening: sample questions",
+ "flag": "📝",
+ "target": {
+  "lang": "en",
+  "label": {
+   "en": "English"
+  },
+  "voice": {
+   "languageCode": "en-US",
+   "name": "en-US-Chirp3-HD-Leda"
+  },
+  "fallbackVoice": {
+   "languageCode": "en-US",
+   "name": "en-US-Chirp3-HD-Kore"
+  }
+ },
+ "checkedOn": "2026-12-05",
+ "compactCards": true,
+ "_note": "Card episode for the Mockday channel (internal key testhub, OWNER-RULES §11), English for adult and university test-takers in Japan, Taiwan and SEA; same settings as th-formats (en-US Leda, compactCards, TTS only). No prices or selling in the narration (§11); the description CTA is automatic. Description adds channelText.testhub.disclaimer. Anything that changes (fees, result times, test length, delivery) is pointed to the official site. Own-product episode: works through Mockday's own public sample items and names Mockday, so it counts toward the \"1 in 5\" own-product limit (§11). Questions come only from Mockday's free public IELTS Academic sample (Listening section: a Part 1 style phone call about a room for rent; one notes-completion task with three gaps, ONE WORD AND/OR A NUMBER, and two multiple-choice questions), read on the live page https://mockdayprep.com/sample/ielts_academic on 2026-12-05 by taking the sample anonymously (no sign-up). These are Mockday's own items (written new for Mockday, provenance ielts_academic_sample), not official IELTS questions; cards that show one are labelled \"Mockday sample item\". The audio cannot be reproduced in a card video, so the recording is described in our own words, and the transcript-style lines on cards 3 and 4 are our own short example lines, labelled \"Example\" (not quoted from the sample recording). Answers checked against the sample's answer key (Mehta; 185; electricity; C Saturday morning; A a letter from a previous landlord). \"Spelling counts\" and the word limit are as stated in the sample's section intro; the recording plays once in the sample. Answers-in-order and word-limit facts as in th-ielts-listening (official IELTS Listening format page). No prices. Sources checked 2026-12-05: https://mockdayprep.com/sample/ielts_academic ; https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-listening",
+ "title": "IELTS Listening Practice: Sample Questions Worked Through, with the Traps (8 Cards)",
+ "lead": "Five IELTS-style Listening answers from Mockday's free sample, worked through in 8 cards: a notes task with names and numbers, and two multiple-choice questions where every option is mentioned. These are Mockday's own sample questions, not official IELTS questions. Practice scores are estimates.",
+ "thumb": [
+  "IELTS LISTENING",
+  "SAMPLE QUESTIONS",
+  "SPOT THE TRAPS"
+ ],
+ "ui": {
+  "listen": "Key fact",
+  "repeat": "Note it down",
+  "tip": "Good to know",
+  "phrasesHead": "📋 In this video",
+  "subscribe": "🔔 Subscribe for the next practice video",
+  "ask4comments": "💬 Which Listening trap catches you most: spelling, numbers or multiple choice? Tell us in the comments and we will answer.",
+  "aiNote": "🎙 Narration is an AI voice (Google Cloud TTS). The questions are Mockday's own sample items as shown on mockdayprep.com on the date in this video, not official IELTS questions. Lines marked Example are our own. Format facts are from the official IELTS site; check it for anything that changes.",
+  "fullN": "▶ Full video: link below",
+  "shortEnd": "The full comparison is linked below. Subscribe for the next one.",
+  "hookCard": "{short}.",
+  "chapters": "⏱ Chapters",
+  "recap": "Recap",
+  "start": "Start"
+ },
+ "links": [
+  "📘 Official source: https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-listening"
+ ],
+ "tags": [
+  "IELTS Listening",
+  "IELTS Listening practice",
+  "IELTS Listening sample questions",
+  "IELTS Listening Part 1",
+  "IELTS form completion",
+  "IELTS multiple choice",
+  "IELTS Academic",
+  "IELTS preparation",
+  "IELTS",
+  "Mockday"
+ ],
+ "hashtags": [
+  "IELTS",
+  "IELTSListening",
+  "IELTSPractice",
+  "Mockday",
+  "EnglishTest"
+ ],
+ "intro": {
+  "title": "IELTS Listening\n**sample questions**",
+  "sub": "Worked through in 8 cards",
+  "say": "Let us work through the Listening questions in Mockday's free IELTS sample, the mock-test site made by the people behind this channel. We cannot play the test audio here, so we explain what you hear and where the traps are."
+ },
+ "phrases": [
+  {
+   "label": "The recording",
+   "ja": "A student phones about a room for rent.",
+   "pron": "Mockday sample item",
+   "ko": "One recording, played once",
+   "when": "The listening part of the sample is like IELTS Listening Part 1: an everyday phone call.",
+   "tip": "A student calls a woman who has advertised a room. There is a notes task with three gaps, and two multiple-choice questions. The recording plays only once. These are Mockday's own sample questions, not official IELTS questions.",
+   "short": "IELTS Listening: sample questions and the traps"
+  },
+  {
+   "label": "Read first",
+   "ja": "Name: Arjun ___ · Weekly rent: $___ · Rent includes: water and ___",
+   "pron": "Mockday sample item",
+   "ko": "Predict: a surname, a number, a noun",
+   "when": "Before the audio starts, read the notes and predict each answer.",
+   "tip": "After Arjun you need a surname. After the dollar sign you need a number. After water and you need a noun, something the rent covers. The task says ONE WORD AND/OR A NUMBER for each answer, so keep to that limit."
+  },
+  {
+   "label": "Spelling",
+   "ja": "Example: “It's Okafor. O-K-A-F-O-R.”",
+   "pron": "Example line, written by us",
+   "ko": "Answer 1: Mehta",
+   "when": "Gap one is a name. In Part 1 style calls, names are often spelled out, like this example line.",
+   "tip": "In the sample, the man spells his surname letter by letter, and the answer is Mehta. Write the letters exactly as you hear them. The sample's instructions say spelling counts.",
+   "short": "The spelling trap in IELTS Listening"
+  },
+  {
+   "label": "Numbers",
+   "ja": "Example: “Not 120. It's 135 a week.”",
+   "pron": "Example line, written by us",
+   "ko": "Answer 2: 185",
+   "when": "Gap two is the weekly rent. Speakers often say one number and then correct it, as in this example line.",
+   "tip": "In the sample, two prices are mentioned, last year's price for a different room and the rent for this room. The answer is 185. Wait for the number that answers the question before you write."
+  },
+  {
+   "label": "Gap 3",
+   "ja": "Rent includes: water and ___",
+   "pron": "Mockday sample item",
+   "ko": "Answer 3: electricity",
+   "when": "Gap three: what the rent includes.",
+   "tip": "The woman says what the rent covers, and then something it does not cover, the internet. The answer is electricity. When you hear but or not, check which list the word belongs to."
+  },
+  {
+   "label": "Question 2",
+   "ja": "When will the man go to see the room?",
+   "pron": "Mockday sample item",
+   "ko": "Answer: C, Saturday morning",
+   "when": "Now the multiple-choice questions. Question two: when will the man go to see the room?",
+   "tip": "All four days come up in the call. The woman cannot do Thursday or Friday, and Sunday is when she visits her mother. They agree on Saturday morning, so the answer is C. Listen for the final decision.",
+   "short": "Every option is mentioned. Which one is right?"
+  },
+  {
+   "label": "Question 3",
+   "ja": "What does the woman ask the man to bring?",
+   "pron": "Mockday sample item",
+   "ko": "Answer: A, a letter from a previous landlord",
+   "when": "Question three: what does the woman ask the man to bring when he visits?",
+   "tip": "All four options are mentioned. The deposit is paid later by bank transfer, and his student card and passport are checked later, when he signs. Only a letter from his last landlord is for the visit, so the answer is A."
+  },
+  {
+   "label": "What to take away",
+   "ja": "Read ahead. Predict. Wait for the final answer.",
+   "pron": "Spelling and word limits count",
+   "ko": "Answers come in order",
+   "when": "Here is the routine from this sample.",
+   "tip": "Read the questions before the audio, and predict the type of answer. Speakers often change their minds, so wait for the final answer. IELTS says the answers follow the order of the recording. Try the official IELTS sample questions too, with a timer."
+  }
+ ],
+ "outro": {
+  "title": "Recap: **IELTS Listening sample**",
+  "say": "Mehta, one eighty-five, electricity, Saturday morning, and a letter from a previous landlord. Watch for spelling, corrected numbers and options that are all mentioned. These were Mockday's own sample questions, not official IELTS questions, and practice scores are estimates. Tell us which trap catches you most, and subscribe for the next practice video."
+ }
+}

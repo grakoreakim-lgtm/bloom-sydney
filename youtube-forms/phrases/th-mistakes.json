@@ -1,0 +1,148 @@
+{
+ "id": "th-mistakes",
+ "channel": "testhub",
+ "lang": "en",
+ "categoryId": "27",
+ "country": "English tests",
+ "topic": "Test day: 7 mistakes to avoid",
+ "flag": "📝",
+ "target": {
+  "lang": "en",
+  "label": {
+   "en": "English"
+  },
+  "voice": {
+   "languageCode": "en-US",
+   "name": "en-US-Chirp3-HD-Leda"
+  },
+  "fallbackVoice": {
+   "languageCode": "en-US",
+   "name": "en-US-Chirp3-HD-Kore"
+  }
+ },
+ "checkedOn": "2026-12-05",
+ "compactCards": true,
+ "_note": "Card episode for the Mockday channel (internal key testhub, OWNER-RULES §11), English for adult and university test-takers in Japan, Taiwan and SEA; same settings as th-formats (en-US Leda, compactCards, TTS only). No prices or selling in the narration (§11); the description CTA is automatic. Description adds channelText.testhub.disclaimer. Anything that changes (fees, result times, test length, delivery) is pointed to the official site. Not an own-product episode: Mockday is not mentioned in the narration or on the cards. Every rule is from the test makers' own pages, read on 2026-12-05: IELTS (same ID as used at booking; leave enough time; online test: late may mean no test; belongings outside the room, phones off; no watches, clock on the wall; no food, water in a clear bottle; Listening, Reading and Writing in one session with no breaks), IELTS delivery update (no paper-based IELTS from mid-2026, all on computer, timelines vary by market), ETS TOEFL iBT ID requirements (registration name must exactly match the ID, no nickname or initial; original, physical, valid, not expired; fee not refunded if it does not match), ETS TOEFL test-centre page (arrive at least 30 minutes early; sign in 24 hours before to check time or building; no phones, watches or electronic devices; no food or drink without an approved accommodation; not following staff means no test and no refund; security violations can cancel scores), ETS TOEIC test-day and registration pages (two forms of valid ID, not expired; exact same name as the primary ID; belongings not kept with you; staff and security rule as TOEFL; registration through local offices outside the US and Canada), Pearson PTE on-test-day page (arrive at least 30 minutes early; ID should be your valid passport, booking details must match; personal items in a locker). Test lengths are not stated (§11 changing facts). No statistics. Rules that vary by centre or country are pointed to the official site. Sources checked 2026-12-05: https://ielts.org/take-a-test/preparation-resources/on-test-day ; https://ielts.org/news-and-insights/updates-to-ielts-test-delivery ; https://www.ets.org/toefl/test-takers/ibt/register/id-requirements.html ; https://www.ets.org/toefl/test-takers/ibt/test-day/test-center-test-day.html ; https://www.ets.org/toeic/test-takers/test-day.html ; https://www.ets.org/toeic/test-takers/register.html ; https://www.pearsonpte.com/on-test-day/",
+ "title": "7 Test-Day Mistakes to Avoid: IELTS, TOEFL, TOEIC and PTE (8 Cards)",
+ "lead": "Seven test-day mistakes that can stop you from taking IELTS, TOEFL, TOEIC or PTE, in 8 cards, from the test makers' own rules: ID, names, arrival time, personal items, food and drink, and staff instructions. Rules differ by test, centre and country, so the official site is the authority.",
+ "thumb": [
+  "TEST DAY",
+  "7 MISTAKES",
+  "IELTS · TOEFL · TOEIC · PTE"
+ ],
+ "ui": {
+  "listen": "Key fact",
+  "repeat": "Note it down",
+  "tip": "Good to know",
+  "phrasesHead": "📋 In this video",
+  "subscribe": "🔔 Subscribe for the next practice video",
+  "ask4comments": "💬 Which test are you taking, and what worries you most about test day? Tell us in the comments and we will answer.",
+  "aiNote": "🎙 Narration is an AI voice (Google Cloud TTS). Rules are summarised from the test makers' official pages on the date in this video. Rules differ by test, centre and country, and the official site is the authority.",
+  "fullN": "▶ Full video: link below",
+  "shortEnd": "The full comparison is linked below. Subscribe for the next one.",
+  "hookCard": "{short}.",
+  "chapters": "⏱ Chapters",
+  "recap": "Recap",
+  "start": "Start"
+ },
+ "links": [
+  "📘 Official source: https://ielts.org/take-a-test/preparation-resources/on-test-day",
+  "📘 Official source: https://www.ets.org/toefl/test-takers/ibt/test-day/test-center-test-day.html"
+ ],
+ "tags": [
+  "IELTS test day",
+  "TOEFL test day",
+  "TOEIC test day",
+  "PTE test day",
+  "test day tips",
+  "IELTS ID requirements",
+  "TOEFL ID requirements",
+  "English test day mistakes",
+  "IELTS",
+  "Mockday"
+ ],
+ "hashtags": [
+  "IELTS",
+  "TOEFL",
+  "TOEIC",
+  "PTE",
+  "TestDay"
+ ],
+ "intro": {
+  "title": "Test day\n**7 mistakes to avoid**",
+  "sub": "IELTS · TOEFL · TOEIC · PTE",
+  "say": "Many test-day problems have nothing to do with your English. Here are seven mistakes to avoid, taken from the test makers' own rules, and one thing to do before test day."
+ },
+ "phrases": [
+  {
+   "label": "Mistake 1",
+   "ja": "Your name does not match your ID.",
+   "pron": "Use your full name, spelled as on your ID",
+   "ko": "No nicknames, no initials",
+   "when": "Mistake one happens weeks before the test, when you register.",
+   "tip": "ETS says the name you use to register for TOEFL must exactly match the name on your ID, with no nickname and not just an initial. For TOEIC, ETS also says to use the exact same name as on your main ID. If it does not match, you cannot take the test.",
+   "short": "The name mistake that can stop you testing"
+  },
+  {
+   "label": "Mistake 2",
+   "ja": "Bringing the wrong ID.",
+   "pron": "Original, valid, not expired",
+   "ko": "Check the rules for your test and country",
+   "when": "Mistake two: the wrong document on the day.",
+   "tip": "IELTS says to bring the same ID you used when you booked. Pearson says your PTE ID should be your valid passport. ETS asks for an original, valid ID for TOEFL, and two forms of valid ID for TOEIC. ID rules can differ by country, so check the official page for where you test."
+  },
+  {
+   "label": "Mistake 3",
+   "ja": "Arriving with no time to spare.",
+   "pron": "TOEFL and PTE: at least 30 minutes early",
+   "ko": "Check-in and security take time",
+   "when": "Mistake three: arriving just on time.",
+   "tip": "ETS asks TOEFL test-centre test-takers to arrive at least 30 minutes early, and Pearson says the same for PTE. IELTS says to leave enough time to get there without rushing. For an online IELTS test, if you are late you might not be allowed to take it.",
+   "short": "How early should you arrive on test day?"
+  },
+  {
+   "label": "Mistake 4",
+   "ja": "Keeping your phone or watch with you.",
+   "pron": "Personal items stay outside the room",
+   "ko": "Lockers or a safe place",
+   "when": "Mistake four: taking personal items into the test room.",
+   "tip": "IELTS asks you to leave your belongings outside the test room. Watches are not allowed, but there is a clock on the wall. ETS says no phones, watches or other electronic devices in the TOEFL testing room. TOEIC and PTE also ask you to leave personal items outside, for example in a locker."
+  },
+  {
+   "label": "Mistake 5",
+   "ja": "Planning to eat or drink in the room.",
+   "pron": "Eat before you go",
+   "ko": "IELTS: water in a clear bottle only",
+   "when": "Mistake five: food and drink.",
+   "tip": "IELTS says food is not allowed in the test room, but you can take water in a clear bottle. ETS says no food or drink in the TOEFL testing room unless you have an approved health accommodation. Eat before the test, and go to the toilet before you start."
+  },
+  {
+   "label": "Mistake 6",
+   "ja": "Not checking your booking the day before.",
+   "pron": "Time, place and building",
+   "ko": "Details can change",
+   "when": "Mistake six: not checking your appointment.",
+   "tip": "ETS asks TOEFL test-takers to sign in to their account 24 hours before the test, to check that the time or building has not changed. Whatever test you take, check your booking the day before and plan your route."
+  },
+  {
+   "label": "Mistake 7",
+   "ja": "Not following the staff's instructions.",
+   "pron": "Listen and ask if unsure",
+   "ko": "You can lose your test or your scores",
+   "when": "Mistake seven: not following the test-centre staff.",
+   "tip": "ETS says that if you do not follow the staff's instructions at a TOEFL or TOEIC test centre, you will not be allowed to test and the fee is not refunded. A security problem can also cancel your scores. If anything is unclear, ask the staff."
+  },
+  {
+   "label": "Before test day",
+   "ja": "Practise in the format you will take.",
+   "pron": "Same delivery, full length, one sitting",
+   "ko": "IELTS is moving to computer",
+   "when": "Finally, a preparation mistake: practising in a different format from your real test.",
+   "tip": "IELTS says it no longer offers a paper-based test from mid-2026, and the timing depends on your country. IELTS also says Listening, Reading and Writing are done in one session with no breaks. So practise on a computer, in one sitting, and read the official rules for your test."
+  }
+ ],
+ "outro": {
+  "title": "Recap: **test-day checklist**",
+  "say": "Register with the name on your ID, bring the right ID, arrive early, leave your phone and watch outside, eat before you go, check your booking the day before, and follow the staff. Rules differ by test and country, so read the official page for yours. Tell us in the comments which test you are taking, and subscribe for the next practice video."
+ }
+}

@@ -1,0 +1,148 @@
+{
+ "id": "th-reading-01",
+ "channel": "testhub",
+ "lang": "en",
+ "categoryId": "27",
+ "country": "English tests",
+ "topic": "IELTS Reading: sample questions",
+ "flag": "📝",
+ "target": {
+  "lang": "en",
+  "label": {
+   "en": "English"
+  },
+  "voice": {
+   "languageCode": "en-US",
+   "name": "en-US-Chirp3-HD-Leda"
+  },
+  "fallbackVoice": {
+   "languageCode": "en-US",
+   "name": "en-US-Chirp3-HD-Kore"
+  }
+ },
+ "checkedOn": "2026-12-05",
+ "compactCards": true,
+ "_note": "Card episode for the Mockday channel (internal key testhub, OWNER-RULES §11), English for adult and university test-takers in Japan, Taiwan and SEA; same settings as th-formats (en-US Leda, compactCards, TTS only). No prices or selling in the narration (§11); the description CTA is automatic. Description adds channelText.testhub.disclaimer. Anything that changes (fees, result times, test length, delivery) is pointed to the official site. Own-product episode: works through Mockday's own public sample items and names Mockday, so it counts toward the \"1 in 5\" own-product limit (§11). Questions come only from Mockday's free public IELTS Academic sample (Reading section: passage \"The return of the drinking fountain\", three True/False/Not Given statements and one two-gap sentence completion), read on the live page https://mockdayprep.com/sample/ielts_academic on 2026-12-05 by taking the sample anonymously (no sign-up). These are Mockday's own items (written new for Mockday, provenance ielts_academic_sample), not official IELTS questions; each card that shows one is labelled \"Mockday sample item\". Only short excerpts of the passage are quoted. Answers checked against the sample's answer key (TRUE, FALSE, NOT GIVEN; safe; bacteria). The instruction wording (judge statements against the facts in the text; ONE WORD ONLY from the passage) is as shown in the sample. True/False/Not Given definitions as in th-ielts-tfng (official IELTS Academic Reading format page). No prices. Sources checked 2026-12-05: https://mockdayprep.com/sample/ielts_academic ; https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading",
+ "title": "IELTS Reading Practice: Sample Questions Worked Through, Step by Step (8 Cards)",
+ "lead": "Five IELTS-style Reading questions from Mockday's free sample, worked through in 8 cards: three True, False or Not Given statements and a sentence completion task, with the evidence for each answer. These are Mockday's own sample questions, not official IELTS questions. Practice scores are estimates.",
+ "thumb": [
+  "IELTS READING",
+  "5 SAMPLE QUESTIONS",
+  "WORKED THROUGH"
+ ],
+ "ui": {
+  "listen": "Key fact",
+  "repeat": "Note it down",
+  "tip": "Good to know",
+  "phrasesHead": "📋 In this video",
+  "subscribe": "🔔 Subscribe for the next practice video",
+  "ask4comments": "💬 Did you get all five? Tell us your score in the comments, and which question type you want us to explain next.",
+  "aiNote": "🎙 Narration is an AI voice (Google Cloud TTS). The questions are Mockday's own sample items as shown on mockdayprep.com on the date in this video, not official IELTS questions. Format facts are from the official IELTS site; check it for anything that changes.",
+  "fullN": "▶ Full video: link below",
+  "shortEnd": "The full comparison is linked below. Subscribe for the next one.",
+  "hookCard": "{short}.",
+  "chapters": "⏱ Chapters",
+  "recap": "Recap",
+  "start": "Start"
+ },
+ "links": [
+  "📘 Official source: https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading"
+ ],
+ "tags": [
+  "IELTS Reading",
+  "IELTS Reading practice",
+  "IELTS Reading sample questions",
+  "True False Not Given",
+  "IELTS sentence completion",
+  "IELTS Academic",
+  "IELTS practice test",
+  "IELTS preparation",
+  "IELTS",
+  "Mockday"
+ ],
+ "hashtags": [
+  "IELTS",
+  "IELTSReading",
+  "IELTSPractice",
+  "Mockday",
+  "EnglishTest"
+ ],
+ "intro": {
+  "title": "IELTS Reading\n**5 sample questions**",
+  "sub": "Worked through in 8 cards",
+  "say": "Let us work through five IELTS-style Reading questions from Mockday's free sample, the mock-test site made by the people behind this channel. Pause on each question and answer it before you hear the explanation."
+ },
+ "phrases": [
+  {
+   "label": "The passage",
+   "ja": "The return of the drinking fountain",
+   "pron": "Mockday sample item",
+   "ko": "One short passage, paragraphs A to E",
+   "when": "The reading passage in the sample is about public drinking fountains.",
+   "tip": "It has five short paragraphs, A to E, about the history of fountains, why cities are installing them again, how popular they are, and keeping them clean. These are Mockday's own sample questions, not official IELTS questions.",
+   "short": "IELTS Reading: 5 sample questions, worked through"
+  },
+  {
+   "label": "The task",
+   "ja": "Do the statements agree with the passage?",
+   "pron": "TRUE · FALSE · NOT GIVEN",
+   "ko": "Facts in the text only",
+   "when": "The first task is True, False or Not Given.",
+   "tip": "True means the statement agrees with the passage. False means it contradicts the passage. Not Given means the passage does not say. Use only the passage, not what you already know about the topic."
+  },
+  {
+   "label": "Statement 1",
+   "ja": "Some early public fountains were paid for by charitable organisations.",
+   "pron": "Mockday sample item",
+   "ko": "Answer: TRUE (paragraph A)",
+   "when": "Statement one. Pause the video and decide.",
+   "tip": "Paragraph A says that in some places charitable societies paid for hundreds of them. Charitable societies are charitable organisations, and some places matches some fountains. Same meaning in different words, so the answer is True.",
+   "short": "Is it True? Check paragraph A"
+  },
+  {
+   "label": "Statement 2",
+   "ja": "Installing a modern fountain usually means closing the street for several weeks.",
+   "pron": "Mockday sample item",
+   "ko": "Answer: FALSE (paragraph B)",
+   "when": "Statement two.",
+   "tip": "Paragraph B says fountains can usually be installed in a day or two, without closing the street for long. Several weeks says the opposite of a day or two, so the answer is False. You can point to the words that contradict it."
+  },
+  {
+   "label": "Statement 3",
+   "ja": "Fountains in Europe are used more often than those in North America.",
+   "pron": "Mockday sample item",
+   "ko": "Answer: NOT GIVEN",
+   "when": "Statement three.",
+   "tip": "Paragraph C is about where people use fountains: in busy places such as a station or a park, and less in quiet side streets. The passage never compares Europe with North America, so the answer is Not Given, even if the statement sounds likely.",
+   "short": "False or Not Given? A sample question"
+  },
+  {
+   "label": "Gap 1",
+   "ja": "Many people are unsure whether the water is ___ to drink.",
+   "pron": "Mockday sample item",
+   "ko": "Answer: safe (paragraph C)",
+   "when": "Now the second task: complete the sentences with ONE WORD ONLY from the passage.",
+   "tip": "Find the sentence about people being unsure. Paragraph C says many people are unsure whether the water is safe. The answer is safe: one word, taken from the passage and spelled the same way."
+  },
+  {
+   "label": "Gap 2",
+   "ja": "Newer fountains release water to stop ___ from growing in the pipes.",
+   "pron": "Mockday sample item",
+   "ko": "Answer: bacteria (paragraph D)",
+   "when": "The last gap.",
+   "tip": "Paragraph D says water left standing in the pipes can allow bacteria to grow, and newer models release a little water every few hours to keep the pipes fresh. The answer is bacteria. Writing more than one word would break the word limit."
+  },
+  {
+   "label": "What to take away",
+   "ja": "Find it. Compare the meaning. Then decide.",
+   "pron": "Locate · Compare · Decide",
+   "ko": "Check the word limit every time",
+   "when": "Here is the routine from these five questions.",
+   "tip": "Find the part of the passage the question is about, compare the meaning, not just the words, and then decide. For completion tasks, copy the word exactly and keep to the word limit. Try the official IELTS sample questions too, with a timer."
+  }
+ ],
+ "outro": {
+  "title": "Recap: **IELTS Reading sample**",
+  "say": "True, False, Not Given, safe and bacteria. If you got all five, try a full passage with a timer next. These were Mockday's own sample questions, not official IELTS questions, and practice scores are estimates. Tell us your score in the comments, and subscribe for the next practice video."
+ }
+}
