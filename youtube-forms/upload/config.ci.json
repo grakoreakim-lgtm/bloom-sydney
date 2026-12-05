@@ -288,8 +288,8 @@
   "channelIds": {
     "ko": "UCWt28PFPArz9jolzvIpV36g",
     "en": "UC6PzEDfx5u_jXzGP9rKCEVQ",
-    "wren": "",
-    "testhub": ""
+    "wren": "UCU9x5Z1_ab65SXmDm_sf-pg",
+    "testhub": "UCkD5RhYvTTofMBV2WQ218BA"
   },
   "_channelIds": "Token → YouTube channel id. wren / testhub (2026-12-04): fill from check-tokens — after the owner adds YT_REFRESH_TOKEN_WREN / YT_REFRESH_TOKEN_TESTHUB, run the check-tokens workflow and paste the UC… id here. Empty id = channel not set up yet: run-day.js and phrases.js refuse to upload for it ('channelIds.<ch> is empty — run check-tokens and fill it'), and maintain/comments skip it with a log line. A SET id with a missing token file is an error in maintain/comments (established channel).",
   "bgmVolume": 0.14,
