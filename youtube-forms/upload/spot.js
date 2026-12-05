@@ -117,7 +117,7 @@ const UI = {
   bonusSay: '이 그림에는 숨은 하나가 더 있어요. 찾으셨다면 댓글로 알려 주세요.', bonusTitle: '숨은 1개는 **댓글로!**',
   recallSay: '복습 퀴즈예요. 그림을 보고 일본어로 먼저 말해 보세요.', finalSay: '마지막 단어 테스트예요. 불이 켜진 그림을 일본어로 말해 보세요.',
   inTarget: '일본어로?', recall: (k) => `복습 퀴즈 ${k}`, final: '단어 테스트', recap: '오늘의 단어', start: '시작', brand: cfg.brandsKo || '따라하면 끝',
-  full: `▶ 전체 ${NQ}문제는 설명란 링크`, shortEnd: `전체 ${COUNT[NQ] || NQ} 문제는 설명란 링크에서 풀어 보세요. 구독하면 다음 문제도 받아요.`,
+  full: `▶ 전체 ${NQ}문제는 설명란 링크`, shortEnd: `찾은 물건이 오늘의 일본어 단어예요. 전체 ${COUNT[NQ] || NQ} 문제는 설명란 링크에서 풀어 보세요.`, learn: (n) => `📚 찾은 ${n}개 = 오늘의 일본어 단어 ${n}개`,
   wordsHead: '🗣 오늘의 단어 (한글 발음)', chapters: '⏱ 구간', ask: '💬 몇 개나 찾으셨나요? 마지막 문제의 숨은 1개를 찾으면 댓글로 알려 주세요.',
   aiNote: '🎙 내레이션과 일본어 발음은 AI 음성입니다. 단어는 일반적인 여행 일본어로 확인했습니다. 다른 그림은 원본 그림을 코드로 바꿔 만들었습니다.',
 };
@@ -214,7 +214,8 @@ function puzzleFrame(pz, qi, st) {
     ${pictures(pz, st, { w: 960, a: [60, 270], b: [60, 824] })}
     ${counting ? `<div style="position:absolute;left:40px;top:1390px;width:260px;text-align:center;font-size:200px;font-weight:900;line-height:1.05;color:${st.left <= 3 ? '#ff4d4d' : '#fff'}">${st.left}</div>
       <div style="position:absolute;left:320px;top:1416px;font-size:50px;font-weight:900">${st.left ? find : UI.timeUp}</div>
-      <div style="position:absolute;left:320px;right:40px;top:1510px;height:60px;border-radius:30px;background:#1c2748;overflow:hidden"><div style="width:${(st.left / st.total * 100).toFixed(2)}%;height:100%;background:${barCol(st.left, st.total)};border-radius:30px"></div></div>`
+      <div style="position:absolute;left:320px;right:40px;top:1510px;height:60px;border-radius:30px;background:#1c2748;overflow:hidden"><div style="width:${(st.left / st.total * 100).toFixed(2)}%;height:100%;background:${barCol(st.left, st.total)};border-radius:30px"></div></div>
+      <div style="position:absolute;left:40px;right:40px;top:1608px;text-align:center;font-size:46px;font-weight:900;color:#ffe100">${UI.learn(n)}</div>`
     : `<div style="position:absolute;left:40px;right:40px;top:1380px;height:336px;background:#111a33;border-radius:24px;padding:12px 30px;box-sizing:border-box;overflow:hidden">${wordStrip(pz, st, 1.35)}</div>`}
     <div style="position:absolute;left:0;right:0;top:1730px;text-align:center;font-size:40px;font-weight:800;opacity:.85">${UI.full}</div>`);
 }
