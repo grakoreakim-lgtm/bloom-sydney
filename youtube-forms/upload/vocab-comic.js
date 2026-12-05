@@ -16,17 +16,25 @@ const flag = (k) => argv.includes(`--${k}`);
 const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : null; };
 const cfg = JSON.parse(fs.readFileSync(opt('config') || path.join(__dirname, 'config.ci.json'), 'utf8'));
 const ROOT = path.join(__dirname, '..');
-const UNIT = path.resolve(argv.find((a) => !a.startsWith('--') && ![opt('config'), opt('channel'), opt('lang')].includes(a)));
+const UNIT = path.resolve(argv.find((a) => !a.startsWith('--') && ![opt('config'), opt('channel'), opt('lang'), opt('srt-for'), opt('video'), opt('native-cc')].includes(a)));
 const jsonFile = fs.readdirSync(UNIT).find((f) => /^[A-Z]{2}_U\d+\.json$/.test(f));
 if (!jsonFile) { console.error(`no <CODE>_U<nn>.json in ${UNIT}`); process.exit(1); }
 const U = JSON.parse(fs.readFileSync(path.join(UNIT, jsonFile), 'utf8'));
+if (opt('native-cc')) { nativeCc(opt('native-cc'), opt('channel') || 'testhub'); process.exit(0); }
 const ID = jsonFile.replace('.json', '');
 const LINKS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'vocab', 'links.json'), 'utf8')); } catch { return { links: [] }; } })();
+const SRTFOR = opt('srt-for');   // subtitles only: this language's text on the timeline of another edition (en), optionally added to --video <id>
+const YTLANG = { ko: ['ko', '한국어'], ja: ['ja', '日本語'], zh: ['zh-TW', '繁體中文'], en: ['en', 'English'] };
+const addCaption = async (channel, videoId, lang, file) => { const { google } = require('googleapis'); const { authorize } = require('./auth'); const yt = google.youtube({ version: 'v3', auth: await authorize(channel) });
+  await yt.captions.insert({ part: ['snippet'], requestBody: { snippet: { videoId, language: YTLANG[lang][0], name: YTLANG[lang][1], isDraft: false } }, media: { mimeType: 'application/x-subrip', body: fs.createReadStream(file) } }); };
+// native-language subtitle tracks for an English-edition video: YouTube shows the track that matches the viewer's language, it never translates on its own
+const nativeCc = (videoId, channel) => { for (const l of ['ko', 'ja', 'zh']) { if (!fs.existsSync(path.join(UNIT, `${jsonFile.replace('.json', '')}.${l}.json`)) && l !== 'ko') continue;
+  try { process.stdout.write(execSync(`node "${__filename}" "${UNIT}" --lang ${l} --srt-for en --video ${videoId} --channel ${channel} --config "${opt('config') || path.join(__dirname, 'config.ci.json')}"`, { stdio: ['ignore', 'pipe', 'pipe'] }).toString()); } catch (e) { console.log(`⚠ ${l} subtitles failed: ${String(e.stdout || e.message).split('\n').slice(-3).join(' ')}`); } } };
 const LANG = opt('lang') || 'ko';   // ko (base JSON) | ja | zh | en — other languages read <ID>.<lang>.json: { title, words:{word:meaning}, panels:{n:step1} }
 const TR = LANG === 'ko' ? null : JSON.parse(fs.readFileSync(path.join(UNIT, `${ID}.${LANG}.json`), 'utf8'));
 const CHANNEL = opt('channel') || { ko: 'mdko', ja: 'mdja', zh: 'mdzh', en: 'testhub' }[LANG];
 const OUT = path.join(ROOT, 'out', 'vocab', `${ID}-${LANG}`); fs.mkdirSync(OUT, { recursive: true });
-const TMP = path.join(OUT, '_tmp'); fs.rmSync(TMP, { recursive: true, force: true }); fs.mkdirSync(TMP, { recursive: true });
+const TMP = path.join(OUT, SRTFOR ? '_tmpsrt' : '_tmp'); fs.rmSync(TMP, { recursive: true, force: true }); fs.mkdirSync(TMP, { recursive: true });
 const sh = (c) => execSync(c, { stdio: ['ignore', 'pipe', 'pipe'], shell: '/bin/bash', maxBuffer: 1 << 26 }).toString();
 const dur = (f) => Number(sh(`ffprobe -v error -show_entries format=duration -of csv=p=0 "${f}"`).trim());
 const esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -102,9 +110,9 @@ const endCard = () => { const cols = U.words.length > 8 ? 3 : 2; return page0(`$
   ${LINKS.endLine ? `<div style="font-size:40px;margin-top:20px;font-weight:700">${esc(LINKS.endLine)}</div>` : ''}</div>`); };
 
 (async () => {
-  const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: W, height: H } });
-  const render = async (html, out, opaque) => { const o = out || tmp('png'), f = o.replace(/\.png$/, '.html'); fs.writeFileSync(f, `<!doctype html><meta charset="utf-8">${html}`);
+  const browser = SRTFOR ? { close() {} } : await chromium.launch();
+  const page = SRTFOR ? null : await browser.newPage({ viewport: { width: W, height: H } });
+  const render = async (html, out, opaque) => { if (SRTFOR) return null; const o = out || tmp('png'), f = o.replace(/\.png$/, '.html'); fs.writeFileSync(f, `<!doctype html><meta charset="utf-8">${html}`);
     await page.goto(`file://${f}`); await page.evaluate(() => document.fonts.ready); await page.screenshot({ path: o, omitBackground: !opaque }); return o; };
 
   // ---------- timeline: scenes = one picture (slow zoom) + overlays shown for part of the scene + sounds ----------
@@ -116,7 +124,7 @@ const endCard = () => { const cols = U.words.length > 8 ? 3 : 2; return page0(`$
 
   chapters.push({ t: 0, label: T('chStory') });
   scene(OPEN, [{ ov: await render(titleCard()), d: 3.5, cc: `${T('badge')} — ${U.title_local}` }]);
-  if (S.ccHead) scene(OPEN, [{ ov: await render(ccCard()), d: 5, cc: `${S.ccHead} ${S.ccSteps}` }]);   // English edition: meanings in the viewer's own language come from auto-translated subtitles
+  if (S.ccHead || SRTFOR) scene(OPEN, [{ ov: await render(ccCard()), d: 5, cc: S.ccHead ? `${S.ccHead} ${S.ccSteps}` : T('ccNote') }]);   // English edition: meanings in the viewer's own language come from auto-translated subtitles
 
   chapters.push({ t: now(), label: T('r1') });
   scene(OPEN, [{ ov: await render(roundCard('ROUND 1', T('r1Head'), T('r1Sub'))), d: 2.6, cc: `${T('r1Head')} ${T('r1Sub')}` }]);
@@ -147,8 +155,8 @@ const endCard = () => { const cols = U.words.length > 8 ? 3 : 2; return page0(`$
   scene(OPEN, [{ ov: await render(roundCard('ROUND 3', T('r3Head'), T('r3Sub'))), d: 2.6, cc: `${T('r3Head')} — ${T('r3Sub')}` }]);
   for (const [k, p] of U.panels.entries()) {
     const pos = arr(p.speaker_position)[0], en = arr(p.step3).map((l) => hi(l, p.target_words, true)).join('<br>');
-    const c = chip(T('r3'), k + 1, total), d = p.audio_sec || dur(aud(p.audio));
-    scene(pic(p.image), [{ ov: await render(page0(bubble(en, pos, { en: true, note: `🔊 ${T('listen')}` }) + c)), d: 0.5 + d + 0.4, cc: arr(p.step3).join(' ') }, { ov: await render(page0(bubble(en, pos, { en: true, note: `🎤 ${T('repeat')}` }) + c)), d: d + 1.1, cc: arr(p.step3).join(' ') }], [{ f: aud(p.audio), at: 0.5 }]);
+    const c = chip(T('r3'), k + 1, total), d = p.audio_sec || dur(aud(p.audio)), r3cc = SRTFOR ? arr(p.step1).join(' ') : arr(p.step3).join(' ');
+    scene(pic(p.image), [{ ov: await render(page0(bubble(en, pos, { en: true, note: `🔊 ${T('listen')}` }) + c)), d: 0.5 + d + 0.4, cc: r3cc }, { ov: await render(page0(bubble(en, pos, { en: true, note: `🎤 ${T('repeat')}` }) + c)), d: d + 1.1, cc: r3cc }], [{ f: aud(p.audio), at: 0.5 }]);
   }
 
   chapters.push({ t: now(), label: T('chRecall') });
@@ -156,6 +164,14 @@ const endCard = () => { const cols = U.words.length > 8 ? 3 : 2; return page0(`$
   for (const [i, w] of U.words.entries()) scene(pic(panelOf(w.panel).image), [{ ov: await render(recallAsk(i)), d: 2, cc: T('recallAsk') }, { ov: await render(recallShow(w, i)), d: Math.max(1.6, wa(w.word).d + 0.9), cc: `${w.word} = ${w.meaning}` }], [{ f: wa(w.word).f, at: 2.15 }]);
 
   scene(END, [{ ov: await render(endCard()), d: 9, cc: `${T('endLine', { n: U.words.length })} ${U.words.map((w) => w.word).join(', ')}` }]);
+
+  // ---------- subtitles (.srt): what each screen says, so YouTube can auto-translate it into the viewer's language ----------
+  const cues = []; { let t = 0; for (const s of scenes) for (const p of s.parts) { if (p.cc) { const last = cues.at(-1); if (last && last.text === p.cc && Math.abs(last.b - t) < 0.01) last.b = t + p.d; else cues.push({ a: t, b: t + p.d, text: p.cc }); } t += p.d; } }
+  const st = (x) => { const ms = Math.round(x * 1000); return `${String(Math.floor(ms / 3600000)).padStart(2, '0')}:${String(Math.floor(ms / 60000) % 60).padStart(2, '0')}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')},${String(ms % 1000).padStart(3, '0')}`; };
+  const srt = path.join(OUT, SRTFOR ? `${ID}.${SRTFOR}-edition.${LANG}.srt` : `${ID}.${LANG}.srt`); fs.writeFileSync(srt, cues.map((c, i) => `${i + 1}\n${st(c.a)} --> ${st(c.b - 0.04)}\n${c.text}\n`).join('\n'));
+
+  if (SRTFOR) { fs.rmSync(TMP, { recursive: true, force: true }); console.log(`✔ ${srt} (${cues.length} lines, ${LANG} text on the ${SRTFOR} edition's timeline)`);
+    if (opt('video')) { await addCaption(CHANNEL, opt('video'), LANG, srt); console.log(`✔ ${YTLANG[LANG][1]} subtitles added to https://youtu.be/${opt('video')}`); } return; }
 
   // ---------- video: per scene, picture with a slow 5% zoom, overlays switched on by time ----------
   const vids = [];
@@ -172,11 +188,6 @@ const endCard = () => { const cols = U.words.length > 8 ? 3 : 2; return page0(`$
   const vList = tmp('txt'); fs.writeFileSync(vList, vids.map((f) => `file '${f}'`).join('\n'));
   const silent = tmp('mp4'); sh(`ffmpeg -y -loglevel error -f concat -safe 0 -i "${vList}" -c copy "${silent}"`);
   const length = scenes.reduce((a, s) => a + s.d, 0);
-
-  // ---------- subtitles (.srt): what each screen says, so YouTube can auto-translate it into the viewer's language ----------
-  const cues = []; { let t = 0; for (const s of scenes) for (const p of s.parts) { if (p.cc) { const last = cues.at(-1); if (last && last.text === p.cc && Math.abs(last.b - t) < 0.01) last.b = t + p.d; else cues.push({ a: t, b: t + p.d, text: p.cc }); } t += p.d; } }
-  const st = (x) => { const ms = Math.round(x * 1000); return `${String(Math.floor(ms / 3600000)).padStart(2, '0')}:${String(Math.floor(ms / 60000) % 60).padStart(2, '0')}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')},${String(ms % 1000).padStart(3, '0')}`; };
-  const srt = path.join(OUT, `${ID}.${LANG}.srt`); fs.writeFileSync(srt, cues.map((c, i) => `${i + 1}\n${st(c.a)} --> ${st(c.b - 0.04)}\n${c.text}\n`).join('\n'));
 
   // ---------- sound: every clip placed on one timeline, music ducked under the voices ----------
   const ev = []; let t0 = 0; for (const s of scenes) { s.sounds.forEach((x) => ev.push({ f: x.f, at: t0 + x.at })); t0 += s.d; }
@@ -224,10 +235,8 @@ const endCard = () => { const cols = U.words.length > 8 ? 3 : 2; return page0(`$
   const up = await upload(CHANNEL, { title, description, tags: [...S.tags, U.title_local, ...U.words.map((w) => w.word)].slice(0, 25), categoryId: '27', defaultLanguage: { zh: 'zh-TW' }[LANG] || LANG }, main, thumb, { review: !pub, publishNow: pub, expectChannel: cfg.channelIds?.[CHANNEL] || null });
   console.log(`✔ uploaded to "${CHANNEL}" (${pub ? 'PUBLIC' : 'private'}) ${up.url}${up.duplicate ? ' (already there)' : ''}`);
   if (S.ccHead && up.id && !up.duplicate) {   // the "turn on subtitles" notice only makes sense with a real subtitle track
-    try { const { google } = require('googleapis'); const { authorize } = require('./auth'); const yt = google.youtube({ version: 'v3', auth: await authorize(CHANNEL) });
-      await yt.captions.insert({ part: ['snippet'], requestBody: { snippet: { videoId: up.id, language: 'en', name: 'English', isDraft: false } }, media: { mimeType: 'application/x-subrip', body: fs.createReadStream(srt) } });
-      console.log('✔ subtitles uploaded (English; viewers can auto-translate)'); }
-    catch (e) { console.log(`⚠ subtitles NOT uploaded (${String(e.message).split('\n')[0]}) — the .srt file is in the run's artifact`); }
+    try { await addCaption(CHANNEL, up.id, 'en', srt); console.log('✔ subtitles uploaded (English)'); } catch (e) { console.log(`⚠ subtitles NOT uploaded (${String(e.message).split('\n')[0]}) — the .srt file is in the run's artifact`); }
+    nativeCc(up.id, CHANNEL);
   }
   fs.writeFileSync(path.join(OUT, `${ID}.upload.json`), JSON.stringify({ unit: ID, lang: LANG, channel: CHANNEL, public: pub, ...up }, null, 1));
 })().catch((e) => { console.error(e.stderr?.toString() || e); process.exit(1); });
