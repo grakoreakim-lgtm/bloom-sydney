@@ -1,0 +1,84 @@
+{
+  "series": "JR",
+  "unit": 8,
+  "title_ko": "내 방과 물건 정리",
+  "title_en": "My Room and Tidying Up",
+  "level": "A1",
+  "characters": [
+    { "id": "J1", "name": "Hajun", "voice": "en-US child male, bright" },
+    { "id": "J2", "name": "Seoa", "voice": "en-US child female, clear" },
+    { "id": "J3", "name": "Leo", "voice": "en-AU child male, friendly" }
+  ],
+  "words": [
+    { "word": "messy", "pos": "adj.", "meaning_ko": "지저분한, 어질러진", "collocation": "a messy room", "panel": 1 },
+    { "word": "lose", "pos": "v.", "meaning_ko": "잃어버리다", "collocation": "lose my notebook", "panel": 2 },
+    { "word": "closet", "pos": "n.", "meaning_ko": "옷장", "collocation": "look in the closet", "panel": 3 },
+    { "word": "drawer", "pos": "n.", "meaning_ko": "서랍", "collocation": "open a drawer", "panel": 3 },
+    { "word": "pillow", "pos": "n.", "meaning_ko": "베개", "collocation": "under the pillow", "panel": 4 },
+    { "word": "lamp", "pos": "n.", "meaning_ko": "스탠드, 등", "collocation": "next to the lamp", "panel": 4 },
+    { "word": "curtain", "pos": "n.", "meaning_ko": "커튼", "collocation": "behind the curtain", "panel": 5 },
+    { "word": "poster", "pos": "n.", "meaning_ko": "포스터, 벽에 붙이는 그림", "collocation": "put up a poster", "panel": 5 },
+    { "word": "organize", "pos": "v.", "meaning_ko": "정리하다", "collocation": "organize your room", "panel": 6 },
+    { "word": "neat", "pos": "adj.", "meaning_ko": "깔끔한, 정돈된", "collocation": "neat and tidy", "panel": 7 },
+    { "word": "mirror", "pos": "n.", "meaning_ko": "거울", "collocation": "look in the mirror", "panel": 7 },
+    { "word": "find", "pos": "v.", "meaning_ko": "찾다, 발견하다", "collocation": "find it", "panel": 8 }
+  ],
+  "panels": [
+    {
+      "panel": 1, "image": "JR_U08_P01.png", "speaker": "J1", "speaker_position": "center",
+      "target_words": ["messy"],
+      "step1": "으악, 내 방이 너무 messy해!",
+      "step2": "으악, 내 방이 너무 ( m____ )해!",
+      "step3": "Ugh, my room is so messy!"
+    },
+    {
+      "panel": 2, "image": "JR_U08_P02.png", "speaker": "J1", "speaker_position": "left",
+      "target_words": ["lose"],
+      "step1": "숙제 공책을 또 lose한 걸까?",
+      "step2": "숙제 공책을 또 ( l___ )한 걸까?",
+      "step3": "Oh no, did I lose my homework notebook again?"
+    },
+    {
+      "panel": 3, "image": "JR_U08_P03.png", "speaker": "J2", "speaker_position": "right",
+      "target_words": ["closet", "drawer"],
+      "step1": "closet이랑 drawer부터 열어 보자!",
+      "step2": "( c_____ )이랑 ( d_____ )부터 열어 보자!",
+      "step3": "Let's look in the closet and open every drawer!"
+    },
+    {
+      "panel": 4, "image": "JR_U08_P04.png", "speaker": "J3", "speaker_position": "left",
+      "target_words": ["pillow", "lamp"],
+      "step1": "pillow 밑에도, lamp 옆에도 없어.",
+      "step2": "( p_____ ) 밑에도, ( l___ ) 옆에도 없어.",
+      "step3": "It's not under the pillow or next to the lamp."
+    },
+    {
+      "panel": 5, "image": "JR_U08_P05.png", "speaker": "J2", "speaker_position": "center",
+      "target_words": ["curtain", "poster"],
+      "step1": "curtain 뒤는? 떨어진 poster 밑은?",
+      "step2": "( c______ ) 뒤는? 떨어진 ( p_____ ) 밑은?",
+      "step3": "Behind the curtain? Under that fallen poster?"
+    },
+    {
+      "panel": 6, "image": "JR_U08_P06.png", "speaker": "J2", "speaker_position": "center",
+      "target_words": ["organize"],
+      "step1": "안 되겠다. 방부터 organize하자!",
+      "step2": "안 되겠다. 방부터 ( o_______ )하자!",
+      "step3": "This isn't working. Let's organize your room first!"
+    },
+    {
+      "panel": 7, "image": "JR_U08_P07.png", "speaker": "J1", "speaker_position": "right",
+      "target_words": ["neat", "mirror"],
+      "step1": "와, 방이 neat해! 어, mirror에 저건 누구지?",
+      "step2": "와, 방이 ( n___ )해! 어, ( m_____ )에 저건 누구지?",
+      "step3": "Wow, it's so neat! Wait, who's that in the mirror?"
+    },
+    {
+      "panel": 8, "image": "JR_U08_P08.png", "speaker": "J1", "speaker_position": "center",
+      "target_words": ["find"],
+      "step1": "콩이 너였구나! find할 줄 알았어!",
+      "step2": "콩이 너였구나! ( f___ )할 줄 알았어!",
+      "step3": "It was you, Kongi! I knew we'd find it!"
+    }
+  ]
+}
