@@ -8,7 +8,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
-const { chromium } = require('playwright');
+const chromium = { launch: (...a) => require('playwright').chromium.launch(...a) };   // loaded lazily: --check runs without playwright
 const { pickBgm } = require('./mux');
 
 const argv = process.argv.slice(2);
