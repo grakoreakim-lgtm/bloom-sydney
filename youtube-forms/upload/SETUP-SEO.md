@@ -37,5 +37,5 @@ https://www.googleapis.com/auth/youtube.force-ssl
   - 영상별 **실제 검색어**를 태그에 추가하고, 다음 영상의 태그와 설명에도 넣습니다(`seo/learned.json`).
   - **노출 300회 이상인데 CTR이 4% 미만**이면 제목을 다음 후보로 바꿉니다(`keywords.json`의 titles, 14일 쿨다운).
   - 노출이 부족한 영상과 시청 유지율이 낮은 영상은 보고서에 개선 제안으로 남깁니다.
-- 보고서 위치: `youtube-forms/seo/reports/<날짜>.md`, 그리고 Actions → seo-review 실행 화면 요약
+- 보고서 위치: 비공개 저장소 follow-done-ops 의 `youtube-forms/seo/reports/<날짜>.md` (공개 실행 기록에는 한 줄만 남음)
 - 첫 실행 때 노출/CTR 일일 리포트 작업이 만들어지며, 노출 데이터는 그 뒤로 쌓입니다.
