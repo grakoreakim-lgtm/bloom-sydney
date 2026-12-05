@@ -169,6 +169,9 @@
     - **출시 전에는 링크 없음:** `affiliate.default.testhub.cta = ""`(설명란에 제품 줄·"운영" 줄이 안 붙음), 고정 댓글은 "Follow for launch news"만, 댓글 추천(`offers.json`)에서 TestHub 항목 삭제. 시험용(th-staging) 주소는 어디에도 쓰지 않는다(12장).
       TODO: mockdayprep.com이 열리면(대표님 확인 후) `cta`를 `https://mockdayprep.com/?src=yt-mockday`로, 고정 댓글은 `?src=yt-mockday-pin`, 댓글 추천은 `?src=yt-mockday-comment`로 넣는다.
     - 영상 주제 10개(`extraTopics`의 `th-*`)는 그대로 두고 영어 주제·`langs: ["en"]`로 바꿨다. 첫 영상 `phrases/th-formats.json`도 영어로 다시 썼다.
+    - **자동 더빙 끄기, 자막만(2026-12-05 대표님 결정 "추천대로 더빙 끄고 자막만 켜줘"):** 영어 시험 연습 채널이라 리스닝·스피킹 예시가 현지어로 더빙되면 안 된다.
+      채널을 만든 직후 YouTube Studio → 설정 → 업로드 기본 설정 → 고급 설정 → **"자동 더빙 허용(Allow automatic dubbing)" 끄기**(채널 단위. API로는 못 바꿈 → 채널 만드는 세션 k-68이나 대표님이 화면에서). 이미 올라간 영상이 있으면 영상별 "언어 → 자동 더빙"도 끈다.
+      자막: 유튜브 자동 영어 자막(TTS라 정확도 높음) + 시청자가 고르는 **자동 번역 자막**을 그대로 쓴다(기본으로 켜져 있음). 대본으로 자막 파일을 직접 올리는 것(`captions.insert`, 영상당 쿼터 400)은 하루 6개 업로드(1600×6=9600)로 기본 쿼터 10,000을 거의 다 써서 지금은 하지 않는다 — 쿼터 증설이 되면 다시 검토.
 - **하루 업로드 6개를 이렇게 나눈다:** 한국어 따라하면 끝 본편 1 + 쇼츠 1, wren 본편 1 + 쇼츠 1, testhub 본편 1 + 쇼츠 1.
   영어 Copy My Screen은 2027-01-27 평가 때까지 **0개**(설정 `tutorialRules.perLang.en = 0`, `uploadsPerDay = 6`).
 - **첫 달은 목소리만(TTS).** 새 채널 2개에는 만화 그림을 쓰지 않는다. 목소리는 무료 Chirp 3 HD(5장)라 새 채널 비용은 0원이다.
