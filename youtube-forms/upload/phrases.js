@@ -178,7 +178,7 @@ const UI = {
     recallSay: '이제 기억 테스트예요. 그림을 보고 먼저 말해 보세요. 정답은 3초 뒤에 나와요.', recallTitle: '기억 테스트: **먼저 말해 보세요**',
     start: '시작', recall: '기억 테스트', recap: '정리', brand: '따라하면 끝', heroDefault: '나',
     phrasesHead: '🗣 오늘의 문장 (한글 발음)', affNote: '※ 아래 링크로 구매하시면 채널에 수수료가 지급될 수 있습니다. 가격은 동일합니다.', esim: '📱 eSIM', tour: '🎟 투어·입장권',
-    cta: '🎓 연습 시험 시작(무료)', ctaNote: '※ 이 채널은 TestHub를 만드는 사람들이 운영합니다.',
+    cta: '🎓 연습 시험 시작(무료)', ctaNote: '※ 이 채널은 Mockday를 만드는 사람들이 운영합니다.',
     chapters: '⏱ 구간', ask4comments: '💬 이런 상황엔 뭐라고 해요? 궁금한 표현을 댓글로 남겨 주시면 답해 드려요.',
     aiNote: '🎙 내레이션과 현지어 발음은 AI 음성입니다. 문장은 일반적인 여행 회화 표현으로 확인했습니다.', fullVideo: (n) => `▶ 전체 ${n}문장 영상`, quizTitle: (p) => `${TL}로 "${p.ko}"는? | ${p.pron}`, category: '19' },
   en: { bonus: 'Bonus', topic: 'Restaurant phrases', listen: 'Listen', repeat: 'Say it with me', tip: 'Good to know', staffFirst: 'Staff says first:',
@@ -192,6 +192,8 @@ const UI = {
     chapters: '⏱ Chapters', ask4comments: '💬 What would you like to say in Japan? Ask in the comments and we will answer.',
     aiNote: `🎙 Narration and ${TL} audio are AI voices. Phrases are standard travel ${TL}.`, fullVideo: (n) => `▶ Full video (${n} phrases)`, quizTitle: (p) => `"${qMeaning(p)}" in ${TL}? | ${p.pron}`, category: '19' },
 }[LANG];
+// channel's own "run by the makers" line (cfg.channelText[<channel>].ctaNote, e.g. testhub → Mockday); P.ui below can still override it
+if (cfg.channelText?.[P.channel]?.ctaNote) UI.ctaNote = cfg.channelText[P.channel].ctaNote;
 // per-episode wording (strings only), e.g. Wren explainer cards: listen → "Key point", phrasesHead → "In this video",
 // ask4comments / aiNote without the travel wording.
 // A wording that is a function by default (fullN, shortEnd, hookCard …) takes a template: {n} = count, {short} / {label} = the phrase's.
@@ -447,7 +449,7 @@ function comicShort(p, i, state) {
   const sched = (flag('next') || QUIZ) && DATE;
   let pubAt = null;
   if (sched) {
-    // publish window / timezone: channel key first (testhub 07–09 KST, wren 19–21 Sydney), then language, then default
+    // publish window / timezone: channel key first (testhub 19–21 Singapore, wren 19–21 Sydney), then language, then default
     const { localToIso } = require('./metadata'); const win = cfg.publishWindow?.[P.channel] || cfg.publishWindow?.[LANG] || cfg.publishWindow?.default || { from: 6, to: 10 };
     const seed = [...`${DATE}|phrases|${P.id}`].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7); const mod = win.from * 60 + (seed % ((win.to - win.from) * 60));
     pubAt = Date.parse(localToIso(DATE, Math.floor(mod / 60), cfg.timezone?.[P.channel] || cfg.timezone?.[LANG] || 'Asia/Seoul', mod % 60)); pubAt = Math.max(pubAt, Date.now() + 30 * 60000);

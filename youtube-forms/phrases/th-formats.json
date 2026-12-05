@@ -1,15 +1,14 @@
 {
  "id": "th-formats",
  "channel": "testhub",
- "lang": "ko",
+ "lang": "en",
  "categoryId": "27",
- "country": "영어 시험",
- "topic": "시험 형식 비교",
+ "country": "English tests",
+ "topic": "Test formats compared",
  "flag": "📝",
  "target": {
   "lang": "en",
   "label": {
-   "ko": "영어",
    "en": "English"
   },
   "voice": {
@@ -18,115 +17,133 @@
   },
   "fallbackVoice": {
    "languageCode": "en-US",
-   "name": "en-US-Neural2-F"
+   "name": "en-US-Chirp3-HD-Kore"
   }
  },
- "checkedOn": "2026-12-04",
- "_note": "First card episode for the TestHub channel (테스트허브 영어시험 연습실, OWNER-RULES §11): format B cards, Korean narration, the English line spoken by the target voice. TTS only, no comic art. Facts kept to what the test makers publish in general terms (sections, score scales, delivery); anything that changes (TOEFL 2026 format, result times, fees) is pointed to the official site instead of stated. IELTS·TOEFL·TOEIC·PTE are trademarks of their owners; TestHub is not affiliated with them; practice scores are estimates (channelText.testhub.disclaimer goes into the description).",
- "title": "IELTS·토플·토익·PTE, 뭘 볼까? 8장으로 비교 (영어 시험 고르기)",
- "lead": "IELTS, TOEFL, TOEIC, PTE — 영역, 점수 체계, 보는 방식이 어떻게 다른지 8장으로 비교해요. 내 목적에 맞는 시험을 고르고, 설명란의 무료 샘플로 형식부터 겪어 보세요.",
+ "checkedOn": "2026-12-05",
+ "compactCards": true,
+ "_note": "First card episode for the Mockday channel (internal key testhub; public name \"Mockday — IELTS · TOEFL · TOEIC · PTE Practice\", OWNER-RULES §11). 2026-12-05: rewritten in English for SEA adult and university test-takers (owner decision \"TestHub 채널도 영어로 바꿔줘\"; Mockday launches in Japan, Taiwan and SEA first). English narration (en-US Leda via tts.voicesByChannel.testhub); the key line on each card is spoken by the same voice, as in the wren card episodes. TTS only, no comic art. Facts kept to what the test makers publish in general terms (sections, score scales, delivery); TOEFL 2026 format (from 21 January 2026: band 1–6 in half-point steps plus a comparable 0–120 score) as checked against ETS on 2026-12-05 in ops/social/mockday/2026-W50-W51-en.md; anything that changes (fees, result times, test length) is pointed to the official site instead of stated. No product link and no Mockday sample claim until mockdayprep.com is live (affiliate.default.testhub.cta is empty). Description adds channelText.testhub.disclaimer (trademarks, not affiliated, practice scores are estimates).",
+ "title": "IELTS vs TOEFL vs TOEIC vs PTE: Which English Test Should You Take? (8 Cards)",
+ "lead": "IELTS, TOEFL, TOEIC and PTE compared in 8 cards: sections, score scales and how each test is taken. Find the test your school, employer or visa asks for, then practise in that format. The official sites are the authority on anything that changes.",
  "thumb": [
-  "영어 시험",
-  "IELTS·토플·토익·PTE",
-  "뭘 볼까? 8장 비교"
+  "ENGLISH TESTS",
+  "IELTS · TOEFL · TOEIC · PTE",
+  "WHICH ONE? 8 CARDS"
  ],
+ "ui": {
+  "listen": "Key fact",
+  "repeat": "Note it down",
+  "tip": "Good to know",
+  "phrasesHead": "📋 In this video",
+  "subscribe": "🔔 Subscribe for the next practice video",
+  "ask4comments": "💬 Which test are you taking, and what is your target score? Tell us in the comments and we will answer.",
+  "aiNote": "🎙 Narration is an AI voice (Google Cloud TTS). Facts are taken from the test makers' official pages in general terms; check them for anything that changes.",
+  "fullN": "▶ Full video: link below",
+  "shortEnd": "The full comparison is linked below. Subscribe for the next one.",
+  "hookCard": "{short}.",
+  "chapters": "⏱ Chapters",
+  "recap": "Recap",
+  "start": "Start"
+ },
  "tags": [
-  "영어 시험",
+  "IELTS vs TOEFL",
+  "IELTS vs PTE",
+  "TOEFL vs TOEIC",
+  "which English test",
+  "English proficiency test",
   "IELTS",
-  "아이엘츠",
-  "토플",
   "TOEFL",
-  "토익",
+  "TOEFL iBT",
   "TOEIC",
-  "PTE",
-  "영어 시험 비교",
-  "영어 시험 종류",
-  "유학 영어 시험",
-  "취업 영어 시험"
+  "PTE Academic",
+  "study abroad English test",
+  "Mockday"
  ],
  "hashtags": [
-  "영어시험",
   "IELTS",
-  "토익",
-  "토플",
-  "PTE"
+  "TOEFL",
+  "TOEIC",
+  "PTEAcademic",
+  "EnglishTest",
+  "StudyAbroad"
  ],
  "intro": {
-  "title": "IELTS·토플·토익·PTE\n**뭘 볼까?**",
-  "sub": "8장으로 끝내는 영어 시험 고르기",
-  "say": "영어 시험, 뭘 봐야 할지 헷갈리시죠? 네 가지 시험을 한 장씩 비교해 드릴게요."
+  "title": "IELTS · TOEFL · TOEIC · PTE\n**Which one?**",
+  "sub": "Choose your English test in 8 cards",
+  "say": "Not sure which English test to take? Here are the four big ones, one card at a time: what each tests, how it is scored, and who asks for it."
  },
  "phrases": [
   {
    "label": "IELTS",
    "ja": "IELTS: Listening, Reading, Writing, Speaking.",
-   "pron": "아이엘츠: 리스닝, 리딩, 라이팅, 스피킹",
-   "ko": "네 영역, 밴드 1~9점",
-   "when": "영국, 호주, 캐나다 유학이나 이민 서류에 가장 많이 쓰는 시험이에요.",
-   "tip": "점수는 밴드 1점부터 9점까지예요. 스피킹은 시험관과 직접 대화하는 방식이에요.",
-   "short": "유학·이민에 가장 많이 쓰는 영어 시험"
+   "pron": "Band 1 to 9",
+   "ko": "Four skills, one band score",
+   "when": "First, IELTS. It is one of the tests most often asked for by universities and visa offices in the UK, Australia, New Zealand and Canada.",
+   "tip": "Scores go from band 1 to band 9, in half-band steps. The Speaking test is a face-to-face conversation with an examiner.",
+   "short": "IELTS in one card"
   },
   {
-   "label": "IELTS 두 종류",
+   "label": "IELTS: two versions",
    "ja": "Academic or General Training?",
-   "pron": "어캐데믹 오어 제너럴 트레이닝?",
-   "ko": "학업용인가요, 이민·취업용인가요?",
-   "when": "아이엘츠를 접수할 때 처음 고르는 것이에요.",
-   "tip": "대학과 대학원은 보통 Academic, 이민과 일반 취업은 보통 General Training을 요구해요. 제출할 기관의 요건을 먼저 확인하세요."
+   "pron": "Pick before you book",
+   "ko": "Study, or work and migration?",
+   "when": "When you book IELTS, the first choice is the version.",
+   "tip": "Universities usually ask for IELTS Academic. Migration and many work applications usually ask for General Training. Check what your school or visa office requires before you book."
   },
   {
-   "label": "TOEFL",
-   "ja": "TOEFL iBT: Reading, Listening, Speaking, Writing.",
-   "pron": "토플 아이비티: 리딩, 리스닝, 스피킹, 라이팅",
-   "ko": "컴퓨터로 보는 네 영역 시험",
-   "when": "미국 대학 유학을 준비하면 토플을 가장 많이 봐요.",
-   "tip": "스피킹은 마이크에 녹음하는 방식이에요. 2026년부터 시험 형식이 바뀌니, 점수 체계와 구성은 ETS 공식 사이트에서 최신 안내를 확인하세요."
+   "label": "TOEFL iBT",
+   "ja": "TOEFL iBT: Reading, Listening, Writing, Speaking.",
+   "pron": "Band 1 to 6",
+   "ko": "New format since January 2026",
+   "when": "Next, TOEFL iBT. It is taken on a computer, and it is widely asked for by universities, especially in the United States.",
+   "tip": "Since January 2026, each section and the total are reported on a band from 1 to 6, in half-point steps, with a comparable score out of 120 during the transition. Check the ETS website for the latest details.",
+   "short": "The new TOEFL iBT score in one card"
   },
   {
    "label": "TOEIC",
    "ja": "TOEIC Listening and Reading: 200 questions, about two hours.",
-   "pron": "토익 리스닝 앤 리딩: 투 헌드레드 퀘스천스, 어바웃 투 아워스",
-   "ko": "듣기·읽기 200문항, 약 2시간",
-   "when": "한국에서 취업, 승진, 졸업 요건으로 가장 많이 쓰는 시험이에요.",
-   "tip": "점수는 10점부터 990점까지예요. 말하기와 쓰기는 별도 시험인 TOEIC Speaking and Writing이에요.",
-   "short": "취업·승진에 가장 많이 쓰는 영어 시험"
+   "pron": "10 to 990",
+   "ko": "Listening and Reading, multiple choice",
+   "when": "TOEIC is the test many employers in Asia use for hiring and promotion.",
+   "tip": "The Listening and Reading test is scored from 10 to 990. Speaking and Writing are a separate test, called TOEIC Speaking and Writing.",
+   "short": "TOEIC in one card"
   },
   {
-   "label": "PTE",
+   "label": "PTE Academic",
    "ja": "PTE Academic: fully computer-based, scored by computer.",
-   "pron": "피티이 어캐데믹: 풀리 컴퓨터 베이스드, 스코어드 바이 컴퓨터",
-   "ko": "전 과정 컴퓨터로, 채점도 컴퓨터로",
-   "when": "호주 유학이나 비자 준비에서 아이엘츠 대신 자주 고르는 시험이에요.",
-   "tip": "점수는 10점부터 90점까지예요. 결과가 비교적 빨리 나오는 편이지만, 정확한 기간은 공식 사이트에서 확인하세요."
+   "pron": "10 to 90",
+   "ko": "Taken and scored on a computer",
+   "when": "PTE Academic is often chosen for study and visa applications, especially for Australia.",
+   "tip": "Scores go from 10 to 90. Results usually come back fairly quickly, but check the official PTE site for the current timing."
   },
   {
-   "label": "점수 체계 비교",
-   "ja": "IELTS 1 to 9, TOEIC 10 to 990, PTE 10 to 90.",
-   "pron": "아이엘츠 원 투 나인, 토익 텐 투 나인 헌드레드 나인티, 피티이 텐 투 나인티",
-   "ko": "시험마다 점수 체계가 달라요",
-   "when": "목표 점수를 정할 때 가장 헷갈리는 부분이에요.",
-   "tip": "기관이 요구하는 시험과 점수를 먼저 확인하고, 그 시험 하나에 집중하는 게 좋아요. 시험 간 점수 환산표는 참고용이에요."
+   "label": "Score scales",
+   "ja": "IELTS 1 to 9. TOEFL 1 to 6. TOEIC 10 to 990. PTE 10 to 90.",
+   "pron": "Four different scales",
+   "ko": "The numbers do not line up",
+   "when": "This is where target scores get confusing: every test uses its own scale.",
+   "tip": "Find the test and the minimum score your school or employer asks for, then focus on that one test. Score conversion tables between tests are only a rough guide."
   },
   {
-   "label": "시험 고르는 기준",
-   "ja": "Which test does the school or employer accept?",
-   "pron": "위치 테스트 더즈 더 스쿨 오어 임플로이어 액셉트?",
-   "ko": "학교나 회사가 어떤 시험을 인정하나요?",
-   "when": "어떤 시험을 볼지 정하기 전에 꼭 확인할 질문이에요.",
-   "tip": "인정 시험, 최소 점수, 성적 유효기간을 기관의 공식 안내에서 확인하세요. 유효기간은 보통 2년이고, 지나면 다시 봐야 해요.",
-   "short": "영어 시험 고르기 전에 꼭 확인할 한 가지"
+   "label": "How to choose",
+   "ja": "Which test does my school or employer accept?",
+   "pron": "Ask this first",
+   "ko": "Accepted tests, minimum score, validity",
+   "when": "Before you choose a test, answer one question.",
+   "tip": "Check the accepted tests, the minimum score and how long a result stays valid, on the official page of the school, employer or visa office. Results are often accepted for two years, but the rules vary.",
+   "short": "One question to ask before you choose an English test"
   },
   {
-   "label": "먼저 체험",
-   "ja": "Try a short sample test first.",
-   "pron": "트라이 어 쇼트 샘플 테스트 퍼스트",
-   "ko": "짧은 샘플 테스트로 먼저 감을 잡아요",
-   "when": "어떤 시험이 나에게 맞는지 모를 때는 형식을 직접 겪어 보는 게 가장 빨라요.",
-   "tip": "테스트허브 샘플은 가입 없이 15분, 10문제예요. 연습 점수는 추정치이고 공식 점수가 아니에요. 링크는 설명란에 있어요."
+   "label": "Practise the format",
+   "ja": "Try one timed section first.",
+   "pron": "Format before content",
+   "ko": "Feel the timing before test day",
+   "when": "Once you have chosen, the fastest way to get ready is to practise in the real format.",
+   "tip": "Each test maker publishes free official sample questions on its website. Do one section with a timer, and see where the time runs out. Practice scores are estimates, not official scores."
   }
  ],
  "outro": {
-  "title": "정리: **이 8장**",
-  "say": "시험을 정하셨다면 설명란의 무료 샘플로 형식부터 겪어 보세요. 도움이 됐다면 구독해 두세요."
+  "title": "Recap: **these 8 cards**",
+  "say": "That is the four tests, side by side. The official sites are the authority on fees, dates and rules. Tell us in the comments which test you are taking and your target score, and subscribe for the next practice video."
  }
 }

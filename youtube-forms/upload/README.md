@@ -68,12 +68,12 @@ Windows 작업 스케줄러 / macOS launchd / cron 에 아침 6시로 등록하�
 
 ## 새 채널 wren · testhub (2026-12-04, `ops/OWNER-RULES.md` 11장)
 
-- 같은 저장소·같은 Google Cloud 프로젝트. 채널 키 `wren`(영어, 호주 학부모, Wren 소개)·`testhub`(한국어, 영어 시험, TestHub 소개).
+- 같은 저장소·같은 Google Cloud 프로젝트. 채널 키 `wren`(영어, 호주 학부모, Wren 소개)·`testhub`(2026-12-05부터 영어, 동남아 영어 시험 수험생, 공개 이름 "Mockday — IELTS · TOEFL · TOEIC · PTE Practice" @mockdayprep; mockdayprep.com 출시 전에는 링크 없음 — `cta` 빈 값).
   토큰은 `YT_REFRESH_TOKEN_WREN`·`YT_REFRESH_TOKEN_TESTHUB`; 토큰 파일이 없으면 `run-day`·`phrases`·`maintain`·`comments`가 그 채널만 건너뜁니다("no token yet").
 - 설정은 모두 채널 키로: `brands`·`channelTitles`·`channelSchedule`(매일 1편)·`channelIds`(check-tokens 결과로 채움)·`publishWindow`/`timezone`(채널 → 언어 → 기본 순으로 찾음)·
   `channelText`(설명란 맺음말·해시태그·태그·면책·카테고리 27)·`tts.voicesByChannel`(채널별 목소리)·`affiliate.default.<채널>.cta`(우리 제품 링크: 공식 사이트 줄 뒤에 "🎓 …" + "이 채널은 ○○를 만드는 사람들이 운영합니다", 수수료 고지 없음).
 - 주제: `extraTopics`에 채널당 10개. `kind: "form"`은 `forms/<id>.js`가 생기면 `planChannels`가 만들고, `kind: "phrases"`는 `phraseQueue`에 넣고 `phrases.js --next --channel testhub`(daily-videos의 전용 단계)가 만듭니다. 정의 파일이 없는 주제는 자동으로 건너뜁니다.
-- 영상에 넣는 문제는 Wren 무료 시험지·TestHub 공개 샘플 문항만. 고정 댓글 문구는 `ops/pins/<채널>.md`.
+- 영상에 넣는 문제는 Wren 무료 시험지·Mockday(옛 TestHub) 공개 샘플 문항만. 고정 댓글 문구는 `ops/pins/<채널>.md`.
 - wren 카드편(2026-12-05): `phrases/wren-*.json`(timeline·reading-tasks·ts-01·vocab-01·format-2027)은 `phraseQueue`에 있고 `phrases.js --next --channel wren`(워크플로 패치의 "Wren episode" 단계)이 만듭니다. `--channel`로 돌 때는 `channelSchedule.<채널>`의 요일·하루 개수를 지키고, 그날 run-day가 만든 그 채널 영상도 셉니다.
   카드 JSON의 선택 키: `ui`(문구 바꾸기, 함수 문구는 `{n}`·`{short}` 틀), `cta`(영상별 `?src` 링크), `links`(가이드·공식 페이지 줄), `thumbYear`(썸네일 연도), `compactCards`(긴 설명 카드 글자 작게).
 - 목소리(2026-12-04): 모든 채널이 무료 Google Cloud TTS Chirp 3 HD(ko Kore, en Leda, wren en-AU Leda). Gemini 목소리는 `tts._gemini_disabled_2026-12-04`에 보관만.

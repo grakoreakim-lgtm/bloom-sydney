@@ -161,22 +161,28 @@
 - **채널 2개를 새로 만든다.** 같은 저장소, 같은 Google Cloud 프로젝트를 쓴다(API 한도도 같이 쓴다. 3장 "여러 프로젝트로 우회하지 않는다" 그대로).
   - `wren` — 영어, 호주 학부모(OC·Selective 시험 준비). 소개하는 우리 제품: ~~https://vocabmap-au.vercel.app~~ → **https://wrenprep.com (Wren, 정식 도메인, 2026-12-05 대표님 승인)**. 설명란 `cta`는 `https://wrenprep.com/free/?src=yt-wren…`, 댓글 추천은 `?src=yt-wren-comment`, 고정 댓글은 `?src=yt-wren-pin`, 영상별 설명란은 `?src=yt-wren-<id>`로 출처를 나눈다.
     채널 이름 **"Wren Practice Room — OC & Selective"**.
-  - `testhub` — 한국어, 영어 시험(IELTS·TOEFL·TOEIC·PTE) 준비하는 사람. 소개하는 우리 제품: https://th-staging.studymec.com (TestHub).
-    채널 이름 **"테스트허브 영어시험 연습실"**.
+  - `testhub` — ~~한국어, 영어 시험 준비하는 사람, 채널 이름 "테스트허브 영어시험 연습실", 제품 링크 TestHub 시험용 주소~~ → **2026-12-05 대표님 결정("TestHub 채널도 영어로 바꿔줘")으로 영어 채널로 바꿈.**
+    - 언어·대상: **영어**, 동남아(SEA)의 성인·대학생 영어 시험(IELTS·TOEFL·TOEIC·PTE) 수험생. 제품 브랜드가 **Mockday**(mockdayprep.com)로 바뀌었고 출시 순서가 일본·대만·동남아 먼저, 한국 나중이라서다(13장 "Mockday SNS 언어"와 같은 방향).
+    - 채널 이름 **"Mockday — IELTS · TOEFL · TOEIC · PTE Practice"**, 핸들 **@mockdayprep**. 내부 키는 `testhub` 그대로(시크릿 `YT_REFRESH_TOKEN_TESTHUB`·`channelIds.testhub`·워크플로 이름 안 바꿈).
+    - 목소리: `en-US-Chirp3-HD-Leda`, 대체 `en-US-Chirp3-HD-Kore`(무료 Chirp 3 HD, `tts.voicesByChannel.testhub.en`).
+    - 공개 시간: **싱가포르 시간(Asia/Singapore) 19~21시**(수험생 저녁).
+    - **출시 전에는 링크 없음:** `affiliate.default.testhub.cta = ""`(설명란에 제품 줄·"운영" 줄이 안 붙음), 고정 댓글은 "Follow for launch news"만, 댓글 추천(`offers.json`)에서 TestHub 항목 삭제. 시험용(th-staging) 주소는 어디에도 쓰지 않는다(12장).
+      TODO: mockdayprep.com이 열리면(대표님 확인 후) `cta`를 `https://mockdayprep.com/?src=yt-mockday`로, 고정 댓글은 `?src=yt-mockday-pin`, 댓글 추천은 `?src=yt-mockday-comment`로 넣는다.
+    - 영상 주제 10개(`extraTopics`의 `th-*`)는 그대로 두고 영어 주제·`langs: ["en"]`로 바꿨다. 첫 영상 `phrases/th-formats.json`도 영어로 다시 썼다.
 - **하루 업로드 6개를 이렇게 나눈다:** 한국어 따라하면 끝 본편 1 + 쇼츠 1, wren 본편 1 + 쇼츠 1, testhub 본편 1 + 쇼츠 1.
   영어 Copy My Screen은 2027-01-27 평가 때까지 **0개**(설정 `tutorialRules.perLang.en = 0`, `uploadsPerDay = 6`).
 - **첫 달은 목소리만(TTS).** 새 채널 2개에는 만화 그림을 쓰지 않는다. 목소리는 무료 Chirp 3 HD(5장)라 새 채널 비용은 0원이다.
-- **공개 시간:** wren은 시드니 시간 19~21시(학부모 저녁), testhub는 한국 시간 7~9시.
+- **공개 시간:** wren은 시드니 시간 19~21시(학부모 저녁), testhub는 ~~한국 시간 7~9시~~ → 싱가포르 시간 19~21시(2026-12-05 영어 전환).
 - **설명란:** 우리 제품 링크는 `cta`라는 이름으로 넣고(공식 사이트 줄 바로 뒤), 제휴 고지(수수료) 대신 "이 채널은 ○○를 만드는 사람들이 운영합니다" 한 줄을 쓴다. 제휴 링크가 없으면 수수료 고지는 쓰지 않는다.
-- **영상에 쓰는 문제는 무료·허용 목록에 있는 것만:** Wren은 무료 공개 시험지(free papers)의 문제만, TestHub는 공개 샘플(public sample) 문항만. 유료 문제·남의 시험 문제는 영상에 넣지 않는다.
+- **영상에 쓰는 문제는 무료·허용 목록에 있는 것만:** Wren은 무료 공개 시험지(free papers)의 문제만, Mockday(옛 TestHub)는 공개 샘플(public sample) 문항만. 유료 문제·남의 시험 문제는 영상에 넣지 않는다.
 - **상표·면책(모든 영상 설명란과 고정 댓글에):**
   - Wren: "Wren is independent and not affiliated with the NSW Department of Education; all questions are Wren's original questions, not official papers." 공식 시험지를 묻는 댓글에는 교육부의 무료 샘플 시험지를 먼저 안내한다.
-  - TestHub: "IELTS·TOEFL·TOEIC·PTE는 각 소유자의 상표이며, TestHub와 이 채널은 해당 기관과 관련이 없습니다. 연습 점수는 추정치입니다."
+  - Mockday(채널 `testhub`, 2026-12-05부터 영어): "IELTS, TOEFL, TOEIC and PTE are trademarks of their owners; this channel and Mockday are not affiliated with them. Practice scores are estimates." 영상·설명란·고정 댓글에는 TestHub가 아니라 Mockday라고 쓴다.
   - 응시 자격·접수·이의 제기·시험 날짜·결과 같은 질문에는 공식 페이지 이상을 말하지 않는다(댓글 규칙 `ops/roles/comments.md` 3b).
   - 우리 제품 소개도 "5개 중 1개" 한도 안에서만 한다(제휴 상품과 같은 기준).
 - **마케팅 예산:** 전체 합쳐 월 **US$300 이하**. 돈이 드는 일은 2장대로 제안 후 승인.
 - **설정 위치:** `upload/config.ci.json`의 `brands`·`channelSchedule`·`channelIds`·`affiliate.default.wren/testhub(cta)`·`publishWindow`·`timezone`·`channelText`·`tts.voicesByChannel`·`extraTopics`(채널당 주제 10개; 정의 파일이 없는 주제는 써질 때까지 자동으로 건너뜀).
-  첫 영상: `forms/wren-tour.js`(Wren 시작 페이지 3분 안내, 가상의 학부모 Alex Sample, 결제·완료 버튼은 누르지 않음), `phrases/th-formats.json`(IELTS·TOEFL·TOEIC·PTE 비교 카드).
+  첫 영상: `forms/wren-tour.js`(Wren 시작 페이지 3분 안내, 가상의 학부모 Alex Sample, 결제·완료 버튼은 누르지 않음), `phrases/th-formats.json`(IELTS·TOEFL·TOEIC·PTE 비교 카드, 2026-12-05부터 영어).
   고정 댓글 문구: `ops/pins/wren.md`, `ops/pins/testhub.md`.
   - **Wren 영상 주제 5개 추가(2026-12-05 대표님 승인):** 카드형(`phrases/*.json`, `channel: "wren"`, 영어, 학부모 대상)으로 `wren-timeline`(2028 입학 일정, 교육부 발표 기준) · `wren-reading-tasks`(Selective Reading 5가지 과제) · `wren-ts-01`(Thinking Skills 두 화자 문제, Wren 무료 연습 문제 tsp-201만) · `wren-vocab-01`(Wren 무료 Reading 시험지 2개에서 단어 20개 — 수학(MR)은 무료 시험지가 없어 단어편을 골랐다) · `wren-format-2027`(시험 형식).
     `phraseQueue`에 넣었고 `phrases.js --next --channel wren`이 하루 1편씩 만든다(같은 날 run-day가 wren 영상을 만들었으면 건너뜀, `channelSchedule.wren`). `channelIds.wren`이 비어 있으면 올리지 않는다. 밤 제작 단계는 워크플로 패치에 추가해 두었다(아래 줄).
