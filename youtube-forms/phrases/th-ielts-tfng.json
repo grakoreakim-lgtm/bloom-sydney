@@ -1,0 +1,149 @@
+{
+ "id": "th-ielts-tfng",
+ "channel": "testhub",
+ "lang": "en",
+ "categoryId": "27",
+ "country": "English tests",
+ "topic": "IELTS Reading: True / False / Not Given",
+ "flag": "📝",
+ "target": {
+  "lang": "en",
+  "label": {
+   "en": "English"
+  },
+  "voice": {
+   "languageCode": "en-US",
+   "name": "en-US-Chirp3-HD-Leda"
+  },
+  "fallbackVoice": {
+   "languageCode": "en-US",
+   "name": "en-US-Chirp3-HD-Kore"
+  }
+ },
+ "checkedOn": "2026-12-05",
+ "compactCards": true,
+ "_note": "Card episode for the Mockday channel (internal key testhub, OWNER-RULES §11), English for adult and university test-takers in Japan, Taiwan and SEA; same settings as th-formats (en-US Leda, compactCards, TTS only). No prices or selling in the narration (§11); the description CTA is automatic. Description adds channelText.testhub.disclaimer. Anything that changes (fees, result times, test length, delivery) is pointed to the official site. Definitions of False and Not Given, the outside-knowledge warning and the Yes/No/Not Given variant are from the official IELTS Academic Reading format page; True = agrees with the information (official sample task instructions). The museum text and statements are our own examples, labelled as examples; no official test or sample questions are used. Sources checked 2026-12-05: https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading ; https://ielts.org/cdn/Sample-tests/ielts-academic-reading-sample-tasks-2023.pdf",
+ "title": "IELTS Reading True / False / Not Given: How to Decide (8 Cards)",
+ "lead": "True, False or Not Given in IELTS Reading, explained in 8 cards: the official definitions, the rule about outside knowledge, and a short example we wrote ourselves. Check the official IELTS site for the current test format.",
+ "thumb": [
+  "IELTS READING",
+  "TRUE · FALSE · NOT GIVEN",
+  "HOW TO DECIDE"
+ ],
+ "ui": {
+  "listen": "Key fact",
+  "repeat": "Note it down",
+  "tip": "Good to know",
+  "phrasesHead": "📋 In this video",
+  "subscribe": "🔔 Subscribe for the next practice video",
+  "ask4comments": "💬 Which IELTS Reading question type do you find hardest? Tell us in the comments and we will answer.",
+  "aiNote": "🎙 Narration is an AI voice (Google Cloud TTS). Facts are taken from the test makers' official pages in general terms; check them for anything that changes. All example questions are our own, not official test questions.",
+  "fullN": "▶ Full video: link below",
+  "shortEnd": "The full comparison is linked below. Subscribe for the next one.",
+  "hookCard": "{short}.",
+  "chapters": "⏱ Chapters",
+  "recap": "Recap",
+  "start": "Start"
+ },
+ "links": [
+  "📘 Official source: https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-reading",
+  "📘 Official source: https://ielts.org/cdn/Sample-tests/ielts-academic-reading-sample-tasks-2023.pdf"
+ ],
+ "tags": [
+  "IELTS Reading",
+  "True False Not Given",
+  "IELTS True False Not Given",
+  "IELTS Reading tips",
+  "IELTS Academic",
+  "IELTS General Training",
+  "IELTS preparation",
+  "Yes No Not Given",
+  "IELTS",
+  "Mockday"
+ ],
+ "hashtags": [
+  "IELTS",
+  "IELTSReading",
+  "TrueFalseNotGiven",
+  "IELTSPreparation",
+  "EnglishTest"
+ ],
+ "intro": {
+  "title": "IELTS Reading\n**True, False or Not Given?**",
+  "sub": "How to decide in 8 cards",
+  "say": "True, False or Not Given is an IELTS Reading question type that many learners ask about. Here are the official definitions, one card at a time, with an example you can try."
+ },
+ "phrases": [
+  {
+   "label": "The task",
+   "ja": "Does the statement agree with the text?",
+   "pron": "TRUE · FALSE · NOT GIVEN",
+   "ko": "Identifying information",
+   "when": "In this IELTS Reading question type, you read a statement and compare it with the passage.",
+   "tip": "The official name is identifying information. For each statement, you choose True, False or Not Given. IELTS Academic and General Training both use this question type.",
+   "short": "True, False or Not Given in IELTS Reading"
+  },
+  {
+   "label": "TRUE",
+   "ja": "TRUE: the text gives the same information.",
+   "pron": "Agrees",
+   "ko": "Same meaning, maybe different words",
+   "when": "Start with True.",
+   "tip": "A statement is True when it agrees with the information in the text. The statement may use different words from the text, so compare the meaning, not just the words."
+  },
+  {
+   "label": "FALSE",
+   "ja": "FALSE: the text says something different.",
+   "pron": "Contradicts",
+   "ko": "You can point to the opposite",
+   "when": "Next, False.",
+   "tip": "The official IELTS definition: False means the statement contradicts the information in the text. You should be able to point to the part of the text that says something different.",
+   "short": "What False really means in IELTS Reading"
+  },
+  {
+   "label": "NOT GIVEN",
+   "ja": "NOT GIVEN: the text does not say.",
+   "pron": "No information",
+   "ko": "Neither agrees nor contradicts",
+   "when": "And Not Given.",
+   "tip": "Not Given means the statement neither agrees with nor contradicts the information in the text. If the text has no information on it, the answer is Not Given, even if the statement sounds true in real life.",
+   "short": "False or Not Given? The difference in one card"
+  },
+  {
+   "label": "Only the text",
+   "ja": "Use the text, not what you already know.",
+   "pron": "No outside knowledge",
+   "ko": "The passage is your only evidence",
+   "when": "This is an important rule from the official IELTS page.",
+   "tip": "IELTS says you must be careful not to use information you already know about the topic of the text. Even if you know the topic well, answer only from what the passage says."
+  },
+  {
+   "label": "Example text",
+   "ja": "The museum opened in 2010. It is closed on Mondays.",
+   "pron": "Example, written by us",
+   "ko": "Not from a real test",
+   "when": "Let us try it. Here is a short example text that we wrote ourselves.",
+   "tip": "Example statement one: The museum is open every day. The text says it is closed on Mondays, so the statement contradicts the text. The answer is False."
+  },
+  {
+   "label": "Example answers",
+   "ja": "Example statement: The museum is free to enter.",
+   "pron": "Example answer: NOT GIVEN",
+   "ko": "Tickets are never mentioned",
+   "when": "Same example text. Now, example statement two.",
+   "tip": "The text says nothing about tickets or prices. It does not agree and it does not contradict, so the answer is Not Given. Example statement three, the museum is closed one day a week, agrees with the text, so it is True."
+  },
+  {
+   "label": "A 3-step check",
+   "ja": "Find it. Compare it. Then decide.",
+   "pron": "Find · Compare · Decide",
+   "ko": "Same: True. Opposite: False. Missing: Not Given",
+   "when": "Here is a simple routine for every statement.",
+   "tip": "Find the part of the text the statement is about. Compare the meaning carefully, including small words like all, some, only and always. Then decide. A related type, Yes, No, Not Given, asks about the writer's views or claims."
+  }
+ ],
+ "outro": {
+  "title": "Recap: **True · False · Not Given**",
+  "say": "Same information is True, a contradiction is False, and no information is Not Given. Try the official IELTS sample questions with a timer. Tell us in the comments which reading question type you find hardest, and subscribe for the next practice video."
+ }
+}

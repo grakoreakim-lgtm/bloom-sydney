@@ -1,0 +1,149 @@
+{
+ "id": "th-pte",
+ "channel": "testhub",
+ "lang": "en",
+ "categoryId": "27",
+ "country": "English tests",
+ "topic": "PTE Academic",
+ "flag": "📝",
+ "target": {
+  "lang": "en",
+  "label": {
+   "en": "English"
+  },
+  "voice": {
+   "languageCode": "en-US",
+   "name": "en-US-Chirp3-HD-Leda"
+  },
+  "fallbackVoice": {
+   "languageCode": "en-US",
+   "name": "en-US-Chirp3-HD-Kore"
+  }
+ },
+ "checkedOn": "2026-12-05",
+ "compactCards": true,
+ "_note": "Card episode for the Mockday channel (internal key testhub, OWNER-RULES §11), English for adult and university test-takers in Japan, Taiwan and SEA; same settings as th-formats (en-US Leda, compactCards, TTS only). No prices or selling in the narration (§11); the description CTA is automatic. Description adds channelText.testhub.disclaimer. Anything that changes (fees, result times, test length, delivery) is pointed to the official site. From pearsonpte.com on 2026-12-05: computer-based, four skills in a single test session of about two hours at a secure Pearson test centre with a computer and headset (FAQ); three parts and their question types, 9 + 5 + 8 (test-format pages); one Reading item type also assesses writing; listening clips play once, notes allowed; Read Aloud countdown, tone, record once; Summarize Spoken Text 50–70 words, under 50 / over 70 lowers the score, under 40 / over 100 scores zero; machine scored by an automated system with some responses reviewed by a human expert; overall score 10–90 plus communicative-skill scores, graded against the Global Scale of English (scoring page). Part timings, result times and the claim that the overall is not an average are left out (they change or were not confirmed on the fetched pages). Mockday has no PTE test, so Mockday is not mentioned. Sources checked 2026-12-05: https://www.pearsonpte.com/pte-academic/test-format ; https://www.pearsonpte.com/pte-academic/test-format/speaking-writing ; https://www.pearsonpte.com/pte-academic/test-format/reading ; https://www.pearsonpte.com/pte-academic/test-format/listening ; https://www.pearsonpte.com/pte-academic/scoring ; https://www.pearsonpte.com/help-center/general-faqs/pte-academic",
+ "title": "PTE Academic Explained: 3 Parts, Computer Scoring and the 10–90 Score (8 Cards)",
+ "lead": "PTE Academic in 8 cards: the three parts, the 22 question types, how the automated scoring works, and the 10 to 90 score. Facts are from Pearson; check the official PTE site for anything that changes.",
+ "thumb": [
+  "PTE ACADEMIC",
+  "3 PARTS · 22 TYPES",
+  "SCORED 10–90"
+ ],
+ "ui": {
+  "listen": "Key fact",
+  "repeat": "Note it down",
+  "tip": "Good to know",
+  "phrasesHead": "📋 In this video",
+  "subscribe": "🔔 Subscribe for the next practice video",
+  "ask4comments": "💬 Which PTE question type would you like explained next? Tell us in the comments and we will answer.",
+  "aiNote": "🎙 Narration is an AI voice (Google Cloud TTS). Facts are taken from the test makers' official pages in general terms; check them for anything that changes. All example questions are our own, not official test questions.",
+  "fullN": "▶ Full video: link below",
+  "shortEnd": "The full comparison is linked below. Subscribe for the next one.",
+  "hookCard": "{short}.",
+  "chapters": "⏱ Chapters",
+  "recap": "Recap",
+  "start": "Start"
+ },
+ "links": [
+  "📘 Official source: https://www.pearsonpte.com/pte-academic/test-format",
+  "📘 Official source: https://www.pearsonpte.com/pte-academic/test-format/speaking-writing"
+ ],
+ "tags": [
+  "PTE Academic",
+  "PTE",
+  "PTE test format",
+  "PTE scoring",
+  "PTE question types",
+  "PTE Academic preparation",
+  "PTE tips",
+  "PTE 10-90",
+  "English test",
+  "Mockday"
+ ],
+ "hashtags": [
+  "PTE",
+  "PTEAcademic",
+  "PTEPreparation",
+  "EnglishTest",
+  "StudyAbroad"
+ ],
+ "intro": {
+  "title": "PTE Academic\n**3 parts, scored 10–90**",
+  "sub": "How it works, in 8 cards",
+  "say": "PTE Academic is taken on a computer and scored by an automated system. Here are its three parts, the question types, and how the score works."
+ },
+ "phrases": [
+  {
+   "label": "What it is",
+   "ja": "PTE Academic: a computer-based English test.",
+   "pron": "Four skills, one session",
+   "ko": "Listening, Reading, Speaking, Writing",
+   "when": "PTE Academic tests all four skills on a computer.",
+   "tip": "Pearson describes a single test session of about two hours, at a secure Pearson test centre, with a computer and a headset. Check the official PTE site for the current test length and locations.",
+   "short": "PTE Academic in one card"
+  },
+  {
+   "label": "Three parts",
+   "ja": "Part 1: Speaking and Writing. Part 2: Reading. Part 3: Listening.",
+   "pron": "22 question types",
+   "ko": "Taken in this order",
+   "when": "The test has three parts.",
+   "tip": "Part 1, Speaking and Writing, has nine question types. Part 2, Reading, has five. Part 3, Listening, has eight. That is twenty-two question types in total."
+  },
+  {
+   "label": "Part 1",
+   "ja": "Read Aloud, Repeat Sentence, Describe Image, Write Essay.",
+   "pron": "Nine question types",
+   "ko": "Speaking and writing together",
+   "when": "Part one is the longest part.",
+   "tip": "The nine types are Read Aloud, Repeat Sentence, Describe Image, Retell Lecture, Answer Short Question, Summarize Group Discussion, Respond to a Situation, Summarize Written Text, and Write Essay."
+  },
+  {
+   "label": "Parts 2 and 3",
+   "ja": "Reading: five question types. Listening: eight.",
+   "pron": "Integrated skills",
+   "ko": "One task can count for two skills",
+   "when": "Parts two and three.",
+   "tip": "Some tasks test two skills at once; for example, one Reading question type also assesses writing. In Listening, each audio or video clip plays once, and you can take notes."
+  },
+  {
+   "label": "Speak after the tone",
+   "ja": "Speak after the tone. You record only once.",
+   "pron": "Speaking tasks",
+   "ko": "The microphone opens after a countdown",
+   "when": "A practical point for the speaking tasks.",
+   "tip": "In Read Aloud, a countdown runs, you hear a short tone, and the microphone opens. Start speaking right after the tone, because anything you say before it is not recorded. You can record each response only once.",
+   "short": "One PTE speaking rule to know"
+  },
+  {
+   "label": "Word limits",
+   "ja": "Summarize Spoken Text: 50 to 70 words.",
+   "pron": "Length is part of the score",
+   "ko": "Watch the word counter",
+   "when": "Another point: the length of your answer can be scored.",
+   "tip": "Pearson says writing fewer than 50 or more than 70 words lowers your score, and fewer than 40 or more than 100 words scores zero for this question type. The word count is shown at the bottom of the screen."
+  },
+  {
+   "label": "Computer scoring",
+   "ja": "Responses are scored by an automated system.",
+   "pron": "No examiner in the room",
+   "ko": "Some responses also get a human check",
+   "when": "Here is what makes PTE different.",
+   "tip": "Pearson says all responses are machine scored by its automated scoring system, and some responses are also reviewed by a human expert. Multiple-choice answers are right or wrong; tasks like essays are scored on several criteria.",
+   "short": "How PTE Academic is scored"
+  },
+  {
+   "label": "The score",
+   "ja": "An overall score from 10 to 90.",
+   "pron": "Plus four skill scores",
+   "ko": "Global Scale of English",
+   "when": "Last, the score report.",
+   "tip": "You get an overall score from 10 to 90, and scores for listening, reading, speaking and writing, graded against the Global Scale of English. Check the official PTE site for result times, and your school or visa office for the score you need."
+  }
+ ],
+ "outro": {
+  "title": "Recap: **PTE Academic in 8 cards**",
+  "say": "Three parts, twenty-two question types, automated scoring, and an overall score from ten to ninety. Check the official PTE site for anything that changes. Tell us in the comments which question type you want explained next, and subscribe for the next practice video."
+ }
+}

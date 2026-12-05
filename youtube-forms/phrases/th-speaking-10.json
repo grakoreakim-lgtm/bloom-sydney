@@ -1,0 +1,155 @@
+{
+ "id": "th-speaking-10",
+ "channel": "testhub",
+ "lang": "en",
+ "categoryId": "27",
+ "country": "English tests",
+ "topic": "IELTS Speaking",
+ "flag": "📝",
+ "target": {
+  "lang": "en",
+  "label": {
+   "en": "English"
+  },
+  "voice": {
+   "languageCode": "en-US",
+   "name": "en-US-Chirp3-HD-Leda"
+  },
+  "fallbackVoice": {
+   "languageCode": "en-US",
+   "name": "en-US-Chirp3-HD-Kore"
+  }
+ },
+ "checkedOn": "2026-12-05",
+ "compactCards": true,
+ "_note": "Card episode for the Mockday channel (internal key testhub, OWNER-RULES §11), English for adult and university test-takers in Japan, Taiwan and SEA; same settings as th-formats (en-US Leda, compactCards, TTS only). No prices or selling in the narration (§11); the description CTA is automatic. Description adds channelText.testhub.disclaimer. Anything that changes (fees, result times, test length, delivery) is pointed to the official site. Three parts and their timings (11–14 min total; Part 1 4–5 min; Part 2 task card, one minute to prepare with pencil and paper, keep talking for 2 minutes, then one or two questions on the same topic; Part 3 4–5 min, linked to the Part 2 topic), face to face, recorded, four criteria, and the familiar Part 1 topics home, family, work, studies, interests: official IELTS Academic Speaking format page. Topics 6–10 (free time, hometown, food, transport, technology) are our own practice topics and are labelled as such, not claimed to be frequent in the test. All questions and answers are our own examples. The answer frame is our study suggestion. Sources checked 2026-12-05: https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-speaking",
+ "title": "IELTS Speaking: The 3 Parts + 10 Part 1 Topics With Answer Frames (9 Cards)",
+ "lead": "IELTS Speaking in 9 cards: the three parts and their timing, a simple answer frame for Part 1, and example questions and answers for 10 everyday topics. All example questions and answers are our own. Check the official IELTS site for the current format.",
+ "thumb": [
+  "IELTS SPEAKING",
+  "3 PARTS + 10 TOPICS",
+  "ANSWER FRAMES"
+ ],
+ "ui": {
+  "listen": "Key fact",
+  "repeat": "Note it down",
+  "tip": "Good to know",
+  "phrasesHead": "📋 In this video",
+  "subscribe": "🔔 Subscribe for the next practice video",
+  "ask4comments": "💬 Which Part 1 topic would you like us to practise next? Tell us in the comments and we will answer.",
+  "aiNote": "🎙 Narration is an AI voice (Google Cloud TTS). Facts are taken from the test makers' official pages in general terms; check them for anything that changes. All example questions are our own, not official test questions.",
+  "fullN": "▶ Full video: link below",
+  "shortEnd": "The full comparison is linked below. Subscribe for the next one.",
+  "hookCard": "{short}.",
+  "chapters": "⏱ Chapters",
+  "recap": "Recap",
+  "start": "Start"
+ },
+ "links": [
+  "📘 Official source: https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-speaking"
+ ],
+ "tags": [
+  "IELTS Speaking",
+  "IELTS Speaking Part 1",
+  "IELTS Speaking Part 2",
+  "IELTS Speaking Part 3",
+  "IELTS Speaking topics",
+  "IELTS Speaking tips",
+  "IELTS Speaking practice",
+  "IELTS preparation",
+  "IELTS",
+  "Mockday"
+ ],
+ "hashtags": [
+  "IELTS",
+  "IELTSSpeaking",
+  "IELTSPreparation",
+  "EnglishSpeaking",
+  "EnglishTest"
+ ],
+ "intro": {
+  "title": "IELTS Speaking\n**3 parts + 10 topics**",
+  "sub": "Answer frames in 9 cards",
+  "say": "IELTS Speaking is a face-to-face conversation with an examiner. Here are the three parts, then a simple answer frame and ten everyday Part one topics to practise."
+ },
+ "phrases": [
+  {
+   "label": "Part 1",
+   "ja": "Part 1: questions about you.",
+   "pron": "4 to 5 minutes",
+   "ko": "Introduction and interview",
+   "when": "IELTS Speaking has three parts, and the whole test takes eleven to fourteen minutes.",
+   "tip": "In Part 1, the examiner checks your identity, then asks general questions on familiar topics, such as home, family, work, studies or interests. The Speaking test is face to face, and it is recorded.",
+   "short": "IELTS Speaking Part 1 in one card"
+  },
+  {
+   "label": "Part 2",
+   "ja": "Part 2: one minute to prepare, then talk for two minutes.",
+   "pron": "The long turn",
+   "ko": "A task card, with paper for notes",
+   "when": "Part two is the long turn.",
+   "tip": "You get a task card with a topic, one minute to prepare, and a pencil and paper for notes. Then you keep talking for two minutes, and the examiner stops you when the time is up. The examiner may then ask one or two questions on the same topic."
+  },
+  {
+   "label": "Part 3",
+   "ja": "Part 3: a discussion of bigger ideas.",
+   "pron": "4 to 5 minutes",
+   "ko": "Linked to the Part 2 topic",
+   "when": "Part three is a discussion.",
+   "tip": "You and the examiner discuss issues related to the Part 2 topic, in a more general and abstract way. Across the test, you are assessed on fluency and coherence, lexical resource, grammatical range and accuracy, and pronunciation."
+  },
+  {
+   "label": "Answer frame",
+   "ja": "Answer. Reason. Example.",
+   "pron": "A simple Part 1 frame",
+   "ko": "Our study tip, not an official rule",
+   "when": "Now Part one practice. Here is one simple frame you can use for many questions.",
+   "tip": "Give a direct answer, add one reason, then one small example from your life. Example question: Do you like cooking? Example answer: Yes, I do, because it helps me relax. Last weekend I made curry for my family.",
+   "short": "A simple answer frame for IELTS Speaking Part 1"
+  },
+  {
+   "label": "Topics 1 and 2",
+   "ja": "Where do you live? Who do you live with?",
+   "pron": "Home · Family",
+   "ko": "Example questions, written by us",
+   "when": "The official page names home, family, work, studies and interests as familiar Part one topics. Here are example questions for each.",
+   "tip": "Example answer: I live in an apartment near the city centre, because it is close to my office. I share it with my sister, and we cook dinner together most evenings."
+  },
+  {
+   "label": "Topics 3 and 4",
+   "ja": "Do you work or study? What do you enjoy about it?",
+   "pron": "Work · Studies",
+   "ko": "Example questions, written by us",
+   "when": "Topics three and four: work and studies.",
+   "tip": "Example answer: I am studying economics at university. I enjoy it because I like working with numbers. For example, this term I am doing a small project on local food prices."
+  },
+  {
+   "label": "Topics 5 and 6",
+   "ja": "What do you do in your free time?",
+   "pron": "Interests · Free time",
+   "ko": "Example questions, written by us",
+   "when": "Topic five is interests. Topic six, free time, is a practice topic we added in the same everyday style.",
+   "tip": "Example answer: I usually play badminton, because it is a good way to see my friends. Last Saturday we played for two hours and then had lunch together."
+  },
+  {
+   "label": "Topics 7 and 8",
+   "ja": "Tell me about your hometown. What food do you like?",
+   "pron": "Hometown · Food",
+   "ko": "Our own practice topics",
+   "when": "Topics seven and eight are practice topics we chose in the same everyday style.",
+   "tip": "Example answer: My hometown is a small city by the sea. I like it because it is quiet. Example answer two: I love noodle soup, because it is quick and warm. I often have it after class."
+  },
+  {
+   "label": "Topics 9 and 10",
+   "ja": "How do you get to work or school? How often do you use your phone?",
+   "pron": "Transport · Technology",
+   "ko": "Our own practice topics",
+   "when": "And topics nine and ten, also our own practice topics.",
+   "tip": "Example answer: I take the train, because it is faster than the bus. Example answer two: I use my phone all day, mostly for messages and maps. Use the frame for each topic: answer, reason, example."
+  }
+ ],
+ "outro": {
+  "title": "Recap: **3 parts + 10 topics**",
+  "say": "Part one is about you, Part two is a long turn, and Part three is a discussion. Practise one topic a day with answer, reason, example. Tell us in the comments which topic you want next, and subscribe for the next practice video."
+ }
+}

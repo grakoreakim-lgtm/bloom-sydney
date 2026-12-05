@@ -1,0 +1,150 @@
+{
+ "id": "th-toefl-2026",
+ "channel": "testhub",
+ "lang": "en",
+ "categoryId": "27",
+ "country": "English tests",
+ "topic": "The new TOEFL iBT",
+ "flag": "📝",
+ "target": {
+  "lang": "en",
+  "label": {
+   "en": "English"
+  },
+  "voice": {
+   "languageCode": "en-US",
+   "name": "en-US-Chirp3-HD-Leda"
+  },
+  "fallbackVoice": {
+   "languageCode": "en-US",
+   "name": "en-US-Chirp3-HD-Kore"
+  }
+ },
+ "checkedOn": "2026-12-05",
+ "compactCards": true,
+ "_note": "Card episode for the Mockday channel (internal key testhub, OWNER-RULES §11), English for adult and university test-takers in Japan, Taiwan and SEA; same settings as th-formats (en-US Leda, compactCards, TTS only). No prices or selling in the narration (§11); the description CTA is automatic. Description adds channelText.testhub.disclaimer. Anything that changes (fees, result times, test length, delivery) is pointed to the official site. All facts from ets.org on 2026-12-05 (and consistent with ops/social/mockday/2026-W50-W51-en.md): new score reports from 21 January 2026 on a 1–6 scale in half-point steps; four sections and their task types and descriptions (section pages); overall = average of the four sections rounded to the nearest half band; comparable 0–120 overall score for a two-year transition; \"allow approximately two hours\", test time and items may vary as the test adapts; no scheduled breaks; notes allowed; test centre or Home Edition; at least one item in every section or nothing is scored; no pass or fail. Item counts and per-section times are left out because ETS says they vary. Sources checked 2026-12-05: https://www.ets.org/toefl/test-takers/ibt/about/content.html ; https://www.ets.org/toefl/test-takers/ibt/scores/understand-scores.html ; https://www.ets.org/toefl/test-takers/ibt/about/content/reading.html ; https://www.ets.org/toefl/test-takers/ibt/about/content/listening.html ; https://www.ets.org/toefl/test-takers/ibt/about/content/writing.html ; https://www.ets.org/toefl/test-takers/ibt/about/content/speaking.html",
+ "title": "The New TOEFL iBT (2026): Sections, Tasks and the 1–6 Score (8 Cards)",
+ "lead": "The TOEFL iBT format used since January 2026, in 8 cards: the four sections, every task type, how the test adapts, and the new 1 to 6 score. Facts are from ETS; check the official TOEFL site for anything that changes.",
+ "thumb": [
+  "NEW TOEFL iBT",
+  "TASKS + 1–6 SCORE",
+  "SINCE JAN 2026"
+ ],
+ "ui": {
+  "listen": "Key fact",
+  "repeat": "Note it down",
+  "tip": "Good to know",
+  "phrasesHead": "📋 In this video",
+  "subscribe": "🔔 Subscribe for the next practice video",
+  "ask4comments": "💬 Which new TOEFL task looks hardest to you? Tell us in the comments and we will answer.",
+  "aiNote": "🎙 Narration is an AI voice (Google Cloud TTS). Facts are taken from the test makers' official pages in general terms; check them for anything that changes. All example questions are our own, not official test questions.",
+  "fullN": "▶ Full video: link below",
+  "shortEnd": "The full comparison is linked below. Subscribe for the next one.",
+  "hookCard": "{short}.",
+  "chapters": "⏱ Chapters",
+  "recap": "Recap",
+  "start": "Start"
+ },
+ "links": [
+  "📘 Official source: https://www.ets.org/toefl/test-takers/ibt/about/content.html",
+  "📘 Official source: https://www.ets.org/toefl/test-takers/ibt/scores/understand-scores.html"
+ ],
+ "tags": [
+  "TOEFL iBT",
+  "new TOEFL",
+  "TOEFL 2026",
+  "TOEFL 1-6 score",
+  "TOEFL band score",
+  "TOEFL tasks",
+  "Complete the Words",
+  "Build a Sentence",
+  "TOEFL preparation",
+  "TOEFL",
+  "Mockday"
+ ],
+ "hashtags": [
+  "TOEFL",
+  "TOEFLiBT",
+  "NewTOEFL",
+  "TOEFLPrep",
+  "StudyAbroad"
+ ],
+ "intro": {
+  "title": "The new TOEFL iBT\n**tasks + 1–6 score**",
+  "sub": "Since January 2026, in 8 cards",
+  "say": "TOEFL iBT changed in January 2026. Here are the four sections, every task type, and how the new one to six score works."
+ },
+ "phrases": [
+  {
+   "label": "What changed",
+   "ja": "The new TOEFL iBT, since 21 January 2026.",
+   "pron": "Band 1 to 6",
+   "ko": "New tasks and a new score scale",
+   "when": "First, what changed.",
+   "tip": "Since 21 January 2026, TOEFL iBT score reports use a new 1 to 6 scale in half-point steps. The test has four sections: Reading, Listening, Writing and Speaking, with new task types in each.",
+   "short": "The new TOEFL iBT in one card"
+  },
+  {
+   "label": "Reading",
+   "ja": "Reading: Complete the Words, Read in Daily Life, Read an Academic Passage.",
+   "pron": "Three task types",
+   "ko": "Short, focused texts",
+   "when": "First, Reading.",
+   "tip": "Complete the Words: you complete partly missing words in a short text. Read in Daily Life: short everyday texts, such as notices or messages. Read an Academic Passage: a short passage like one from a university course. No background knowledge is needed."
+  },
+  {
+   "label": "Listening",
+   "ja": "Listening: Choose a Response, Conversation, Announcement, Academic Talk.",
+   "pron": "Short audio clips",
+   "ko": "Campus life and academic topics",
+   "when": "Next, Listening.",
+   "tip": "Listen and Choose a Response: pick the best reply to a short spoken prompt. Then a conversation about campus life, an announcement, and a short academic talk. You can take notes, and you may hear North American, British, New Zealand or Australian accents."
+  },
+  {
+   "label": "Writing",
+   "ja": "Writing: Build a Sentence, Write an Email, Academic Discussion.",
+   "pron": "Typed on a keyboard",
+   "ko": "Three task types",
+   "when": "Then Writing.",
+   "tip": "Build a Sentence: arrange words or phrases into a correct sentence or question. Write an Email: for example, make a request or propose a solution. Write for an Academic Discussion: state and support your opinion in an online class discussion.",
+   "short": "The new TOEFL Writing tasks in one card"
+  },
+  {
+   "label": "Speaking",
+   "ja": "Speaking: Listen and Repeat, Take an Interview.",
+   "pron": "Recorded with a microphone",
+   "ko": "Two task types",
+   "when": "And Speaking.",
+   "tip": "Listen and Repeat: you hear short sentences and repeat them exactly. Take an Interview: a simulated interview where you answer questions about your experiences and opinions, in academic or campus situations."
+  },
+  {
+   "label": "The test adapts",
+   "ja": "The test adapts as you go.",
+   "pron": "Time and items may vary",
+   "ko": "No scheduled breaks",
+   "when": "One more thing to know before test day.",
+   "tip": "ETS says to allow approximately two hours, and that test time and items may vary as the test adapts. There are no scheduled breaks, and you can take notes. Check the ETS website for the current details on your test date."
+  },
+  {
+   "label": "The score",
+   "ja": "Four section scores and an overall score, from 1 to 6.",
+   "pron": "Half-point steps",
+   "ko": "Plus a comparable 0 to 120 score",
+   "when": "Now the score.",
+   "tip": "The overall score is the average of the four section scores, rounded to the nearest half band. For a two-year transition period after January 2026, you also get a comparable overall score on the 0 to 120 scale. There is no pass or fail; each school sets its own requirement.",
+   "short": "The new TOEFL 1 to 6 score in one card"
+  },
+  {
+   "label": "Do not skip",
+   "ja": "Answer at least one item in every section.",
+   "pron": "Or nothing is scored",
+   "ko": "An ETS rule worth knowing",
+   "when": "Last, a rule worth knowing.",
+   "tip": "If you do not complete at least one Reading question, one Listening question, one Speaking task and one Writing task, your test is not scored at all. You can take the test at a test centre, or at home with the TOEFL iBT Home Edition."
+  }
+ ],
+ "outro": {
+  "title": "Recap: **the new TOEFL iBT**",
+  "say": "Four sections, new task types, an adaptive test, and a one to six score with a comparable score out of one hundred twenty for now. Check the ETS website for anything that changes. Tell us in the comments which task looks hardest, and subscribe for the next practice video."
+ }
+}

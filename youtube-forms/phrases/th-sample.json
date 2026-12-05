@@ -1,0 +1,143 @@
+{
+ "id": "th-sample",
+ "channel": "testhub",
+ "lang": "en",
+ "categoryId": "27",
+ "country": "English tests",
+ "topic": "Mockday free sample",
+ "flag": "📝",
+ "target": {
+  "lang": "en",
+  "label": {
+   "en": "English"
+  },
+  "voice": {
+   "languageCode": "en-US",
+   "name": "en-US-Chirp3-HD-Leda"
+  },
+  "fallbackVoice": {
+   "languageCode": "en-US",
+   "name": "en-US-Chirp3-HD-Kore"
+  }
+ },
+ "checkedOn": "2026-12-05",
+ "compactCards": true,
+ "_note": "Card episode for the Mockday channel (internal key testhub, OWNER-RULES §11), English for adult and university test-takers in Japan, Taiwan and SEA; same settings as th-formats (en-US Leda, compactCards, TTS only). No prices or selling in the narration (§11); the description CTA is automatic. Description adds channelText.testhub.disclaimer. Anything that changes (fees, result times, test length, delivery) is pointed to the official site. Describes only what mockdayprep.com showed on 2026-12-05: free samples for IELTS Academic (15 min, 10 questions, Listening + Academic Reading), TOEFL iBT 2026 format (15 min, 18 questions, Reading + Listening) and TOEIC L&R (15 min, 10 questions, Listening + Reading); no sign-up, no name or email, no card; sample answers deleted after 30 days; headphones/speakers, no microphone; estimated level right away; full mock tests with a report of section scores, estimated score, level and advice; laptop or desktop with Chrome or Safari recommended. No PTE test on the site, so PTE is said to be not available. No prices, discounts or buy wording (§11). Own-product episode: counts toward the \"1 in 5\" own-product limit (§11). Sources checked 2026-12-05: https://mockdayprep.com/ ; https://mockdayprep.com/sample/ielts_academic ; https://mockdayprep.com/sample/toefl_ibt_2026 ; https://mockdayprep.com/sample/toeic_lr",
+ "title": "Mockday Free Sample Test: What You Get in 15 Minutes (8 Cards)",
+ "lead": "What is inside the free 15-minute Mockday sample for IELTS Academic, TOEFL iBT and TOEIC Listening & Reading, in 8 cards: the sections, the number of questions, and what you see at the end. Practice scores are estimates, not official scores.",
+ "thumb": [
+  "FREE SAMPLE",
+  "15 MINUTES",
+  "IELTS · TOEFL · TOEIC"
+ ],
+ "ui": {
+  "listen": "Key fact",
+  "repeat": "Note it down",
+  "tip": "Good to know",
+  "phrasesHead": "📋 In this video",
+  "subscribe": "🔔 Subscribe for the next practice video",
+  "ask4comments": "💬 Which sample will you try first? Tell us in the comments and we will answer.",
+  "aiNote": "🎙 Narration is an AI voice (Google Cloud TTS). The sample details are as shown on mockdayprep.com on the date in this video; the site is the authority if anything changes.",
+  "fullN": "▶ Full video: link below",
+  "shortEnd": "The full comparison is linked below. Subscribe for the next one.",
+  "hookCard": "{short}.",
+  "chapters": "⏱ Chapters",
+  "recap": "Recap",
+  "start": "Start"
+ },
+ "tags": [
+  "Mockday",
+  "free IELTS mock test",
+  "free TOEFL practice test",
+  "free TOEIC practice test",
+  "IELTS practice test",
+  "TOEFL practice test",
+  "TOEIC practice test",
+  "online mock test",
+  "English test practice"
+ ],
+ "hashtags": [
+  "Mockday",
+  "MockTest",
+  "IELTS",
+  "TOEFL",
+  "TOEIC"
+ ],
+ "intro": {
+  "title": "Mockday free sample\n**15 minutes**",
+  "sub": "What you get, in 8 cards",
+  "say": "Mockday is the mock-test site made by the people behind this channel. Here is exactly what its free fifteen-minute sample includes."
+ },
+ "phrases": [
+  {
+   "label": "What it is",
+   "ja": "A free 15-minute sample test.",
+   "pron": "IELTS · TOEFL · TOEIC",
+   "ko": "A short version with questions from each section",
+   "when": "First, what the sample is.",
+   "tip": "There are three samples: IELTS Academic, TOEFL iBT in the 2026 format, and TOEIC Listening and Reading. Each takes about 15 minutes. There is no PTE test on the site yet.",
+   "short": "What is in the Mockday free sample?"
+  },
+  {
+   "label": "No sign-up",
+   "ja": "No sign-up, no name, no email.",
+   "pron": "Start right away",
+   "ko": "Answers are not linked to you",
+   "when": "Next, what you do not need.",
+   "tip": "The sample does not ask for your name or email, and no card is needed. The sample page says sample answers and results are deleted after 30 days."
+  },
+  {
+   "label": "IELTS sample",
+   "ja": "IELTS Academic sample: 10 questions.",
+   "pron": "Listening and Academic Reading",
+   "ko": "About 15 minutes",
+   "when": "The IELTS Academic sample.",
+   "tip": "It has ten questions from Listening and Academic Reading. Use headphones or speakers for the listening questions. No microphone is needed."
+  },
+  {
+   "label": "TOEFL sample",
+   "ja": "TOEFL iBT sample: 18 questions.",
+   "pron": "Reading and Listening",
+   "ko": "The 2026 format",
+   "when": "The TOEFL iBT sample follows the format used since January 2026.",
+   "tip": "It has eighteen questions from Reading and Listening. As with the IELTS sample, you need sound for the listening questions, but no microphone.",
+   "short": "The free TOEFL 2026 format sample"
+  },
+  {
+   "label": "TOEIC sample",
+   "ja": "TOEIC sample: 10 questions.",
+   "pron": "Listening and Reading",
+   "ko": "About 15 minutes",
+   "when": "The TOEIC Listening and Reading sample.",
+   "tip": "It has ten questions from the Listening and Reading sections, with sound for the listening questions and no microphone needed."
+  },
+  {
+   "label": "Your result",
+   "ja": "See your estimated level right away.",
+   "pron": "An estimate, not an official score",
+   "ko": "A quick check of where you are",
+   "when": "When you finish the sample.",
+   "tip": "You see an estimated level straight after the sample. It comes from a short set of questions, so treat it as a study estimate. Only the official test gives an official score."
+  },
+  {
+   "label": "Full mock tests",
+   "ja": "Full mock tests cover every section.",
+   "pron": "Section scores and advice",
+   "ko": "Timed like the real test",
+   "when": "The sample is a short version. The site also has full-length mock tests.",
+   "tip": "They cover Listening, Reading, Writing and Speaking for IELTS and TOEFL, and Listening and Reading for TOEIC, with a report of section scores, an estimated score, your level and what to work on next. Details are on the website."
+  },
+  {
+   "label": "Before you start",
+   "ja": "Use a laptop, headphones and a quiet room.",
+   "pron": "One sitting, 15 minutes",
+   "ko": "The link is in the description",
+   "when": "A few tips before you start.",
+   "tip": "A laptop or desktop with an up-to-date Chrome or Safari works best, with headphones for listening. Do the sample in one sitting, like a real test, and also try the official sample questions from the test maker."
+  }
+ ],
+ "outro": {
+  "title": "Recap: **the free sample**",
+  "say": "Fifteen minutes, no sign-up, and an estimated level at the end, for IELTS, TOEFL or TOEIC. Practice scores are estimates. Tell us in the comments which sample you will try first, and subscribe for the next practice video."
+ }
+}

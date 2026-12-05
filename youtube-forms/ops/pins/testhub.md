@@ -22,4 +22,6 @@ Variants (rotate so every pin is not identical):
 - Comparison / format videos (`th-formats`): first line as above.
 - Practice-question videos (`th-reading-01`, `th-listening-01`, `th-toeic-01`): add "The questions in this video come only from Mockday's public sample items."
 - Plan / mistakes videos (`th-mock-plan`, `th-mistakes`): add "Checked on {date}. Test dates and rules: the official site is the source."
+- Format / explainer videos (`th-toefl-2026`, `th-ielts-tfng`, `th-ielts-listening`, `th-writing-tips`, `th-speaking-10`, `th-toeic-01`, `th-toeic-part5`, `th-pte`): add "Facts checked on the official site on {date}. Example questions in this video are our own, not official test questions." For `th-pte`, keep the first line as is (Mockday has no PTE test yet; do not suggest one).
+- Sample video (`th-sample`): first line as above; nothing else about Mockday (no prices).
 - One link only, and no prices in the pin (prices can change).

@@ -1,0 +1,147 @@
+{
+ "id": "th-ielts-listening",
+ "channel": "testhub",
+ "lang": "en",
+ "categoryId": "27",
+ "country": "English tests",
+ "topic": "IELTS Listening",
+ "flag": "📝",
+ "target": {
+  "lang": "en",
+  "label": {
+   "en": "English"
+  },
+  "voice": {
+   "languageCode": "en-US",
+   "name": "en-US-Chirp3-HD-Leda"
+  },
+  "fallbackVoice": {
+   "languageCode": "en-US",
+   "name": "en-US-Chirp3-HD-Kore"
+  }
+ },
+ "checkedOn": "2026-12-05",
+ "compactCards": true,
+ "_note": "Card episode for the Mockday channel (internal key testhub, OWNER-RULES §11), English for adult and university test-takers in Japan, Taiwan and SEA; same settings as th-formats (en-US Leda, compactCards, TTS only). No prices or selling in the narration (§11); the description CTA is automatic. Description adds channelText.testhub.disclaimer. Anything that changes (fees, result times, test length, delivery) is pointed to the official site. Four parts, 40 questions (10 per part), recordings heard once, part contexts, question-type list, word-limit rule, hyphenated words count as one word, answers follow the order of the recording, check how many answers multiple choice needs, accents: all from the official IELTS Academic Listening format page (the Listening test is the same for Academic and General Training per ielts.org test-format page). Transfer time and spelling are not stated there, so they are left out. Sources checked 2026-12-05: https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-listening",
+ "title": "IELTS Listening: The 4 Parts, Question Types and How to Follow the Recording (8 Cards)",
+ "lead": "IELTS Listening in 8 cards: the four parts, the question types, word limits, accents, and how to keep your place when each recording plays only once. Check the official IELTS site for the current test format.",
+ "thumb": [
+  "IELTS LISTENING",
+  "4 PARTS · 40 QUESTIONS",
+  "HEARD ONCE"
+ ],
+ "ui": {
+  "listen": "Key fact",
+  "repeat": "Note it down",
+  "tip": "Good to know",
+  "phrasesHead": "📋 In this video",
+  "subscribe": "🔔 Subscribe for the next practice video",
+  "ask4comments": "💬 Which IELTS Listening part is hardest for you? Tell us in the comments and we will answer.",
+  "aiNote": "🎙 Narration is an AI voice (Google Cloud TTS). Facts are taken from the test makers' official pages in general terms; check them for anything that changes. All example questions are our own, not official test questions.",
+  "fullN": "▶ Full video: link below",
+  "shortEnd": "The full comparison is linked below. Subscribe for the next one.",
+  "hookCard": "{short}.",
+  "chapters": "⏱ Chapters",
+  "recap": "Recap",
+  "start": "Start"
+ },
+ "links": [
+  "📘 Official source: https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-listening"
+ ],
+ "tags": [
+  "IELTS Listening",
+  "IELTS Listening tips",
+  "IELTS Listening question types",
+  "IELTS Listening parts",
+  "IELTS Academic",
+  "IELTS General Training",
+  "IELTS preparation",
+  "IELTS",
+  "Mockday"
+ ],
+ "hashtags": [
+  "IELTS",
+  "IELTSListening",
+  "IELTSPreparation",
+  "EnglishTest",
+  "StudyAbroad"
+ ],
+ "intro": {
+  "title": "IELTS Listening\n**4 parts, heard once**",
+  "sub": "Follow the recording: 8 cards",
+  "say": "In IELTS Listening, you hear each recording only once. Here are the four parts, the question types, and how to keep your place."
+ },
+ "phrases": [
+  {
+   "label": "The format",
+   "ja": "Four parts. Forty questions. Each recording once.",
+   "pron": "About 30 minutes",
+   "ko": "Same in Academic and General Training",
+   "when": "First, the shape of the test.",
+   "tip": "IELTS Listening has four parts, with ten questions in each. You hear each recording once only, and each correct answer is worth one mark. The Listening test is the same for IELTS Academic and General Training.",
+   "short": "IELTS Listening in one card"
+  },
+  {
+   "label": "Parts 1 and 2",
+   "ja": "Part 1: a conversation. Part 2: one speaker.",
+   "pron": "Everyday social life",
+   "ko": "Everyday topics",
+   "when": "Parts one and two are set in everyday social situations.",
+   "tip": "Part 1 is a conversation between two speakers in an everyday social context. Part 2 is a monologue: one main speaker, also in an everyday social context."
+  },
+  {
+   "label": "Parts 3 and 4",
+   "ja": "Part 3: a study conversation. Part 4: a talk.",
+   "pron": "Education and training",
+   "ko": "Academic topics",
+   "when": "Parts three and four move to education and training.",
+   "tip": "Part 3 is a conversation between two main speakers in an educational or training context. Part 4 is a monologue on an academic subject."
+  },
+  {
+   "label": "Question types",
+   "ja": "Multiple choice, matching, labelling, completion, short answers.",
+   "pron": "Six question types",
+   "ko": "Know each one before test day",
+   "when": "These are the question types listed on the official IELTS page.",
+   "tip": "Multiple choice. Matching. Plan, map or diagram labelling. Form, note, table or flow-chart completion. Sentence completion. And short-answer questions. Practise each type once so the instructions feel familiar."
+  },
+  {
+   "label": "Follow the order",
+   "ja": "The answers come in the order of the recording.",
+   "pron": "Keep your place",
+   "ko": "Missed one? Move on",
+   "when": "This is the most useful fact for following the recording.",
+   "tip": "IELTS says the answers follow the order of the recording. So if you miss an answer, let it go and listen for the next question. Do not stop and lose the questions after it.",
+   "short": "Missed an IELTS Listening answer? Do this"
+  },
+  {
+   "label": "Word limits",
+   "ja": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+   "pron": "Read the limit first",
+   "ko": "Too many words loses the mark",
+   "when": "For completion questions, always read the instruction line first.",
+   "tip": "If you write more than the word limit, you lose the mark. Hyphenated words count as one word, and you can write words from the recording just as you hear them.",
+   "short": "The IELTS word limit rule in one card"
+  },
+  {
+   "label": "Accents",
+   "ja": "British, Australian, New Zealand, North American.",
+   "pron": "Different accents",
+   "ko": "Practise with more than one",
+   "when": "You will hear different accents in the test.",
+   "tip": "The official page says different accents are used, including British, Australian, New Zealand and North American. When you practise, change the accent from day to day, so no accent is a surprise."
+  },
+  {
+   "label": "Read ahead",
+   "ja": "Read the questions before the audio starts.",
+   "pron": "Predict the answer",
+   "ko": "A number? A name? A place?",
+   "when": "Here is a routine you can use with any sample test.",
+   "tip": "Before each part, read the questions and predict what kind of answer you need: a number, a name, a date or a place. For multiple choice, check how many answers are required. Then listen for that one thing."
+  }
+ ],
+ "outro": {
+  "title": "Recap: **IELTS Listening in 8 cards**",
+  "say": "Four parts, forty questions, each recording once, and the answers follow the recording. Try an official IELTS sample with a timer. Tell us in the comments which part is hardest for you, and subscribe for the next practice video."
+ }
+}
