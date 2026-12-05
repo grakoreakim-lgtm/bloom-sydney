@@ -23,7 +23,7 @@
  "checkedOn": "2026-12-05",
  "thumbYear": "2027",
  "compactCards": true,
- "_note": "Wren channel card episode (OWNER-RULES §11, 2026-12-05 owner-approved topic list). English narration (en-AU Leda via tts.voicesByChannel.wren); the key line on each card is spoken by the same voice. TTS only, no comic art. No offers or prices in the narration; the only product link is the description CTA (own ?src tag per video) and the matching guide. Description adds channelText.wren.disclaimer. The only question used is tsp-201 ('Late to class') from Wren's FREE practice bank (data/practice/think.two-speaker.json, free: true; web/data/practice/think.two-speaker.js, worked in the guide selective-thinking-skills-practice). Answer C. No official/Department items.",
+ "_note": "Wren channel card episode (OWNER-RULES §11, 2026-12-05 owner-approved topic list). English narration (en-AU Leda via tts.voicesByChannel.wren); the key line on each card is spoken by the same voice. TTS only, no comic art. No offers or prices in the narration; the only product link is the description CTA (own ?src tag per video) and the matching guide. Description adds channelText.wren.disclaimer. The only question used is tsp-201 ('Late to class') from Wren's FREE practice bank (data/practice/think.two-speaker.json, free: true; web/data/practice/think.two-speaker.js, worked in the guide selective-thinking-skills-practice). Answer C. No official/Department items. 2026-12-05: narration no longer names Wren (intro says 'one practice question, not from an official paper'), so only vocab-01 and vocab-02 name Wren in the wren queue (1-in-5 rule); the source stays in the lead and description.",
  "title": "Thinking Skills Practice: Two-Speaker Questions Explained (OC & Selective 2027)",
  "lead": "Thinking Skills practice for the OC and Selective tests: the two-speaker question type ('whose reasoning is correct?'), solved step by step. The question is Wren's own, from Wren's free practice bank (item tsp-201) — not an official paper.",
  "thumb": [
@@ -75,7 +75,7 @@
  "intro": {
   "title": "Thinking Skills\n**Two speakers**",
   "sub": "Whose reasoning is correct?",
-  "say": "Two-speaker questions come up again and again in the OC and Selective Thinking Skills papers. We will solve one from Wren's free practice bank, step by step."
+  "say": "Two-speaker questions come up again and again in the OC and Selective Thinking Skills papers. We will solve one practice question, not from an official paper, step by step."
  },
  "phrases": [
   {
