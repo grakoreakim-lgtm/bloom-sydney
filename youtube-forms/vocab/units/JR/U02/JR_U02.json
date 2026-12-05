@@ -1,0 +1,298 @@
+{
+  "series": "JR",
+  "unit": 2,
+  "title_ko": "우리 가족과 집안일",
+  "title_en": "Family Chores Day",
+  "level": "A1",
+  "characters": [
+    {
+      "id": "J1",
+      "name": "Hajun",
+      "voice": "en-US child male, bright"
+    },
+    {
+      "id": "J4",
+      "name": "Kongi",
+      "voice": "none (dog)"
+    },
+    {
+      "id": "MOM",
+      "name": "Mom",
+      "voice": "en-US adult female, warm"
+    },
+    {
+      "id": "DAD",
+      "name": "Dad",
+      "voice": "en-US adult male, calm"
+    },
+    {
+      "id": "female",
+      "name": "Grandma",
+      "voice": "en-US adult female, gentle"
+    }
+  ],
+  "words": [
+    {
+      "word": "relative",
+      "pos": "n.",
+      "meaning_ko": "친척",
+      "collocation": "relatives are coming over",
+      "panel": 1,
+      "audio_sec": 1.02,
+      "audio": "audio/W_relative.mp3"
+    },
+    {
+      "word": "chore",
+      "pos": "n.",
+      "meaning_ko": "(집안의) 일, 집안일",
+      "collocation": "share the chores",
+      "panel": 2,
+      "audio_sec": 1.15,
+      "audio": "audio/W_chore.mp3"
+    },
+    {
+      "word": "tidy",
+      "pos": "v.",
+      "meaning_ko": "깔끔하게 정리하다, 치우다",
+      "collocation": "tidy up my room",
+      "panel": 3,
+      "audio_sec": 0.97,
+      "audio": "audio/W_tidy.mp3"
+    },
+    {
+      "word": "laundry",
+      "pos": "n.",
+      "meaning_ko": "빨래, 세탁물",
+      "collocation": "fold the laundry",
+      "panel": 4,
+      "audio_sec": 1.02,
+      "audio": "audio/W_laundry.mp3"
+    },
+    {
+      "word": "sibling",
+      "pos": "n.",
+      "meaning_ko": "형제자매",
+      "collocation": "have a sibling",
+      "panel": 5,
+      "audio_sec": 0.89,
+      "audio": "audio/W_sibling.mp3"
+    },
+    {
+      "word": "vacuum",
+      "pos": "v.",
+      "meaning_ko": "진공청소기로 청소하다",
+      "collocation": "vacuum the living room",
+      "panel": 6,
+      "audio_sec": 1.23,
+      "audio": "audio/W_vacuum.mp3"
+    },
+    {
+      "word": "trash",
+      "pos": "n.",
+      "meaning_ko": "쓰레기",
+      "collocation": "pick up the trash",
+      "panel": 7,
+      "audio_sec": 0.97,
+      "audio": "audio/W_trash.mp3"
+    },
+    {
+      "word": "grocery",
+      "pos": "n.",
+      "meaning_ko": "식료품, 장 본 것",
+      "collocation": "the groceries are here",
+      "panel": 8,
+      "audio_sec": 1.12,
+      "audio": "audio/W_grocery.mp3"
+    },
+    {
+      "word": "prepare",
+      "pos": "v.",
+      "meaning_ko": "준비하다",
+      "collocation": "prepare dinner",
+      "panel": 8,
+      "audio_sec": 0.94,
+      "audio": "audio/W_prepare.mp3"
+    },
+    {
+      "word": "cozy",
+      "pos": "adj.",
+      "meaning_ko": "아늑한, 포근한",
+      "collocation": "a cozy home",
+      "panel": 9,
+      "audio_sec": 1.04,
+      "audio": "audio/W_cozy.mp3"
+    },
+    {
+      "word": "delicious",
+      "pos": "adj.",
+      "meaning_ko": "아주 맛있는",
+      "collocation": "the food is delicious",
+      "panel": 9,
+      "audio_sec": 1.1,
+      "audio": "audio/W_delicious.mp3"
+    },
+    {
+      "word": "grateful",
+      "pos": "adj.",
+      "meaning_ko": "고마워하는, 감사하는",
+      "collocation": "grateful for your help",
+      "panel": 10,
+      "audio_sec": 0.97,
+      "audio": "audio/W_grateful.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "JR_U02_P01.png",
+      "speaker": "MOM",
+      "speaker_position": "right",
+      "target_words": [
+        "relative"
+      ],
+      "step1": "오늘 저녁에 relative들이 다 우리 집에 와!",
+      "step2": "오늘 저녁에 ( r_______ )들이 다 우리 집에 와!",
+      "step3": "All our relatives are coming over for dinner tonight!",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 3.03
+    },
+    {
+      "panel": 2,
+      "image": "JR_U02_P02.png",
+      "speaker": "MOM",
+      "speaker_position": "right",
+      "target_words": [
+        "chore"
+      ],
+      "step1": "손님 오시기 전에 chore를 나눠서 하자!",
+      "step2": "손님 오시기 전에 ( c____ )를 나눠서 하자!",
+      "step3": "Let's share the chores before our guests arrive!",
+      "audio": "audio/P02.mp3",
+      "audio_slow": "audio/P02_slow.mp3",
+      "audio_sec": 3.08
+    },
+    {
+      "panel": 3,
+      "image": "JR_U02_P03.png",
+      "speaker": "J1",
+      "speaker_position": "center",
+      "target_words": [
+        "tidy"
+      ],
+      "step1": "방 tidy 끝! 장난감도 전부 제자리!",
+      "step2": "방 ( t___ ) 끝! 장난감도 전부 제자리!",
+      "step3": "I tidied up my room! Every toy is back in place!",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 3.08
+    },
+    {
+      "panel": 4,
+      "image": "JR_U02_P04.png",
+      "speaker": "DAD",
+      "speaker_position": "right",
+      "target_words": [
+        "laundry"
+      ],
+      "step1": "laundry 좀 개 줘. 아빠는 저녁 장 보러 갈게!",
+      "step2": "( l______ ) 좀 개 줘. 아빠는 저녁 장 보러 갈게!",
+      "step3": "Please fold the laundry. I'll go buy food for dinner!",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 2.8
+    },
+    {
+      "panel": 5,
+      "image": "JR_U02_P05.png",
+      "speaker": "J1",
+      "speaker_position": "center",
+      "target_words": [
+        "sibling"
+      ],
+      "step1": "sibling이 있으면 반씩 나눠서 할 텐데…",
+      "step2": "( s______ )이 있으면 반씩 나눠서 할 텐데…",
+      "step3": "If I had a sibling, we could split the work…",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 2.12
+    },
+    {
+      "panel": 6,
+      "image": "JR_U02_P06.png",
+      "speaker": "J1",
+      "speaker_position": "left",
+      "target_words": [
+        "vacuum"
+      ],
+      "step1": "이제 거실 vacuum할 차례! 콩이야, 괜찮아!",
+      "step2": "이제 거실 ( v_____ )할 차례! 콩이야, 괜찮아!",
+      "step3": "Time to vacuum the living room! It's okay, Kongi!",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 3.08
+    },
+    {
+      "panel": 7,
+      "image": "JR_U02_P07.png",
+      "speaker": "J1",
+      "speaker_position": "right",
+      "target_words": [
+        "trash"
+      ],
+      "step1": "콩이야! 쏟아진 trash를 또 주워야 하잖아!",
+      "step2": "콩이야! 쏟아진 ( t____ )를 또 주워야 하잖아!",
+      "step3": "Kongi! Now I have to pick up all this trash!",
+      "audio": "audio/P07.mp3",
+      "audio_slow": "audio/P07_slow.mp3",
+      "audio_sec": 2.53
+    },
+    {
+      "panel": 8,
+      "image": "JR_U02_P08.png",
+      "speaker": "DAD",
+      "speaker_position": "left",
+      "target_words": [
+        "grocery",
+        "prepare"
+      ],
+      "step1": "grocery 도착! 저녁 prepare 시작!",
+      "step2": "( g______ ) 도착! 저녁 ( p______ ) 시작!",
+      "step3": "The groceries are here! Let's prepare dinner!",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 2.66
+    },
+    {
+      "panel": 9,
+      "image": "JR_U02_P09.png",
+      "speaker": "female",
+      "speaker_position": "center",
+      "target_words": [
+        "cozy",
+        "delicious"
+      ],
+      "step1": "집은 cozy하고 음식은 delicious하구나!",
+      "step2": "집은 ( c___ )하고 음식은 ( d________ )하구나!",
+      "step3": "Your home is so cozy, and the food is delicious!",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 3.58
+    },
+    {
+      "panel": 10,
+      "image": "JR_U02_P10.png",
+      "speaker": "MOM",
+      "speaker_position": "right",
+      "target_words": [
+        "grateful"
+      ],
+      "step1": "하준아, 오늘 도와줘서 정말 grateful해!",
+      "step2": "하준아, 오늘 도와줘서 정말 ( g_______ )해!",
+      "step3": "Hajun, I'm so grateful for your help today!",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 2.77
+    }
+  ]
+}

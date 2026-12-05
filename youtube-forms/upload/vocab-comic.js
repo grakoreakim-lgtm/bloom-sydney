@@ -45,7 +45,7 @@ const arr = (x) => (Array.isArray(x) ? x : [x]);
 const FONT = { ko: "'Noto Sans CJK KR','Pretendard','Noto Sans KR'", ja: "'Noto Sans CJK JP'", zh: "'Noto Sans CJK TC'", en: "'Noto Sans','Noto Sans CJK KR'" }[LANG] + ',system-ui,sans-serif';
 const S = require('../vocab/strings.json')[LANG];   // every on-screen and metadata phrase, per language
 const T = (k, v = {}) => String(S[k] ?? '').replace(/\{(\w+)\}/g, (m, a) => v[a] ?? m);
-const forms = (w) => [w, w.replace(/e$/, '') + 'ed', w + 'ed', w + 'd', w + 's', w.replace(/y$/, 'ied'), w.replace(/e$/, '') + 'ing', w + 'ing'];
+const forms = (w) => [w, w.replace(/e$/, '') + 'ed', w + 'ed', w + 'd', w + 's', w.replace(/y$/, 'ied'), w.replace(/([^aeiou])y$/, '$1ies'), w + 'es', w.replace(/e$/, '') + 'ing', w + 'ing'];
 const reOf = (w) => new RegExp(`\\b(${forms(w).sort((a, b) => b.length - a.length).map((v) => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\b`, 'i');
 const gap = (m) => `( ${m.split(' ').map((x) => x[0] + '_'.repeat(x.length - 1)).join(' ')} )`;
 // localize the unit: other languages replace title, meanings and the mixed sentence; the blank line is always derived from it
