@@ -154,7 +154,7 @@ async function paidLabel(yt, videos) {
 const linkCache = new Map();
 async function alive(u) {
   if (linkCache.has(u)) return linkCache.get(u);
-  let out; try { const r = await fetch(u, { redirect: 'follow', headers: { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36' }, signal: AbortSignal.timeout(20000) }); out = { ok: r.status < 400, status: r.status, final: r.url.split('?')[0].slice(0, 90) }; } catch (e) { out = { ok: false, status: 'ERR ' + (e.cause?.code || e.name), final: '' }; }
+  let out; try { const r = await fetch(u, { redirect: 'follow', headers: { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36' }, signal: AbortSignal.timeout(20000) }); out = { ok: r.status < 400 || (r.status === 403 && /klook\.com/.test(r.url)), status: r.status, final: r.url.split('?')[0].slice(0, 90) }; } catch (e) { out = { ok: false, status: 'ERR ' + (e.cause?.code || e.name), final: '' }; }
   linkCache.set(u, out); return out;
 }
 async function linkCheck(videos, ch) {
@@ -173,6 +173,20 @@ async function linkCheck(videos, ch) {
   }
   console.log(`  LINK ${ch} TOTAL public ${vids}, dead links ${bad}, not clickable ${notClickable}, unknown ${unknown}`);
   for (const [u, r] of linkCache) console.log(`  URL ${r.ok ? 'ok ' : 'BAD'} ${String(r.status).padEnd(4)} ${u.slice(0, 110)} → ${r.final}`);
+}
+// relink (only with --only relink): a description that still links a replaced (now private) video gets the new video's link (plan/replacements.json)
+async function relink(yt, videos) {
+  const f = path.join(__dirname, '..', 'plan', 'replacements.json'); if (!fs.existsSync(f)) return;
+  const idOf = (u) => String(u || '').split('youtu.be/')[1]; const map = Object.values(JSON.parse(fs.readFileSync(f, 'utf8'))).filter((r) => idOf(r.old) && idOf(r.new));
+  let n = 0;
+  for (const v of videos) {
+    const sn = v.snippet; let d = sn.description;
+    for (const r of map) if (v.id !== idOf(r.old)) d = d.split(idOf(r.old)).join(idOf(r.new));
+    if (d === sn.description) continue;
+    await yt.videos.update({ part: ['snippet'], requestBody: { id: v.id, snippet: { title: sn.title, description: d, tags: sn.tags, categoryId: sn.categoryId, defaultLanguage: sn.defaultLanguage } } });
+    sn.description = d; n++; console.log(`  ✔ relinked → ${v.id} (${v.status.privacyStatus})  ${sn.title.slice(0, 50)}`);
+  }
+  console.log(`  relink: ${n} video(s) updated`);
 }
 // subscribe: add the one-tap subscribe link to descriptions that lack it (after the "subscribe" sentence, else before hashtags)
 async function subscribeLink(yt, videos, ch, lang) {
@@ -235,6 +249,7 @@ async function checkLinks() {
       if (want('affiliate')) await affiliate(yt, videos, lang, seo, ch);
       if (want('subscribe')) await subscribeLink(yt, videos, ch, lang);
       if (only && want('paidlabel')) await paidLabel(yt, videos);
+      if (only && want('relink')) await relink(yt, videos);
       if (only && want('linkcheck')) await linkCheck(videos, ch);
       if (only && want('watermark')) await watermark(yt, ch);
     } catch (e) { console.error(`  ✖ ${ch}: ${e?.response?.data?.error?.message || e.message}`); process.exitCode = 1; }
