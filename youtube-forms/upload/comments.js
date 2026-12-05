@@ -20,7 +20,7 @@ const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);   //
 // channels with a token file. Missing token: an ESTABLISHED channel (channelIds entry set, e.g. ko/en) is an error (exit 1);
 // a channel not set up yet (channelIds entry empty, e.g. wren/testhub before check-tokens) is skipped with one log line
 const hasToken = (c) => fs.existsSync(path.join(__dirname, 'secrets', `token-${c}.json`));
-const ids = cfg.channelIds || { ko: 'x', en: 'x' };
+const ids = Object.fromEntries(Object.entries(cfg.channelIds || { ko: 'x', en: 'x' }).filter(([c]) => !(cfg.vocabChannels || []).includes(c)));   // vocab-comic channels: no comment inbox yet
 const chans = Object.keys(ids).filter(hasToken);
 for (const c of Object.keys(ids).filter((c) => !hasToken(c))) {
   if (ids[c]) { console.error(`✖ channel ${c}: token file missing (secret YT_REFRESH_TOKEN_${c.toUpperCase()}) although channelIds.${c} is set — established channel, not skipping silently`); process.exitCode = 1; }

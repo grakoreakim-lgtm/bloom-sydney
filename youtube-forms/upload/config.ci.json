@@ -291,8 +291,13 @@
     "ko": "UCWt28PFPArz9jolzvIpV36g",
     "en": "UC6PzEDfx5u_jXzGP9rKCEVQ",
     "wren": "UCU9x5Z1_ab65SXmDm_sf-pg",
-    "testhub": "UCkD5RhYvTTofMBV2WQ218BA"
+    "testhub": "UCkD5RhYvTTofMBV2WQ218BA",
+    "mdko": "UCgCOPT1tZdRYZ8STFARfkFQ",
+    "mdja": "UCKqn5dwUl7cBG0MZmLXQQpA",
+    "mdzh": "UC5M0Ykd-BaFxczOvdGGOwMg"
   },
+  "vocabChannels": ["mdko", "mdja", "mdzh"],
+  "_vocabChannels": "2026-12-05: Mockday vocab-comic channels (만화 영단어 ko/ja/zh-TW). Tokens YT_REFRESH_TOKEN_MDKO/MDJA/MDZH issued and verified against these ids. Only the vocab-comic workflow uploads to them. maintain.js and comments.js skip these keys (no automatic description edits or comment inbox for them yet); check-tokens and weekly-analytics read them.",
   "_channelIds": "Token → YouTube channel id. wren / testhub (2026-12-04): fill from check-tokens — after the owner adds YT_REFRESH_TOKEN_WREN / YT_REFRESH_TOKEN_TESTHUB, run the check-tokens workflow and paste the UC… id here. Empty id = channel not set up yet: run-day.js and phrases.js refuse to upload for it ('channelIds.<ch> is empty — run check-tokens and fill it'), and maintain/comments skip it with a log line. A SET id with a missing token file is an error in maintain/comments (established channel).",
   "bgmVolume": 0.14,
   "_bgm": "Folder of background tracks (see assets/bgm/README.md). Empty folder = no music.",
@@ -808,9 +813,12 @@
     "gov": "Copy My Screen: Gov Edition",
     "apps": "Copy My Screen: Apps & AI",
     "wren": "Wren Practice Room — OC & Selective",
-    "testhub": "Mockday — IELTS · TOEFL · TOEIC · PTE Practice"
+    "testhub": "Mockday — IELTS · TOEFL · TOEIC · PTE Practice",
+    "mdko": "Mockday 만화 영단어",
+    "mdja": "Mockday マンガ英単語",
+    "mdzh": "Mockday 漫畫英文單字"
   },
-  "channelHandles": { "ko": "@followanddone", "en": "@CopyMyScreen", "wren": "@wrenpractice", "testhub": "@mockdayprep" },
+  "channelHandles": { "ko": "@followanddone", "en": "@CopyMyScreen", "wren": "@wrenpractice", "testhub": "@mockdayprep", "mdko": "@mockdaymangako", "mdja": "@mockdaymangaja", "mdzh": "@mockdaymangatw" },
   "_channelTitles": "Channel names as shown on youtube.com/channel_switcher (upload/link-shorts-pc.js picks the account item by channelIds, else by @handle in channelHandles, else by this name). Fill channelHandles ({\"wren\": \"@…\"}) from the channel page once the channels exist. 2026-12-05: testhub public name \"Mockday — IELTS · TOEFL · TOEIC · PTE Practice\", planned handle @mockdayprep (add to channelHandles once the channel exists; the key stays testhub).",
   "channelText": {
     "wren": {
