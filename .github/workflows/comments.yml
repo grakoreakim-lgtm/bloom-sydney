@@ -3,6 +3,10 @@
 name: comments
 
 on:
+  # Normal start: a dispatch around 22:17 UTC (06:17 MYT) — see RUNBOOK "Who starts what" in follow-done-ops.
+  # Backup only: the scheduled run fetches (default days) only when no comments run started since 00:00 MYT that day.
+  schedule:
+    - cron: '17 22 * * *'
   workflow_dispatch:
     inputs:
       mode: { description: 'scopes | fetch | post', required: true, default: 'fetch' }
@@ -10,13 +14,32 @@ on:
       days: { description: 'fetch: how many days back', required: false, default: '14' }
 
 permissions:
+  actions: read     # guard: look for an earlier run today
   contents: read
 
 env:
   HAS_OPS_KEY: ${{ secrets.OPS_DEPLOY_KEY != '' }}   # private repo grakoreakim-lgtm/follow-done-ops (sensitive records live there)
 
 jobs:
+  guard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs: { go: '${{ steps.g.outputs.go }}' }
+    steps:
+      - id: g
+        env: { GH_TOKEN: '${{ github.token }}', EVENT: '${{ github.event_name }}' }
+        run: |
+          set -o pipefail
+          if [ "$EVENT" != "schedule" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          SINCE=$(date -u -d "$(TZ=Asia/Kuala_Lumpur date +%F) 00:00 +0800" +%FT%TZ)
+          OTHER=$(gh run list -R "$GITHUB_REPOSITORY" --workflow comments.yml --created ">=$SINCE" -L 50 --json databaseId,conclusion \
+            -q "[.[] | select(.databaseId != $GITHUB_RUN_ID and .conclusion != \"cancelled\")] | length")
+          if [ "$OTHER" -gt 0 ]; then echo "backup cron: $OTHER comments run(s) since $SINCE — nothing to do"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "backup cron: no comments run since $SINCE — fetching"; echo "go=true" >> "$GITHUB_OUTPUT"
+
   comments:
+    needs: guard
+    if: needs.guard.outputs.go == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     defaults: { run: { working-directory: youtube-forms } }
@@ -50,7 +73,7 @@ jobs:
           YT_REFRESH_TOKEN_APPS: ${{ secrets.YT_REFRESH_TOKEN_APPS }}
         run: node upload/secrets-from-env.js
       - name: Run
-        env: { MODE: '${{ github.event.inputs.mode }}', FILE: '${{ github.event.inputs.file }}', DAYS: '${{ github.event.inputs.days }}' }
+        env: { MODE: "${{ github.event.inputs.mode || 'fetch' }}", FILE: '${{ github.event.inputs.file }}', DAYS: "${{ github.event.inputs.days || '14' }}" }
         run: |
           set -o pipefail   # an API/auth failure must fail the run, not hide behind tee
           case "$MODE" in

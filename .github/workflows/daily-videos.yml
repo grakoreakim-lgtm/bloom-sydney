@@ -3,9 +3,12 @@
 name: daily-videos
 
 on:
-  # No GitHub cron: its runs came 7-13 hours late or not at all (2026-11-27…12-02). The owner's assistant session starts this
-  # workflow every day at 11:20 UTC (20:20 KST) and the morning report starts it again if that was missed.
+  # Normal start: a dispatch at 11:20 UTC (19:20 MYT, 20:20 KST) — see RUNBOOK "Who starts what" in follow-done-ops.
   # It builds TOMORROW's videos; they go public at a random time 06:00–10:00 (publishWindow in config.ci.json).
+  # Backup only: GitHub cron came 7-13 hours late in 2026-11 (or not at all), so the scheduled run first checks (job `guard`)
+  # whether a run for that day already exists and then does nothing; if none exists it builds the same date a 11:20 run would.
+  schedule:
+    - cron: '20 11 * * *'
   workflow_dispatch:
     inputs:
       redo: { description: 'rebuild topics already on YouTube (with forms)', type: boolean, default: false }
@@ -20,13 +23,38 @@ on:
       forms: { description: 'Only these forms, e.g. sgac (re-record), ignoring the calendar', required: false, default: '' }
 
 permissions:
+  actions: read     # guard: look for an earlier run of this workflow today
   contents: write   # commits plan/produced.json back so the next day knows what is already on YouTube
   issues: write     # opens an issue (→ email/app notification) when the voice had to fall back
 
 concurrency: { group: daily-videos, cancel-in-progress: false }
 
 jobs:
+  # Dispatched runs always go ahead. A scheduled (backup) run goes ahead only when no run of this workflow started since
+  # 10:00 UTC today, and only before 24:00 UTC (later it would be past the 06:00-10:00 KST publish window of that date).
+  guard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs: { go: '${{ steps.g.outputs.go }}', date: '${{ steps.g.outputs.date }}' }
+    steps:
+      - id: g
+        env: { GH_TOKEN: '${{ github.token }}', EVENT: '${{ github.event_name }}' }
+        run: |
+          set -o pipefail
+          if [ "$EVENT" != "schedule" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # the cron is 11:20 UTC; if it fires after 00:00 UTC the next day, that day's slot has passed
+          if [ "$(date -u +%H)" -lt 11 ]; then echo "::warning::backup cron fired too late ($(date -u +%FT%TZ)) — skipped"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          SINCE="$(date -u +%F)T10:00:00Z"
+          OTHER=$(gh run list -R "$GITHUB_REPOSITORY" --workflow daily-videos.yml --created ">=$SINCE" -L 50 --json databaseId,conclusion \
+            -q "[.[] | select(.databaseId != $GITHUB_RUN_ID and .conclusion != \"cancelled\")] | length")
+          if [ "$OTHER" -gt 0 ]; then echo "backup cron: $OTHER run(s) since $SINCE already — nothing to do"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # same date a normal 11:20 UTC dispatch builds: tomorrow in KST = UTC today + 1
+          D=$(date -u -d tomorrow +%F); echo "backup cron: no run since $SINCE — building $D"
+          { echo "go=true"; echo "date=$D"; } >> "$GITHUB_OUTPUT"
+
   produce:
+    needs: guard
+    if: needs.guard.outputs.go == 'true'
     runs-on: ubuntu-24.04   # Playwright 1.50 does not support ubuntu-latest (26.04) yet
     timeout-minutes: 200
     defaults: { run: { working-directory: youtube-forms } }
@@ -90,7 +118,7 @@ jobs:
         run: |
           set -o pipefail   # a crash in run-day.js must fail this step, not hide behind tee
           if [ "${{ github.event.inputs.phrases_only }}" = "true" ]; then : > run.log; exit 0; fi
-          DATE="${{ github.event.inputs.date }}"; [ -z "$DATE" ] && DATE=$(date -d tomorrow +%F)
+          DATE="${{ github.event.inputs.date || needs.guard.outputs.date }}"; [ -z "$DATE" ] && DATE=$(date -d tomorrow +%F)
           DRY=""; [ "${{ github.event.inputs.dry }}" = "true" ] && DRY="--dry"
           FAKE=""; [ -z "$GOOGLE_TTS_API_KEY" ] && FAKE="--fake-tts"
           TARGET="${{ github.event.inputs.target }}"; [ -z "$TARGET" ] && TARGET=mock
@@ -113,7 +141,7 @@ jobs:
           TZ: Asia/Seoul
         run: |
           set -o pipefail
-          DATE="${{ github.event.inputs.date }}"; [ -z "$DATE" ] && DATE=$(date -d tomorrow +%F)
+          DATE="${{ github.event.inputs.date || needs.guard.outputs.date }}"; [ -z "$DATE" ] && DATE=$(date -d tomorrow +%F)
           USED=$(grep -cE '✔ (https://youtu\.be|Shorts)' run.log || true)
           # OWNER-RULES §11: wren and testhub each keep their own slots (uploadsReserved), so KO steps never spend them
           RESERVED=$(node -e "const r=require('./upload/config.ci.json').uploadsReserved||{};console.log(Object.values(r).reduce((a,b)=>a+b,0))")
@@ -130,7 +158,7 @@ jobs:
           TZ: Asia/Seoul
         run: |
           set -o pipefail
-          DATE="${{ github.event.inputs.date }}"; [ -z "$DATE" ] && DATE=$(date -d tomorrow +%F)
+          DATE="${{ github.event.inputs.date || needs.guard.outputs.date }}"; [ -z "$DATE" ] && DATE=$(date -d tomorrow +%F)
           USED=$(cat run.log phrases.log 2>/dev/null | grep -cE '✔ (https://youtu\.be|Shorts|main|short)' || true)
           RESERVED=$(node -e "const r=require('./upload/config.ci.json').uploadsReserved||{};console.log(Object.values(r).reduce((a,b)=>a+b,0))")
           LEFT=$(( $(node -e "console.log(require('./upload/config.ci.json').uploadsPerDay||6)") - USED - RESERVED ))
@@ -147,7 +175,7 @@ jobs:
           TZ: Asia/Seoul
         run: |
           set -o pipefail
-          DATE="${{ github.event.inputs.date }}"; [ -z "$DATE" ] && DATE=$(date -d tomorrow +%F)
+          DATE="${{ github.event.inputs.date || needs.guard.outputs.date }}"; [ -z "$DATE" ] && DATE=$(date -d tomorrow +%F)
           USED=$(cat run.log phrases.log quiz.log 2>/dev/null | grep -cE '✔ (https://youtu\.be|Shorts|main|short)' || true)
           LEFT=$(( $(node -e "console.log(require('./upload/config.ci.json').uploadsPerDay||6)") - USED ))
           # OWNER-RULES §11: this channel uses at most its own reserved slots, so the other new channel keeps its share
@@ -167,7 +195,7 @@ jobs:
           TZ: Asia/Seoul
         run: |
           set -o pipefail
-          DATE="${{ github.event.inputs.date }}"; [ -z "$DATE" ] && DATE=$(date -d tomorrow +%F)
+          DATE="${{ github.event.inputs.date || needs.guard.outputs.date }}"; [ -z "$DATE" ] && DATE=$(date -d tomorrow +%F)
           USED=$(cat run.log phrases.log quiz.log testhub.log 2>/dev/null | grep -cE '✔ (https://youtu\.be|Shorts|main|short)' || true)
           LEFT=$(( $(node -e "console.log(require('./upload/config.ci.json').uploadsPerDay||6)") - USED ))
           # OWNER-RULES §11: this channel uses at most its own reserved slots, so the other new channel keeps its share
