@@ -16,14 +16,16 @@ const flag = (k) => argv.includes(`--${k}`);
 const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : null; };
 const cfg = JSON.parse(fs.readFileSync(opt('config') || path.join(__dirname, 'config.ci.json'), 'utf8'));
 const ROOT = path.join(__dirname, '..');
-const UNIT = path.resolve(argv.find((a) => !a.startsWith('--') && ![opt('config'), opt('channel')].includes(a)));
+const UNIT = path.resolve(argv.find((a) => !a.startsWith('--') && ![opt('config'), opt('channel'), opt('lang')].includes(a)));
 const jsonFile = fs.readdirSync(UNIT).find((f) => /^[A-Z]{2}_U\d+\.json$/.test(f));
 if (!jsonFile) { console.error(`no <CODE>_U<nn>.json in ${UNIT}`); process.exit(1); }
 const U = JSON.parse(fs.readFileSync(path.join(UNIT, jsonFile), 'utf8'));
 const ID = jsonFile.replace('.json', '');
 const LINKS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'vocab', 'links.json'), 'utf8')); } catch { return { links: [] }; } })();
-const CHANNEL = opt('channel') || LINKS.channel?.[U.series] || 'ko';
-const OUT = path.join(ROOT, 'out', 'vocab', ID); fs.mkdirSync(OUT, { recursive: true });
+const LANG = opt('lang') || 'ko';   // ko (base JSON) | ja | zh | en — other languages read <ID>.<lang>.json: { title, words:{word:meaning}, panels:{n:step1} }
+const TR = LANG === 'ko' ? null : JSON.parse(fs.readFileSync(path.join(UNIT, `${ID}.${LANG}.json`), 'utf8'));
+const CHANNEL = opt('channel') || { ko: 'mdko', ja: 'mdja', zh: 'mdzh', en: 'testhub' }[LANG];
+const OUT = path.join(ROOT, 'out', 'vocab', `${ID}-${LANG}`); fs.mkdirSync(OUT, { recursive: true });
 const TMP = path.join(OUT, '_tmp'); fs.rmSync(TMP, { recursive: true, force: true }); fs.mkdirSync(TMP, { recursive: true });
 const sh = (c) => execSync(c, { stdio: ['ignore', 'pipe', 'pipe'], shell: '/bin/bash', maxBuffer: 1 << 26 }).toString();
 const dur = (f) => Number(sh(`ffprobe -v error -show_entries format=duration -of csv=p=0 "${f}"`).trim());
@@ -31,8 +33,18 @@ const esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const mmss = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 let seq = 0; const tmp = (ext) => path.join(TMP, `${String(++seq).padStart(5, '0')}.${ext}`);
 const W = 1920, H = 1080, FPS = 30, YEL = '#FFD400', INK = '#1d2433';
-const FONT = "'Noto Sans CJK KR','Pretendard','Noto Sans KR',system-ui,sans-serif";
 const arr = (x) => (Array.isArray(x) ? x : [x]);
+const FONT = { ko: "'Noto Sans CJK KR','Pretendard','Noto Sans KR'", ja: "'Noto Sans CJK JP'", zh: "'Noto Sans CJK TC'", en: "'Noto Sans','Noto Sans CJK KR'" }[LANG] + ',system-ui,sans-serif';
+const S = require('../vocab/strings.json')[LANG];   // every on-screen and metadata phrase, per language
+const T = (k, v = {}) => String(S[k] ?? '').replace(/\{(\w+)\}/g, (m, a) => v[a] ?? m);
+const forms = (w) => [w, w.replace(/e$/, '') + 'ed', w + 'ed', w + 'd', w + 's', w.replace(/y$/, 'ied'), w.replace(/e$/, '') + 'ing', w + 'ing'];
+const reOf = (w) => new RegExp(`\\b(${forms(w).sort((a, b) => b.length - a.length).map((v) => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\b`, 'i');
+const gap = (m) => `( ${m.split(' ').map((x) => x[0] + '_'.repeat(x.length - 1)).join(' ')} )`;
+// localize the unit: other languages replace title, meanings and the mixed sentence; the blank line is always derived from it
+if (TR) {
+  U.title_local = TR.title; U.words.forEach((w) => { w.meaning = TR.words[w.word]; });
+  U.panels.forEach((p) => { p.step1 = LANG === 'en' ? p.step3 : TR.panels[p.panel]; p.step2 = arr(p.step1).map((l) => p.target_words.reduce((a, w) => a.replace(LANG === 'en' ? reOf(w) : new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), gap), l)); if (!Array.isArray(p.step1)) p.step2 = p.step2[0]; });
+} else { U.title_local = U.title_ko; U.words.forEach((w) => { w.meaning = w.meaning_ko; }); }
 
 // ---------- inputs ----------
 const pic = (name) => { for (const e of ['png', 'jpg']) { const f = path.join(UNIT, 'panels', name.replace(/\.(png|jpg)$/, '') + '.' + e); if (fs.existsSync(f)) return f; } return null; };
@@ -43,15 +55,15 @@ const problems = [];
 U.panels.forEach((p) => {
   if (!pic(p.image)) problems.push(`panel ${p.panel}: picture ${p.image} is missing`);
   if (!p.audio || !fs.existsSync(aud(p.audio))) problems.push(`panel ${p.panel}: audio ${p.audio || '(none)'} is missing`);
-  p.target_words.forEach((w) => { if (!wordOf[w]) problems.push(`panel ${p.panel}: "${w}" is not in words[]`); else if (!arr(p.step1).join(' ').includes(w)) problems.push(`panel ${p.panel}: step1 does not contain "${w}"`); });
+  p.target_words.forEach((w) => { if (!wordOf[w]) problems.push(`panel ${p.panel}: "${w}" is not in words[]`); else if (!(LANG === 'en' ? reOf(w).test(arr(p.step1).join(' ')) : arr(p.step1).join(' ').includes(w))) problems.push(`panel ${p.panel}: step1 does not contain "${w}"`); });
 });
-U.words.forEach((w) => { if (!w.audio || !fs.existsSync(aud(w.audio))) problems.push(`word ${w.word}: audio is missing`); if (!U.panels.find((p) => p.panel === w.panel)) problems.push(`word ${w.word}: panel ${w.panel} does not exist`); });
+U.words.forEach((w) => { if (!w.meaning) problems.push(`word ${w.word}: no meaning for "${LANG}"`); if (!w.audio || !fs.existsSync(aud(w.audio))) problems.push(`word ${w.word}: audio is missing`); if (!U.panels.find((p) => p.panel === w.panel)) problems.push(`word ${w.word}: panel ${w.panel} does not exist`); });
 if (problems.length) { console.log('QA FAIL (before build)\n' + problems.map((x) => '  ✖ ' + x).join('\n')); process.exit(1); }
 const OPEN = extra('OPEN') || pic(U.panels[0].image), END = extra('END') || pic(U.panels.at(-1).image), THUMB = extra('THUMB') || OPEN;
 const panelOf = (n) => U.panels.find((p) => p.panel === n);
 
 // ---------- overlays (transparent PNGs laid over the moving picture) ----------
-const hi = (text, words) => { let h = esc(text); [...words].sort((a, b) => b.length - a.length).forEach((w) => { h = h.replace(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), (m) => `<b style="background:${YEL};border-radius:12px;padding:0 12px">${m}</b>`); }); return h; };
+const hi = (text, words, en) => { let h = esc(text); [...words].sort((a, b) => b.length - a.length).forEach((w) => { h = h.replace(en || LANG === 'en' ? reOf(w) : new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), (m) => `<b style="background:${YEL};border-radius:12px;padding:0 12px">${m}</b>`); }); return h; };
 const blank = (text) => esc(text).replace(/\(\s*([^)]*_[^)]*)\)/g, (m, a) => `<b style="background:${YEL};border-radius:12px;padding:0 14px;letter-spacing:5px">${a.trim()}</b>`);
 const POS = { left: 30, center: 50, right: 70 };
 const page0 = (inner) => `<body style="margin:0;width:${W}px;height:${H}px;background:transparent;color:${INK};font-family:${FONT};font-weight:900;position:relative;overflow:hidden;word-break:keep-all">${inner}</body>`;
@@ -67,22 +79,22 @@ function bubble(html, pos, { en = false, note = '', count = '' } = {}) {
 }
 const shade = (a) => `<div style="position:absolute;inset:0;background:rgba(16,22,38,${a})"></div>`;
 const titleCard = () => page0(`${shade(0.38)}<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;text-shadow:0 5px 0 rgba(0,0,0,.35)">
-  <div style="font-size:46px;background:${YEL};color:${INK};padding:8px 34px;border-radius:999px;text-shadow:none">만화로 외우는 영단어 · ${esc(U.level)}</div>
-  <div style="font-size:120px;line-height:1.15;margin-top:26px">${esc(U.title_ko)}</div>
-  <div style="font-size:54px;margin-top:22px">오늘의 단어 <span style="color:${YEL}">${U.words.length}개</span> — 뜻은 아직 비밀!</div></div>`);
+  <div style="font-size:46px;background:${YEL};color:${INK};padding:8px 34px;border-radius:999px;text-shadow:none">${esc(T('badge'))} · ${esc(U.level)}</div>
+  <div style="font-size:120px;line-height:1.15;margin-top:26px">${esc(U.title_local)}</div>
+  <div style="font-size:54px;margin-top:22px">${T('openLine', { n: `<span style="color:${YEL}">${U.words.length}</span>` })}</div></div>`);
 const roundCard = (n, head, sub) => page0(`${shade(0.62)}<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center">
   <div style="font-size:50px;color:${YEL}">${esc(n)}</div><div style="font-size:104px;margin-top:8px">${esc(head)}</div><div style="font-size:48px;margin-top:20px;font-weight:700">${esc(sub)}</div></div>`);
 const wordCard = (w, i) => page0(`${shade(0.5)}<div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border:8px solid ${INK};border-radius:48px;padding:50px 90px;text-align:center;min-width:900px;box-shadow:0 14px 0 rgba(29,36,51,.3)">
   <div style="font-size:150px;line-height:1.1">${esc(w.word)}</div>
   <div style="font-size:44px;color:#5b6477;font-weight:700;margin-top:6px">${esc(w.pos)}</div>
-  <div style="font-size:84px;margin-top:18px"><span style="background:${YEL};border-radius:16px;padding:0 22px">${esc(w.meaning_ko)}</span></div>
-  ${w.collocation ? `<div style="font-size:46px;color:#3b4560;font-weight:700;margin-top:26px">${esc(w.collocation)}</div>` : ''}</div>${chip('뜻 확인', i + 1, U.words.length)}`);
-const recallAsk = (i) => page0(`<div style="position:absolute;left:0;right:0;top:40px;text-align:center"><span style="background:${INK};color:#fff;font-size:60px;padding:14px 44px;border-radius:999px">이 장면의 단어는?</span></div>${chip('그림만 보고 떠올리기', i + 1, U.words.length)}`);
-const recallShow = (w, i) => page0(`<div style="position:absolute;left:0;right:0;top:30px;text-align:center"><span style="display:inline-block;background:#fff;border:7px solid ${INK};border-radius:40px;padding:10px 60px;box-shadow:0 10px 0 rgba(29,36,51,.22)"><span style="font-size:118px">${esc(w.word)}</span> <span style="font-size:58px;background:${YEL};border-radius:14px;padding:0 18px;vertical-align:middle">${esc(w.meaning_ko)}</span></span></div>${chip('그림만 보고 떠올리기', i + 1, U.words.length)}`);
+  <div style="font-size:${w.meaning.length > 22 ? 54 : w.meaning.length > 12 ? 68 : 84}px;margin-top:18px;max-width:1300px"><span style="background:${YEL};border-radius:16px;padding:0 22px;box-decoration-break:clone;-webkit-box-decoration-break:clone">${esc(w.meaning)}</span></div>
+  ${w.collocation ? `<div style="font-size:46px;color:#3b4560;font-weight:700;margin-top:26px">${esc(w.collocation)}</div>` : ''}</div>${chip(T('check'), i + 1, U.words.length)}`);
+const recallAsk = (i) => page0(`<div style="position:absolute;left:0;right:0;top:40px;text-align:center"><span style="background:${INK};color:#fff;font-size:60px;padding:14px 44px;border-radius:999px">${esc(T('recallAsk'))}</span></div>${chip(T('recall'), i + 1, U.words.length)}`);
+const recallShow = (w, i) => page0(`<div style="position:absolute;left:0;right:0;top:30px;text-align:center"><span style="display:inline-block;background:#fff;border:7px solid ${INK};border-radius:40px;padding:10px 60px;box-shadow:0 10px 0 rgba(29,36,51,.22)"><span style="font-size:${w.meaning.length > 22 ? 84 : 118}px">${esc(w.word)}</span> <span style="font-size:${w.meaning.length > 22 ? 40 : 58}px;background:${YEL};border-radius:14px;padding:0 18px;vertical-align:middle">${esc(w.meaning)}</span></span></div>${chip(T('recall'), i + 1, U.words.length)}`);
 const endCard = () => { const cols = U.words.length > 8 ? 3 : 2; return page0(`${shade(0.66)}<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff">
-  <div style="font-size:70px">오늘의 단어 <span style="color:${YEL}">${U.words.length}개</span>, 몇 개 기억나나요?</div>
-  <div style="display:grid;grid-template-columns:repeat(${cols},auto);gap:14px 70px;margin-top:36px;font-size:46px">${U.words.map((w) => `<div><span style="color:${YEL}">${esc(w.word)}</span> <span style="font-weight:700">${esc(w.meaning_ko)}</span></div>`).join('')}</div>
-  <div style="font-size:48px;margin-top:46px;background:#ff2d2d;padding:10px 36px;border-radius:16px">🔔 구독하면 다음 만화 영단어도 받아 볼 수 있어요</div>
+  <div style="font-size:70px">${T('endLine', { n: `<span style="color:${YEL}">${U.words.length}</span>` })}</div>
+  <div style="display:grid;grid-template-columns:repeat(${cols},auto);gap:14px 70px;margin-top:36px;font-size:46px">${U.words.map((w) => `<div><span style="color:${YEL}">${esc(w.word)}</span> <span style="font-weight:700">${esc(w.meaning)}</span></div>`).join('')}</div>
+  <div style="font-size:48px;margin-top:46px;background:#ff2d2d;padding:10px 36px;border-radius:16px">🔔 ${esc(T('subscribe'))}</div>
   ${LINKS.endLine ? `<div style="font-size:40px;margin-top:20px;font-weight:700">${esc(LINKS.endLine)}</div>` : ''}</div>`); };
 
 (async () => {
@@ -98,26 +110,26 @@ const endCard = () => { const cols = U.words.length > 8 ? 3 : 2; return page0(`$
   const wa = (w) => ({ f: aud(wordOf[w].audio), d: wordOf[w].audio_sec || dur(aud(wordOf[w].audio)) });
   const total = U.panels.length;
 
-  chapters.push({ t: 0, label: '오늘의 이야기' });
+  chapters.push({ t: 0, label: T('chStory') });
   scene(OPEN, [{ ov: await render(titleCard()), d: 3.5 }]);
 
-  chapters.push({ t: now(), label: 'Round 1 · 뜻 맞혀 보기' });
-  scene(OPEN, [{ ov: await render(roundCard('ROUND 1', '무슨 뜻일까?', '그림과 앞뒤 말로 영어 단어의 뜻을 짐작해 보세요')), d: 2.6 }]);
+  chapters.push({ t: now(), label: T('r1') });
+  scene(OPEN, [{ ov: await render(roundCard('ROUND 1', T('r1Head'), T('r1Sub'))), d: 2.6 }]);
   for (const [k, p] of U.panels.entries()) {
     const lines = arr(p.step1), pos = arr(p.speaker_position), sounds = []; let t = 1.3;
     p.target_words.forEach((w) => { sounds.push({ f: wa(w).f, at: t }); t += wa(w).d + 0.7; });
-    scene(pic(p.image), [{ ov: await render(page0(bubble(lines.map((l) => hi(l, p.target_words)).join('<br>'), pos[0]) + chip('Round 1 · 뜻 맞혀 보기', k + 1, total))), d: Math.max(5.5, t + 2.2) }], sounds);
+    scene(pic(p.image), [{ ov: await render(page0(bubble(lines.map((l) => hi(l, p.target_words)).join('<br>'), pos[0]) + chip(T('r1'), k + 1, total))), d: Math.max(5.5, t + 2.2) }], sounds);
   }
 
-  chapters.push({ t: now(), label: '뜻 확인' });
-  scene(OPEN, [{ ov: await render(roundCard('CHECK', '뜻 확인', '짐작한 뜻이 맞았나요?')), d: 2.2 }]);
+  chapters.push({ t: now(), label: T('check') });
+  scene(OPEN, [{ ov: await render(roundCard('CHECK', T('check'), T('checkSub'))), d: 2.2 }]);
   for (const [i, w] of U.words.entries()) { const a = wa(w.word);
     scene(pic(panelOf(w.panel).image), [{ ov: await render(wordCard(w, i)), d: Math.max(3.2, 0.5 + a.d * 2 + 0.9 + 0.7) }], [{ f: a.f, at: 0.5 }, { f: a.f, at: 0.5 + a.d + 0.9 }]); }
 
-  chapters.push({ t: now(), label: 'Round 2 · 빈칸 채우기' });
-  scene(OPEN, [{ ov: await render(roundCard('ROUND 2', '빈칸 채우기', '3초 안에 영어 단어를 소리 내어 말해 보세요')), d: 2.6 }]);
+  chapters.push({ t: now(), label: T('r2') });
+  scene(OPEN, [{ ov: await render(roundCard('ROUND 2', T('r2Head'), T('r2Sub'))), d: 2.6 }]);
   for (const [k, p] of U.panels.entries()) {
-    const pos = arr(p.speaker_position)[0], q = arr(p.step2).map(blank).join('<br>'), a = arr(p.step1).map((l) => hi(l, p.target_words)).join('<br>'), c = chip('Round 2 · 빈칸 채우기', k + 1, total);
+    const pos = arr(p.speaker_position)[0], q = arr(p.step2).map(blank).join('<br>'), a = arr(p.step1).map((l) => hi(l, p.target_words)).join('<br>'), c = chip(T('r2'), k + 1, total);
     const parts = [{ ov: await render(page0(bubble(q, pos) + c)), d: 1.6 }];
     for (const n of [3, 2, 1]) parts.push({ ov: await render(page0(bubble(q, pos, { count: n }) + c)), d: 1 });
     const sounds = []; let t = 4.6 + 0.25; p.target_words.forEach((w) => { sounds.push({ f: wa(w).f, at: t }); t += wa(w).d + 0.6; });
@@ -125,16 +137,16 @@ const endCard = () => { const cols = U.words.length > 8 ? 3 : 2; return page0(`$
     scene(pic(p.image), parts, sounds);
   }
 
-  chapters.push({ t: now(), label: 'Round 3 · 영어로 말하기' });
-  scene(OPEN, [{ ov: await render(roundCard('ROUND 3', '영어로 말하기', '원어민 소리를 듣고, 이어서 따라 말해 보세요')), d: 2.6 }]);
+  chapters.push({ t: now(), label: T('r3') });
+  scene(OPEN, [{ ov: await render(roundCard('ROUND 3', T('r3Head'), T('r3Sub'))), d: 2.6 }]);
   for (const [k, p] of U.panels.entries()) {
-    const pos = arr(p.speaker_position)[0], en = arr(p.step3).map((l) => hi(l, p.target_words.flatMap((w) => [w, w.replace(/e$/, '') + 'ed', w + 'd', w + 's', w.replace(/y$/, 'ied')]).filter((v) => new RegExp(`\\b${v}\\b`, 'i').test(l)).slice(0, 9))).join('<br>');
-    const c = chip('Round 3 · 영어로 말하기', k + 1, total), d = p.audio_sec || dur(aud(p.audio));
-    scene(pic(p.image), [{ ov: await render(page0(bubble(en, pos, { en: true, note: '🔊 듣기' }) + c)), d: 0.5 + d + 0.4 }, { ov: await render(page0(bubble(en, pos, { en: true, note: '🎤 따라 말해 보세요' }) + c)), d: d + 1.1 }], [{ f: aud(p.audio), at: 0.5 }]);
+    const pos = arr(p.speaker_position)[0], en = arr(p.step3).map((l) => hi(l, p.target_words, true)).join('<br>');
+    const c = chip(T('r3'), k + 1, total), d = p.audio_sec || dur(aud(p.audio));
+    scene(pic(p.image), [{ ov: await render(page0(bubble(en, pos, { en: true, note: `🔊 ${T('listen')}` }) + c)), d: 0.5 + d + 0.4 }, { ov: await render(page0(bubble(en, pos, { en: true, note: `🎤 ${T('repeat')}` }) + c)), d: d + 1.1 }], [{ f: aud(p.audio), at: 0.5 }]);
   }
 
-  chapters.push({ t: now(), label: '마무리 · 그림만 보고 떠올리기' });
-  scene(OPEN, [{ ov: await render(roundCard('FINAL', '그림만 보고 떠올리기', '자막 없이, 장면을 보고 단어를 말해 보세요')), d: 2.6 }]);
+  chapters.push({ t: now(), label: T('chRecall') });
+  scene(OPEN, [{ ov: await render(roundCard('FINAL', T('recall'), T('recallSub'))), d: 2.6 }]);
   for (const [i, w] of U.words.entries()) scene(pic(panelOf(w.panel).image), [{ ov: await render(recallAsk(i)), d: 2 }, { ov: await render(recallShow(w, i)), d: Math.max(1.6, wa(w.word).d + 0.9) }], [{ f: wa(w.word).f, at: 2.15 }]);
 
   scene(END, [{ ov: await render(endCard()), d: 9 }]);
@@ -170,35 +182,35 @@ const endCard = () => { const cols = U.words.length > 8 ? 3 : 2; return page0(`$
   fs.writeFileSync(th, `<!doctype html><meta charset="utf-8"><body style="margin:0;width:1280px;height:720px;font-family:${FONT};font-weight:900;position:relative;overflow:hidden">
     <img src="file://${THUMB}" style="position:absolute;inset:0;width:1280px;height:720px;object-fit:cover">
     <div style="position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(transparent,rgba(16,22,38,.92))"></div>
-    <div style="position:absolute;left:34px;top:28px;background:${YEL};color:${INK};font-size:50px;padding:6px 26px;border-radius:16px;border:5px solid ${INK}">만화 영단어 ${esc(U.level)}</div>
-    <div style="position:absolute;left:40px;right:40px;bottom:26px;color:#fff;font-size:92px;line-height:1.12;text-shadow:0 5px 0 #000">${esc(U.title_ko)}<br><span style="color:${YEL}">단어 ${U.words.length}개 한 번에</span></div></body>`);
+    <div style="position:absolute;left:34px;top:28px;background:${YEL};color:${INK};font-size:50px;padding:6px 26px;border-radius:16px;border:5px solid ${INK}">${esc(T('thumbBadge'))} ${esc(U.level)}</div>
+    <div style="position:absolute;left:40px;right:40px;bottom:26px;color:#fff;font-size:92px;line-height:1.12;text-shadow:0 5px 0 #000">${esc(U.title_local)}<br><span style="color:${YEL}">${esc(T('thumbLine', { n: U.words.length }))}</span></div></body>`);
   await pg.goto(`file://${th}`); await pg.evaluate(() => document.fonts.ready); await pg.screenshot({ path: thumb }); await b.close(); fs.rmSync(th);
   fs.rmSync(TMP, { recursive: true, force: true });
 
   // ---------- QA + metadata ----------
   const warnings = []; if (length > 8 * 60) warnings.push(`video is ${mmss(length)} (longer than 8 minutes)`);
   const real = dur(main); if (Math.abs(real - length) > 0.5) warnings.push(`file is ${real.toFixed(1)} s, timeline is ${length.toFixed(1)} s`);
-  const SERIES = { JR: '초등 영단어', AD: '성인 영어회화 단어', TC: '토익 단어', IE: '아이엘츠 단어', TF: '토플 단어' }[U.series] || '영단어';
   const lead = U.words.slice(0, 3).map((w) => w.word).join(', ');
-  const title = `만화로 외우는 ${SERIES} ${U.words.length}개 | ${U.title_ko} (${lead}…) ${U.level}`.slice(0, 100);
+  const title = T('title', { series: S.series[U.series] || S.series.JR, n: U.words.length, topic: U.title_local, lead, level: U.level }).slice(0, 100);
   const { subLine } = require('./metadata');
-  const fill = (u) => u.replace(/\{series\}/g, U.series).replace(/\{unit\}/g, String(U.unit).padStart(2, '0'));
-  const links = (LINKS.links || []).filter((l) => l.url && (!l.series || l.series.includes(U.series)) && (l.slots || ['description']).includes('description')).sort((a, b) => (a.priority || 9) - (b.priority || 9));
-  const tagsLine = ['만화영단어', U.series === 'JR' ? '초등영어' : '영어단어', '영어공부'].map((h) => `#${h}`).join(' ');
+  const fill = (u) => u.replace(/\{series\}/g, U.series).replace(/\{unit\}/g, String(U.unit).padStart(2, '0')).replace(/\{lang\}/g, LANG);
+  const links = (LINKS.links || []).filter((l) => l.url && (!l.series || l.series.includes(U.series)) && (!l.langs || l.langs.includes(LANG)) && (l.slots || ['description']).includes('description')).sort((a, b) => (a.priority || 9) - (b.priority || 9));
+  const sub = cfg.channelIds?.[CHANNEL] ? `🔔 ${T('subWord')}: https://www.youtube.com/channel/${cfg.channelIds[CHANNEL]}?sub_confirmation=1` : null;
   const description = [
-    ...links.map((l) => `${l.label}: ${fill(l.url)}`), ...(links.length ? [''] : []),
-    `만화 한 편으로 영어 단어 ${U.words.length}개를 외웁니다. 뜻 맞혀 보기 → 뜻 확인 → 빈칸 채우기 → 영어로 말하기 → 그림만 보고 떠올리기, 한 영상 안에서 다섯 번 반복합니다.`, '',
-    '📖 오늘의 단어', ...U.words.map((w, i) => `${i + 1}. ${w.word} (${w.pos}) — ${w.meaning_ko}${w.collocation ? ` · ${w.collocation}` : ''}`), '',
-    '⏱ 순서', ...chapters.map((c) => `${mmss(c.t)} ${c.label}`), '',
-    subLine(cfg, CHANNEL, 'ko'), '그림과 음성은 AI로 만들었습니다.', '', tagsLine,
+    ...links.map((l) => `${l.label?.[LANG] || l.label}: ${fill(l.url)}`), ...(links.length ? [''] : []),
+    T('descLead', { n: U.words.length }), '',
+    `📖 ${T('wordsHead')}`, ...U.words.map((w, i) => `${i + 1}. ${w.word} (${w.pos}) — ${w.meaning}${w.collocation ? ` · ${w.collocation}` : ''}`), '',
+    `⏱ ${T('chaptersHead')}`, ...chapters.map((c) => `${mmss(c.t)} ${c.label}`), '',
+    sub, T('aiNote'), '', S.hashtags.map((h) => `#${h}`).join(' '),
   ].filter((x) => x !== null).join('\n').slice(0, 4900);
   fs.writeFileSync(path.join(OUT, `${ID}.description.txt`), `${title}\n\n${description}`);
   console.log(`QA PASS — ${U.panels.length} panels, ${U.words.length} words, ${mmss(length)} (${scenes.length} scenes, ${ev.length} sounds)`); warnings.forEach((x) => console.log('  ⚠ ' + x));
   console.log(`✔ ${main}`);
   if (!flag('upload')) return;
+  if (!cfg.channelIds?.[CHANNEL]) { console.log(`not uploading: channel "${CHANNEL}" has no channelIds entry yet (never upload without the channel guard)`); process.exit(1); }
   const { upload } = require('./upload');
   const pub = flag('public');
-  const up = await upload(CHANNEL, { title, description, tags: ['만화 영단어', '영어 단어', '영단어 암기', U.title_ko, ...U.words.map((w) => w.word)].slice(0, 25), categoryId: '27', defaultLanguage: 'ko' }, main, thumb, { review: !pub, publishNow: pub, expectChannel: cfg.channelIds?.[CHANNEL] || null });
+  const up = await upload(CHANNEL, { title, description, tags: [...S.tags, U.title_local, ...U.words.map((w) => w.word)].slice(0, 25), categoryId: '27', defaultLanguage: { zh: 'zh-TW' }[LANG] || LANG }, main, thumb, { review: !pub, publishNow: pub, expectChannel: cfg.channelIds?.[CHANNEL] || null });
   console.log(`✔ uploaded to "${CHANNEL}" (${pub ? 'PUBLIC' : 'private'}) ${up.url}${up.duplicate ? ' (already there)' : ''}`);
-  fs.writeFileSync(path.join(OUT, `${ID}.upload.json`), JSON.stringify({ unit: ID, channel: CHANNEL, public: pub, ...up }, null, 1));
+  fs.writeFileSync(path.join(OUT, `${ID}.upload.json`), JSON.stringify({ unit: ID, lang: LANG, channel: CHANNEL, public: pub, ...up }, null, 1));
 })().catch((e) => { console.error(e.stderr?.toString() || e); process.exit(1); });

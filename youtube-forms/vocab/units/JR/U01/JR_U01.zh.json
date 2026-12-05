@@ -1,0 +1,27 @@
+{
+ "title": "早上準備上學與天氣",
+ "words": {
+  "alarm": "鬧鐘",
+  "sleepy": "想睡的",
+  "hurry": "趕快",
+  "forecast": "（天氣）預報",
+  "chilly": "涼涼的、有點冷",
+  "umbrella": "雨傘",
+  "pack": "收拾（書包）、打包",
+  "sidewalk": "人行道",
+  "crosswalk": "斑馬線、行人穿越道",
+  "arrive": "到達",
+  "on time": "準時"
+ },
+ "panels": {
+  "1": "alarm 在響了… 可是我好 sleepy…",
+  "2": "已經八點了！不 hurry 就要遲到了！",
+  "3": "forecast 說會下雨。有點 chilly 耶！",
+  "4": "河俊，記得帶 umbrella 喔！",
+  "5": "書包 pack 好了！Kongi，我出門囉！",
+  "6": "河俊，走 sidewalk！有車來了！",
+  "7": "在 crosswalk 要等到綠燈喔！",
+  "8": "你看！我們終於 arrive 學校了！",
+  "9": "呼！今天我也 on time 了！"
+ }
+}
