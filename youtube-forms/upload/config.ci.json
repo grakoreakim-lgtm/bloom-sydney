@@ -757,7 +757,7 @@
     "wren": "Wren Practice Room — OC & Selective",
     "testhub": "Mockday — IELTS · TOEFL · TOEIC · PTE Practice"
   },
-  "channelHandles": { "ko": "@followanddone", "en": "@CopyMyScreen" },
+  "channelHandles": { "ko": "@followanddone", "en": "@CopyMyScreen", "wren": "@wrenpractice", "testhub": "@mockdayprep" },
   "_channelTitles": "Channel names as shown on youtube.com/channel_switcher (upload/link-shorts-pc.js picks the account item by channelIds, else by @handle in channelHandles, else by this name). Fill channelHandles ({\"wren\": \"@…\"}) from the channel page once the channels exist. 2026-12-05: testhub public name \"Mockday — IELTS · TOEFL · TOEIC · PTE Practice\", planned handle @mockdayprep (add to channelHandles once the channel exists; the key stays testhub).",
   "channelText": {
     "wren": {
