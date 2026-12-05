@@ -67,6 +67,7 @@ U.panels.forEach((p) => {
 });
 U.words.forEach((w) => { if (!w.meaning) problems.push(`word ${w.word}: no meaning for "${LANG}"`); if (!w.audio || !fs.existsSync(aud(w.audio))) problems.push(`word ${w.word}: audio is missing`); if (!U.panels.find((p) => p.panel === w.panel)) problems.push(`word ${w.word}: panel ${w.panel} does not exist`); });
 if (problems.length) { console.log('QA FAIL (before build)\n' + problems.map((x) => '  ✖ ' + x).join('\n')); process.exit(1); }
+if (flag('check')) { console.log(`QA OK ${ID} ${LANG}`); process.exit(0); }   // input check only (vocab/publish-daily.js)
 const OPEN = extra('OPEN') || pic(U.panels[0].image), END = extra('END') || pic(U.panels.at(-1).image), THUMB = extra('THUMB') || OPEN;
 const panelOf = (n) => U.panels.find((p) => p.panel === n);
 
