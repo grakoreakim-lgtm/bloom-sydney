@@ -52,6 +52,7 @@ jobs:
       - name: Run
         env: { MODE: '${{ github.event.inputs.mode }}', FILE: '${{ github.event.inputs.file }}', DAYS: '${{ github.event.inputs.days }}' }
         run: |
+          set -o pipefail   # an API/auth failure must fail the run, not hide behind tee
           case "$MODE" in
             scopes) node upload/comments.js scopes ;;
             fetch)  node upload/comments.js fetch --days "$DAYS" ;;

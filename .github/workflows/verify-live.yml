@@ -33,8 +33,10 @@ jobs:
       - name: Verify
         run: |
           FORMS="${{ github.event.inputs.forms }}"; [ -z "$FORMS" ] && FORMS="mdac sgac"
-          node upload/verify-live.js $FORMS | tee verify.log
+          set -o pipefail
+          node upload/verify-live.js $FORMS | tee verify.log || RC=$?
           { echo '```'; cat verify.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit ${RC:-0}
 
       - name: Keep screenshots and field dumps
         if: always()

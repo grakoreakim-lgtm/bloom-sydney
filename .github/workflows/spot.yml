@@ -55,7 +55,9 @@ jobs:
           MU: ${{ github.event.inputs.main_url }}
           SS: ${{ github.event.inputs.short_skip }}
           SL: ${{ github.event.inputs.short_limit }}
-        run: node upload/spot.js "$FILE" --config upload/config.ci.json $([ "$UP" = "true" ] && echo --upload) $([ "$SH" = "false" ] && echo --no-shorts) $([ "$NC" = "true" ] && echo --new-copy) $([ -n "$MU" ] && echo --main-url "$MU") --short-skip "${SS:-0}" --short-limit "${SL:-99}" | tee -a $GITHUB_STEP_SUMMARY
+        run: |
+          set -o pipefail
+          node upload/spot.js "$FILE" --config upload/config.ci.json $([ "$UP" = "true" ] && echo --upload) $([ "$SH" = "false" ] && echo --no-shorts) $([ "$NC" = "true" ] && echo --new-copy) $([ -n "$MU" ] && echo --main-url "$MU") --short-skip "${SS:-0}" --short-limit "${SL:-99}" | tee -a $GITHUB_STEP_SUMMARY
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'spot-${{ github.run_id }}', path: 'youtube-forms/out/spot/**', retention-days: 7, if-no-files-found: ignore }

@@ -30,4 +30,6 @@ jobs:
         run: node upload/secrets-from-env.js
       - name: Maintain
         env: { ONLY: '${{ github.event.inputs.only }}' }
-        run: node upload/maintain.js --config upload/config.ci.json ${ONLY:+--only "$ONLY"} | tee -a $GITHUB_STEP_SUMMARY
+        run: |
+          set -o pipefail
+          node upload/maintain.js --config upload/config.ci.json ${ONLY:+--only "$ONLY"} | tee -a $GITHUB_STEP_SUMMARY

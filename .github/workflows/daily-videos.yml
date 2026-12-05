@@ -78,6 +78,7 @@ jobs:
         run: node upload/secrets-from-env.js
 
       - name: Produce & schedule uploads
+        id: produce
         if: steps.gate.outputs.work == 'true'
         env:
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
@@ -87,6 +88,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TZ: Asia/Seoul
         run: |
+          set -o pipefail   # a crash in run-day.js must fail this step, not hide behind tee
           if [ "${{ github.event.inputs.phrases_only }}" = "true" ]; then : > run.log; exit 0; fi
           DATE="${{ github.event.inputs.date }}"; [ -z "$DATE" ] && DATE=$(date -d tomorrow +%F)
           DRY=""; [ "${{ github.event.inputs.dry }}" = "true" ] && DRY="--dry"
@@ -98,17 +100,19 @@ jobs:
           SHORTS=""; [ "${{ github.event.inputs.shorts }}" = "false" ] && SHORTS="--no-shorts"
           FORMS=""; [ -n "${{ github.event.inputs.forms }}" ] && FORMS="--forms ${{ github.event.inputs.forms }}"
           [ "${{ github.event.inputs.redo }}" = "true" ] && FORMS="$FORMS --redo"
-          node upload/run-day.js --date "$DATE" --config upload/config.ci.json --target "$TARGET" $DRY $FAKE $REVIEW $NOW $SLOTS $SHORTS $FORMS | tee run.log
+          node upload/run-day.js --date "$DATE" --config upload/config.ci.json --target "$TARGET" $DRY $FAKE $REVIEW $NOW $SLOTS $SHORTS $FORMS | tee run.log || RC=$?
           echo "## $DATE" >> $GITHUB_STEP_SUMMARY; echo '```' >> $GITHUB_STEP_SUMMARY; cat run.log >> $GITHUB_STEP_SUMMARY; echo '```' >> $GITHUB_STEP_SUMMARY
+          exit ${RC:-0}
 
       - name: Travel-phrase episode (one per night, within the upload budget)
-        if: success() && steps.gate.outputs.work == 'true' && github.event.inputs.dry != 'true' && github.event.inputs.forms == ''
+        if: ${{ !cancelled() && (success() || steps.produce.outcome == 'failure') && steps.gate.outputs.work == 'true' && github.event.inputs.dry != 'true' && github.event.inputs.forms == '' }}
         continue-on-error: true
         env:
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TZ: Asia/Seoul
         run: |
+          set -o pipefail
           DATE="${{ github.event.inputs.date }}"; [ -z "$DATE" ] && DATE=$(date -d tomorrow +%F)
           USED=$(grep -cE '✔ (https://youtu\.be|Shorts)' run.log || true)
           # OWNER-RULES §11: wren and testhub each keep their own slots (uploadsReserved), so KO steps never spend them
@@ -118,13 +122,14 @@ jobs:
           grep '^VOICE_FALLBACK' phrases.log >> run.log || true
 
       - name: Quiz Shorts from finished comic episodes (free, within the upload budget)
-        if: success() && steps.gate.outputs.work == 'true' && github.event.inputs.dry != 'true' && github.event.inputs.forms == ''
+        if: ${{ !cancelled() && (success() || steps.produce.outcome == 'failure') && steps.gate.outputs.work == 'true' && github.event.inputs.dry != 'true' && github.event.inputs.forms == '' }}
         continue-on-error: true
         env:
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TZ: Asia/Seoul
         run: |
+          set -o pipefail
           DATE="${{ github.event.inputs.date }}"; [ -z "$DATE" ] && DATE=$(date -d tomorrow +%F)
           USED=$(cat run.log phrases.log 2>/dev/null | grep -cE '✔ (https://youtu\.be|Shorts|main|short)' || true)
           RESERVED=$(node -e "const r=require('./upload/config.ci.json').uploadsReserved||{};console.log(Object.values(r).reduce((a,b)=>a+b,0))")
@@ -134,13 +139,14 @@ jobs:
       # Mockday (channel key testhub, English since 2026-12-05): its own card episode per night from phraseQueue (--channel testhub), within the budget.
       # Skips itself with "PHRASES skipped … no token" until the owner adds YT_REFRESH_TOKEN_TESTHUB (OWNER-RULES §11).
       - name: TestHub episode (own channel, within the upload budget)
-        if: success() && steps.gate.outputs.work == 'true' && github.event.inputs.dry != 'true' && github.event.inputs.forms == ''
+        if: ${{ !cancelled() && (success() || steps.produce.outcome == 'failure') && steps.gate.outputs.work == 'true' && github.event.inputs.dry != 'true' && github.event.inputs.forms == '' }}
         continue-on-error: true
         env:
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TZ: Asia/Seoul
         run: |
+          set -o pipefail
           DATE="${{ github.event.inputs.date }}"; [ -z "$DATE" ] && DATE=$(date -d tomorrow +%F)
           USED=$(cat run.log phrases.log quiz.log 2>/dev/null | grep -cE '✔ (https://youtu\.be|Shorts|main|short)' || true)
           LEFT=$(( $(node -e "console.log(require('./upload/config.ci.json').uploadsPerDay||6)") - USED ))
@@ -153,13 +159,14 @@ jobs:
       # One wren main a day: the pass counts a wren video run-day already made for this date (channelSchedule.wren.perDay).
       # Skips itself until YT_REFRESH_TOKEN_WREN exists AND channelIds.wren is filled (no upload without a verified channel id).
       - name: Wren episode (own channel, within the upload budget)
-        if: success() && steps.gate.outputs.work == 'true' && github.event.inputs.dry != 'true' && github.event.inputs.forms == ''
+        if: ${{ !cancelled() && (success() || steps.produce.outcome == 'failure') && steps.gate.outputs.work == 'true' && github.event.inputs.dry != 'true' && github.event.inputs.forms == '' }}
         continue-on-error: true
         env:
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TZ: Asia/Seoul
         run: |
+          set -o pipefail
           DATE="${{ github.event.inputs.date }}"; [ -z "$DATE" ] && DATE=$(date -d tomorrow +%F)
           USED=$(cat run.log phrases.log quiz.log testhub.log 2>/dev/null | grep -cE '✔ (https://youtu\.be|Shorts|main|short)' || true)
           LEFT=$(( $(node -e "console.log(require('./upload/config.ci.json').uploadsPerDay||6)") - USED ))
@@ -169,7 +176,7 @@ jobs:
           grep '^VOICE_FALLBACK' wren.log >> run.log || true
 
       - name: Alert when nothing was made
-        if: success() && steps.gate.outputs.work == 'true' && github.event.inputs.dry != 'true'
+        if: ${{ !cancelled() && (success() || steps.produce.outcome == 'failure') && steps.gate.outputs.work == 'true' && github.event.inputs.dry != 'true' }}
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           grep -qE '✔ (https://youtu\.be|main|short)' run.log phrases.log quiz.log testhub.log wren.log 2>/dev/null && exit 0

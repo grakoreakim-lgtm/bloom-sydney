@@ -29,4 +29,6 @@ jobs:
           YT_REFRESH_TOKEN_MDZH: ${{ secrets.YT_REFRESH_TOKEN_MDZH }}
         run: node upload/secrets-from-env.js
       - name: Check
-        run: node upload/check-tokens.js | tee -a $GITHUB_STEP_SUMMARY
+        run: |
+          set -o pipefail
+          node upload/check-tokens.js | tee -a $GITHUB_STEP_SUMMARY
