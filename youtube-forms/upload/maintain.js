@@ -223,7 +223,7 @@ async function checkLinks() {
 (async () => {
   const seo = loadSeo(cfg);
   if (want('links')) await checkLinks();
-  const chans = Object.entries(cfg.channelIds || { ko: null, en: null });
+  const chans = Object.entries(cfg.channelIds || { ko: null, en: null }).filter(([ch]) => !(cfg.vocabChannels || []).includes(ch));   // vocab-comic channels: not maintained here
   for (const [ch] of chans) {
     // token file missing: an ESTABLISHED channel (channelIds entry set, e.g. ko/en) → error (exit 1); a channel not set up yet
     // (channelIds entry empty, e.g. wren/testhub before check-tokens) → skipped with one log line
