@@ -281,8 +281,8 @@
     "enabled": true
   },
   "_shorts": "One vertical Shorts clip (common-mistake moments) per main video, uploaded 1.5 h after it, within uploadsPerDay.",
-  "uploadsPerDay": 4,
-  "_uploadsPerDay": "2026-12-04: stays 4 until the new channel secrets exist → set to 6 when YT_REFRESH_TOKEN_WREN/TESTHUB exist (owner decision OWNER-RULES §11: 6/day = KO 따라하면 끝 1 main + 1 Short, wren 1 + 1, testhub 1 + 1; EN Copy My Screen 0 until the 2027-01-27 review via tutorialRules.perLang.en). YouTube Data API default quota ≈ 6 uploads/day per Google Cloud project — same project for all channels.",
+  "uploadsPerDay": 6,
+  "_uploadsPerDay": "2026-12-05: set to 6 — YT_REFRESH_TOKEN_WREN/TESTHUB issued and check-tokens run 47479218969 OK for ko/en/wren/testhub; channelIds.wren/testhub filled. Was: 2026-12-04: stays 4 until the new channel secrets exist → set to 6 when YT_REFRESH_TOKEN_WREN/TESTHUB exist (owner decision OWNER-RULES §11: 6/day = KO 따라하면 끝 1 main + 1 Short, wren 1 + 1, testhub 1 + 1; EN Copy My Screen 0 until the 2027-01-27 review via tutorialRules.perLang.en). YouTube Data API default quota ≈ 6 uploads/day per Google Cloud project — same project for all channels.",
   "fillEmptySlots": true,
   "_fillEmptySlots": "Calendar slots whose form is not defined yet get the next not-yet-produced video (plan/produced.json).",
   "channelIds": {
