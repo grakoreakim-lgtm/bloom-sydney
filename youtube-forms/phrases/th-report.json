@@ -1,0 +1,144 @@
+{
+ "id": "th-report",
+ "channel": "testhub",
+ "lang": "en",
+ "categoryId": "27",
+ "country": "English tests",
+ "topic": "How to read a practice result",
+ "flag": "📝",
+ "target": {
+  "lang": "en",
+  "label": {
+   "en": "English"
+  },
+  "voice": {
+   "languageCode": "en-US",
+   "name": "en-US-Chirp3-HD-Leda"
+  },
+  "fallbackVoice": {
+   "languageCode": "en-US",
+   "name": "en-US-Chirp3-HD-Kore"
+  }
+ },
+ "checkedOn": "2026-12-05",
+ "compactCards": true,
+ "_note": "Card episode for the Mockday channel (internal key testhub, OWNER-RULES §11), English for adult and university test-takers in Japan, Taiwan and SEA; same settings as th-formats (en-US Leda, compactCards, TTS only). No prices or selling in the narration (§11); the description CTA is automatic. Description adds channelText.testhub.disclaimer. Anything that changes (fees, result times, test length, delivery) is pointed to the official site. Own-product episode: describes Mockday's sample result screen and example report, so it counts toward the \"1 in 5\" own-product limit (§11). Based only on what mockdayprep.com showed on 2026-12-05. The three free samples (IELTS Academic, TOEFL iBT 2026 format, TOEIC L&R) were taken anonymously on the live site, without sign-up, and the result screen was read for each: top line \"Practice estimate — not an official score.\"; Overall = IELTS \"Overall band (indicative)\", TOEFL \"Reading + Listening (1–6, indicative)\", TOEIC \"Total (10–990)\", each with an \"estimate\" badge, plus \"CEFR (indicative)\"; Sections = points out of points available (IELTS 5 and 5; TOEIC 5 and 5; TOEFL Reading 13, Listening 5), a percentage, and an indicative section score. The full mock-test report was not opened (it needs a purchase); card 5 describes only the public example report on the home page (\"Report preview ... This is an example\": estimated overall, section scores, Strength, To improve, Next 2 weeks; \"Scores are study estimates, not official results.\") and the FAQ line that scores are estimates for study purposes and may differ from the real exam result. The \"3 / 5\" figure on card 3 is a made-up example, labelled as such. Cards 6 and 8 are general study advice, not product features. No prices, no buy wording (the result screen's email/purchase box is not mentioned). Sources checked 2026-12-05: https://mockdayprep.com/ ; https://mockdayprep.com/sample/ielts_academic ; https://mockdayprep.com/sample/toefl_ibt_2026 ; https://mockdayprep.com/sample/toeic_lr",
+ "title": "How to Read a Practice Test Result: Section Scores and Estimated Scores (8 Cards)",
+ "lead": "What the numbers on a practice test result mean, in 8 cards: the overall estimate, section scores, why a short sample can only give a rough level, and how to use a result to plan your study. Practice scores are estimates, not official scores.",
+ "thumb": [
+  "YOUR PRACTICE RESULT",
+  "WHAT THE NUMBERS MEAN",
+  "IELTS · TOEFL · TOEIC"
+ ],
+ "ui": {
+  "listen": "Key fact",
+  "repeat": "Note it down",
+  "tip": "Good to know",
+  "phrasesHead": "📋 In this video",
+  "subscribe": "🔔 Subscribe for the next practice video",
+  "ask4comments": "💬 Which section is lowest in your practice results? Tell us in the comments and we will suggest what to practise.",
+  "aiNote": "🎙 Narration is an AI voice (Google Cloud TTS). The result screens are described as shown on mockdayprep.com on the date in this video; the site is the authority if anything changes. Practice scores are estimates, not official scores.",
+  "fullN": "▶ Full video: link below",
+  "shortEnd": "The full comparison is linked below. Subscribe for the next one.",
+  "hookCard": "{short}.",
+  "chapters": "⏱ Chapters",
+  "recap": "Recap",
+  "start": "Start"
+ },
+ "tags": [
+  "practice test score",
+  "estimated score",
+  "IELTS practice test",
+  "TOEFL practice test",
+  "TOEIC practice test",
+  "mock test report",
+  "CEFR level",
+  "English test preparation",
+  "Mockday",
+  "IELTS"
+ ],
+ "hashtags": [
+  "Mockday",
+  "MockTest",
+  "IELTS",
+  "TOEFL",
+  "TOEIC"
+ ],
+ "intro": {
+  "title": "Your practice result\n**what the numbers mean**",
+  "sub": "Read it in 8 cards",
+  "say": "You finished a practice test and got a number. What does it mean? Here is how to read a result, using the free sample on Mockday, the mock-test site made by the people behind this channel."
+ },
+ "phrases": [
+  {
+   "label": "The first line",
+   "ja": "Practice estimate, not an official score.",
+   "pron": "The top of the result screen",
+   "ko": "Read this line first",
+   "when": "When you finish a Mockday free sample, this is the first line on the result screen.",
+   "tip": "It is there for a reason. A practice result is an estimate for your own study. Below it, the screen shows an overall result and then a result for each section.",
+   "short": "What does a practice test score really mean?"
+  },
+  {
+   "label": "Overall",
+   "ja": "Overall: an indicative score, marked “estimate”.",
+   "pron": "On the scale of your test",
+   "ko": "Plus an indicative CEFR level",
+   "when": "Next comes the overall result.",
+   "tip": "In the IELTS sample it is an indicative band. In the TOEFL sample it is a Reading plus Listening score on the 1 to 6 scale, and in the TOEIC sample a total on the 10 to 990 scale. Each is marked estimate, with an indicative CEFR level, such as A2 or B1."
+  },
+  {
+   "label": "Sections",
+   "ja": "Each section: points, percent, estimate.",
+   "pron": "Example: 3 / 5 · 60%",
+   "ko": "Example numbers, not a real result",
+   "when": "Under Sections, each part of the test has its own line.",
+   "tip": "You see the points you scored out of the points available, a percentage, and an indicative score for that section. In the IELTS and TOEIC samples, Listening and Reading are each out of five points."
+  },
+  {
+   "label": "Why an estimate",
+   "ja": "Five points cannot pin down your level.",
+   "pron": "One answer = 20 percentage points",
+   "ko": "A rough starting point",
+   "when": "Here is why a short sample can only give an estimate.",
+   "tip": "When a section has five points, one more correct answer moves the percentage by twenty points. Use a sample result to see roughly where you are, not to predict your exact score on test day.",
+   "short": "Why a 15-minute test gives only an estimate"
+  },
+  {
+   "label": "Full report",
+   "ja": "A full report adds advice.",
+   "pron": "Strength · To improve · Next 2 weeks",
+   "ko": "From the example on mockdayprep.com",
+   "when": "A full-length mock test gives more than a sample.",
+   "tip": "The Mockday home page shows an example report: an estimated overall score, section scores, one strength, one thing to improve and a plan for the next two weeks. The page says these scores are study estimates, not official results."
+  },
+  {
+   "label": "Compare sections",
+   "ja": "Look at the gap between sections.",
+   "pron": "Start with the lowest section",
+   "ko": "Not just the total",
+   "when": "Whatever practice test you use, this is the most useful part of the result.",
+   "tip": "Compare your sections. If Reading is lower than Listening, give reading more of your study time next week. A total score alone hides that difference."
+  },
+  {
+   "label": "Official scores",
+   "ja": "Only the test maker gives an official score.",
+   "pron": "IELTS · TOEFL · TOEIC · PTE",
+   "ko": "Use official results for applications",
+   "when": "Remember the limits of any practice score.",
+   "tip": "A practice estimate is not a result you can send to a university, employer or visa office. Mockday says its scores are estimates for study and may differ from your real exam result. Check the official site for how your test is scored."
+  },
+  {
+   "label": "Use it well",
+   "ja": "Same conditions, then compare.",
+   "pron": "Timed, one sitting, no help",
+   "ko": "Watch the trend, not one number",
+   "when": "Finally, how to use your results over time.",
+   "tip": "Compare practice results only when the conditions were the same: the same test, the same timing, one sitting and no dictionary. Look at the trend over several tries, and also try the test maker's own official sample questions."
+  }
+ ],
+ "outro": {
+  "title": "Recap: **reading your result**",
+  "say": "Read the estimate line first, then the overall result, then each section. Short samples give a rough level, and the gap between sections tells you what to study next. Practice scores are estimates; only the official test gives an official score. Tell us your lowest section in the comments, and subscribe for the next practice video."
+ }
+}
