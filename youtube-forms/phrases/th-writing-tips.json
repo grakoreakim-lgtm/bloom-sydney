@@ -1,0 +1,149 @@
+{
+ "id": "th-writing-tips",
+ "channel": "testhub",
+ "lang": "en",
+ "categoryId": "27",
+ "country": "English tests",
+ "topic": "IELTS Writing",
+ "flag": "📝",
+ "target": {
+  "lang": "en",
+  "label": {
+   "en": "English"
+  },
+  "voice": {
+   "languageCode": "en-US",
+   "name": "en-US-Chirp3-HD-Leda"
+  },
+  "fallbackVoice": {
+   "languageCode": "en-US",
+   "name": "en-US-Chirp3-HD-Kore"
+  }
+ },
+ "checkedOn": "2026-12-05",
+ "compactCards": true,
+ "_note": "Card episode for the Mockday channel (internal key testhub, OWNER-RULES §11), English for adult and university test-takers in Japan, Taiwan and SEA; same settings as th-formats (en-US Leda, compactCards, TTS only). No prices or selling in the narration (§11); the description CTA is automatic. Description adds channelText.testhub.disclaimer. Anything that changes (fees, result times, test length, delivery) is pointed to the official site. Task descriptions, 150/250-word minimums, 60 minutes, about 20/40 minutes, Task 2 counts twice as much as Task 1, the four criteria, off-topic penalty, no notes or bullet points, plagiarism severely penalised, short answers may not show enough language for higher bands: all from the official IELTS Academic Writing format page. \"Memorised answers\" and \"copying the question\" are not on that page, so they are not used. Delivery mode (computer / Writing on Paper from mid-2026) is not stated in the video. Sources checked 2026-12-05: https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-writing ; https://ielts.org/news-and-insights/updates-to-ielts-test-delivery",
+ "title": "IELTS Writing Task 1 and Task 2: 5 Ways to Lose Marks (8 Cards)",
+ "lead": "IELTS Academic Writing in 8 cards: the two tasks, the four marking criteria, and 5 ways to lose marks, all taken from the official IELTS rules. Check the official IELTS site for the current format and how your test is delivered.",
+ "thumb": [
+  "IELTS WRITING",
+  "TASK 1 & TASK 2",
+  "5 WAYS TO LOSE MARKS"
+ ],
+ "ui": {
+  "listen": "Key fact",
+  "repeat": "Note it down",
+  "tip": "Good to know",
+  "phrasesHead": "📋 In this video",
+  "subscribe": "🔔 Subscribe for the next practice video",
+  "ask4comments": "💬 Which IELTS Writing task is harder for you, Task 1 or Task 2? Tell us in the comments and we will answer.",
+  "aiNote": "🎙 Narration is an AI voice (Google Cloud TTS). Facts are taken from the test makers' official pages in general terms; check them for anything that changes. All example questions are our own, not official test questions.",
+  "fullN": "▶ Full video: link below",
+  "shortEnd": "The full comparison is linked below. Subscribe for the next one.",
+  "hookCard": "{short}.",
+  "chapters": "⏱ Chapters",
+  "recap": "Recap",
+  "start": "Start"
+ },
+ "links": [
+  "📘 Official source: https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-writing",
+  "📘 Official source: https://ielts.org/news-and-insights/updates-to-ielts-test-delivery"
+ ],
+ "tags": [
+  "IELTS Writing",
+  "IELTS Writing Task 1",
+  "IELTS Writing Task 2",
+  "IELTS Writing tips",
+  "IELTS Writing mistakes",
+  "IELTS essay",
+  "IELTS Academic",
+  "IELTS preparation",
+  "IELTS",
+  "Mockday"
+ ],
+ "hashtags": [
+  "IELTS",
+  "IELTSWriting",
+  "IELTSPreparation",
+  "EnglishTest",
+  "StudyAbroad"
+ ],
+ "intro": {
+  "title": "IELTS Writing\n**5 ways to lose marks**",
+  "sub": "Task 1 and Task 2 in 8 cards",
+  "say": "IELTS Writing has two tasks and clear rules. Here are the basics, then five ways to lose marks, all based on the official IELTS rules."
+ },
+ "phrases": [
+  {
+   "label": "The two tasks",
+   "ja": "Task 1: at least 150 words. Task 2: at least 250.",
+   "pron": "60 minutes in total",
+   "ko": "IELTS Academic Writing",
+   "when": "First, the basics of IELTS Academic Writing.",
+   "tip": "In Task 1, you describe visual information, such as a graph, table, chart or diagram, in your own words. In Task 2, you discuss a point of view, an argument or a problem. You have 60 minutes for both tasks.",
+   "short": "IELTS Writing in one card"
+  },
+  {
+   "label": "How it is marked",
+   "ja": "Task response, coherence, vocabulary, grammar.",
+   "pron": "Four criteria",
+   "ko": "Each one matters",
+   "when": "Your writing is assessed on four criteria.",
+   "tip": "The official names are Task achievement or Task response, Coherence and cohesion, Lexical resource, and Grammatical range and accuracy. Each mistake in this video affects one or more of them."
+  },
+  {
+   "label": "Mistake 1",
+   "ja": "Spending too long on Task 1.",
+   "pron": "Task 2 counts double",
+   "ko": "About 20 minutes, then about 40",
+   "when": "Way number one to lose marks: the wrong time split.",
+   "tip": "IELTS says Task 2 contributes twice as much as Task 1 to the Writing score. It suggests about 20 minutes for Task 1 and about 40 minutes for Task 2. If Task 1 runs long, Task 2 has less time.",
+   "short": "The IELTS Writing time mistake"
+  },
+  {
+   "label": "Mistake 2",
+   "ja": "Writing fewer words than the minimum.",
+   "pron": "150 and 250 are minimums",
+   "ko": "A short answer shows less",
+   "when": "Way number two: stopping under the word count.",
+   "tip": "Task 1 needs at least 150 words and Task 2 at least 250. IELTS says a short answer may not give enough evidence of the language needed for higher bands. Practise until you know what 250 of your own words look like."
+  },
+  {
+   "label": "Mistake 3",
+   "ja": "Writing off topic.",
+   "pron": "Answer the question asked",
+   "ko": "Off-topic writing is penalised",
+   "when": "Way number three: answering a different question.",
+   "tip": "The official page says you will be penalised if what you write does not relate to the topic. Before you write, underline what the question asks you to do, and check every paragraph against it.",
+   "short": "One IELTS Writing mistake that costs marks"
+  },
+  {
+   "label": "Mistake 4",
+   "ja": "Using notes or bullet points.",
+   "pron": "Full, connected sentences",
+   "ko": "Not a list",
+   "when": "Way number four: writing a list instead of connected text.",
+   "tip": "Your answers must be whole, connected text. IELTS says you must not use notes or bullet points. Write in paragraphs, and link your ideas with clear connecting words."
+  },
+  {
+   "label": "Mistake 5",
+   "ja": "Copying text from somewhere else.",
+   "pron": "Use your own words",
+   "ko": "Plagiarism is severely penalised",
+   "when": "Way number five: writing that is not your own.",
+   "tip": "IELTS says you will be severely penalised if your writing is plagiarised. In Task 1, describe the data in your own words. In Task 2, use your own ideas and your own examples."
+  },
+  {
+   "label": "Quick check",
+   "ja": "Time, length, topic, paragraphs, own words.",
+   "pron": "A 5-point check",
+   "ko": "Before you finish",
+   "when": "Here are all five in one checklist.",
+   "tip": "Did you split the time well? Is each task over the minimum? Does every paragraph answer the question? Did you write paragraphs, not bullet points? Is it all your own words? Practice scores from any mock test are estimates; only the official test gives a band."
+  }
+ ],
+ "outro": {
+  "title": "Recap: **5 ways to lose marks**",
+  "say": "Time split, word count, topic, paragraphs and your own words. Check the official IELTS site for the current format. Tell us in the comments which task is harder for you, and subscribe for the next practice video."
+ }
+}

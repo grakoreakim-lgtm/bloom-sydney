@@ -1,0 +1,149 @@
+{
+ "id": "th-mock-plan",
+ "channel": "testhub",
+ "lang": "en",
+ "categoryId": "27",
+ "country": "English tests",
+ "topic": "4-week test plan",
+ "flag": "📝",
+ "target": {
+  "lang": "en",
+  "label": {
+   "en": "English"
+  },
+  "voice": {
+   "languageCode": "en-US",
+   "name": "en-US-Chirp3-HD-Leda"
+  },
+  "fallbackVoice": {
+   "languageCode": "en-US",
+   "name": "en-US-Chirp3-HD-Kore"
+  }
+ },
+ "checkedOn": "2026-12-05",
+ "compactCards": true,
+ "_note": "Card episode for the Mockday channel (internal key testhub, OWNER-RULES §11), English for adult and university test-takers in Japan, Taiwan and SEA; same settings as th-formats (en-US Leda, compactCards, TTS only). No prices or selling in the narration (§11); the description CTA is automatic. Description adds channelText.testhub.disclaimer. Anything that changes (fees, result times, test length, delivery) is pointed to the official site. A generic study plan, labelled as our suggestion, with no score promises. The only test facts are general ones already confirmed in the other episodes (IELTS Academic / General Training versions; practice scores are estimates; official sites publish sample questions and test-day rules). Study minutes and session counts are labelled as examples. Topic was \"30-day mock test plan\"; owner brief (2026-12-05) asked for a 4-week plan. Sources checked 2026-12-05: https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test ; https://www.ets.org/toefl/test-takers/ibt/about/content.html ; https://www.ets.org/toeic/about/listening-reading.html ; https://www.pearsonpte.com/pte-academic/test-format",
+ "title": "A 4-Week Plan Before Your English Test: IELTS, TOEFL, TOEIC, PTE (8 Cards)",
+ "lead": "A simple 4-week plan before test day, for IELTS, TOEFL, TOEIC or PTE: find your starting point, practise your weakest question types, add the timer, then do a final check. A study guide, not a score promise. Test dates and rules: the official site is the source.",
+ "thumb": [
+  "4-WEEK PLAN",
+  "BEFORE TEST DAY",
+  "IELTS · TOEFL · TOEIC · PTE"
+ ],
+ "ui": {
+  "listen": "Key fact",
+  "repeat": "Note it down",
+  "tip": "Good to know",
+  "phrasesHead": "📋 In this video",
+  "subscribe": "🔔 Subscribe for the next practice video",
+  "ask4comments": "💬 How many weeks do you have until your test? Tell us in the comments and we will answer.",
+  "aiNote": "🎙 Narration is an AI voice (Google Cloud TTS). Facts are taken from the test makers' official pages in general terms; check them for anything that changes. All example questions are our own, not official test questions.",
+  "fullN": "▶ Full video: link below",
+  "shortEnd": "The full comparison is linked below. Subscribe for the next one.",
+  "hookCard": "{short}.",
+  "chapters": "⏱ Chapters",
+  "recap": "Recap",
+  "start": "Start"
+ },
+ "links": [
+  "📘 Official source: https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test",
+  "📘 Official source: https://www.ets.org/toefl/test-takers/ibt/about/content.html"
+ ],
+ "tags": [
+  "English test study plan",
+  "IELTS study plan",
+  "TOEFL study plan",
+  "TOEIC study plan",
+  "PTE study plan",
+  "mock test",
+  "how to prepare for IELTS",
+  "English test preparation",
+  "IELTS",
+  "Mockday"
+ ],
+ "hashtags": [
+  "StudyPlan",
+  "IELTS",
+  "TOEFL",
+  "TOEIC",
+  "PTEAcademic"
+ ],
+ "intro": {
+  "title": "4 weeks to test day\n**a simple plan**",
+  "sub": "IELTS · TOEFL · TOEIC · PTE",
+  "say": "Four weeks before your English test? Here is a simple plan you can use for IELTS, TOEFL, TOEIC or PTE. It is a study guide, not a score promise."
+ },
+ "phrases": [
+  {
+   "label": "Before you start",
+   "ja": "Check the test, the version and the score you need.",
+   "pron": "Before day 1",
+   "ko": "On your school or visa office page",
+   "when": "Before you start any plan, check three things.",
+   "tip": "Which test is accepted, which version, for example IELTS Academic or General Training, and the minimum score. Book your date on the test maker's official site, and read its current rules there.",
+   "short": "Check these 3 things before you study"
+  },
+  {
+   "label": "Week 1: baseline",
+   "ja": "Week 1: take one timed practice test.",
+   "pron": "Find your starting point",
+   "ko": "Full format, real timing",
+   "when": "Week one is about finding your starting point.",
+   "tip": "Take one full practice test with real timing, using official sample materials or a mock test. Write down where you ran out of time and which sections felt hardest. Remember: a practice score is an estimate, not an official result."
+  },
+  {
+   "label": "Week 1: your list",
+   "ja": "List your three weakest question types.",
+   "pron": "Specific, not general",
+   "ko": "Not \"reading\", but \"Not Given questions\"",
+   "when": "Then make a short list.",
+   "tip": "A goal like \"better reading\" is hard to practise. Name the exact question types instead, for example True, False, Not Given, or TOEIC Part 5 word forms. These three items are your plan for weeks two and three.",
+   "short": "The first step of a 4-week test plan"
+  },
+  {
+   "label": "Week 2: focus",
+   "ja": "Week 2: one weak area a day.",
+   "pron": "Example: 30 to 60 minutes",
+   "ko": "No timer yet: accuracy first",
+   "when": "Week two is focused practice.",
+   "tip": "Each day, practise one weak question type without a timer, and check every answer. Find out why each wrong answer was wrong. For speaking and writing, record or write one short answer a day and review it."
+  },
+  {
+   "label": "Week 3: timing",
+   "ja": "Week 3: bring back the timer.",
+   "pron": "Speed and accuracy",
+   "ko": "Example: two or three timed sections",
+   "when": "In week three, bring back the clock.",
+   "tip": "Do single sections with real timing, for example two or three times this week. Use the same time plan each time, and change it when one part is always too slow."
+  },
+  {
+   "label": "Week 4: final check",
+   "ja": "Week 4: one more full test, then review.",
+   "pron": "Real test conditions",
+   "ko": "One sitting, a quiet room",
+   "when": "Week four is the final check.",
+   "tip": "Take one more full timed practice test in conditions close to the real test: one sitting, a quiet room, and a computer if your test is on a computer. Compare it with week one, but treat both numbers as estimates.",
+   "short": "Week 4 before an English test: do this"
+  },
+  {
+   "label": "The last days",
+   "ja": "The last two days: light review and rest.",
+   "pron": "No new material",
+   "ko": "Read the test-day rules",
+   "when": "In the final days, do less, not more.",
+   "tip": "Review your notes and your mistake list. Read the official test-day rules: ID, arrival time and what you can bring. These rules can change, so read them on the official site."
+  },
+  {
+   "label": "Less time?",
+   "ja": "Short on time? Keep the steps, shrink each week.",
+   "pron": "Baseline · Focus · Timing · Final check",
+   "ko": "The order matters more than the length",
+   "when": "Do you have less than four weeks?",
+   "tip": "Keep the same four steps and make each one shorter. Every plan is a guide, not a promise of a score; your result depends on your starting level and your practice."
+  }
+ ],
+ "outro": {
+  "title": "Recap: **4 weeks, 4 steps**",
+  "say": "Baseline, focus, timing, then a final check. Test dates and rules: the official site is the source. Tell us in the comments how many weeks you have until your test, and subscribe for the next practice video."
+ }
+}

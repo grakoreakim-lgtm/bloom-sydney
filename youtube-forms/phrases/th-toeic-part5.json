@@ -1,0 +1,151 @@
+{
+ "id": "th-toeic-part5",
+ "channel": "testhub",
+ "lang": "en",
+ "categoryId": "27",
+ "country": "English tests",
+ "topic": "TOEIC Part 5",
+ "flag": "📝",
+ "target": {
+  "lang": "en",
+  "label": {
+   "en": "English"
+  },
+  "voice": {
+   "languageCode": "en-US",
+   "name": "en-US-Chirp3-HD-Leda"
+  },
+  "fallbackVoice": {
+   "languageCode": "en-US",
+   "name": "en-US-Chirp3-HD-Kore"
+  }
+ },
+ "checkedOn": "2026-12-05",
+ "compactCards": true,
+ "_note": "Card episode for the Mockday channel (internal key testhub, OWNER-RULES §11), English for adult and university test-takers in Japan, Taiwan and SEA; same settings as th-formats (en-US Leda, compactCards, TTS only). No prices or selling in the narration (§11); the description CTA is automatic. Description adds channelText.testhub.disclaimer. Anything that changes (fees, result times, test length, delivery) is pointed to the official site. Part 5 = Incomplete Sentences, 30 questions, a word or phrase missing, four answer choices: ETS TOEIC Listening and Reading page and Examinee Handbook. All six example sentences and answer choices are our own and are labelled as examples; none is copied or adapted from the ETS sample questions. The trap categories are general English grammar, not a claim about how often they appear in the test. Sources checked 2026-12-05: https://www.ets.org/toeic/about/listening-reading.html ; https://www.ets.org/content/dam/ets-org/pdfs/toeic/toeic-listening-reading-test-examinee-handbook.pdf",
+ "title": "TOEIC Part 5: 6 Grammar Traps With Example Sentences (8 Cards)",
+ "lead": "TOEIC Part 5 (Incomplete Sentences) in 8 cards: six grammar traps, each with an example sentence we wrote ourselves, and a routine for every question. Not real TOEIC questions. Check the official TOEIC site for the test format.",
+ "thumb": [
+  "TOEIC PART 5",
+  "6 GRAMMAR TRAPS",
+  "TRY THEM"
+ ],
+ "ui": {
+  "listen": "Key fact",
+  "repeat": "Note it down",
+  "tip": "Good to know",
+  "phrasesHead": "📋 In this video",
+  "subscribe": "🔔 Subscribe for the next practice video",
+  "ask4comments": "💬 How many of the 6 did you get right? Tell us in the comments and we will answer.",
+  "aiNote": "🎙 Narration is an AI voice (Google Cloud TTS). Facts are taken from the test makers' official pages in general terms; check them for anything that changes. All example questions are our own, not official test questions.",
+  "fullN": "▶ Full video: link below",
+  "shortEnd": "The full comparison is linked below. Subscribe for the next one.",
+  "hookCard": "{short}.",
+  "chapters": "⏱ Chapters",
+  "recap": "Recap",
+  "start": "Start"
+ },
+ "links": [
+  "📘 Official source: https://www.ets.org/toeic/about/listening-reading.html",
+  "📘 Official source: https://www.ets.org/content/dam/ets-org/pdfs/toeic/toeic-listening-reading-test-examinee-handbook.pdf"
+ ],
+ "tags": [
+  "TOEIC Part 5",
+  "TOEIC grammar",
+  "TOEIC Incomplete Sentences",
+  "TOEIC Reading",
+  "TOEIC practice",
+  "TOEIC tips",
+  "TOEIC preparation",
+  "English grammar",
+  "TOEIC",
+  "Mockday"
+ ],
+ "hashtags": [
+  "TOEIC",
+  "TOEICPart5",
+  "TOEICGrammar",
+  "EnglishGrammar",
+  "EnglishTest"
+ ],
+ "intro": {
+  "title": "TOEIC Part 5\n**6 grammar traps**",
+  "sub": "Try each example sentence",
+  "say": "TOEIC Part five gives you a sentence with one gap and four choices. Here are six grammar traps, each with an example sentence we wrote. Try each one before the answer."
+ },
+ "phrases": [
+  {
+   "label": "Part 5 rules",
+   "ja": "One gap. Four choices. Pick the best one.",
+   "pron": "30 questions",
+   "ko": "Incomplete Sentences",
+   "when": "First, how Part five works.",
+   "tip": "A word or phrase is missing from each sentence, and four answer choices are given. All the sentences in this video are our own examples, not real TOEIC questions.",
+   "short": "TOEIC Part 5 in one card"
+  },
+  {
+   "label": "Trap 1: word form",
+   "ja": "Please check the figures (blank) before sending.",
+   "pron": "(A) careful (B) carefully (C) care (D) cared",
+   "ko": "Example: which form fits?",
+   "when": "Trap one, word form. Here is an example sentence.",
+   "tip": "Answer: B, carefully. The gap describes how you check, which is a verb, so you need an adverb. Ask what the gap connects to: an adjective describes a noun, an adverb describes a verb.",
+   "short": "TOEIC Part 5 trap: word form"
+  },
+  {
+   "label": "Trap 2: tense",
+   "ja": "By the time we arrived, the meeting (blank).",
+   "pron": "(A) starts (B) has started (C) had started (D) will start",
+   "ko": "Example: which tense fits?",
+   "when": "Trap two, verb tense.",
+   "tip": "Answer: C, had started. The meeting started before we arrived, and both events are in the past, so the earlier one takes the past perfect. Time words like by the time, since and next week often decide the tense.",
+   "short": "TOEIC Part 5 trap: tense"
+  },
+  {
+   "label": "Trap 3: agreement",
+   "ja": "The list of new clients (blank) on the shared drive.",
+   "pron": "(A) is (B) are (C) be (D) being",
+   "ko": "Example: singular or plural?",
+   "when": "Trap three, subject and verb agreement.",
+   "tip": "Answer: A, is. The subject is list, not clients. Clients belongs to the phrase of new clients. Skip phrases like this and find the real subject first.",
+   "short": "TOEIC Part 5 trap: subject and verb"
+  },
+  {
+   "label": "Trap 4: despite",
+   "ja": "(Blank) the heavy rain, the delivery arrived on time.",
+   "pron": "(A) Although (B) Despite (C) Because (D) Unless",
+   "ko": "Example: a clause or a noun?",
+   "when": "Trap four, a connector or a preposition.",
+   "tip": "Answer: B, Despite. After the gap comes a noun phrase, the heavy rain, with no verb. Despite takes a noun phrase. Although needs a full clause, as in: although it rained heavily.",
+   "short": "TOEIC Part 5 trap: although or despite"
+  },
+  {
+   "label": "Trap 5: pronoun",
+   "ja": "Ms. Park asked us to send the files to (blank) directly.",
+   "pron": "(A) she (B) her (C) hers (D) herself",
+   "ko": "Example: which pronoun form?",
+   "when": "Trap five, pronoun form.",
+   "tip": "Answer: B, her. After a preposition like to, use the object form. Herself is for when the subject and the object are the same person, as in: she checked the files herself."
+  },
+  {
+   "label": "Trap 6: verb + object",
+   "ja": "Please (blank) your request two days in advance.",
+   "pron": "(A) submit (B) arrive (C) happen (D) go",
+   "ko": "Example: which verb takes an object?",
+   "when": "Trap six, a verb that needs an object.",
+   "tip": "Answer: A, submit. The gap needs a verb that can take an object, your request. Arrive, happen and go cannot take an object directly, so they do not fit, even though they are all verbs."
+  },
+  {
+   "label": "A routine",
+   "ja": "Look at the choices first, then the gap.",
+   "pron": "Choices · Gap · Whole sentence",
+   "ko": "A three-step routine",
+   "when": "Here is a routine for every Part five question.",
+   "tip": "If the four choices are forms of one word, it is a word-form question: check what the gap connects to. If they are different words, read the whole sentence for meaning. Practice scores are estimates; only the official test gives a TOEIC score."
+  }
+ ],
+ "outro": {
+  "title": "Recap: **6 Part 5 traps**",
+  "say": "Word form, tense, agreement, despite or although, pronoun form, and verbs that need an object. Tell us in the comments how many you got right, and subscribe for the next practice video."
+ }
+}

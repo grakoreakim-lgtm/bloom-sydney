@@ -169,6 +169,9 @@
     - **출시 전에는 링크 없음:** `affiliate.default.testhub.cta = ""`(설명란에 제품 줄·"운영" 줄이 안 붙음), 고정 댓글은 "Follow for launch news"만, 댓글 추천(`offers.json`)에서 TestHub 항목 삭제. 시험용(th-staging) 주소는 어디에도 쓰지 않는다(12장).
       ~~TODO: mockdayprep.com이 열리면 …~~ → **완료(2026-12-05):** mockdayprep.com이 대표님 승인으로 공개됨(둘러보기·무료 샘플·가입 가능, 결제는 꺼짐). `cta` = `https://mockdayprep.com/?src=yt-mockday`, 고정 댓글 `?src=yt-mockday-pin`, 댓글 추천(`offers.json` id `mockday`) `?src=yt-mockday-comment`. PTE 시험은 아직 없어서 추천 문구에 넣지 않는다.
     - 영상 주제 10개(`extraTopics`의 `th-*`)는 그대로 두고 영어 주제·`langs: ["en"]`로 바꿨다. 첫 영상 `phrases/th-formats.json`도 영어로 다시 썼다.
+    - **매일 올릴 카드 영상 10편 추가(2026-12-05, "내일부터 매일 업로드"):** `th-toefl-2026`(새 TOEFL, ETS 확인) · `th-ielts-tfng`(IELTS Reading T/F/NG) · `th-toeic-01`(TOEIC 7개 파트·시간 배분 예시) · `th-ielts-listening` · `th-sample`(Mockday 무료 샘플, 사이트에 실제로 있는 것만·가격 없음) · `th-writing-tips` · `th-pte` · `th-toeic-part5`(직접 만든 예문만) · `th-speaking-10` · `th-mock-plan`(4주 계획, 점수 약속 없음).
+      `phraseQueue`에서 `th-formats` 다음에 이 순서로 하루 1편씩 나간다(11일분). 사실은 모두 공식 사이트(ielts.org·ets.org·pearsonpte.com)에서 2026-12-05에 확인했고 출처는 각 파일 `_note`·설명란 `links`에 있다. 바뀌는 것(응시료·결과 시기·시험 시간)은 말하지 않고 공식 사이트로 안내한다. 공식 문제는 쓰지 않고, 예시 문제는 직접 만들어 "example"이라고 표시했다.
+      아직 안 쓴 주제: `th-report`, `th-reading-01`, `th-listening-01`(Mockday 공개 샘플 문항 풀이), `th-mistakes` — 정의 파일이 생길 때까지 자동으로 건너뛴다.
     - **자동 더빙 끄기, 자막만(2026-12-05 대표님 결정 "추천대로 더빙 끄고 자막만 켜줘"):** 영어 시험 연습 채널이라 리스닝·스피킹 예시가 현지어로 더빙되면 안 된다.
       채널을 만든 직후 YouTube Studio → 설정 → 업로드 기본 설정 → 고급 설정 → **"자동 더빙 허용(Allow automatic dubbing)" 끄기**(채널 단위. API로는 못 바꿈 → 채널 만드는 세션 k-68이나 대표님이 화면에서). 이미 올라간 영상이 있으면 영상별 "언어 → 자동 더빙"도 끈다.
       자막: 유튜브 자동 영어 자막(TTS라 정확도 높음) + 시청자가 고르는 **자동 번역 자막**을 그대로 쓴다(기본으로 켜져 있음). 대본으로 자막 파일을 직접 올리는 것(`captions.insert`, 영상당 쿼터 400)은 하루 6개 업로드(1600×6=9600)로 기본 쿼터 10,000을 거의 다 써서 지금은 하지 않는다 — 쿼터 증설이 되면 다시 검토.

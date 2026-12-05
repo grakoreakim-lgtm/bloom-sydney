@@ -1,0 +1,149 @@
+{
+ "id": "th-toeic-01",
+ "channel": "testhub",
+ "lang": "en",
+ "categoryId": "27",
+ "country": "English tests",
+ "topic": "TOEIC Listening & Reading",
+ "flag": "📝",
+ "target": {
+  "lang": "en",
+  "label": {
+   "en": "English"
+  },
+  "voice": {
+   "languageCode": "en-US",
+   "name": "en-US-Chirp3-HD-Leda"
+  },
+  "fallbackVoice": {
+   "languageCode": "en-US",
+   "name": "en-US-Chirp3-HD-Kore"
+  }
+ },
+ "checkedOn": "2026-12-05",
+ "compactCards": true,
+ "_note": "Card episode for the Mockday channel (internal key testhub, OWNER-RULES §11), English for adult and university test-takers in Japan, Taiwan and SEA; same settings as th-formats (en-US Leda, compactCards, TTS only). No prices or selling in the narration (§11); the description CTA is automatic. Description adds channelText.testhub.disclaimer. Anything that changes (fees, result times, test length, delivery) is pointed to the official site. Two timed sections of 100 multiple-choice questions, 45 minutes Listening and 75 minutes Reading, the seven part names: ETS TOEIC Listening and Reading page. Questions per part (6, 25, 39 = 13×3, 30 = 10×3, 30, 16, 29 single + 25 multiple), Part 1 and Part 2 formats, 5–495 per section, no penalty for guessing, score based on correct answers: ETS TOEIC Listening and Reading Examinee Handbook (paper-delivered edition); 10–990 total from the same handbook. The Reading time plan is our own example and is labelled as such. Sources checked 2026-12-05: https://www.ets.org/toeic/about/listening-reading.html ; https://www.ets.org/content/dam/ets-org/pdfs/toeic/toeic-listening-reading-test-examinee-handbook.pdf",
+ "title": "TOEIC Listening & Reading: The 7 Parts and a Time Plan (8 Cards)",
+ "lead": "TOEIC Listening and Reading in 8 cards: the seven parts, how many questions each has, and an example time plan for the Reading section. Facts are from ETS; check the official TOEIC site for anything that changes.",
+ "thumb": [
+  "TOEIC L&R",
+  "7 PARTS · 200 QUESTIONS",
+  "TIME PLAN"
+ ],
+ "ui": {
+  "listen": "Key fact",
+  "repeat": "Note it down",
+  "tip": "Good to know",
+  "phrasesHead": "📋 In this video",
+  "subscribe": "🔔 Subscribe for the next practice video",
+  "ask4comments": "💬 Which TOEIC part takes you the longest? Tell us in the comments and we will answer.",
+  "aiNote": "🎙 Narration is an AI voice (Google Cloud TTS). Facts are taken from the test makers' official pages in general terms; check them for anything that changes. All example questions are our own, not official test questions.",
+  "fullN": "▶ Full video: link below",
+  "shortEnd": "The full comparison is linked below. Subscribe for the next one.",
+  "hookCard": "{short}.",
+  "chapters": "⏱ Chapters",
+  "recap": "Recap",
+  "start": "Start"
+ },
+ "links": [
+  "📘 Official source: https://www.ets.org/toeic/about/listening-reading.html",
+  "📘 Official source: https://www.ets.org/content/dam/ets-org/pdfs/toeic/toeic-listening-reading-test-examinee-handbook.pdf"
+ ],
+ "tags": [
+  "TOEIC",
+  "TOEIC Listening and Reading",
+  "TOEIC parts",
+  "TOEIC time management",
+  "TOEIC Reading",
+  "TOEIC Listening",
+  "TOEIC tips",
+  "TOEIC preparation",
+  "TOEIC 990",
+  "Mockday"
+ ],
+ "hashtags": [
+  "TOEIC",
+  "TOEICListening",
+  "TOEICReading",
+  "EnglishTest",
+  "BusinessEnglish"
+ ],
+ "intro": {
+  "title": "TOEIC L&R\n**7 parts + a time plan**",
+  "sub": "200 questions in 8 cards",
+  "say": "TOEIC Listening and Reading has seven parts and two hundred questions. Here is each part, and an example plan for your Reading time."
+ },
+ "phrases": [
+  {
+   "label": "The test",
+   "ja": "200 questions. Listening, then Reading.",
+   "pron": "Two timed sections",
+   "ko": "All multiple choice",
+   "when": "TOEIC Listening and Reading is a multiple-choice test.",
+   "tip": "There are two timed sections of 100 questions each. ETS lists 45 minutes for Listening and 75 minutes for Reading. Each section is scored from 5 to 495, and the total from 10 to 990.",
+   "short": "TOEIC Listening and Reading in one card"
+  },
+  {
+   "label": "Parts 1 and 2",
+   "ja": "Part 1: Photographs. Part 2: Question-Response.",
+   "pron": "6 and 25 questions",
+   "ko": "Short and fast",
+   "when": "Listening starts with two short parts.",
+   "tip": "In Part 1, you look at a photo and hear four statements; choose the one that best describes it. In Part 2, you hear a question or statement and three responses; choose the best response."
+  },
+  {
+   "label": "Parts 3 and 4",
+   "ja": "Part 3: Conversations. Part 4: Talks.",
+   "pron": "39 and 30 questions",
+   "ko": "Three questions for each recording",
+   "when": "Then come the longer listening parts.",
+   "tip": "Part 3 has 13 conversations and Part 4 has 10 talks, with three questions each. In Listening, the recording sets the pace, so the skill to practise is reading the next questions early whenever you can."
+  },
+  {
+   "label": "Part 5",
+   "ja": "Part 5: Incomplete Sentences.",
+   "pron": "30 questions",
+   "ko": "One word or phrase is missing",
+   "when": "Reading starts with Part five.",
+   "tip": "A word or phrase is missing from each sentence, and you choose from four answers. Read the whole sentence, not only the words next to the gap. Our Part 5 video has example traps."
+  },
+  {
+   "label": "Part 6",
+   "ja": "Part 6: Text Completion.",
+   "pron": "16 questions",
+   "ko": "Gaps inside short texts",
+   "when": "Part six looks similar, but the gaps are inside short texts.",
+   "tip": "Because the gaps sit inside a text, the right answer can depend on the sentences before and after the gap. Read around the gap, not just the sentence it is in."
+  },
+  {
+   "label": "Part 7",
+   "ja": "Part 7: single and multiple passages.",
+   "pron": "29 + 25 questions",
+   "ko": "The biggest part of Reading",
+   "when": "Part seven is reading comprehension.",
+   "tip": "Part 7 has single passages, and sets of two or three linked passages. With 54 of the 100 Reading questions, it needs the biggest share of your 75 minutes.",
+   "short": "Why TOEIC Part 7 needs the most time"
+  },
+  {
+   "label": "Example time plan",
+   "ja": "Part 5: 10 min. Part 6: 10 min. Part 7: 55 min.",
+   "pron": "Example plan only",
+   "ko": "Adjust it after you practise",
+   "when": "Here is one example of a Reading time plan. It is our suggestion, not an official rule.",
+   "tip": "Ten minutes for the 30 Part 5 questions, ten minutes for the 16 Part 6 questions, and the remaining 55 minutes for Part 7. Time yourself on a practice test, then move minutes to the part that is slowest for you.",
+   "short": "An example TOEIC Reading time plan"
+  },
+  {
+   "label": "Answer everything",
+   "ja": "There is no penalty for guessing.",
+   "pron": "Never leave a blank",
+   "ko": "Only correct answers count",
+   "when": "Last, a rule from the ETS examinee handbook.",
+   "tip": "Your score is based on the number of questions you answer correctly, and there is no penalty for guessing. If time is running out, choose an answer for every question that is left."
+  }
+ ],
+ "outro": {
+  "title": "Recap: **TOEIC in 7 parts**",
+  "say": "Four Listening parts, three Reading parts, and a plan that saves most of your Reading time for Part seven. Check the official TOEIC site for anything that changes. Tell us in the comments which part takes you the longest, and subscribe for the next practice video."
+ }
+}
