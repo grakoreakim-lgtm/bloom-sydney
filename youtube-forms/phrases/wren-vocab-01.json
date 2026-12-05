@@ -23,9 +23,9 @@
  "checkedOn": "2026-12-05",
  "thumbYear": "2027",
  "compactCards": true,
- "_note": "Wren channel card episode (OWNER-RULES §11, 2026-12-05 owner-approved topic list). English narration (en-AU Leda via tts.voicesByChannel.wren); the key line on each card is spoken by the same voice. TTS only, no comic art. No offers or prices in the narration; the only product link is the description CTA (own ?src tag per video) and the matching guide. Description adds channelText.wren.disclaimer. Words only from Wren's FREE Reading papers (data/test-plan.json free ids: oc-reading-1, selective-reading-1): the 8 cloze answers of each paper with Wren's own rationale wording, plus the glossed words (swell, bollard, agistment) and question 1's 'particular'. No paid or official material.",
- "title": "20 Words from OC & Selective Reading Practice Tests (Cloze Phrases + Meanings) 2027",
- "lead": "20 words and phrases from Wren's two free Reading practice papers (OC Reading 1 and Selective Reading 1): the eight cloze answers from each paper, plus the words the papers explain in a note. Hear each one, say it, and learn what it means in the passage. All passages are Wren's own, not official papers.",
+ "_note": "Wren channel card episode (OWNER-RULES §11, 2026-12-05 owner-approved topic list). English narration (en-AU Leda via tts.voicesByChannel.wren); the key line on each card is spoken by the same voice. TTS only, no comic art. No offers or prices in the narration; the only product link is the description CTA (own ?src tag per video) and the matching guide. Description adds channelText.wren.disclaimer. Rewritten 2026-12-05 after Wren reworked both free papers on 2026-12-04 (the earlier version used cloze words that are no longer in them). Words only from Wren's FREE Reading papers as live on 2026-12-05 (data/test-plan.json free ids oc-reading-1, selective-reading-1; live wrenprep.com/data/papers/*.js match the repo): OC cloze answers loses, set, made a point, even, count (Q8, 9, 12, 13, 14); OC story 'The Boat Shed' glosses swell and bollard and the bold words of Q1 (forgotten), Q2 (looked like blue paper), Q3 (a kind of licence), plus 'refusal' (Q4 words); OC poem 'Jetty, Six O'Clock' Q17 (begins to have a door); Selective story 'The Last Paddock' Q1 (particular), gloss agistment, Q4 (perfectly level voice), Q7 (taking the water badly); Selective poem 'Buoyancy' title (Q21), Q18, Q17, Q20 (decided). Meanings follow Wren's own rationale wording. No overlap with wren-vocab-02. No paid or official material.",
+ "title": "20 Words from OC & Selective Reading Practice Tests (Phrases + Meanings in Context) 2027",
+ "lead": "20 words and phrases from Wren's two free Reading practice papers (OC Reading 1 and Selective Reading 1): cloze answers, words the papers explain in a note, and phrases the questions ask about in the stories and poems. Hear each one, say it, and learn what it means in the passage. All passages are Wren's own, not official papers.",
  "thumb": [
   "OC & SELECTIVE READING",
   "20 WORDS",
@@ -81,20 +81,12 @@
  "phrases": [
   {
    "label": "OC paper · cloze",
-   "ja": "take it for granted",
-   "pron": "for granted",
-   "ko": "always expect it",
-   "when": "From the OC paper. The people of Merrin Creek have taken their post office clock for granted for most of a century.",
-   "tip": "To take something for granted is to expect it always to be there, without thinking about it.",
-   "short": "OC Reading cloze: take it for what?"
-  },
-  {
-   "label": "OC paper · cloze",
    "ja": "the clock loses time",
    "pron": "loses",
    "ko": "runs slow",
-   "when": "Even when it is wound, the clock loses about two minutes every week.",
-   "tip": "A clock that loses time runs slow, so the volunteer nudges the minute hand forward."
+   "when": "From the OC paper. The post office clock in Merrin Creek loses about two minutes every week.",
+   "tip": "A clock that loses time runs slow and falls behind, so the volunteer nudges the minute hand forward. Gains would mean running fast.",
+   "short": "OC Reading cloze: gains or loses?"
   },
   {
    "label": "OC paper · cloze",
@@ -106,26 +98,10 @@
   },
   {
    "label": "OC paper · cloze",
-   "ja": "take turns",
-   "pron": "take turns",
-   "ko": "share a job in turn",
-   "when": "In the 1960s, six families took turns at the job, a month each.",
-   "tip": "People take turns when each one has the job for a while, then passes it on."
-  },
-  {
-   "label": "OC paper · cloze",
-   "ja": "keep track of",
-   "pron": "keep track",
-   "ko": "keep knowing where",
-   "when": "Nobody wrote the roster down, and it was hard to keep track of whose month it was.",
-   "tip": "To keep track of something is to keep knowing where it is up to."
-  },
-  {
-   "label": "OC paper · cloze",
    "ja": "make a point of doing it",
    "pron": "make a point",
    "ko": "do it on purpose",
-   "when": "After that, Ida Ladd made a point of doing it herself.",
+   "when": "After the clock stopped twice, Ida Ladd made a point of doing it herself.",
    "tip": "To make a point of doing something is to do it on purpose, every time, because you have decided it matters."
   },
   {
@@ -134,112 +110,137 @@
    "pron": "even",
    "ko": "surprisingly, too",
    "when": "She climbed the tower every Monday for thirty-one years, even in the flood of 1974.",
-   "tip": "Even tells us something surprising was true as well. A flood would stop most people."
+   "tip": "Even tells us something surprising was true as well. A flood would stop most people, but she rowed a dinghy there."
   },
   {
    "label": "OC paper · cloze",
    "ja": "lose count",
    "pron": "lose count",
    "ko": "too many to count",
-   "when": "So many people have signed the roster that the town has lost count of them all.",
+   "when": "So many people have signed the roster that the town has long since lost count of them all.",
    "tip": "When there are too many to keep counting, you lose count."
   },
   {
-   "label": "OC paper · prose",
+   "label": "OC paper · story",
    "ja": "swell",
    "pron": "swell",
    "ko": "long, low sea waves",
    "when": "From the OC story, The Boat Shed. Grandad looks at the water and says: swell's up, came in overnight.",
-   "tip": "The paper explains this word in a note. From the car park, you cannot see the swell at all."
+   "tip": "The paper explains this word in a note: long, low waves rolling in from far out at sea."
   },
   {
-   "label": "OC paper · prose",
+   "label": "OC paper · story",
    "ja": "bollard",
    "pron": "bollard",
    "ko": "post for boat ropes",
    "when": "Nell carries the sign down and wedges it against the bollard.",
-   "tip": "Another word with a note. When a word has a note, read the note before the questions."
+   "tip": "Another word with a note: a short, thick post that boat ropes are tied to. When a word has a note, read the note first."
   },
   {
-   "label": "Selective paper · cloze",
-   "ja": "beyond the reach of",
-   "pron": "beyond reach",
-   "ko": "can't afford or get",
-   "when": "From the Selective paper. At first, ice was a luxury, priced well beyond the reach of ordinary families.",
-   "tip": "Beyond the reach of someone is the set phrase for something they cannot afford, or cannot get."
+   "label": "OC paper · story",
+   "ja": "a mug he had forgotten about",
+   "pron": "forgotten",
+   "ko": "slipped his mind",
+   "when": "Grandad looks at the water the way other people look at a train timetable. He has a mug in one hand that he has forgotten about.",
+   "tip": "He is reading the sea so closely that the mug in his own hand has slipped out of his mind."
   },
   {
-   "label": "Selective paper · cloze",
-   "ja": "worth the risk",
-   "pron": "worth",
-   "ko": "the gain justifies it",
-   "when": "Merchants found prices that made a long voyage worth the risk.",
-   "tip": "Worth the risk is a set phrase. Worth takes a noun straight after it, so worthy does not fit.",
-   "short": "Selective cloze: worth or worthy?"
+   "label": "OC paper · story",
+   "ja": "looked like blue paper",
+   "pron": "like blue paper",
+   "ko": "looked flat",
+   "when": "From the car park, the water looked like blue paper.",
+   "tip": "Paper lies flat. From up there you could not see the swell at all. The comparison is about flatness, not colour.",
+   "short": "OC Reading: what does blue paper mean?"
   },
   {
-   "label": "Selective paper · cloze",
-   "ja": "at the mercy of the weather",
-   "pron": "at the mercy of",
-   "ko": "helpless against it",
-   "when": "Every shipment was at the mercy of the weather.",
-   "tip": "Once a ship full of ice had sailed, nobody could do anything about the heat."
+   "label": "OC paper · story",
+   "ja": "as though that were a kind of licence",
+   "pron": "licence",
+   "ko": "permission",
+   "when": "Some visitors said they had been coming here since they were children, as though that were a kind of licence.",
+   "tip": "A licence gives you permission. They treat their years of visits as permission to hire a boat anyway, and as though shows it does not work that way."
   },
   {
-   "label": "Selective paper · cloze",
-   "ja": "too thin to cut",
-   "pron": "thin",
-   "ko": "not frozen deeply",
-   "when": "In a mild winter, the ice stayed too thin to cut safely.",
-   "tip": "A mild winter does not freeze a lake deeply, and thin ice will not hold workers and horses."
+   "label": "OC paper · story",
+   "ja": "would not take a refusal",
+   "pron": "refusal",
+   "ko": "being told no",
+   "when": "The same people who would not take a refusal from an eleven-year-old took it perfectly well from a man with grey hair.",
+   "tip": "A refusal is a no. What changed was not the reason, only who said it."
   },
   {
-   "label": "Selective paper · cloze",
-   "ja": "contaminated",
-   "pron": "contaminated",
-   "ko": "made dirty or unsafe",
-   "when": "Natural ice was also often contaminated.",
-   "tip": "Leaves, grit and even small fish were frozen inside the blocks: things that should not be there."
+   "label": "OC paper · poem",
+   "ja": "begins to have a door",
+   "pron": "have a door",
+   "ko": "can now be seen",
+   "when": "From the OC poem, Jetty, Six O'Clock. The east goes thin and pink, and someone's shed begins to have a door.",
+   "tip": "The door was always there. It is only now getting light enough to see it."
   },
   {
-   "label": "Selective paper · cloze",
-   "ja": "slow to catch on",
-   "pron": "catch on",
-   "ko": "become popular",
-   "when": "The first ice-making machines were expensive and slow to catch on.",
-   "tip": "To catch on is to become popular. Slow to catch on means they took a long time to be widely used."
-  },
-  {
-   "label": "Selective paper · cloze",
-   "ja": "spell the end of",
-   "pron": "spell the end",
-   "ko": "bring about its end",
-   "when": "The arrival of factory ice spelled the end of the natural trade.",
-   "tip": "To spell the end of something is to bring it to an end, or to show that its end is coming."
-  },
-  {
-   "label": "Selective paper · cloze",
-   "ja": "all but died out",
-   "pron": "die out",
-   "ko": "disappear completely",
-   "when": "A trade that once employed thousands had all but died out.",
-   "tip": "To die out is to disappear, little by little. All but means very nearly."
-  },
-  {
-   "label": "Selective paper · prose",
-   "ja": "agistment",
-   "pron": "agistment",
-   "ko": "renting a paddock",
-   "when": "From the Selective story, The Last Paddock, set on a sheep property in a long drought.",
-   "tip": "Four hundred ewes went on a truck to rented grass. The paper explains agistment in a note."
-  },
-  {
-   "label": "Selective paper · prose",
+   "label": "Selective paper · story",
    "ja": "a silence so particular",
    "pron": "particular",
    "ko": "its own character",
-   "when": "The meal went past in a silence so particular that Tessa could have described its shape.",
-   "tip": "Particular here means having its own character, not deeper or heavier. It is the first question on the paper."
+   "when": "From the Selective story, The Last Paddock. The meal went past in a silence so particular that Tessa could have described its shape.",
+   "tip": "Particular here means having its own definite character, the way a particular smell is one you would know anywhere."
+  },
+  {
+   "label": "Selective paper · story",
+   "ja": "agistment",
+   "pron": "agistment",
+   "ko": "renting a paddock",
+   "when": "Four hundred ewes went on a truck to a place where somebody had grass and would rent it to them.",
+   "tip": "The paper explains agistment in a note: renting somebody else's paddock to feed your animals on."
+  },
+  {
+   "label": "Selective paper · story",
+   "ja": "a perfectly level voice",
+   "pron": "level voice",
+   "ko": "calm, giving nothing away",
+   "when": "Her mother said, in a perfectly level voice, that agistment was a good option, and then washed a pan that was already clean.",
+   "tip": "A level voice stays calm and steady. Her voice gives nothing away; her actions do."
+  },
+  {
+   "label": "Selective paper · story",
+   "ja": "taking the water badly",
+   "pron": "taking it badly",
+   "ko": "not soaking it in",
+   "when": "When the rain comes, the ground is taking the water badly, the way ground does when it has forgotten how.",
+   "tip": "The water runs off the hard places and pools in the low ones. The phrase holds back any feeling of relief."
+  },
+  {
+   "label": "Selective paper · poem",
+   "ja": "buoyancy",
+   "pron": "buoyancy",
+   "ko": "water holding you up",
+   "when": "From the Selective poem, Buoyancy, about a child learning to float in a pool.",
+   "tip": "Buoyancy is the push of water that holds a body up. The title names the real support before the speaker knows it.",
+   "short": "Selective Reading: what does buoyancy mean?"
+  },
+  {
+   "label": "Selective paper · poem",
+   "ja": "as you'd lie in a bed someone else has made",
+   "pron": "a bed someone made",
+   "ko": "rest on trusted help",
+   "when": "I lay as you'd lie in a bed someone else has made.",
+   "tip": "You lie in a bed someone else has made without checking it. She rests her whole weight on the help she believes is there."
+  },
+  {
+   "label": "Selective paper · poem",
+   "ja": "like carriages of a slow train",
+   "pron": "slow train",
+   "ko": "she is the one moving",
+   "when": "The roof's long girders slid over me like carriages of a slow train.",
+   "tip": "Girders cannot move. Like a train beside yours that seems to move, it is really the speaker who is drifting."
+  },
+  {
+   "label": "Selective paper · poem",
+   "ja": "his face had decided",
+   "pron": "decided",
+   "ko": "looking away on purpose",
+   "when": "His face had decided to be looking at the clock.",
+   "tip": "A face that has decided to look somewhere is looking away on purpose. He does not want her to see how moved he is."
   }
  ],
  "outro": {
