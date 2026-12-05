@@ -6,7 +6,8 @@ on:
   workflow_dispatch:
     inputs:
       unit: { description: 'vocab/units/<SERIES>/U<nn>', required: true, default: 'vocab/units/JR/U01' }
-      channel: { description: 'channel key (ko, en, wren, testhub)', required: true, default: 'ko' }
+      lang: { description: 'language version: ko | ja | zh | en', required: true, default: 'ko' }
+      channel: { description: 'channel key (blank = by language: ko→mdko, ja→mdja, zh→mdzh, en→testhub)', required: false, default: '' }
       upload: { description: 'upload', type: boolean, default: true }
       public: { description: 'publish now (otherwise private)', type: boolean, default: false }
 
@@ -36,14 +37,18 @@ jobs:
           YT_REFRESH_TOKEN_EN: ${{ secrets.YT_REFRESH_TOKEN_EN }}
           YT_REFRESH_TOKEN_WREN: ${{ secrets.YT_REFRESH_TOKEN_WREN }}
           YT_REFRESH_TOKEN_TESTHUB: ${{ secrets.YT_REFRESH_TOKEN_TESTHUB }}
+          YT_REFRESH_TOKEN_MDKO: ${{ secrets.YT_REFRESH_TOKEN_MDKO }}
+          YT_REFRESH_TOKEN_MDJA: ${{ secrets.YT_REFRESH_TOKEN_MDJA }}
+          YT_REFRESH_TOKEN_MDZH: ${{ secrets.YT_REFRESH_TOKEN_MDZH }}
         run: node upload/secrets-from-env.js
       - name: Build (and upload)
         env:
           UNIT: ${{ github.event.inputs.unit }}
+          LG: ${{ github.event.inputs.lang }}
           CH: ${{ github.event.inputs.channel }}
           UP: ${{ github.event.inputs.upload }}
           PUB: ${{ github.event.inputs.public }}
-        run: node upload/vocab-comic.js "$UNIT" --channel "$CH" --config upload/config.ci.json $([ "$UP" = "true" ] && echo --upload) $([ "$PUB" = "true" ] && echo --public) | tee -a $GITHUB_STEP_SUMMARY
+        run: node upload/vocab-comic.js "$UNIT" --lang "${LG:-ko}" $([ -n "$CH" ] && echo --channel "$CH") --config upload/config.ci.json $([ "$UP" = "true" ] && echo --upload) $([ "$PUB" = "true" ] && echo --public) | tee -a $GITHUB_STEP_SUMMARY
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'vocab-${{ github.run_id }}', path: 'youtube-forms/out/vocab/**', retention-days: 7, if-no-files-found: ignore }
