@@ -30,6 +30,36 @@
 
 유닛마다 단어 수는 ±2, 컷 수는 6~12로 유동적이다. 코드는 항상 JSON의 길이를 기준으로 처리하고 개수를 하드코딩하지 않는다.
 
+## 2-1. 드라이브 위치 (계정: mecacademy.adm@gmail.com)
+
+| 폴더 | Drive ID |
+| --- | --- |
+| 만화영단어 (최상위) | 1C-VEf8l0FQXC8qqa4hFcBmuURAEk_RcC |
+| 00_캐릭터 | 1zPrtTZHrMI0B11al45tMcaT8qwuoVWKY |
+| 01_Gemini_작업파일 | 1nVpbGWHDaDnaIxOpdBk785dul1ZqYj3G |
+| JR_주니어 | 1oLYOyy84KRms_V-yCPLHcXxIiEXBWRDG |
+| AD_성인 | 1QTIKwC5hUjDqxMN8y8tIdqo8wLqkxGZE |
+| TC_TOEIC | 1tBb8L9CA7CrtOSW4bX3g9OSDkmpWxes9 |
+| IE_IELTS | 1e4rzl08s5eEhot1j3qV2Bly6bz_nbOq7 |
+| TF_TOEFL | 1oe56ZGS6q8wLe1lox8xSMveqZdaVJU8j |
+
+유닛 폴더(U01 등)와 그 안의 sheets / panels / output은 아직 없을 수 있다. 없으면 이 작업방 코드가 만들어도 된다.
+
+## 2-2. 시트 → 컷 자르기 (이 작업방에서 자동화 권장)
+
+구글 Gemini가 만드는 이미지는 컷 하나가 아니라 **2×2 그리드 시트(16:9, 약 2700×1500px)**다. 영상에 쓰기 전에 잘라야 한다.
+
+| 항목 | 규칙 |
+| --- | --- |
+| 입력 | `sheets/{코드}_U{nn}_S1.png`, `_S2`, `_S3` (유닛당 2~3장) |
+| 분할 | 가로세로 반으로 4등분. 가운데 흰 여백(가로폭의 약 1%)은 버린다 |
+| 칸 순서 | 왼쪽 위 → 오른쪽 위 → 왼쪽 아래 → 오른쪽 아래, 시트 번호 순으로 이어서 1, 2, 3 … |
+| 이름 | JSON `panels` 개수(n)까지는 `P01`~`P{n}`, 남는 칸은 차례로 `OPEN`, `END`, `THUMB` |
+| 크기 | 1920×1080으로 확대 (Lanczos) |
+| 저장 | `panels/{코드}_U{nn}_{이름}.png` |
+
+시트 수: 컷 6~8개 → 2장, 9~12개 → 3장. 각 컷 이미지의 위쪽 30%는 말풍선 자리로 비어 있다.
+
 ## 3. 드라이브 폴더 구조 (입력)
 
 ```
