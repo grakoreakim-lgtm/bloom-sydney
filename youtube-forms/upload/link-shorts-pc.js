@@ -94,6 +94,13 @@ async function switchChannel(page, ch) {
       await switchChannel(page, m.channel);
       await page.goto(`https://studio.youtube.com/video/${sid}/edit`, { waitUntil: 'domcontentloaded' });
       await page.waitForLoadState('networkidle').catch(() => {}); await sleep(3000);
+      // Studio sometimes shows a transient "오류가 발생했습니다" page: reload up to twice before giving up.
+      for (let r = 0; r < 2; r++) {
+        const txt = await page.evaluate(() => document.body.innerText).catch(() => '');
+        if (!/오류가 발생했습니다|Something went wrong/.test(txt)) break;
+        await sleep(5000); await page.reload({ waitUntil: 'domcontentloaded' }).catch(() => {});
+        await page.waitForLoadState('networkidle').catch(() => {}); await sleep(4000);
+      }
 
       // 1) the "Related video" field
       const trigger = page.getByText(T.related).first();
@@ -102,8 +109,16 @@ async function switchChannel(page, ch) {
 
       // 2) the picker: search (if there is a box) and choose the main video by its id or title
       const box = page.locator('ytcp-dialog input, tp-yt-paper-dialog input, [role="dialog"] input').first();
-      if (mainTitle && await box.count()) { await box.fill(mainTitle.slice(0, 40)); await sleep(2500); }
-      let pick = page.locator(`[role="dialog"] a[href*="${m.main}"], ytcp-dialog a[href*="${m.main}"], [role="dialog"] img[src*="${m.main}"], ytcp-dialog img[src*="${m.main}"]`).first();
+      // Studio search matches whole words only: cut at a word boundary, and retry with fewer words if nothing shows (EN fails 2026-12-05).
+      const words = (mainTitle || '').replace(/[|:()\[\]!?"]/g, ' ').split(/\s+/).filter(Boolean);
+      const idSel = `[role="dialog"] a[href*="${m.main}"], ytcp-dialog a[href*="${m.main}"], [role="dialog"] img[src*="${m.main}"], ytcp-dialog img[src*="${m.main}"]`;
+      if (words.length && await box.count()) {
+        for (const n of [6, 3]) {
+          await box.fill(words.slice(0, n).join(' ')); await sleep(3000);
+          if (await page.locator(idSel).count()) break;
+        }
+      }
+      let pick = page.locator(idSel).first();
       if (!(await pick.count()) && mainTitle) pick = page.locator('[role="dialog"], ytcp-dialog, tp-yt-paper-dialog').getByText(mainTitle.slice(0, 30), { exact: false }).first();
       await pick.click({ timeout: 15000 }); await sleep(1200);
       const confirm = page.locator('[role="dialog"] button, ytcp-dialog ytcp-button, tp-yt-paper-dialog ytcp-button').filter({ hasText: T.done }).first();
