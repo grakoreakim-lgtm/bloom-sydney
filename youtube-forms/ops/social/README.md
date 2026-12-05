@@ -80,3 +80,7 @@
 5. (광고 시작 때) 비즈니스 포트폴리오에 결제 카드 등록. 금액 상한은 Claude가 설정하고 보고한다.
 
 프로필 문구: `wren/profile.md`, `mockday/profile.md`.
+
+## 이름 쓰는 법 (2026-12-05, 검색 충돌 방지)
+"Wren"만 단독으로 쓰지 않는다 — 같은 이름의 프로그래밍 언어와 검색이 겹친다. 게시물·소개·파트너 링크에는 **"Wren OC & Selective"** 또는 **wrenprep.com** 으로 쓴다.
+유튜브 채널 링크: @wrenpractice → https://wrenprep.com/?src=yt-wren-about, @mockdayprep → https://mockdayprep.com/?src=yt-mockday-about (2026-12-05 등록).
