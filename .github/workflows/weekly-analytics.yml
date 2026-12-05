@@ -1,5 +1,5 @@
 # Weekly channel numbers (read-only) for the Monday data review — owner-approved 2026-12-05 (ops/OWNER-RULES.md §14).
-# Writes youtube-forms/seo/analytics/<to>.json + .md; the Monday cloud review reads the JSON, proposes improvements and
+# Writes youtube-forms/seo/analytics/<to>.json + .md into the PRIVATE repo follow-done-ops (never this public repo/log); the Monday cloud review reads the JSON, proposes improvements and
 # emails the owner (grakorea.kim) in Korean. Never edits videos, never creates reporting jobs.
 name: weekly-analytics
 
@@ -13,6 +13,9 @@ permissions:
 
 concurrency: { group: weekly-analytics, cancel-in-progress: false }
 
+env:
+  HAS_OPS_KEY: ${{ secrets.OPS_DEPLOY_KEY != '' }}   # private repo grakoreakim-lgtm/follow-done-ops (sensitive records live there)
+
 jobs:
   numbers:
     runs-on: ubuntu-24.04
@@ -20,6 +23,19 @@ jobs:
     defaults: { run: { working-directory: youtube-forms } }
     steps:
       - uses: actions/checkout@v4
+
+      - name: Private ops repo (follow-done-ops)
+        if: env.HAS_OPS_KEY == 'true'
+        uses: actions/checkout@v4
+        with: { repository: grakoreakim-lgtm/follow-done-ops, ssh-key: '${{ secrets.OPS_DEPLOY_KEY }}', path: _ops }
+
+      - name: Link private folders
+        run: |
+          for d in seo/analytics; do
+            rm -rf "$d"; mkdir -p "$(dirname "$d")"
+            if [ -d ../_ops ]; then mkdir -p "../_ops/youtube-forms/$d"; ln -s "$GITHUB_WORKSPACE/_ops/youtube-forms/$d" "$d"
+            else mkdir -p "$d"; echo "::warning::OPS_DEPLOY_KEY is not set — $d stays on this runner and is NOT saved (never to the public repo)"; fi
+          done
 
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
@@ -37,15 +53,14 @@ jobs:
           YT_REFRESH_TOKEN_TESTHUB: ${{ secrets.YT_REFRESH_TOKEN_TESTHUB }}
         run: node upload/secrets-from-env.js
 
-      - name: Numbers
-        run: |
-          node upload/weekly-analytics.js --config upload/config.ci.json --stdout | tee weekly-analytics.log
-          sed '/YT-INSIGHTS-JSON-BEGIN/,/YT-INSIGHTS-JSON-END/d' weekly-analytics.log >> $GITHUB_STEP_SUMMARY
+      - name: Numbers (written to the private repo only; this public log shows one line)
+        run: node upload/weekly-analytics.js --config upload/config.ci.json
 
-      - name: Save
-        if: always()
+      - name: Save to private ops repo
+        if: always() && env.HAS_OPS_KEY == 'true'
+        working-directory: _ops
         run: |
-          git config user.name "weekly-analytics bot"
+          git config user.name "weekly analytics bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add seo/analytics
-          git diff --cached --quiet || { git commit -m "weekly analytics $(date +%F)"; git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}"; }
+          git add -A
+          git diff --cached --quiet || { git commit -q -m "weekly analytics: $(date +%F)"; git pull --rebase -q origin main && git push -q origin HEAD:main; }

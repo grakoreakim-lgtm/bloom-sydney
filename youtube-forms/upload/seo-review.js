@@ -11,7 +11,7 @@
 // Needs refresh tokens with the yt-analytics.readonly scope (see SETUP-SEO.md).
 //
 // Outputs: seo/learned.json (real search terms → used by metadata.js for new videos, title variant state)
-//          seo/reports/<date>.md (also printed, so it shows in the Actions log / step summary)
+//          seo/reports/<date>.md (also printed; in Actions the workflow keeps that output off the public log — the folder is the private repo follow-done-ops)
 
 const fs = require('fs');
 const path = require('path');

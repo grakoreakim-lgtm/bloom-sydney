@@ -1,4 +1,5 @@
 # Viewer comments: read new ones into ops/comments/inbox-<date>.json, or post replies the owner approved.
+# ops/comments lives in the PRIVATE repo follow-done-ops (linked in below).
 name: comments
 
 on:
@@ -9,7 +10,10 @@ on:
       days: { description: 'fetch: how many days back', required: false, default: '14' }
 
 permissions:
-  contents: write
+  contents: read
+
+env:
+  HAS_OPS_KEY: ${{ secrets.OPS_DEPLOY_KEY != '' }}   # private repo grakoreakim-lgtm/follow-done-ops (sensitive records live there)
 
 jobs:
   comments:
@@ -18,6 +22,19 @@ jobs:
     defaults: { run: { working-directory: youtube-forms } }
     steps:
       - uses: actions/checkout@v4
+
+      - name: Private ops repo (follow-done-ops)
+        if: env.HAS_OPS_KEY == 'true'
+        uses: actions/checkout@v4
+        with: { repository: grakoreakim-lgtm/follow-done-ops, ssh-key: '${{ secrets.OPS_DEPLOY_KEY }}', path: _ops }
+
+      - name: Link private folders
+        run: |
+          for d in ops/comments; do
+            rm -rf "$d"; mkdir -p "$(dirname "$d")"
+            if [ -d ../_ops ]; then mkdir -p "../_ops/youtube-forms/$d"; ln -s "$GITHUB_WORKSPACE/_ops/youtube-forms/$d" "$d"
+            else mkdir -p "$d"; echo "::warning::OPS_DEPLOY_KEY is not set — $d stays on this runner and is NOT saved (never to the public repo)"; fi
+          done
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
       - run: npm install --no-audit --no-fund
@@ -41,8 +58,11 @@ jobs:
             post)   node upload/comments.js post "$FILE" ;;
             *) echo "unknown mode $MODE"; exit 1 ;;
           esac | tee -a $GITHUB_STEP_SUMMARY
-      - name: Save inbox / posted state
-        if: always()
+      - name: Save to private ops repo
+        if: always() && env.HAS_OPS_KEY == 'true'
+        working-directory: _ops
         run: |
-          git config user.name "comments bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ops/comments/ 2>/dev/null; git diff --cached --quiet || { git commit -m "comments: $(date +%F) ${{ github.event.inputs.mode }}"; git pull --rebase -q origin "$GITHUB_REF_NAME" && git push origin HEAD:"$GITHUB_REF_NAME"; }
+          git config user.name "comments bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || { git commit -q -m "comments: $(date +%F)"; git pull --rebase -q origin main && git push -q origin HEAD:main; }

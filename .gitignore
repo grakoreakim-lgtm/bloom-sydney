@@ -3,3 +3,12 @@ node_modules/
 *.log
 .DS_Store
 __pycache__/
+
+# Sensitive operating records live in the PRIVATE repo grakoreakim-lgtm/follow-done-ops (moved 2026-12-05).
+# Clone it next to this one (~/code/gra/follow-done-ops); same paths. Never commit these here — this repo is public.
+/youtube-forms/ops/*
+!/youtube-forms/ops/pins/
+!/youtube-forms/ops/MOVED.md
+/youtube-forms/seo/analytics/
+/youtube-forms/seo/reports/
+/_ops/
