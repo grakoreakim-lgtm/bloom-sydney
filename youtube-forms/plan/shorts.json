@@ -240,5 +240,53 @@
   "form": "phrases:jp-airport",
   "idx": 5,
   "date": "2026-12-05"
+ },
+ "LPNykCsXzuU": {
+  "main": "klrxh2P4zl4",
+  "channel": "en",
+  "lang": "en",
+  "form": "phrases:jp-airport-en",
+  "idx": 0,
+  "date": "2026-12-06"
+ },
+ "auSyFZ3Kqpo": {
+  "main": "klrxh2P4zl4",
+  "channel": "en",
+  "lang": "en",
+  "form": "phrases:jp-airport-en",
+  "idx": 5,
+  "date": "2026-12-06"
+ },
+ "IPkDrrxDcPA": {
+  "main": "ZnoEVX80piU",
+  "channel": "testhub",
+  "lang": "en",
+  "form": "phrases:th-formats",
+  "idx": 0,
+  "date": "2026-12-06"
+ },
+ "LAjOpyjnD6g": {
+  "main": "ZnoEVX80piU",
+  "channel": "testhub",
+  "lang": "en",
+  "form": "phrases:th-formats",
+  "idx": 2,
+  "date": "2026-12-06"
+ },
+ "EsYrePEz9lA": {
+  "main": "fNwBup8qdDg",
+  "channel": "wren",
+  "lang": "en",
+  "form": "phrases:wren-timeline",
+  "idx": 1,
+  "date": "2026-12-06"
+ },
+ "V5e6BR97vOQ": {
+  "main": "fNwBup8qdDg",
+  "channel": "wren",
+  "lang": "en",
+  "form": "phrases:wren-timeline",
+  "idx": 3,
+  "date": "2026-12-06"
  }
 }
