@@ -973,11 +973,11 @@
   "wren-tour": {
     "en": {
       "primary": "OC and Selective practice test setup",
-      "hook": "Wren Start Page in 3 Minutes",
+      "hook": "Wren Start Page: One Screen, 30 Seconds",
       "titles": [
-        "{primary} {year} | {hook}, First Reading Test Free",
-        "How to Set Up OC & Selective Practice in 3 Minutes {year} — Wren Start Page Walkthrough",
-        "Selective Test Practice at Home {year}: Wren Start Page, Saturday Test, 20 Minutes a Day"
+        "OC & Selective 2027 Practice Setup | Wren Start Page: One Screen, 30 Seconds",
+        "How to Start OC & Selective Practice in 30 Seconds {year} — Wren Start Page Walkthrough",
+        "Selective Test Practice at Home {year}: Wren Start Page, First Name and School Year Only"
       ],
       "secondary": [
         "selective test practice",
@@ -994,10 +994,10 @@
         "Year 6 selective test 2027"
       ],
       "questions": [
-        "Is the first practice test free? (yes — no card needed)",
-        "Which year do I choose? (the year the child is in when the test is held)",
-        "Can I change the test day later? (yes, any time in Parents)",
-        "Does Wren predict placement results? (no — the goal only sets the tone of the parent page)",
+        "Which year do I choose? (the year your child will be in during 2027, not this year's class)",
+        "What do I need to start? (your child's first name and school year — nothing else for now)",
+        "Where do I set practice days and reminders? (later, in the Finish set-up card after the first test — or keep the recommended week)",
+        "Can the parent emails be in another language? (yes — English, Chinese (Simplified or Traditional), Korean, Hindi, Vietnamese or Japanese; the child's screens stay in English)",
         "Are Wren's questions official papers? (no — Wren's own questions; the Department publishes free sample papers)"
       ],
       "hashtags": [
@@ -1005,7 +1005,7 @@
         "SelectiveTest",
         "NSWSelective"
       ],
-      "lead": "OC and Selective practice test setup — Wren's start page in 3 minutes: add the child, pick the test day and the daily minutes, and the first Reading practice test is free. Wren is independent and not affiliated with the NSW Department of Education."
+      "lead": "OC and Selective practice test setup — Wren's start page is one screen: your child's first name and the school year they will be in during 2027, then the free Reading practice test. Practice days, reminders and email language can wait. Wren is independent and not affiliated with the NSW Department of Education."
     }
   },
   "th-formats": {
