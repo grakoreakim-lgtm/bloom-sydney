@@ -150,6 +150,30 @@ async function paidLabel(yt, videos) {
   }
   console.log(`  paidlabel: ${n} video(s) updated`);
 }
+// linkcheck (only with --only linkcheck, read-only): are the links in every public description alive, and does YouTube render them as clickable?
+const linkCache = new Map();
+async function alive(u) {
+  if (linkCache.has(u)) return linkCache.get(u);
+  let out; try { const r = await fetch(u, { redirect: 'follow', headers: { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36' }, signal: AbortSignal.timeout(20000) }); out = { ok: r.status < 400, status: r.status, final: r.url.split('?')[0].slice(0, 90) }; } catch (e) { out = { ok: false, status: 'ERR ' + (e.cause?.code || e.name), final: '' }; }
+  linkCache.set(u, out); return out;
+}
+async function linkCheck(videos, ch) {
+  let vids = 0, bad = 0, notClickable = 0, unknown = 0;
+  for (const v of videos) {
+    if (v.status.privacyStatus !== 'public') continue; vids++;
+    const urls = [...new Set((v.snippet.description.match(/https?:\/\/[^\s)]+/g) || []))];
+    const isShort = /#shorts/i.test(v.snippet.title);
+    let click = '?';
+    try { const h = await (await fetch(`https://www.youtube.com/watch?v=${v.id}&hl=en`, { headers: { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36', 'accept-language': 'en', cookie: 'CONSENT=YES+1; SOCS=CAI' }, signal: AbortSignal.timeout(20000) })).text();
+      if (/"attributedDescription"|"shortDescription"/.test(h)) click = urls.length ? (/"commandRuns"\s*:\s*\[/.test(h.split('"attributedDescription"')[1]?.slice(0, 60000) || '') || /redirect\?event=video_description/.test(h) ? 'yes' : 'NO') : '-'; } catch { /* unknown */ }
+    if (click === 'NO') notClickable++; if (click === '?') unknown++;
+    const dead = []; for (const u of urls) { const r = await alive(u); if (!r.ok) dead.push(`${u} (${r.status})`); }
+    bad += dead.length;
+    console.log(`  LINK ${ch} ${v.id} ${isShort ? 'short' : 'main '} links ${String(urls.length).padStart(2)} clickable ${click.padEnd(3)} dead ${dead.length}${dead.length ? ' → ' + dead.join(' , ') : ''}  ${v.snippet.title.slice(0, 40)}`);
+  }
+  console.log(`  LINK ${ch} TOTAL public ${vids}, dead links ${bad}, not clickable ${notClickable}, unknown ${unknown}`);
+  for (const [u, r] of linkCache) console.log(`  URL ${r.ok ? 'ok ' : 'BAD'} ${String(r.status).padEnd(4)} ${u.slice(0, 110)} → ${r.final}`);
+}
 // subscribe: add the one-tap subscribe link to descriptions that lack it (after the "subscribe" sentence, else before hashtags)
 async function subscribeLink(yt, videos, ch, lang) {
   const { subLine } = require('./metadata'); let n = 0;
@@ -211,6 +235,7 @@ async function checkLinks() {
       if (want('affiliate')) await affiliate(yt, videos, lang, seo, ch);
       if (want('subscribe')) await subscribeLink(yt, videos, ch, lang);
       if (only && want('paidlabel')) await paidLabel(yt, videos);
+      if (only && want('linkcheck')) await linkCheck(videos, ch);
       if (only && want('watermark')) await watermark(yt, ch);
     } catch (e) { console.error(`  ✖ ${ch}: ${e?.response?.data?.error?.message || e.message}`); process.exitCode = 1; }
   }
