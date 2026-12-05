@@ -1,19 +1,26 @@
-# 고정 댓글 — 테스트허브 영어시험 연습실 (채널 `testhub`)
+# Pinned comment — Mockday — IELTS · TOEFL · TOEIC · PTE Practice (channel `testhub`)
 
-새 영상마다 채널 계정으로 이 댓글을 달고 고정합니다(YouTube Studio → 영상 → 댓글 → ⋮ → 고정).
-API로는 고정이 안 되므로 맥북 또는 대표님이 합니다(RUNBOOK 무승인 표). 링크는 하나만, 고지 문장은 그대로 둡니다.
-`{…}` 부분만 영상마다 바꿉니다. 사이트에 없는 할인·가격·약속은 쓰지 않습니다.
+Internal channel key stays `testhub`; the public name is **Mockday — IELTS · TOEFL · TOEIC · PTE Practice**, handle **@mockdayprep**.
+English since 2026-12-05 (owner decision, OWNER-RULES §11): SEA adult and university test-takers first; Japan and Taiwan follow, Korea later.
+
+Post this as the channel's own comment on every new video and pin it (YouTube Studio → video → Comments → ⋮ → Pin).
+No API can pin a comment, so this is a Mac / owner task (RUNBOOK, no-approval table). Keep the disclaimer line.
+Replace the `{…}` parts per video. Do not add discounts, prices, launch dates or promises.
+
+**No link until launch.** mockdayprep.com is not live, and the old staging address is banned (OWNER-RULES §12).
+TODO when mockdayprep.com is live (owner confirms first): add one link line at the top,
+`📌 Try Mockday: https://mockdayprep.com/?src=yt-mockday-pin`, and keep exactly one link in the pin.
 
 ```
-📌 가입 없이 15분 무료 샘플 테스트(IELTS Academic, 10문제): https://th-staging.studymec.com/sample/ielts_academic?src=yt-ko-pin
-(TestHub는 저희가 직접 만드는 서비스예요. 샘플은 무료·가입 없음이고, 연습 점수는 공식 점수가 아니에요.)
+📌 Mockday is our own mock-test service for IELTS, TOEFL, TOEIC and PTE, launching soon. Follow for launch news.
 
-IELTS·TOEFL·TOEIC·PTE는 각 소유자의 상표이며, TestHub와 이 채널은 해당 기관과 관련이 없습니다. 접수·응시 자격·점수 이의는 각 시험의 공식 사이트에서 확인하세요.
+IELTS, TOEFL, TOEIC and PTE are trademarks of their owners; this channel and Mockday are not affiliated with them. Practice scores are estimates. For registration, eligibility and score reviews, check each test's official site.
 
-어떤 시험을 준비하시는지, 목표 점수를 댓글로 남겨 주시면 답해 드려요. {다음 영상 한 줄 예고}
+Which test are you taking, and what is your target score? Tell us in the comments and we will answer. {one line about what the next video covers}
 ```
 
-변형(매번 똑같지 않게 돌려 씁니다):
-- 비교·형식 영상(`th-formats`): 첫 줄 그대로.
-- 문제 풀이 영상(`th-reading-01`, `th-listening-01`, `th-toeic-01`): "이 영상의 문제는 TestHub 공개 샘플에 있는 문항만 썼어요." 한 줄 추가.
-- 계획·실수 영상(`th-mock-plan`, `th-mistakes`): "{date} 기준으로 확인했어요. 시험 일정·규정은 공식 사이트가 기준이에요." 추가.
+Variants (rotate so every pin is not identical):
+- Comparison / format videos (`th-formats`): first line as above.
+- Practice-question videos (`th-reading-01`, `th-listening-01`, `th-toeic-01`): add "The questions in this video come only from Mockday's public sample items."
+- Plan / mistakes videos (`th-mock-plan`, `th-mistakes`): add "Checked on {date}. Test dates and rules: the official site is the source."
+- No link and no prices in the pin before launch.

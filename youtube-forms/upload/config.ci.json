@@ -20,14 +20,14 @@
     "id": "Asia/Seoul",
     "ja": "Asia/Seoul",
     "wren": "Australia/Sydney",
-    "testhub": "Asia/Seoul",
+    "testhub": "Asia/Singapore",
     "default": "Asia/Seoul"
   },
   "channelLang": {
     "gov": "en",
     "apps": "en",
     "wren": "en",
-    "testhub": "ko"
+    "testhub": "en"
   },
   "_channelLang": "Extra channel key → description language (maintain.js). ko/en channels: the key is the language.",
   "publishHours": {
@@ -119,9 +119,9 @@
         }
       },
       "testhub": {
-        "ko": {
-          "languageCode": "ko-KR",
-          "name": "ko-KR-Chirp3-HD-Kore"
+        "en": {
+          "languageCode": "en-US",
+          "name": "en-US-Chirp3-HD-Leda"
         }
       }
     },
@@ -133,13 +133,13 @@
         }
       },
       "testhub": {
-        "ko": {
-          "languageCode": "ko-KR",
-          "name": "ko-KR-Chirp3-HD-Leda"
+        "en": {
+          "languageCode": "en-US",
+          "name": "en-US-Chirp3-HD-Kore"
         }
       }
     },
-    "_voicesByChannel": "2026-12-04: per-channel narrator, merged over tts.voices / tts.fallback for that channel only (run-day.js, phrases.js). wren = en-AU-Chirp3-HD-Leda (Australian English; Leda and Kore are listed for en-AU on the Cloud TTS voices page, checked 2026-12-04), fallback en-AU-Chirp3-HD-Kore; testhub = ko-KR-Chirp3-HD-Kore like the KO channel, fallback ko-KR-Chirp3-HD-Leda. All free-tier Google Cloud voices (owner decision §5). Owner rule: TTS only in month 1, no comic art for the new channels.",
+    "_voicesByChannel": "2026-12-04: per-channel narrator, merged over tts.voices / tts.fallback for that channel only (run-day.js, phrases.js). wren = en-AU-Chirp3-HD-Leda (Australian English; Leda and Kore are listed for en-AU on the Cloud TTS voices page, checked 2026-12-04), fallback en-AU-Chirp3-HD-Kore; testhub = ko-KR-Chirp3-HD-Kore until 2026-12-05; since 2026-12-05 (owner decision, channel switched to English for Mockday, OWNER-RULES §11) testhub = en-US-Chirp3-HD-Leda, fallback en-US-Chirp3-HD-Kore. All free-tier Google Cloud voices (owner decision §5). Owner rule: TTS only in month 1, no comic art for the new channels.",
     "_filler": "Removed 2026-11-28 (owner approved): the fake '음…/Hmm…' hesitation sounded artificial."
   },
   "bgm": "assets/bgm",
@@ -207,7 +207,7 @@
         "cta": "https://wrenprep.com/free/?src=yt-wren&utm_source=youtube&utm_campaign=wren"
       },
       "testhub": {
-        "cta": "https://th-staging.studymec.com/sample/ielts_academic?src=yt-ko"
+        "cta": ""
       },
       "영국": {
         "esim": "https://airalo.tpk.lv/h6d3oVBn",
@@ -221,7 +221,7 @@
       }
     }
   },
-  "_affiliate": "Travelpayouts / Impact tracking links per country. Keys are the 국가 column without the flag. Keys 'wren' / 'testhub' (own-product channels, 2026-12-04) hold only { cta }: the channel's own site → description line '🎓 …' + 'run by the makers' note, no commission disclosure.",
+  "_affiliate": "Travelpayouts / Impact tracking links per country. Keys are the 국가 column without the flag. Keys 'wren' / 'testhub' (own-product channels, 2026-12-04) hold only { cta }: the channel's own site → description line '🎓 …' + 'run by the makers' note, no commission disclosure. An empty cta (\"\") means no CTA line and no note at all (phrases.js, metadata.js, maintain.js). 2026-12-05: testhub cta is \"\" — Mockday (mockdayprep.com) is not live and th-staging links are banned (OWNER-RULES §12). TODO when mockdayprep.com is live: cta = https://mockdayprep.com/?src=yt-mockday (owner confirms first).",
   "hashtags": {
     "ko": [
       "입국신고서",
@@ -265,12 +265,12 @@
       "to": 21
     },
     "testhub": {
-      "from": 7,
-      "to": 9
+      "from": 19,
+      "to": 21
     }
   },
-  "_publishWindow": "Each video goes public at a random time between from:00 and to:00 in its channel timezone. Looked up by channel key first (wren 19–21 Australia/Sydney = parents' evening; testhub 07–09 KST = commute), then by language, then default (KO/EN 06–10 KST).",
-  "_timezone": "All channels publish on Korean time (06:00-10:00 KST window).",
+  "_publishWindow": "Each video goes public at a random time between from:00 and to:00 in its channel timezone. Looked up by channel key first (wren 19–21 Australia/Sydney = parents' evening; testhub 19–21 Asia/Singapore = SEA test-takers' evening, since 2026-12-05; was 07–09 KST), then by language, then default (KO/EN 06–10 KST).",
+  "_timezone": "Language channels publish on Korean time (06:00-10:00 KST window). Own-product channels use their own zone: wren Australia/Sydney; testhub Asia/Singapore since 2026-12-05 (English, SEA test-takers first; was Asia/Seoul).",
   "seo": {
     "keywords": "seo/keywords.json",
     "learned": "seo/learned.json",
@@ -352,18 +352,18 @@
     { "form": "wren-format-2027", "kind": "phrases", "topic": "OC & Selective test format 2027: papers, timings, what changed", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren" },
     { "form": "wren-weekly", "kind": "form", "topic": "A Wren week: Saturday test, 20-minute school days, Friday check-up quiz", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren", "needs": "forms/wren-weekly.js (not written yet)" },
     { "form": "wren-changed", "kind": "form", "topic": "What changed for 2027 entry: the 8-blank drop-down cloze", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren", "needs": "forms/wren-changed.js (not written yet)" },
-    { "form": "th-sample", "kind": "phrases", "topic": "TestHub 무료 샘플 테스트 15분 체험 (가입 없음)", "country": "📝 영어 시험", "langs": ["ko"], "channel": "testhub", "needs": "phrases/th-sample.json (not written yet → phrases.js --channel testhub skips it)" },
-    { "form": "th-report", "kind": "phrases", "topic": "연습 결과 읽는 법: 영역별 점수와 추정치의 뜻", "country": "📝 영어 시험", "langs": ["ko"], "channel": "testhub", "needs": "phrases/th-report.json (not written yet)" },
-    { "form": "th-reading-01", "kind": "phrases", "topic": "IELTS 리딩 샘플 문제 풀이 (공개 샘플 문항만)", "country": "📝 영어 시험", "langs": ["ko"], "channel": "testhub", "needs": "phrases/th-reading-01.json (not written yet; questions only from the public sample)" },
-    { "form": "th-listening-01", "kind": "phrases", "topic": "IELTS 리스닝 샘플 문제 풀이 (공개 샘플 문항만)", "country": "📝 영어 시험", "langs": ["ko"], "channel": "testhub", "needs": "phrases/th-listening-01.json (not written yet)" },
-    { "form": "th-speaking-10", "kind": "phrases", "topic": "스피킹 자주 나오는 질문 10개, 답 틀 잡기", "country": "📝 영어 시험", "langs": ["ko"], "channel": "testhub", "needs": "phrases/th-speaking-10.json (not written yet)" },
-    { "form": "th-formats", "kind": "phrases", "topic": "IELTS·TOEFL·TOEIC·PTE 비교: 어떤 시험을 볼까", "country": "📝 영어 시험", "langs": ["ko"], "channel": "testhub" },
-    { "form": "th-toeic-01", "kind": "phrases", "topic": "토익 L&R 파트별 시간 배분 (공개 샘플 기준)", "country": "📝 영어 시험", "langs": ["ko"], "channel": "testhub", "needs": "phrases/th-toeic-01.json (not written yet)" },
-    { "form": "th-writing-tips", "kind": "phrases", "topic": "라이팅 Task 1·2 자주 깎이는 5가지", "country": "📝 영어 시험", "langs": ["ko"], "channel": "testhub", "needs": "phrases/th-writing-tips.json (not written yet)" },
-    { "form": "th-mock-plan", "kind": "phrases", "topic": "시험 D-30 모의시험 계획표", "country": "📝 영어 시험", "langs": ["ko"], "channel": "testhub", "needs": "phrases/th-mock-plan.json (not written yet)" },
-    { "form": "th-mistakes", "kind": "phrases", "topic": "영어 시험 당일 실수 TOP 7", "country": "📝 영어 시험", "langs": ["ko"], "channel": "testhub", "needs": "phrases/th-mistakes.json (not written yet)" }
+    { "form": "th-sample", "kind": "phrases", "topic": "Mockday free sample: a 15-minute practice test with no sign-up", "country": "📝 English tests", "langs": ["en"], "channel": "testhub", "needs": "phrases/th-sample.json (not written yet; English narration, lang en; make it only after mockdayprep.com is live)" },
+    { "form": "th-report", "kind": "phrases", "topic": "Reading a practice report: section scores and what an estimated score means", "country": "📝 English tests", "langs": ["en"], "channel": "testhub", "needs": "phrases/th-report.json (not written yet; English narration, lang en)" },
+    { "form": "th-reading-01", "kind": "phrases", "topic": "IELTS Reading sample questions, worked through (public sample questions only)", "country": "📝 English tests", "langs": ["en"], "channel": "testhub", "needs": "phrases/th-reading-01.json (not written yet; English narration, lang en; questions only from the public sample)" },
+    { "form": "th-listening-01", "kind": "phrases", "topic": "IELTS Listening sample questions, worked through (public sample questions only)", "country": "📝 English tests", "langs": ["en"], "channel": "testhub", "needs": "phrases/th-listening-01.json (not written yet; English narration, lang en; questions only from the public sample)" },
+    { "form": "th-speaking-10", "kind": "phrases", "topic": "10 common speaking test questions and a simple answer frame", "country": "📝 English tests", "langs": ["en"], "channel": "testhub", "needs": "phrases/th-speaking-10.json (not written yet; English narration, lang en)" },
+    { "form": "th-formats", "kind": "phrases", "topic": "IELTS vs TOEFL vs TOEIC vs PTE: which English test should you take?", "country": "📝 English tests", "langs": ["en"], "channel": "testhub" },
+    { "form": "th-toeic-01", "kind": "phrases", "topic": "TOEIC Listening & Reading: a time plan for each part (public sample)", "country": "📝 English tests", "langs": ["en"], "channel": "testhub", "needs": "phrases/th-toeic-01.json (not written yet; English narration, lang en)" },
+    { "form": "th-writing-tips", "kind": "phrases", "topic": "IELTS Writing Task 1 and Task 2: 5 common ways to lose marks", "country": "📝 English tests", "langs": ["en"], "channel": "testhub", "needs": "phrases/th-writing-tips.json (not written yet; English narration, lang en)" },
+    { "form": "th-mock-plan", "kind": "phrases", "topic": "A 30-day mock test plan before your test date", "country": "📝 English tests", "langs": ["en"], "channel": "testhub", "needs": "phrases/th-mock-plan.json (not written yet; English narration, lang en)" },
+    { "form": "th-mistakes", "kind": "phrases", "topic": "7 test-day mistakes to avoid", "country": "📝 English tests", "langs": ["en"], "channel": "testhub", "needs": "phrases/th-mistakes.json (not written yet; English narration, lang en)" }
   ],
-  "_extraTopics": "Tutorials outside the calendar (\"after you arrive\" series) and the own-channel topic lists. Produced before the calendar backlog; a form topic is skipped until forms/<form>.js exists. 2026-12-04 (OWNER-RULES §11): wren (10 topics, kind form, EN, planChannels; 2026-12-05: wren-timeline, wren-reading-tasks, wren-ts-01, wren-vocab-01, wren-format-2027 are kind phrases = card episodes made by phrases.js --next --channel wren, one wren main a day counting run-day's wren video) and testhub (10 topics, kind phrases = card episodes made by phrases.js --next --channel testhub from phraseQueue; the planner ignores kind phrases). 'needs' marks topics whose definition is not written yet. Video questions only from Wren's free papers / TestHub public sample.",
+  "_extraTopics": "Tutorials outside the calendar (\"after you arrive\" series) and the own-channel topic lists. Produced before the calendar backlog; a form topic is skipped until forms/<form>.js exists. 2026-12-04 (OWNER-RULES §11): wren (10 topics, kind form, EN, planChannels; 2026-12-05: wren-timeline, wren-reading-tasks, wren-ts-01, wren-vocab-01, wren-format-2027 are kind phrases = card episodes made by phrases.js --next --channel wren, one wren main a day counting run-day's wren video) and testhub (10 topics, kind phrases = card episodes made by phrases.js --next --channel testhub from phraseQueue; the planner ignores kind phrases; 2026-12-05: testhub topics are English, langs [\"en\"], for SEA adult and university test-takers — owner switched the channel to English for Mockday, OWNER-RULES §11). 'needs' marks topics whose definition is not written yet. Video questions only from Wren's free papers / the Mockday (formerly TestHub) public sample.",
   "maxVideosPerDay": 3,
   "_maxVideosPerDay": "Cap on main videos per day (quality over volume until monetization review). Raise later.",
   "playlists": {
@@ -747,7 +747,7 @@
     "gov": "Copy My Screen: Gov Edition",
     "apps": "Copy My Screen: Apps & AI",
     "wren": "Wren Practice Room — OC & Selective",
-    "testhub": "테스트허브 영어시험 연습실"
+    "testhub": "Mockday — IELTS · TOEFL · TOEIC · PTE Practice"
   },
   "channelTitles": {
     "ko": "따라하면 끝",
@@ -755,10 +755,10 @@
     "gov": "Copy My Screen: Gov Edition",
     "apps": "Copy My Screen: Apps & AI",
     "wren": "Wren Practice Room — OC & Selective",
-    "testhub": "테스트허브 영어시험 연습실"
+    "testhub": "Mockday — IELTS · TOEFL · TOEIC · PTE Practice"
   },
   "channelHandles": { "ko": "@followanddone", "en": "@CopyMyScreen" },
-  "_channelTitles": "Channel names as shown on youtube.com/channel_switcher (upload/link-shorts-pc.js picks the account item by channelIds, else by @handle in channelHandles, else by this name). Fill channelHandles ({\"wren\": \"@…\"}) from the channel page once the channels exist.",
+  "_channelTitles": "Channel names as shown on youtube.com/channel_switcher (upload/link-shorts-pc.js picks the account item by channelIds, else by @handle in channelHandles, else by this name). Fill channelHandles ({\"wren\": \"@…\"}) from the channel page once the channels exist. 2026-12-05: testhub public name \"Mockday — IELTS · TOEFL · TOEIC · PTE Practice\", planned handle @mockdayprep (add to channelHandles once the channel exists; the key stays testhub).",
   "channelText": {
     "wren": {
       "outro": "💬 Tell us your child's year and test (OC or Selective) in the comments and we will answer. Subscribe for the next practice walkthrough.",
@@ -786,31 +786,34 @@
       "categoryId": "27"
     },
     "testhub": {
-      "outro": "💬 어떤 시험(IELTS·TOEFL·TOEIC·PTE)을 준비하시는지, 목표 점수를 댓글로 남겨 주시면 맞는 연습법을 답해 드려요. 구독하면 다음 연습 영상을 받아 보실 수 있어요.",
-      "disclaimer": "IELTS·TOEFL·TOEIC·PTE는 각 소유자의 상표이며, TestHub와 이 채널은 해당 기관과 관련이 없습니다. 연습 점수는 추정치입니다.",
+      "outro": "💬 Tell us in the comments which test you are taking (IELTS, TOEFL, TOEIC or PTE) and your target score, and we will reply with a way to practise that fits. Subscribe for the next practice video.",
+      "disclaimer": "IELTS, TOEFL, TOEIC and PTE are trademarks of their owners; this channel and Mockday are not affiliated with them. Practice scores are estimates.",
+      "ctaNote": "※ This channel is run by the people who make Mockday.",
       "hashtags": [
-        "영어시험",
         "IELTS",
-        "토익",
-        "토플",
-        "PTE"
+        "TOEFL",
+        "TOEIC",
+        "PTE",
+        "EnglishTest"
       ],
       "tags": [
-        "영어 시험",
         "IELTS",
-        "아이엘츠",
-        "토익",
-        "토플",
-        "PTE",
-        "영어 시험 연습",
-        "모의시험",
-        "영어 시험 준비",
-        "TestHub"
+        "TOEFL",
+        "TOEIC",
+        "PTE Academic",
+        "English test",
+        "English proficiency test",
+        "IELTS practice",
+        "TOEFL practice",
+        "TOEIC practice",
+        "PTE practice",
+        "mock test",
+        "Mockday"
       ],
       "categoryId": "27"
     }
   },
-  "_channelText": "2026-12-04: per-channel description text (metadata.js, phrases.js): outro, sample, disclaimer (trademarks / not affiliated), hashtags, tags, categoryId (27 Education). Existing channels keep the language defaults.",
+  "_channelText": "2026-12-04: per-channel description text (metadata.js, phrases.js): outro, sample, disclaimer (trademarks / not affiliated), ctaNote (the \"run by the makers\" line under the cta; metadata.js, phrases.js, maintain.js), hashtags, tags, categoryId (27 Education). 2026-12-05: testhub text is English and names Mockday (owner decision, OWNER-RULES §11). Existing channels keep the language defaults.",
   "parkedTopics": [
     {
       "form": "sheet-xlookup",

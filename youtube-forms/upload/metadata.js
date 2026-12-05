@@ -4,7 +4,7 @@
 const { loadSeo, entryFor, fillTitle, fitTags } = require('./seo');
 const L = {
   ko: { official: '📌 공식 사이트(무료)', disclosure: '※ 아래 링크로 구매하시면 채널에 수수료가 지급될 수 있습니다. 가격은 동일합니다.', chapters: '⏱ 구간', esim: '📱 eSIM', hotel: '🏨 호텔', pickup: '🚆 공항 픽업·교통', tour: '🎟 투어·입장권',
-        cta: '🎓 연습 시험 시작(무료)', ctaNote: '※ 이 채널은 TestHub를 만드는 사람들이 운영합니다.',
+        cta: '🎓 연습 시험 시작(무료)', ctaNote: '※ 이 채널은 Mockday를 만드는 사람들이 운영합니다.',
         lead: (p, c, f, live) => `${p} — ${c} 가기 전 꼭 해야 하는 ${f}, ${live ? '실제 사이트 화면 그대로' : '화면 그대로'} 따라 하면 끝납니다.`, faq: '🔎 이 영상에서 답하는 질문', search: '함께 찾는 검색어',
         outro: '💬 내 상황(경유, 아이 동반, 여권 종류 등)을 댓글로 남겨 주시면 맞는 방법을 답해 드려요. 구독하면 서식이 바뀔 때 최신판을 보내드립니다.', sample: '영상 속 개인정보는 모두 가상의 샘플입니다. 제출은 반드시 공식 사이트에서만 하세요.', ai: '🎙 내레이션은 AI 음성(Google TTS)이며, 화면과 내용은 직접 확인해 만들었습니다.' },
   en: { official: '📌 Official site (free)', disclosure: '※ Links below may earn this channel a commission at no extra cost to you.', chapters: '⏱ Chapters', esim: '📱 eSIM', hotel: '🏨 Hotels', pickup: '🚆 Airport transfer', tour: '🎟 Tours & tickets',
@@ -26,14 +26,15 @@ const mmss = (ms) => { const s = Math.round(ms / 1000); return `${String(Math.fl
  * @param aff       affiliate links for this country/language { esim, hotel, pickup, tour } — or, for an own-product
  *                  channel (wren, testhub), { cta } = the channel's own site (no commission → no affiliate disclosure)
  *
- * Channel-keyed overrides (cfg.channelText[<channel>]): outro, hashtags, tags, disclaimer, sample, categoryId.
+ * Channel-keyed overrides (cfg.channelText[<channel>]): outro, hashtags, tags, disclaimer, sample, ctaNote, categoryId.
+ * An empty cta ("") adds no CTA line and no ctaNote (e.g. testhub until mockdayprep.com is live).
  * publishWindow / timezone are looked up by channel first, then by language, then default.
  */
 function buildMetadata(row, form, timeline, aff, cfg) {
   const lang = row['언어'].toLowerCase();
   const ch = form?.channel || lang;                     // same key subLine() uses (token suffix)
   const CT = cfg.channelText?.[ch] || {};
-  const t = { ...T(lang), ...(CT.outro ? { outro: CT.outro } : {}), ...(CT.sample ? { sample: CT.sample } : {}) };
+  const t = { ...T(lang), ...(CT.outro ? { outro: CT.outro } : {}), ...(CT.sample ? { sample: CT.sample } : {}), ...(CT.ctaNote ? { ctaNote: CT.ctaNote } : {}) };   // ctaNote: the channel's own "run by the makers" line (the en default names Wren)
   const official = (row['공식 URL(설명란 1줄)'] && row['공식 URL(설명란 1줄)'].startsWith('http')) ? row['공식 URL(설명란 1줄)'] : (form?.url?.live || '');
   const seo = loadSeo(cfg);
   const kw = form?.id ? entryFor(seo, form.id, lang) : null;
