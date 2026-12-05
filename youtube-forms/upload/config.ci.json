@@ -368,6 +368,7 @@
     { "form": "wren-results", "kind": "phrases", "topic": "Results, offers, reserve lists and report bands (per the Department)", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren" },
     { "form": "wren-weekly", "kind": "form", "topic": "A Wren week: Saturday test, 20-minute school days, Friday check-up quiz", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren", "needs": "forms/wren-weekly.js (not written yet)" },
     { "form": "wren-changed", "kind": "form", "topic": "What changed for 2027 entry: the 8-blank drop-down cloze", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren", "needs": "forms/wren-changed.js (not written yet)" },
+    { "form": "wren-tour", "kind": "form", "topic": "Wren: the 30-second start page (OC & Selective)", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren", "after": "wren-results", "_after": "own-product episode (names Wren): §11 allows at most 1 in any 5 consecutive wren episodes; wren-vocab-01 (5th) and wren-vocab-02 (10th) name Wren, so it waits until the last queued wren card episode (wren-results, 15th) is produced — run-day planChannels skips it until then. Re-scripted 2026-12-05 for the one-screen start page." },
     { "form": "th-sample", "kind": "phrases", "topic": "Mockday free sample: what you get in 15 minutes (IELTS, TOEFL, TOEIC; no PTE yet)", "country": "📝 English tests", "langs": ["en"], "channel": "testhub" },
     { "form": "th-report", "kind": "phrases", "topic": "Reading a practice report: section scores and what an estimated score means", "country": "📝 English tests", "langs": ["en"], "channel": "testhub", "held": "written 2026-12-05 but not in phraseQueue yet: own-product episode (mentions Mockday), and §11 allows at most 1 own-product episode in any 5 consecutive testhub episodes. Queue it after at least 4 more non-Mockday testhub episodes follow th-reading-01." },
     { "form": "th-reading-01", "kind": "phrases", "topic": "IELTS Reading sample questions, worked through (public sample questions only)", "country": "📝 English tests", "langs": ["en"], "channel": "testhub" },
@@ -773,7 +774,7 @@
     "wren-tour:en": [
       "OC & SELECTIVE",
       "WREN START PAGE",
-      "3 MIN · FIRST TEST FREE"
+      "1 SCREEN · 30 SEC"
     ],
     "wren-timeline:en": [
       "OC & SELECTIVE",
