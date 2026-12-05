@@ -1,0 +1,274 @@
+{
+  "series": "JR",
+  "unit": 1,
+  "title_ko": "아침 등교 준비와 날씨",
+  "title_en": "Getting Ready for School",
+  "level": "A1",
+  "characters": [
+    {
+      "id": "J1",
+      "name": "Hajun",
+      "voice": "en-US child male, bright"
+    },
+    {
+      "id": "J2",
+      "name": "Seoa",
+      "voice": "en-US child female, clear"
+    },
+    {
+      "id": "J3",
+      "name": "Leo",
+      "voice": "en-AU child male, friendly"
+    },
+    {
+      "id": "J4",
+      "name": "Kongi",
+      "voice": "none (dog)"
+    },
+    {
+      "id": "MOM",
+      "name": "Mom",
+      "voice": "en-US adult female, warm"
+    }
+  ],
+  "words": [
+    {
+      "word": "alarm",
+      "pos": "n.",
+      "meaning_ko": "알람, 자명종",
+      "collocation": "my alarm is ringing",
+      "panel": 1,
+      "audio_sec": 0.94,
+      "audio": "audio/W_alarm.mp3"
+    },
+    {
+      "word": "sleepy",
+      "pos": "adj.",
+      "meaning_ko": "졸린",
+      "collocation": "feel sleepy",
+      "panel": 1,
+      "audio_sec": 1.59,
+      "audio": "audio/W_sleepy.mp3"
+    },
+    {
+      "word": "hurry",
+      "pos": "v.",
+      "meaning_ko": "서두르다",
+      "collocation": "hurry up",
+      "panel": 2,
+      "audio_sec": 0.84,
+      "audio": "audio/W_hurry.mp3"
+    },
+    {
+      "word": "forecast",
+      "pos": "n.",
+      "meaning_ko": "(일기) 예보",
+      "collocation": "the weather forecast",
+      "panel": 3,
+      "audio_sec": 1.23,
+      "audio": "audio/W_forecast.mp3"
+    },
+    {
+      "word": "chilly",
+      "pos": "adj.",
+      "meaning_ko": "쌀쌀한",
+      "collocation": "a chilly morning",
+      "panel": 3,
+      "audio_sec": 0.71,
+      "audio": "audio/W_chilly.mp3"
+    },
+    {
+      "word": "umbrella",
+      "pos": "n.",
+      "meaning_ko": "우산",
+      "collocation": "take an umbrella",
+      "panel": 4,
+      "audio_sec": 1.04,
+      "audio": "audio/W_umbrella.mp3"
+    },
+    {
+      "word": "pack",
+      "pos": "v.",
+      "meaning_ko": "(가방을) 싸다, 챙기다",
+      "collocation": "pack my bag",
+      "panel": 5,
+      "audio_sec": 0.68,
+      "audio": "audio/W_pack.mp3"
+    },
+    {
+      "word": "sidewalk",
+      "pos": "n.",
+      "meaning_ko": "인도, 보도",
+      "collocation": "walk on the sidewalk",
+      "panel": 6,
+      "audio_sec": 0.99,
+      "audio": "audio/W_sidewalk.mp3"
+    },
+    {
+      "word": "crosswalk",
+      "pos": "n.",
+      "meaning_ko": "횡단보도",
+      "collocation": "wait at the crosswalk",
+      "panel": 7,
+      "audio_sec": 1.04,
+      "audio": "audio/W_crosswalk.mp3"
+    },
+    {
+      "word": "arrive",
+      "pos": "v.",
+      "meaning_ko": "도착하다",
+      "collocation": "arrive at school",
+      "panel": 8,
+      "audio_sec": 0.91,
+      "audio": "audio/W_arrive.mp3"
+    },
+    {
+      "word": "on time",
+      "pos": "phr.",
+      "meaning_ko": "제시간에, 늦지 않게",
+      "collocation": "be on time",
+      "panel": 9,
+      "audio_sec": 1.23,
+      "audio": "audio/W_on_time.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "JR_U01_P01.png",
+      "speaker": "J1",
+      "speaker_position": "center",
+      "target_words": [
+        "alarm",
+        "sleepy"
+      ],
+      "step1": "alarm이 울리는데… 너무 sleepy해…",
+      "step2": "( a____ )이 울리는데… 너무 ( s_____ )해…",
+      "step3": "My alarm is ringing, but I feel so sleepy…",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 2.53
+    },
+    {
+      "panel": 2,
+      "image": "JR_U01_P02.png",
+      "speaker": "MOM",
+      "speaker_position": "right",
+      "target_words": [
+        "hurry"
+      ],
+      "step1": "벌써 8시야! hurry 안 하면 지각이야!",
+      "step2": "벌써 8시야! ( h____ ) 안 하면 지각이야!",
+      "step3": "It's eight already! Hurry up, or you'll be late!",
+      "audio": "audio/P02.mp3",
+      "audio_slow": "audio/P02_slow.mp3",
+      "audio_sec": 3.68
+    },
+    {
+      "panel": 3,
+      "image": "JR_U01_P03.png",
+      "speaker": "J1",
+      "speaker_position": "left",
+      "target_words": [
+        "forecast",
+        "chilly"
+      ],
+      "step1": "forecast에선 비 온대. 좀 chilly해!",
+      "step2": "( f_______ )에선 비 온대. 좀 ( c_____ )해!",
+      "step3": "The weather forecast says rain. It's a chilly morning!",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 3.06
+    },
+    {
+      "panel": 4,
+      "image": "JR_U01_P04.png",
+      "speaker": "MOM",
+      "speaker_position": "right",
+      "target_words": [
+        "umbrella"
+      ],
+      "step1": "하준아, umbrella 꼭 챙겨 가!",
+      "step2": "하준아, ( u_______ ) 꼭 챙겨 가!",
+      "step3": "Hajun, don't forget to take an umbrella!",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 3.08
+    },
+    {
+      "panel": 5,
+      "image": "JR_U01_P05.png",
+      "speaker": "J1",
+      "speaker_position": "center",
+      "target_words": [
+        "pack"
+      ],
+      "step1": "가방 pack 끝! 콩이야, 다녀올게!",
+      "step2": "가방 ( p___ ) 끝! 콩이야, 다녀올게!",
+      "step3": "I packed my bag! See you later, Kongi!",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 2.59
+    },
+    {
+      "panel": 6,
+      "image": "JR_U01_P06.png",
+      "speaker": "J2",
+      "speaker_position": "right",
+      "target_words": [
+        "sidewalk"
+      ],
+      "step1": "하준아, sidewalk로 걸어! 차 온다!",
+      "step2": "하준아, ( s_______ )로 걸어! 차 온다!",
+      "step3": "Hajun, walk on the sidewalk! A car is coming!",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 3.76
+    },
+    {
+      "panel": 7,
+      "image": "JR_U01_P07.png",
+      "speaker": "J3",
+      "speaker_position": "left",
+      "target_words": [
+        "crosswalk"
+      ],
+      "step1": "crosswalk에서는 초록불까지 기다려!",
+      "step2": "( c________ )에서는 초록불까지 기다려!",
+      "step3": "Wait at the crosswalk until the light turns green!",
+      "audio": "audio/P07.mp3",
+      "audio_slow": "audio/P07_slow.mp3",
+      "audio_sec": 2.48
+    },
+    {
+      "panel": 8,
+      "image": "JR_U01_P08.png",
+      "speaker": "J2",
+      "speaker_position": "center",
+      "target_words": [
+        "arrive"
+      ],
+      "step1": "봐! 드디어 학교에 arrive했어!",
+      "step2": "봐! 드디어 학교에 ( a_____ )했어!",
+      "step3": "Look! We finally arrived at school!",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 2.56
+    },
+    {
+      "panel": 9,
+      "image": "JR_U01_P09.png",
+      "speaker": "J1",
+      "speaker_position": "center",
+      "target_words": [
+        "on time"
+      ],
+      "step1": "휴! 오늘은 나도 on time이야!",
+      "step2": "휴! 오늘은 나도 ( o_ t___ )이야!",
+      "step3": "Phew! I'm actually on time today!",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 2.01
+    }
+  ]
+}
