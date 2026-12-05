@@ -145,6 +145,8 @@ function planChannels(date, startSlot) {
       if (n >= (sch.perDay || 1)) break;
       if (x.kind && x.kind !== 'form') continue;   // phrases-type topics (kind "phrases") are made by phrases.js --channel <ch>
       if (!fs.existsSync(path.join(ROOT, 'forms', `${x.form}.js`))) continue;   // planned topic, definition not written yet → skipped
+      // "after": wait until that phrase episode (or form:lang) is produced — keeps the channel's own-product spacing (§11: at most 1 in 5)
+      if (x.after && !produced[`phrases:${x.after}`] && !produced[x.after]) continue;
       const form = require(path.join(ROOT, 'forms', `${x.form}.js`));
       for (const lang of x.langs || ['en']) {
         if (n >= (sch.perDay || 1)) break;
