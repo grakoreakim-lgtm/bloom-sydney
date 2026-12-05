@@ -39,6 +39,7 @@ jobs:
       - name: Run
         env: { MODE: '${{ github.event.inputs.mode }}', ONLY: '${{ github.event.inputs.only }}' }
         run: |
+          set -o pipefail
           if [ "$MODE" = "swap" ]; then node upload/replace.js --swap ${ONLY:+--only "$ONLY"}
           else for d in $(find artifacts -type d -name 'rec-*' -exec dirname {} \; | sort -u); do node upload/replace.js "$d" ${ONLY:+--only "$ONLY"} $([ "$MODE" = shorts ] && echo --shorts); done; fi | tee -a $GITHUB_STEP_SUMMARY
       - name: Save state
