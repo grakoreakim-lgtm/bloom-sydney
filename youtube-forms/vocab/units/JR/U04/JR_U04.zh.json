@@ -1,0 +1,29 @@
+{
+ "title": "照顧寵物",
+ "words": {
+  "puppy": "小狗",
+  "kitten": "小貓",
+  "curious": "好奇的",
+  "gentle": "溫柔的、輕輕的",
+  "adopt": "領養",
+  "feed": "餵食",
+  "leash": "（狗的）牽繩",
+  "bark": "（狗）叫",
+  "wag": "搖（尾巴）",
+  "vet": "獸醫",
+  "healthy": "健康的",
+  "responsible": "有責任感的"
+ },
+ "panels": {
+  "1": "哇！好多 puppy 和 kitten 喔！",
+  "2": "牠什麼都要聞一聞。真的好 curious！",
+  "3": "牠還是寶寶喔。要 gentle 地摸牠。",
+  "4": "我要 adopt 牠！Biscuit，你現在是我們的家人了！",
+  "5": "一天 feed 兩次，每次一小杯！",
+  "6": "去散步之前，一定要先扣上 leash！",
+  "7": "沒事的！牠第一次見到 Kongi，所以才 bark。",
+  "8": "牠們變成好朋友了！兩隻都在 wag 尾巴！",
+  "9": "vet 說 Biscuit 很 healthy！",
+  "10": "餵食和散步都做得很好！Leo 真的很 responsible！"
+ }
+}
