@@ -7,12 +7,11 @@ Post this as the channel's own comment on every new video and pin it (YouTube St
 No API can pin a comment, so this is a Mac / owner task (RUNBOOK, no-approval table). Keep the disclaimer line.
 Replace the `{…}` parts per video. Do not add discounts, prices, launch dates or promises.
 
-**No link until launch.** mockdayprep.com is not live, and the old staging address is banned (OWNER-RULES §12).
-TODO when mockdayprep.com is live (owner confirms first): add one link line at the top,
-`📌 Try Mockday: https://mockdayprep.com/?src=yt-mockday-pin`, and keep exactly one link in the pin.
+**Link live since 2026-12-05** (mockdayprep.com launched in browse mode with the owner's approval: free sample and sign-up work, payments off). Exactly one link in the pin. The old staging address stays banned (OWNER-RULES §12).
 
 ```
-📌 Mockday is our own mock-test service for IELTS, TOEFL, TOEIC and PTE, launching soon. Follow for launch news.
+📌 Try a free 15-minute Mockday sample test (IELTS, TOEFL, TOEIC): https://mockdayprep.com/?src=yt-mockday-pin
+(Mockday is our own mock-test service. Practice scores are estimates, not official scores.)
 
 IELTS, TOEFL, TOEIC and PTE are trademarks of their owners; this channel and Mockday are not affiliated with them. Practice scores are estimates. For registration, eligibility and score reviews, check each test's official site.
 
@@ -23,4 +22,4 @@ Variants (rotate so every pin is not identical):
 - Comparison / format videos (`th-formats`): first line as above.
 - Practice-question videos (`th-reading-01`, `th-listening-01`, `th-toeic-01`): add "The questions in this video come only from Mockday's public sample items."
 - Plan / mistakes videos (`th-mock-plan`, `th-mistakes`): add "Checked on {date}. Test dates and rules: the official site is the source."
-- No link and no prices in the pin before launch.
+- One link only, and no prices in the pin (prices can change).

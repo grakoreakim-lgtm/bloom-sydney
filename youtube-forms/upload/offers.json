@@ -1,38 +1,134 @@
 {
-  "_": "What a comment reply may recommend. One entry per product/service. Replies may only link to offers listed here, and only when the offer truly fits the commenter's situation. 'fits' and 'notFor' are what the reply writer matches against. Add a new channel's products (e.g. AI glasses) the same way. \"kind\": \"own\" = our own product (Wren; Mockday after launch): no commission, so the reply must carry that entry's own 'disclosure' text instead of the affiliate line; own-product mentions count toward the 1-in-5 cap like any offer (ops/roles/comments.md 3b). 2026-12-05: the TestHub sample offer (staging link, Korean) was removed when the testhub channel switched to English for Mockday; no Mockday offer until mockdayprep.com is live. TODO then (owner confirms first): add id 'mockday', kind own, link https://mockdayprep.com/?src=yt-mockday-comment, English facts/disclosure with the trademark line (IELTS, TOEFL, TOEIC and PTE are trademarks of their owners; Mockday is not affiliated with them. Practice scores are estimates.).",
+  "_": "What a comment reply may recommend. One entry per product/service. Replies may only link to offers listed here, and only when the offer truly fits the commenter's situation. 'fits' and 'notFor' are what the reply writer matches against. Add a new channel's products (e.g. AI glasses) the same way. \"kind\": \"own\" = our own product (Wren; Mockday after launch): no commission, so the reply must carry that entry's own 'disclosure' text instead of the affiliate line; own-product mentions count toward the 1-in-5 cap like any offer (ops/roles/comments.md 3b). 2026-12-05: the TestHub sample offer (staging link, Korean) was removed when the testhub channel switched to English for Mockday; 2026-12-05: mockdayprep.com launched (browse mode, owner approved) → id 'mockday' added, kind own, link https://mockdayprep.com/?src=yt-mockday-comment, English facts/disclosure with the trademark line (IELTS, TOEFL, TOEIC and PTE are trademarks of their owners; Mockday is not affiliated with them. Practice scores are estimates.).",
   "disclosure": {
     "ko": "(제휴 링크라 구매 시 채널에 수수료가 지급될 수 있어요. 가격은 같아요.)",
     "en": "(Affiliate link: the channel may earn a commission at no extra cost to you.)"
   },
   "offers": [
     {
-      "id": "airalo-esim", "category": "esim", "name": { "ko": "Airalo eSIM", "en": "Airalo eSIM" },
-      "link": { "default": "https://airalo.tpk.lv/h6d3oVBn", "싱가포르": "https://airalo.tpk.lv/b2F6T6Nm", "말레이시아": "https://airalo.tpk.lv/PLqWjcrm" },
-      "fits": ["phone supports eSIM", "wants data from landing", "keeps home number active", "short trips"],
-      "notFor": ["phone without eSIM support", "needs a local phone number for calls/SMS"],
-      "facts": { "ko": "앱에서 나라별 데이터 요금을 골라 출국 전에 설치합니다.", "en": "Pick a country data plan in the app and install it before you fly." }
+      "id": "airalo-esim",
+      "category": "esim",
+      "name": {
+        "ko": "Airalo eSIM",
+        "en": "Airalo eSIM"
+      },
+      "link": {
+        "default": "https://airalo.tpk.lv/h6d3oVBn",
+        "싱가포르": "https://airalo.tpk.lv/b2F6T6Nm",
+        "말레이시아": "https://airalo.tpk.lv/PLqWjcrm"
+      },
+      "fits": [
+        "phone supports eSIM",
+        "wants data from landing",
+        "keeps home number active",
+        "short trips"
+      ],
+      "notFor": [
+        "phone without eSIM support",
+        "needs a local phone number for calls/SMS"
+      ],
+      "facts": {
+        "ko": "앱에서 나라별 데이터 요금을 골라 출국 전에 설치합니다.",
+        "en": "Pick a country data plan in the app and install it before you fly."
+      }
     },
     {
-      "id": "klook-transfer", "category": "pickup", "name": { "ko": "Klook 공항 픽업·교통", "en": "Klook airport transfers" },
-      "link": { "default": "https://klook.tpk.lv/d4yQTZBG" },
-      "fits": ["arrives late at night", "family or lots of luggage", "wants a fixed price"],
-      "notFor": ["budget traveller happy with train/Grab"],
-      "facts": { "ko": "미리 예약하면 기사님이 공항에서 기다립니다.", "en": "Book ahead and a driver waits at arrivals." }
+      "id": "klook-transfer",
+      "category": "pickup",
+      "name": {
+        "ko": "Klook 공항 픽업·교통",
+        "en": "Klook airport transfers"
+      },
+      "link": {
+        "default": "https://klook.tpk.lv/d4yQTZBG"
+      },
+      "fits": [
+        "arrives late at night",
+        "family or lots of luggage",
+        "wants a fixed price"
+      ],
+      "notFor": [
+        "budget traveller happy with train/Grab"
+      ],
+      "facts": {
+        "ko": "미리 예약하면 기사님이 공항에서 기다립니다.",
+        "en": "Book ahead and a driver waits at arrivals."
+      }
     },
     {
-      "id": "klook-tours", "category": "tour", "name": { "ko": "Klook 투어·입장권", "en": "Klook tours & tickets" },
-      "link": { "default": "https://klook.tpk.lv/OE8h3jHh" },
-      "fits": ["asks about attractions, passes, day trips"],
-      "notFor": ["questions about visas or forms"],
-      "facts": { "ko": "관광지 입장권과 투어를 미리 예약할 수 있습니다.", "en": "Book attraction tickets and tours ahead." }
+      "id": "klook-tours",
+      "category": "tour",
+      "name": {
+        "ko": "Klook 투어·입장권",
+        "en": "Klook tours & tickets"
+      },
+      "link": {
+        "default": "https://klook.tpk.lv/OE8h3jHh"
+      },
+      "fits": [
+        "asks about attractions, passes, day trips"
+      ],
+      "notFor": [
+        "questions about visas or forms"
+      ],
+      "facts": {
+        "ko": "관광지 입장권과 투어를 미리 예약할 수 있습니다.",
+        "en": "Book attraction tickets and tours ahead."
+      }
     },
     {
-      "id": "wren", "kind": "own", "category": "course", "name": { "en": "Wren — OC & Selective practice tests" },
-      "link": { "default": "https://wrenprep.com/free/?src=yt-wren-comment" },
-      "fits": ["parent asks where to practise OC or Selective Reading in the real format", "asks how to see which question types their child misses", "asks for a timed practice test with explanations"],
-      "notFor": ["questions about eligibility, applications, appeals, test dates or placement results (point to the NSW Department of Education page only)", "asks for official past papers (link the Department's free sample papers first)", "children outside NSW OC/Selective"],
-      "facts": { "en": "The first Reading practice test is free, no card needed. Wren's questions are its own original questions, not official papers. Wren is independent and not affiliated with the NSW Department of Education." },
-      "disclosure": { "en": "(Wren is our own product. The first practice test is free; no card needed.)" }
+      "id": "wren",
+      "kind": "own",
+      "category": "course",
+      "name": {
+        "en": "Wren — OC & Selective practice tests"
+      },
+      "link": {
+        "default": "https://wrenprep.com/free/?src=yt-wren-comment"
+      },
+      "fits": [
+        "parent asks where to practise OC or Selective Reading in the real format",
+        "asks how to see which question types their child misses",
+        "asks for a timed practice test with explanations"
+      ],
+      "notFor": [
+        "questions about eligibility, applications, appeals, test dates or placement results (point to the NSW Department of Education page only)",
+        "asks for official past papers (link the Department's free sample papers first)",
+        "children outside NSW OC/Selective"
+      ],
+      "facts": {
+        "en": "The first Reading practice test is free, no card needed. Wren's questions are its own original questions, not official papers. Wren is independent and not affiliated with the NSW Department of Education."
+      },
+      "disclosure": {
+        "en": "(Wren is our own product. The first practice test is free; no card needed.)"
+      }
+    },
+    {
+      "id": "mockday",
+      "kind": "own",
+      "category": "course",
+      "name": {
+        "en": "Mockday — IELTS, TOEFL & TOEIC practice tests"
+      },
+      "link": {
+        "default": "https://mockdayprep.com/?src=yt-mockday-comment"
+      },
+      "fits": [
+        "asks where to take a timed IELTS, TOEFL or TOEIC practice test online",
+        "asks how to check their level before booking the real test",
+        "asks for a mock test in the real format"
+      ],
+      "notFor": [
+        "questions about registration, fees, test dates, eligibility or official score reviews (point to the test maker's official site only)",
+        "asks for official past papers",
+        "PTE practice (Mockday does not offer a PTE test yet)"
+      ],
+      "facts": {
+        "en": "Mockday has a free 15-minute sample test. Its questions are its own practice items, not official test questions. Practice scores are estimates. IELTS, TOEFL, TOEIC and PTE are trademarks of their owners; Mockday is not affiliated with them."
+      },
+      "disclosure": {
+        "en": "(Mockday is our own product. The sample test is free.)"
+      }
     }
   ]
 }

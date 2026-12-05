@@ -167,7 +167,7 @@
     - 목소리: `en-US-Chirp3-HD-Leda`, 대체 `en-US-Chirp3-HD-Kore`(무료 Chirp 3 HD, `tts.voicesByChannel.testhub.en`).
     - 공개 시간: **싱가포르 시간(Asia/Singapore) 19~21시**(수험생 저녁).
     - **출시 전에는 링크 없음:** `affiliate.default.testhub.cta = ""`(설명란에 제품 줄·"운영" 줄이 안 붙음), 고정 댓글은 "Follow for launch news"만, 댓글 추천(`offers.json`)에서 TestHub 항목 삭제. 시험용(th-staging) 주소는 어디에도 쓰지 않는다(12장).
-      TODO: mockdayprep.com이 열리면(대표님 확인 후) `cta`를 `https://mockdayprep.com/?src=yt-mockday`로, 고정 댓글은 `?src=yt-mockday-pin`, 댓글 추천은 `?src=yt-mockday-comment`로 넣는다.
+      ~~TODO: mockdayprep.com이 열리면 …~~ → **완료(2026-12-05):** mockdayprep.com이 대표님 승인으로 공개됨(둘러보기·무료 샘플·가입 가능, 결제는 꺼짐). `cta` = `https://mockdayprep.com/?src=yt-mockday`, 고정 댓글 `?src=yt-mockday-pin`, 댓글 추천(`offers.json` id `mockday`) `?src=yt-mockday-comment`. PTE 시험은 아직 없어서 추천 문구에 넣지 않는다.
     - 영상 주제 10개(`extraTopics`의 `th-*`)는 그대로 두고 영어 주제·`langs: ["en"]`로 바꿨다. 첫 영상 `phrases/th-formats.json`도 영어로 다시 썼다.
     - **자동 더빙 끄기, 자막만(2026-12-05 대표님 결정 "추천대로 더빙 끄고 자막만 켜줘"):** 영어 시험 연습 채널이라 리스닝·스피킹 예시가 현지어로 더빙되면 안 된다.
       채널을 만든 직후 YouTube Studio → 설정 → 업로드 기본 설정 → 고급 설정 → **"자동 더빙 허용(Allow automatic dubbing)" 끄기**(채널 단위. API로는 못 바꿈 → 채널 만드는 세션 k-68이나 대표님이 화면에서). 이미 올라간 영상이 있으면 영상별 "언어 → 자동 더빙"도 끈다.
