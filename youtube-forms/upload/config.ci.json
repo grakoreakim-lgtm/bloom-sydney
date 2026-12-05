@@ -342,7 +342,6 @@
       ],
       "channel": "gov"
     },
-    { "form": "wren-tour", "kind": "form", "topic": "Wren: 3-minute start page tour (OC & Selective)", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren" },
     { "form": "wren-timeline", "kind": "phrases", "topic": "OC & Selective 2027 key dates (2028 entry, per Department announcement)", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren" },
     { "form": "wren-reading-tasks", "kind": "phrases", "topic": "Selective Reading: the 5 tasks and how to work each one", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren" },
     { "form": "wren-ts-01", "kind": "phrases", "topic": "Thinking Skills practice: two-speaker questions (free bank item tsp-201)", "country": "🇦🇺 Australia", "langs": ["en"], "channel": "wren" },

@@ -144,6 +144,8 @@ jobs:
           DATE="${{ github.event.inputs.date }}"; [ -z "$DATE" ] && DATE=$(date -d tomorrow +%F)
           USED=$(cat run.log phrases.log quiz.log 2>/dev/null | grep -cE '✔ (https://youtu\.be|Shorts|main|short)' || true)
           LEFT=$(( $(node -e "console.log(require('./upload/config.ci.json').uploadsPerDay||6)") - USED ))
+          # OWNER-RULES §11: this channel uses at most its own reserved slots, so the other new channel keeps its share
+          CAP=$(node -e "console.log((require('./upload/config.ci.json').uploadsReserved||{}).testhub||99)"); [ "$LEFT" -gt "$CAP" ] && LEFT=$CAP
           node upload/phrases.js --next --channel testhub --upload --date "$DATE" --budget "$LEFT" --config upload/config.ci.json | tee testhub.log
           grep '^VOICE_FALLBACK' testhub.log >> run.log || true
 
@@ -161,6 +163,8 @@ jobs:
           DATE="${{ github.event.inputs.date }}"; [ -z "$DATE" ] && DATE=$(date -d tomorrow +%F)
           USED=$(cat run.log phrases.log quiz.log testhub.log 2>/dev/null | grep -cE '✔ (https://youtu\.be|Shorts|main|short)' || true)
           LEFT=$(( $(node -e "console.log(require('./upload/config.ci.json').uploadsPerDay||6)") - USED ))
+          # OWNER-RULES §11: this channel uses at most its own reserved slots, so the other new channel keeps its share
+          CAP=$(node -e "console.log((require('./upload/config.ci.json').uploadsReserved||{}).wren||99)"); [ "$LEFT" -gt "$CAP" ] && LEFT=$CAP
           node upload/phrases.js --next --channel wren --upload --date "$DATE" --budget "$LEFT" --config upload/config.ci.json | tee wren.log
           grep '^VOICE_FALLBACK' wren.log >> run.log || true
 
