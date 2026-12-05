@@ -52,7 +52,7 @@ module.exports = {
   fee: 'Free first test', when: 'Any time before the test', captcha: false,
   title: { en: 'Wren Start Page: OC & Selective Practice Set Up in 30 Seconds' },
   shortTitle: { en: 'Wren start page' },   // Shorts headline / title
-  videoTitle: { en: 'OC & Selective Practice Setup {year} | Wren Start Page: One Screen, 30 Seconds | Wren Practice Room' },
+  videoTitle: { en: 'OC & Selective 2027 Practice Setup | Wren Start Page: One Screen, 30 Seconds | Wren Practice Room' },
   liveLocale: 'en-AU',
 
   url: { mock: SITE, live: SITE },
