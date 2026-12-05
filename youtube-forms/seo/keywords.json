@@ -1044,5 +1044,175 @@
         "토익"
       ]
     }
+  },
+  "wren-timeline": {
+    "en": {
+      "primary": "OC and Selective test dates 2027",
+      "hook": "2028 Entry, Per Department Announcement",
+      "titles": [
+        "OC & Selective Test Dates 2027 (2028 Entry): Every Date NSW Parents Need",
+        "{primary} | {hook}",
+        "Selective Test 2027 Dates: Applications Close 15 February, Test 13–14 May (2028 Entry)"
+      ],
+      "secondary": [
+        "selective test 2027",
+        "OC test dates",
+        "OC test 2027",
+        "selective test dates",
+        "selective test application 2027",
+        "selective test application closing date",
+        "OC placement test 2027",
+        "selective high school placement test 2027",
+        "2028 entry selective",
+        "selective school test date NSW",
+        "make-up test selective",
+        "selective results date"
+      ],
+      "questions": [
+        "When do applications close? (15 February 2027, per Department announcement)",
+        "When is the OC test? (11 or 12 May 2027, one allocated day)",
+        "When is the Selective test? (13 or 14 May 2027, one allocated day)",
+        "When are the results? (the Department's timeline shows August for Selective and September for OC — check the official page)"
+      ],
+      "hashtags": [
+        "SelectiveTest2027",
+        "OCtest2027",
+        "NSWSelective"
+      ],
+      "lead": "OC and Selective test dates for 2028 entry, per the NSW Department of Education's announcement: applications 5 November 2026 – 15 February 2027, OC test 11 or 12 May 2027, Selective test 13 or 14 May 2027, make-up tests 10 and 11 June 2027. Dates can change — check the official page (link below) before you rely on them."
+    }
+  },
+  "wren-reading-tasks": {
+    "en": {
+      "primary": "Selective Reading test: the 5 tasks",
+      "hook": "How to Work Each One",
+      "titles": [
+        "Selective Reading Test: The 5 Tasks and How to Work Each One (2027)",
+        "{primary} {year} | {hook}",
+        "Selective Reading Practice {year}: Prose, Cloze, Poem, Sentence Insertion, Four Extracts"
+      ],
+      "secondary": [
+        "selective reading test",
+        "selective reading practice",
+        "selective test 2027",
+        "selective reading cloze",
+        "selective test reading tips",
+        "selective reading sentence insertion",
+        "selective reading poem questions",
+        "OC reading test",
+        "selective test format",
+        "selective reading practice test",
+        "reading test year 6 NSW"
+      ],
+      "questions": [
+        "How long is the Selective Reading test? (45 minutes, 38 questions, per the practice papers)",
+        "What is the cloze task? (about 200 words, 8 gaps, 4 choices each; drop-down from 2027 entry)",
+        "Which task costs the most marks? (usually task 5, the four extracts)"
+      ],
+      "hashtags": [
+        "SelectiveReading",
+        "SelectiveTest",
+        "NSWSelective"
+      ],
+      "lead": "Selective Reading test, 2028 entry: 45 minutes, 38 questions, five tasks in a fixed order — prose, cloze, poem, sentence insertion and four extracts on one theme. Here is each task, its trap and the move that beats it. Counts are measured from the Department's practice papers; the Department's page is the authority on the format."
+    }
+  },
+  "wren-ts-01": {
+    "en": {
+      "primary": "Thinking skills practice: two-speaker questions",
+      "hook": "Solved Step by Step",
+      "titles": [
+        "Thinking Skills Practice: Two-Speaker Questions Explained (OC & Selective 2027)",
+        "{primary} {year} | {hook}",
+        "Whose Reasoning Is Correct? Thinking Skills Two-Speaker Question, Solved ({year})"
+      ],
+      "secondary": [
+        "thinking skills practice",
+        "thinking skills test",
+        "selective thinking skills",
+        "OC thinking skills",
+        "thinking skills two speakers",
+        "whose reasoning is correct",
+        "critical thinking practice year 6",
+        "selective test 2027",
+        "OC test 2027",
+        "thinking skills practice questions"
+      ],
+      "questions": [
+        "How common are two-speaker questions? (about one in ten in the Department's practice papers)",
+        "Is this an official question? (no — Wren's own, from the free practice bank)"
+      ],
+      "hashtags": [
+        "ThinkingSkills",
+        "SelectiveTest",
+        "OCtest"
+      ],
+      "lead": "Thinking Skills practice for the OC and Selective tests: the two-speaker question type ('whose reasoning is correct?'), solved step by step. The question is Wren's own, from Wren's free practice bank (item tsp-201) — not an official paper."
+    }
+  },
+  "wren-vocab-01": {
+    "en": {
+      "primary": "OC and Selective reading vocabulary",
+      "hook": "20 Words from the Free Practice Papers",
+      "titles": [
+        "20 Words from OC & Selective Reading Practice Tests (Cloze Phrases + Meanings) 2027",
+        "{primary} {year} | {hook}",
+        "Selective Reading Cloze Phrases {year}: 20 Words and What They Mean"
+      ],
+      "secondary": [
+        "selective test vocabulary",
+        "OC test vocabulary",
+        "selective reading cloze",
+        "cloze practice",
+        "reading practice test year 6",
+        "OC reading practice",
+        "selective test 2027",
+        "year 4 vocabulary",
+        "year 6 vocabulary"
+      ],
+      "questions": [
+        "Where are the words from? (Wren's two free Reading papers, OC and Selective — Wren's own passages, not official papers)"
+      ],
+      "hashtags": [
+        "Vocabulary",
+        "SelectiveReading",
+        "OCtest"
+      ],
+      "lead": "20 words and phrases from Wren's two free Reading practice papers (OC Reading 1 and Selective Reading 1): the eight cloze answers from each paper, plus the words the papers explain in a note. Hear each one, say it, and learn what it means in the passage. All passages are Wren's own, not official papers."
+    }
+  },
+  "wren-format-2027": {
+    "en": {
+      "primary": "OC and Selective test format 2027",
+      "hook": "Papers, Timings, What Changed",
+      "titles": [
+        "OC & Selective Test Format 2027: Papers, Timings, Question Counts, What Changed",
+        "{primary} | {hook}",
+        "Selective Test 2027 Format: Reading, Thinking Skills, Maths, Writing — Side by Side with OC"
+      ],
+      "secondary": [
+        "selective test format",
+        "OC test format",
+        "selective test 2027",
+        "selective test papers",
+        "OC test 2027",
+        "selective writing test",
+        "thinking skills test",
+        "mathematical reasoning test",
+        "selective test changes 2027",
+        "selective cloze drop-down"
+      ],
+      "questions": [
+        "What are the Selective papers? (Reading, Thinking Skills, Mathematical Reasoning, Writing)",
+        "Does OC have Writing? (no)",
+        "What changed for 2027 entry? (the Selective cloze is a drop-down; Writing is typed)"
+      ],
+      "hashtags": [
+        "SelectiveTest2027",
+        "OCtest",
+        "NSWSelective"
+      ],
+      "lead": "The OC and Selective test format for 2028 entry, side by side: Reading, Thinking Skills, Mathematical Reasoning, and Selective Writing — minutes and question counts measured from the Department's practice papers, and what changed for 2027 entry. The Department's page is the authority on anything that changes."
+    }
   }
 }

@@ -1,0 +1,154 @@
+{
+ "id": "wren-timeline",
+ "channel": "wren",
+ "lang": "en",
+ "categoryId": "27",
+ "country": "OC & Selective",
+ "topic": "Key dates · 2028 entry",
+ "flag": "🎓",
+ "target": {
+  "lang": "en",
+  "label": {
+   "en": "English"
+  },
+  "voice": {
+   "languageCode": "en-AU",
+   "name": "en-AU-Chirp3-HD-Leda"
+  },
+  "fallbackVoice": {
+   "languageCode": "en-AU",
+   "name": "en-AU-Chirp3-HD-Kore"
+  }
+ },
+ "checkedOn": "2026-12-05",
+ "thumbYear": "2027",
+ "compactCards": true,
+ "_note": "Wren channel card episode (OWNER-RULES §11, 2026-12-05 owner-approved topic list). English narration (en-AU Leda via tts.voicesByChannel.wren); the key line on each card is spoken by the same voice. TTS only, no comic art. No offers or prices in the narration; the only product link is the description CTA (own ?src tag per video) and the matching guide. Description adds channelText.wren.disclaimer. Dates from the Department's application-process page (Key dates tabs, 'Last updated 03-Dec-2026', fetched 2026-12-05) and Wren's guide oc-selective-dates-2027-plan. Results: the page timeline shows 'Outcome August' (Selective) and 'Outcome September' (OC); a webinar transcript on the same page says 'Term 3 for SHS and Term 4 for opportunity classes', so OC is not called Term 3 here. No sales talk (no launch price) in the narration.",
+ "title": "OC & Selective Test Dates 2027 (2028 Entry): Every Date NSW Parents Need",
+ "lead": "OC and Selective test dates for 2028 entry, per the NSW Department of Education's announcement: applications 5 November 2026 – 15 February 2027, OC test 11 or 12 May 2027, Selective test 13 or 14 May 2027, make-up tests 10 and 11 June 2027. Dates can change — check the official page (link below) before you rely on them.",
+ "thumb": [
+  "OC & SELECTIVE",
+  "TEST DATES 2027",
+  "PER DEPARTMENT · 2028 ENTRY"
+ ],
+ "cta": "https://wrenprep.com/free/?src=yt-wren-wren-timeline",
+ "links": [
+  "📖 Full guide: https://wrenprep.com/guides/oc-selective-dates-2027-plan/?src=yt-wren-wren-timeline",
+  "🏛 Official dates (NSW Department of Education): https://education.nsw.gov.au/schooling/parents-and-carers/choosing-a-school-setting/selective-high-schools/application-process"
+ ],
+ "ui": {
+  "listen": "Date",
+  "repeat": "Note it down",
+  "tip": "Why it matters",
+  "phrasesHead": "📋 In this video",
+  "subscribe": "🔔 Subscribe for the next practice video",
+  "ask4comments": "💬 Tell us your child's year and test (OC or Selective) in the comments and we will answer.",
+  "aiNote": "🎙 Narration is an AI voice (Google Cloud TTS). Facts are taken from the NSW Department of Education's pages and Wren's published guides.",
+  "fullN": "▶ Full video: link below",
+  "shortEnd": "The full video is linked below. Subscribe for the next one.",
+  "hookCard": "{short}.",
+  "chapters": "⏱ Chapters",
+  "recap": "Recap",
+  "start": "Start"
+ },
+ "tags": [
+  "selective test 2027",
+  "OC test dates",
+  "OC test 2027",
+  "selective test dates 2027",
+  "selective test application 2027",
+  "2028 entry selective",
+  "selective school test date NSW",
+  "OC test",
+  "Selective test",
+  "NSW selective school test",
+  "opportunity class test",
+  "Year 4",
+  "Year 6",
+  "Wren"
+ ],
+ "hashtags": [
+  "SelectiveTest2027",
+  "OCtest2027",
+  "OCtest",
+  "SelectiveTest",
+  "NSWSelective"
+ ],
+ "intro": {
+  "title": "OC & Selective 2027\n**Key dates**",
+  "sub": "2028 entry · per Department announcement",
+  "say": "These are the OC and Selective test dates for 2028 entry, as the NSW Department of Education has announced them. We will go through them one card at a time, and the official page is linked below."
+ },
+ "phrases": [
+  {
+   "label": "Applications open",
+   "ja": "Applications open: Thursday 5 November 2026.",
+   "pron": "Open: 5 Nov 2026",
+   "ko": "Both OC and Selective, for 2028 entry",
+   "when": "First, applications. They are made online, through the Department's application website.",
+   "tip": "The OC test is sat in Year 4, for a place in Year 5. The Selective test is sat in Year 6, for a place in Year 7."
+  },
+  {
+   "label": "Applications close",
+   "ja": "Applications close: Monday 15 February 2027.",
+   "pron": "Close: 15 Feb 2027",
+   "ko": "No application, no test",
+   "when": "The date most families miss is the closing date, three months before the test.",
+   "tip": "A child cannot sit the test without an application. The fifteenth of February is also the last day to request reasonable adjustments for the test.",
+   "short": "OC & Selective 2027: applications close 15 Feb"
+  },
+  {
+   "label": "Update your details",
+   "ja": "Monday 1 March 2027: last day to update details.",
+   "pron": "Details: 1 Mar 2027",
+   "ko": "Current school and contact details",
+   "when": "After applications close, there is one more admin date.",
+   "tip": "It is the last day to update your child's current school and contact details in the application dashboard."
+  },
+  {
+   "label": "OC test",
+   "ja": "OC test: Tuesday 11 or Wednesday 12 May 2027.",
+   "pron": "OC: 11 or 12 May",
+   "ko": "Year 4 → Year 5 · one allocated day",
+   "when": "Now the test days. The Opportunity Class Placement Test comes first.",
+   "tip": "Each student is allocated one of the two days, so check which day your child has been given. The test is on a computer, at a test centre in New South Wales.",
+   "short": "OC test 2027: the two test days"
+  },
+  {
+   "label": "Selective test",
+   "ja": "Selective test: Thursday 13 or Friday 14 May 2027.",
+   "pron": "Selective: 13 or 14 May",
+   "ko": "Year 6 → Year 7 · one allocated day",
+   "when": "The Selective High School Placement Test is two days later, in the same week.",
+   "tip": "Again, each student is allocated one day. Selective has four papers: Reading, Thinking Skills, Mathematical Reasoning, and a typed Writing task."
+  },
+  {
+   "label": "Make-up tests",
+   "ja": "Make-up tests: 10 June for OC, 11 June for Selective.",
+   "pron": "Make-up: 10 / 11 June",
+   "ko": "For illness or misadventure",
+   "when": "If your child is sick, or something unexpected happens on test day, there is a make-up test.",
+   "tip": "A make-up test is requested, not automatic. The conditions are on the Department's page."
+  },
+  {
+   "label": "School choices",
+   "ja": "Change school choices until Friday 25 June 2027.",
+   "pron": "Choices: until 25 June",
+   "ko": "Last day to change school choices",
+   "when": "After the test, there is still one date for parents.",
+   "tip": "You can change your school choices up to this day, so there is time to think again after the test."
+  },
+  {
+   "label": "Results",
+   "ja": "Results: per Department announcement. Check the official page.",
+   "pron": "Outcomes: Aug / Sep",
+   "ko": "Shown on the application dashboard",
+   "when": "Finally, results. The Department's page shows a timeline for outcomes.",
+   "tip": "It shows Selective outcomes in August, which is Term 3, and OC outcomes in September. Exact dates come from the Department, so check the official page."
+  }
+ ],
+ "outro": {
+  "title": "Recap: **2028 entry dates**",
+  "say": "Those are the dates as announced. They can change, so check the official page before you rely on them. If this helped, subscribe, and tell us in the comments whether your child is sitting OC or Selective."
+ }
+}

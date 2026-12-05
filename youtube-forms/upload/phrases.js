@@ -5,6 +5,10 @@
 //
 //   node upload/phrases.js phrases/jp-restaurant.json [--fake-tts] [--upload] [--no-shorts] [--config upload/config.ci.json]
 //   node upload/phrases.js --next --channel testhub --upload --date <D> --budget N   # an extra channel's own nightly episode
+//   (same for wren; with --channel, channelSchedule.<ch>.days/perDay apply, counting that night's run-day videos too)
+// Optional per-episode keys: ui {string overrides of the UI wording}, cta (own-product link with a per-video ?src tag),
+// links [extra description lines after the cta, e.g. the matching guide], thumbYear (badge on the thumbnail, e.g. the test year),
+// compactCards (smaller text on tip cards, no brand line: long explainer tips stay above the bottom bar).
 //
 // Output: out/phrases/<id>/<id>.mp4, .png, .qa.json, <id>.short<n>.mp4; --upload sends everything PRIVATE.
 const fs = require('fs');
@@ -31,6 +35,14 @@ const CH = opt('channel');
 const chCache = {};
 const channelOf = (id) => { if (!(id in chCache)) { try { chCache[id] = JSON.parse(fs.readFileSync(path.join(ROOT, 'phrases', `${id}.json`), 'utf8')).channel || 'ko'; } catch { chCache[id] = null; } } return chCache[id]; };
 const chOk = (id) => (CH ? channelOf(id) === CH : !(cfg.channelSchedule && channelOf(id) in cfg.channelSchedule));
+if (flag('next') && CH && opt('date') && cfg.channelSchedule?.[CH]) {
+  // an extra channel's own pass: its weekdays and perDay (channelSchedule) count form videos made by run-day the same night too
+  const sch = cfg.channelSchedule[CH], D = opt('date');
+  const formsOfCh = new Set((cfg.extraTopics || []).filter((t) => t.channel === CH).map((t) => t.form));
+  const made = Object.entries(produced).filter(([k, v]) => v?.date === D && (k.startsWith('phrases:') ? channelOf(k.slice(8)) === CH : formsOfCh.has(k.split(':')[0]))).length;
+  if (!(sch.days || [0, 1, 2, 3, 4, 5, 6]).includes(new Date(`${D}T00:00:00Z`).getUTCDay())) { console.log(`PHRASES skipped: ${D} is not a ${CH} day (channelSchedule.${CH}.days)`); process.exit(0); }
+  if (made >= (sch.perDay || 1)) { console.log(`PHRASES skipped: ${CH} already has ${made} video(s) for ${D} (channelSchedule.${CH}.perDay ${sch.perDay || 1})`); process.exit(0); }
+}
 if (flag('next')) {
   const id = (cfg.phraseQueue || []).find((x) => !produced[`phrases:${x}`] && chOk(x));
   if (!id) { console.log('PHRASES none left in config.phraseQueue'); process.exit(0); }
@@ -166,7 +178,7 @@ const UI = {
     recallSay: '이제 기억 테스트예요. 그림을 보고 먼저 말해 보세요. 정답은 3초 뒤에 나와요.', recallTitle: '기억 테스트: **먼저 말해 보세요**',
     start: '시작', recall: '기억 테스트', recap: '정리', brand: '따라하면 끝', heroDefault: '나',
     phrasesHead: '🗣 오늘의 문장 (한글 발음)', affNote: '※ 아래 링크로 구매하시면 채널에 수수료가 지급될 수 있습니다. 가격은 동일합니다.', esim: '📱 eSIM', tour: '🎟 투어·입장권',
-    cta: '🎓 연습 시험 시작(무료)', ctaNote: '※ 이 채널은 TestHub를 만드는 사람들이 운영합니다.',
+    cta: '🎓 연습 시험 시작(무료)', ctaNote: '※ 이 채널은 Mockday를 만드는 사람들이 운영합니다.',
     chapters: '⏱ 구간', ask4comments: '💬 이런 상황엔 뭐라고 해요? 궁금한 표현을 댓글로 남겨 주시면 답해 드려요.',
     aiNote: '🎙 내레이션과 현지어 발음은 AI 음성입니다. 문장은 일반적인 여행 회화 표현으로 확인했습니다.', fullVideo: (n) => `▶ 전체 ${n}문장 영상`, quizTitle: (p) => `${TL}로 "${p.ko}"는? | ${p.pron}`, category: '19' },
   en: { bonus: 'Bonus', topic: 'Restaurant phrases', listen: 'Listen', repeat: 'Say it with me', tip: 'Good to know', staffFirst: 'Staff says first:',
@@ -180,6 +192,13 @@ const UI = {
     chapters: '⏱ Chapters', ask4comments: '💬 What would you like to say in Japan? Ask in the comments and we will answer.',
     aiNote: `🎙 Narration and ${TL} audio are AI voices. Phrases are standard travel ${TL}.`, fullVideo: (n) => `▶ Full video (${n} phrases)`, quizTitle: (p) => `"${qMeaning(p)}" in ${TL}? | ${p.pron}`, category: '19' },
 }[LANG];
+// channel's own "run by the makers" line (cfg.channelText[<channel>].ctaNote, e.g. testhub → Mockday); P.ui below can still override it
+if (cfg.channelText?.[P.channel]?.ctaNote) UI.ctaNote = cfg.channelText[P.channel].ctaNote;
+// per-episode wording (strings only), e.g. Wren explainer cards: listen → "Key point", phrasesHead → "In this video",
+// ask4comments / aiNote without the travel wording.
+// A wording that is a function by default (fullN, shortEnd, hookCard …) takes a template: {n} = count, {short} / {label} = the phrase's.
+for (const [k, v] of Object.entries(P.ui || {})) if (typeof v === 'string') UI[k] = typeof UI[k] === 'function'
+  ? (x) => v.replace(/\{n\}/g, typeof x === 'number' ? x : '').replace(/\{short\}/g, x?.short || x?.label || '').replace(/\{label\}/g, x?.label || '') : v;
 // brand on cards/thumbnail: cfg.brands[<channel>] (wren, testhub …), else the language default
 const BRAND = cfg.brands?.[P.channel] || (LANG === 'ko' ? (cfg.brandsKo || '따라하면 끝 · 도착 후 가이드') : UI.brand);
 const CATEGORY = P.categoryId || UI.category;   // YouTube category: 19 Travel (default), 27 Education for the exam channels
@@ -189,20 +208,22 @@ function phraseCard(p, i, state, vertical) {
   const n = p.bonus ? UI.bonus : `${i + 1} / ${N}`;
   const W = vertical ? 1080 : 1280, H = vertical ? 1920 : 720, s = vertical ? 1.45 : 1;
   const jaSize = Math.round((p.ja.length > 12 ? (p.ja.length > 16 ? 58 : 68) : 92) * s);
+  const longTip = state === 'tip' && (P.compactCards || String(p.tip || '').length > 120);   // explainer cards (wren, P.compactCards): smaller text on the tip card, no brand line under it
+  const k = longTip ? 0.84 : 1;
   return `<body style="margin:0;width:${W}px;height:${H}px;background:#0a0f1f;color:#fff;font-family:${FONT};position:relative;overflow:hidden">
   <div style="position:absolute;left:0;right:0;top:0;height:${Math.round(84 * s)}px;background:#111a33;display:flex;align-items:center;justify-content:space-between;padding:0 ${Math.round(40 * s)}px;font-size:${Math.round(30 * s)}px;font-weight:800">
     <span>${P.flag} ${esc(P.country)} ${esc(P.topic || UI.topic)}</span><span style="opacity:.8">${n}</span></div>
   <div style="position:absolute;left:${Math.round(56 * s)}px;right:${Math.round(56 * s)}px;top:${vertical ? 300 : 120}px">
     <div style="display:inline-block;background:#ffe100;color:#111;font-weight:900;font-size:${Math.round(34 * s)}px;padding:${Math.round(6 * s)}px ${Math.round(20 * s)}px;border-radius:12px">${esc(p.label)}</div>
-    <div lang="ja" style="font-family:'Noto Sans CJK JP',${FONT};font-weight:900;font-size:${jaSize}px;line-height:1.15;margin-top:${Math.round(28 * s)}px;letter-spacing:-.01em">${esc(p.ja)}</div>
-    <div style="font-weight:900;font-size:${Math.round(64 * s)}px;color:#ffe100;margin-top:${Math.round(18 * s)}px;line-height:1.15">${esc(p.pron)}</div>
-    <div style="font-weight:700;font-size:${Math.round(44 * s)}px;margin-top:${Math.round(14 * s)}px;opacity:.95">= ${esc(p.ko)}</div>
+    <div lang="ja" style="font-family:'Noto Sans CJK JP',${FONT};font-weight:900;font-size:${Math.round(jaSize * k)}px;line-height:1.15;margin-top:${Math.round(28 * s * k)}px;letter-spacing:-.01em">${esc(p.ja)}</div>
+    <div style="font-weight:900;font-size:${Math.round(64 * s * k)}px;color:#ffe100;margin-top:${Math.round(18 * s * k)}px;line-height:1.15">${esc(p.pron)}</div>
+    <div style="font-weight:700;font-size:${Math.round(44 * s * k)}px;margin-top:${Math.round(14 * s * k)}px;opacity:.95">= ${esc(p.ko)}</div>
     ${p.hear && state !== 'repeat' ? `<div style="margin-top:${Math.round(22 * s)}px;font-size:${Math.round(28 * s)}px;background:#1c2748;border-radius:14px;padding:${Math.round(12 * s)}px ${Math.round(18 * s)}px;display:inline-block">👂 ${UI.staffFirst} <span lang="ja" style="font-family:'Noto Sans CJK JP',${FONT}">${esc(p.hear)}</span></div>` : ''}
-    ${state === 'tip' && p.tip ? `<div style="margin-top:${Math.round(22 * s)}px;font-size:${Math.round(30 * s)}px;line-height:1.4;background:#0f3b2a;border-left:8px solid #11a36a;border-radius:10px;padding:${Math.round(12 * s)}px ${Math.round(20 * s)}px">${esc(p.tip)}</div>` : ''}
+    ${state === 'tip' && p.tip ? `<div style="margin-top:${Math.round(22 * s)}px;font-size:${Math.round((longTip ? 26 : 30) * s)}px;line-height:1.4;background:#0f3b2a;border-left:8px solid #11a36a;border-radius:10px;padding:${Math.round(12 * s)}px ${Math.round(20 * s)}px">${esc(p.tip)}</div>` : ''}
   </div>
   <div style="position:absolute;left:0;right:0;bottom:0;height:${Math.round(96 * s)}px;background:${col};display:flex;align-items:center;justify-content:center;gap:16px;font-size:${Math.round(42 * s)}px;font-weight:900">${ic} ${word}</div>
   ${vertical ? `<div style="position:absolute;left:0;right:0;top:150px;text-align:center;font-size:50px;font-weight:900;padding:0 50px;line-height:1.25">${esc(p.short || p.label)}</div>
-  <div style="position:absolute;left:0;right:0;bottom:180px;text-align:center;font-size:40px;font-weight:800;opacity:.85">${UI.fullN(N)}</div>` : `<div style="position:absolute;right:40px;bottom:112px;font-size:24px;font-weight:800;opacity:.6">▶ ${esc(BRAND)}</div>`}
+  <div style="position:absolute;left:0;right:0;bottom:180px;text-align:center;font-size:40px;font-weight:800;opacity:.85">${UI.fullN(N)}</div>` : longTip ? '' : `<div style="position:absolute;right:40px;bottom:112px;font-size:24px;font-weight:800;opacity:.6">▶ ${esc(BRAND)}</div>`}
   </body>`;
 }
 const titleCard = (c) => `<body style="margin:0;width:1280px;height:720px;background:#0a0f1f;color:#fff;font-family:${FONT};display:flex;flex-direction:column;justify-content:center;padding:0 80px;box-sizing:border-box">
@@ -375,7 +396,7 @@ function comicShort(p, i, state) {
   console.log(`QA ${qa.ok ? 'PASS' : 'FAIL'} — ${all.length} phrases, ${Math.round(m.video)} s`); qaP.forEach((x) => console.log('  ✖ ' + x));
 
   // thumbnail
-  try { const { thumbnail } = require('./thumbnail'); thumb = await thumbnail({ flag: P.flag, lang: LANG, year: P.checkedOn.slice(0, 4), shot: firstCard, lines: P.thumb, brand: cfg.brands?.[P.channel] || UI.brand }, path.join(OUT, `${P.id}.png`)); } catch (e) { console.log('  thumbnail skipped:', e.message.split('\n')[0]); }
+  try { const { thumbnail } = require('./thumbnail'); thumb = await thumbnail({ flag: P.flag, lang: LANG, year: P.thumbYear || P.checkedOn.slice(0, 4), shot: firstCard, lines: P.thumb, brand: cfg.brands?.[P.channel] || UI.brand }, path.join(OUT, `${P.id}.png`)); } catch (e) { console.log('  thumbnail skipped:', e.message.split('\n')[0]); }
   }
 
   // Shorts: one phrase each, vertical
@@ -409,7 +430,7 @@ function comicShort(p, i, state) {
     UI.phrasesHead,
     ...P.phrases.map((p, i) => `${i + 1}. ${p.ja}  ${p.pron} — ${p.ko}`),
     ...(P.bonus ? [`+ ${P.bonus.ja}  ${P.bonus.pron} — ${P.bonus.ko}`] : []), '',
-    ...(aff.cta ? [`${UI.cta}: ${aff.cta}`, UI.ctaNote, ''] : []),   // own product: link + "run by the makers" note, no commission line
+    ...(P.cta || aff.cta ? [`${UI.cta}: ${P.cta || aff.cta}`, ...(P.links || []), UI.ctaNote, ''] : []),   // own product: link (P.cta = per-video ?src tag) + guide links + "run by the makers" note, no commission line
     ...(aff.esim || aff.tour ? [UI.affNote, ...(aff.esim ? [`${UI.esim}: ${aff.esim}`] : []), ...(aff.tour ? [`${UI.tour}: ${aff.tour}`] : []), ''] : []),
     UI.chapters, ...chapters.map((c) => `${mmss(c.t)} ${c.label}`), '',
     UI.ask4comments,
@@ -428,7 +449,7 @@ function comicShort(p, i, state) {
   const sched = (flag('next') || QUIZ) && DATE;
   let pubAt = null;
   if (sched) {
-    // publish window / timezone: channel key first (testhub 07–09 KST, wren 19–21 Sydney), then language, then default
+    // publish window / timezone: channel key first (testhub 19–21 Singapore, wren 19–21 Sydney), then language, then default
     const { localToIso } = require('./metadata'); const win = cfg.publishWindow?.[P.channel] || cfg.publishWindow?.[LANG] || cfg.publishWindow?.default || { from: 6, to: 10 };
     const seed = [...`${DATE}|phrases|${P.id}`].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7); const mod = win.from * 60 + (seed % ((win.to - win.from) * 60));
     pubAt = Date.parse(localToIso(DATE, Math.floor(mod / 60), cfg.timezone?.[P.channel] || cfg.timezone?.[LANG] || 'Asia/Seoul', mod % 60)); pubAt = Math.max(pubAt, Date.now() + 30 * 60000);

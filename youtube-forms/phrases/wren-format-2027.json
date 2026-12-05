@@ -1,0 +1,137 @@
+{
+ "id": "wren-format-2027",
+ "channel": "wren",
+ "lang": "en",
+ "categoryId": "27",
+ "country": "OC & Selective",
+ "topic": "Test format 2027",
+ "flag": "🎓",
+ "target": {
+  "lang": "en",
+  "label": {
+   "en": "English"
+  },
+  "voice": {
+   "languageCode": "en-AU",
+   "name": "en-AU-Chirp3-HD-Leda"
+  },
+  "fallbackVoice": {
+   "languageCode": "en-AU",
+   "name": "en-AU-Chirp3-HD-Kore"
+  }
+ },
+ "checkedOn": "2026-12-05",
+ "thumbYear": "2027",
+ "compactCards": true,
+ "_note": "Wren channel card episode (OWNER-RULES §11, 2026-12-05 owner-approved topic list). English narration (en-AU Leda via tts.voicesByChannel.wren); the key line on each card is spoken by the same voice. TTS only, no comic art. No offers or prices in the narration; the only product link is the description CTA (own ?src tag per video) and the matching guide. Description adds channelText.wren.disclaimer. Facts from Wren's guide oc-selective-test-format-2027 (counts measured from the Department's practice papers, 2026 entry). Mirrors that guide; no question text shown.",
+ "title": "OC & Selective Test Format 2027: Papers, Timings, Question Counts, What Changed",
+ "lead": "The OC and Selective test format for 2028 entry, side by side: Reading, Thinking Skills, Mathematical Reasoning, and Selective Writing — minutes and question counts measured from the Department's practice papers, and what changed for 2027 entry. The Department's page is the authority on anything that changes.",
+ "thumb": [
+  "OC & SELECTIVE",
+  "TEST FORMAT 2027",
+  "PAPERS · TIMINGS · CHANGES"
+ ],
+ "cta": "https://wrenprep.com/free/?src=yt-wren-wren-format-2027",
+ "links": [
+  "📖 Full guide: https://wrenprep.com/guides/oc-selective-test-format-2027/?src=yt-wren-wren-format-2027",
+  "🏛 Official page (NSW Department of Education): https://education.nsw.gov.au/schooling/parents-and-carers/choosing-a-school-setting/selective-high-schools/application-process"
+ ],
+ "ui": {
+  "listen": "Paper",
+  "repeat": "Note it down",
+  "tip": "Why it matters",
+  "phrasesHead": "📋 In this video",
+  "subscribe": "🔔 Subscribe for the next practice video",
+  "ask4comments": "💬 Tell us your child's year and test (OC or Selective) in the comments and we will answer.",
+  "aiNote": "🎙 Narration is an AI voice (Google Cloud TTS). Facts are taken from the NSW Department of Education's pages and Wren's published guides.",
+  "fullN": "▶ Full video: link below",
+  "shortEnd": "The full video is linked below. Subscribe for the next one.",
+  "hookCard": "{short}.",
+  "chapters": "⏱ Chapters",
+  "recap": "Recap",
+  "start": "Start"
+ },
+ "tags": [
+  "selective test format",
+  "OC test format",
+  "selective test 2027",
+  "selective test papers",
+  "OC test 2027",
+  "selective writing test",
+  "thinking skills test",
+  "OC test",
+  "Selective test",
+  "NSW selective school test",
+  "opportunity class test",
+  "Year 4",
+  "Year 6",
+  "Wren"
+ ],
+ "hashtags": [
+  "SelectiveTest2027",
+  "OCtest",
+  "SelectiveTest",
+  "NSWSelective"
+ ],
+ "intro": {
+  "title": "OC & Selective\n**Test format 2027**",
+  "sub": "Papers · timings · what changed",
+  "say": "Here is the OC and Selective test format for 2028 entry, paper by paper, side by side. The counts are measured from the Department's practice papers, and its page is the authority on anything that changes."
+ },
+ "phrases": [
+  {
+   "label": "Two tests",
+   "ja": "OC in Year 4. Selective in Year 6.",
+   "pron": "OC → Yr 5 · Sel → Yr 7",
+   "ko": "Same Department, two years apart",
+   "when": "First, the two tests. OC is sat in Year 4, for a place in Year 5. Selective is sat in Year 6, for a place in Year 7.",
+   "tip": "Both are computer-based, at a test centre in New South Wales. The Department states that students overseas or interstate must return to sit them."
+  },
+  {
+   "label": "Reading",
+   "ja": "OC: 40 minutes, 33 questions. Selective: 45 minutes, 38.",
+   "pron": "Reading",
+   "ko": "Five tasks, same order",
+   "when": "Reading has the same five tasks in both tests: prose, cloze, poem, sentence insertion, and four extracts.",
+   "tip": "The Selective passages are longer and harder. In both papers, the last task asks the most questions, so it is where time runs out."
+  },
+  {
+   "label": "Thinking Skills",
+   "ja": "OC: 30 minutes, 30 questions. Selective: 40 minutes, 40.",
+   "pron": "Thinking Skills",
+   "ko": "Four options each",
+   "when": "Thinking Skills is half critical thinking and half problem solving, mixed together.",
+   "tip": "Critical thinking asks which statement supports or weakens an argument, or whose reasoning is correct. Problem solving uses timetables, grids and nets. It is hard by reasoning, not by maths.",
+   "short": "Thinking Skills 2027: the shape of the paper"
+  },
+  {
+   "label": "Mathematical Reasoning",
+   "ja": "Both: 40 minutes, 35 questions.",
+   "pron": "Maths Reasoning",
+   "ko": "Five options each",
+   "when": "Mathematical Reasoning is the one paper with five options a question.",
+   "tip": "The maths is not above the sitting year. The difficulty is holding two or more steps, often with a table or a diagram to read first."
+  },
+  {
+   "label": "Writing · Selective only",
+   "ja": "Selective Writing: 30 minutes, one typed task.",
+   "pron": "Writing · out of 25",
+   "ko": "No Writing paper for OC",
+   "when": "Writing is in the Selective test only.",
+   "tip": "One typed task in thirty minutes, marked out of twenty-five by a person. A piece in the wrong form, or off the topic, loses marks whatever its quality."
+  },
+  {
+   "label": "What changed",
+   "ja": "Selective cloze: a drop-down at each gap.",
+   "pron": "New for 2027 entry",
+   "ko": "Short phrases allowed as options",
+   "when": "What changed for 2027 entry? In Selective Reading, the cloze is answered from a drop-down at each gap.",
+   "tip": "It is still eight gaps with four choices each. The options can now be short phrases as well as single words. And Writing is typed, so typing speed is part of the thirty minutes.",
+   "short": "Selective test 2027: what changed"
+  }
+ ],
+ "outro": {
+  "title": "Recap: **the 2027 format**",
+  "say": "That is the format, side by side. The Department can change it, so its page is the authority. Subscribe for the next practice video, and tell us in the comments which paper worries your child most."
+ }
+}

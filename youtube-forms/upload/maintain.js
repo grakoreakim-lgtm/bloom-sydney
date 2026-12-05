@@ -108,7 +108,7 @@ async function playlists(yt, videos, lang, seo, ch = lang) {
 
 const AFF = {
   ko: { disclosure: '※ 아래 링크로 구매하시면 채널에 수수료가 지급될 수 있습니다. 가격은 동일합니다.', esim: '📱 eSIM', pickup: '🚆 공항 픽업·교통', hotel: '🏨 호텔', tour: '🎟 투어·입장권',
-        cta: '🎓 연습 시험 시작(무료)', ctaNote: '※ 이 채널은 TestHub를 만드는 사람들이 운영합니다.' },
+        cta: '🎓 연습 시험 시작(무료)', ctaNote: '※ 이 채널은 Mockday를 만드는 사람들이 운영합니다.' },
   en: { disclosure: '※ Links below may earn this channel a commission at no extra cost to you.', esim: '📱 eSIM', pickup: '🚆 Airport transfer', hotel: '🏨 Hotels', tour: '🎟 Tours & tickets',
         cta: '🎓 Try a free practice test', ctaNote: '※ This channel is run by the people who make Wren.' },
 };
@@ -123,7 +123,7 @@ async function affiliate(yt, videos, lang, seo, ch) {
     const base = sn.description.split('\n').filter((x) => !/REPLACE/.test(x) && x !== t0.disclosure);
     if (/tpk\.lv|tp\.st/.test(base.join('\n'))) continue;   // already has real affiliate links
     sn.description = base.join('\n');
-    const l = (sn.defaultLanguage || lang).slice(0, 2); const t = AFF[l] || AFF.en;
+    const l = (sn.defaultLanguage || lang).slice(0, 2); const t = { ...(AFF[l] || AFF.en), ...(ch && cfg.channelText?.[ch]?.ctaNote ? { ctaNote: cfg.channelText[ch].ctaNote } : {}) };   // channel's own "run by the makers" line (testhub → Mockday)
     const form = guessForm(seo, l, `${sn.title} ${(sn.tags || []).join(' ')}`);
     const country = form && cfg.affiliateByForm?.[form];
     const aff = (country && cfg.affiliate?.default?.[country]) || (ch && cfg.affiliate?.default?.[ch]) || cfg.affiliate?.fallback || {};

@@ -144,12 +144,12 @@
 - 대표님 할 일:
   - ~~구글 결제 월 상한을 8만 원으로 맞추기(지금은 상한에 걸려 그림·Leda 목소리가 막힘)~~ (2026-12-04) 목소리는 무료 Chirp 3 HD로 바꿔 불필요. 그림만 비용(6c, 월 200장 한도)
   - ~~AI Studio 결제 등급 확인~~ (2026-12-04) Gemini 목소리를 쓰지 않아 불필요
-  - 유튜브 고급 기능(링크)
+  - 유튜브 고급 기능(링크) — 따라하면 끝·Copy My Screen은 아직 대기(2026-12-05 클라우드 세션이 '완료'로 잘못 적었다가 바로잡음)
   - 토큰 재발급(댓글 답글용)
   - ~~자동 더빙 켜기~~ 완료(2026-12-04, ko·en 모두 사용 설정·게시 전 검토 꺼짐, 맥북 세션 확인)
   - 맥북 설정
   - Gov·Apps 채널
-  - (2026-12-04, 11장) 브랜드 채널 2개 생성(Wren·TestHub) · 전화 인증 · 고급 기능 켜기
+  - ~~(2026-12-04, 11장) 브랜드 채널 2개 생성(Wren·TestHub) · 전화 인증 · 고급 기능 켜기~~ **완료(2026-12-05, 대표님 "Wren이랑 테스트허브 채널이 (고급 기능) 승인된 거야")** — 남은 것은 바로 아래 refresh token 발급
   - (2026-12-04, 11장) refresh token 2개 발급 → GitHub Secrets `YT_REFRESH_TOKEN_WREN` · `YT_REFRESH_TOKEN_TESTHUB` (발급 뒤 `check-tokens` 실행 → 채널 ID를 `channelIds`에 적음)
   - ~~(2026-12-04, 11장) Google 결제 상한 결정 (새 채널 2개를 더한 뒤의 월 상한)~~ 같은 날 결정: 무료 목소리로 바꿔 **불필요**(5장). 새 채널은 첫 달 그림이 없어 비용 0원.
 
@@ -159,25 +159,38 @@
 
 ## 11. 새 채널 2개 (Wren·TestHub) — 2026-12-04 대표님 결정
 - **채널 2개를 새로 만든다.** 같은 저장소, 같은 Google Cloud 프로젝트를 쓴다(API 한도도 같이 쓴다. 3장 "여러 프로젝트로 우회하지 않는다" 그대로).
-  - `wren` — 영어, 호주 학부모(OC·Selective 시험 준비). 소개하는 우리 제품: https://vocabmap-au.vercel.app (Wren).
+  - `wren` — 영어, 호주 학부모(OC·Selective 시험 준비). 소개하는 우리 제품: ~~https://vocabmap-au.vercel.app~~ → **https://wrenprep.com (Wren, 정식 도메인, 2026-12-05 대표님 승인)**. 설명란 `cta`는 `https://wrenprep.com/free/?src=yt-wren…`, 댓글 추천은 `?src=yt-wren-comment`, 고정 댓글은 `?src=yt-wren-pin`, 영상별 설명란은 `?src=yt-wren-<id>`로 출처를 나눈다.
     채널 이름 **"Wren Practice Room — OC & Selective"**.
-  - `testhub` — 한국어, 영어 시험(IELTS·TOEFL·TOEIC·PTE) 준비하는 사람. 소개하는 우리 제품: https://th-staging.studymec.com (TestHub).
-    채널 이름 **"테스트허브 영어시험 연습실"**.
+  - `testhub` — ~~한국어, 영어 시험 준비하는 사람, 채널 이름 "테스트허브 영어시험 연습실", 제품 링크 TestHub 시험용 주소~~ → **2026-12-05 대표님 결정("TestHub 채널도 영어로 바꿔줘")으로 영어 채널로 바꿈.**
+    - 언어·대상: **영어**, 동남아(SEA)의 성인·대학생 영어 시험(IELTS·TOEFL·TOEIC·PTE) 수험생. 제품 브랜드가 **Mockday**(mockdayprep.com)로 바뀌었고 출시 순서가 일본·대만·동남아 먼저, 한국 나중이라서다(13장 "Mockday SNS 언어"와 같은 방향).
+    - 채널 이름 **"Mockday — IELTS · TOEFL · TOEIC · PTE Practice"**, 핸들 **@mockdayprep**. 내부 키는 `testhub` 그대로(시크릿 `YT_REFRESH_TOKEN_TESTHUB`·`channelIds.testhub`·워크플로 이름 안 바꿈).
+    - 목소리: `en-US-Chirp3-HD-Leda`, 대체 `en-US-Chirp3-HD-Kore`(무료 Chirp 3 HD, `tts.voicesByChannel.testhub.en`).
+    - 공개 시간: **싱가포르 시간(Asia/Singapore) 19~21시**(수험생 저녁).
+    - **출시 전에는 링크 없음:** `affiliate.default.testhub.cta = ""`(설명란에 제품 줄·"운영" 줄이 안 붙음), 고정 댓글은 "Follow for launch news"만, 댓글 추천(`offers.json`)에서 TestHub 항목 삭제. 시험용(th-staging) 주소는 어디에도 쓰지 않는다(12장).
+      TODO: mockdayprep.com이 열리면(대표님 확인 후) `cta`를 `https://mockdayprep.com/?src=yt-mockday`로, 고정 댓글은 `?src=yt-mockday-pin`, 댓글 추천은 `?src=yt-mockday-comment`로 넣는다.
+    - 영상 주제 10개(`extraTopics`의 `th-*`)는 그대로 두고 영어 주제·`langs: ["en"]`로 바꿨다. 첫 영상 `phrases/th-formats.json`도 영어로 다시 썼다.
+    - **자동 더빙 끄기, 자막만(2026-12-05 대표님 결정 "추천대로 더빙 끄고 자막만 켜줘"):** 영어 시험 연습 채널이라 리스닝·스피킹 예시가 현지어로 더빙되면 안 된다.
+      채널을 만든 직후 YouTube Studio → 설정 → 업로드 기본 설정 → 고급 설정 → **"자동 더빙 허용(Allow automatic dubbing)" 끄기**(채널 단위. API로는 못 바꿈 → 채널 만드는 세션 k-68이나 대표님이 화면에서). 이미 올라간 영상이 있으면 영상별 "언어 → 자동 더빙"도 끈다.
+      자막: 유튜브 자동 영어 자막(TTS라 정확도 높음) + 시청자가 고르는 **자동 번역 자막**을 그대로 쓴다(기본으로 켜져 있음). 대본으로 자막 파일을 직접 올리는 것(`captions.insert`, 영상당 쿼터 400)은 하루 6개 업로드(1600×6=9600)로 기본 쿼터 10,000을 거의 다 써서 지금은 하지 않는다 — 쿼터 증설이 되면 다시 검토.
 - **하루 업로드 6개를 이렇게 나눈다:** 한국어 따라하면 끝 본편 1 + 쇼츠 1, wren 본편 1 + 쇼츠 1, testhub 본편 1 + 쇼츠 1.
   영어 Copy My Screen은 2027-01-27 평가 때까지 **0개**(설정 `tutorialRules.perLang.en = 0`, `uploadsPerDay = 6`).
 - **첫 달은 목소리만(TTS).** 새 채널 2개에는 만화 그림을 쓰지 않는다. 목소리는 무료 Chirp 3 HD(5장)라 새 채널 비용은 0원이다.
-- **공개 시간:** wren은 시드니 시간 19~21시(학부모 저녁), testhub는 한국 시간 7~9시.
+- **공개 시간:** wren은 시드니 시간 19~21시(학부모 저녁), testhub는 ~~한국 시간 7~9시~~ → 싱가포르 시간 19~21시(2026-12-05 영어 전환).
 - **설명란:** 우리 제품 링크는 `cta`라는 이름으로 넣고(공식 사이트 줄 바로 뒤), 제휴 고지(수수료) 대신 "이 채널은 ○○를 만드는 사람들이 운영합니다" 한 줄을 쓴다. 제휴 링크가 없으면 수수료 고지는 쓰지 않는다.
-- **영상에 쓰는 문제는 무료·허용 목록에 있는 것만:** Wren은 무료 공개 시험지(free papers)의 문제만, TestHub는 공개 샘플(public sample) 문항만. 유료 문제·남의 시험 문제는 영상에 넣지 않는다.
+- **영상에 쓰는 문제는 무료·허용 목록에 있는 것만:** Wren은 무료 공개 시험지(free papers)의 문제만, Mockday(옛 TestHub)는 공개 샘플(public sample) 문항만. 유료 문제·남의 시험 문제는 영상에 넣지 않는다.
 - **상표·면책(모든 영상 설명란과 고정 댓글에):**
   - Wren: "Wren is independent and not affiliated with the NSW Department of Education; all questions are Wren's original questions, not official papers." 공식 시험지를 묻는 댓글에는 교육부의 무료 샘플 시험지를 먼저 안내한다.
-  - TestHub: "IELTS·TOEFL·TOEIC·PTE는 각 소유자의 상표이며, TestHub와 이 채널은 해당 기관과 관련이 없습니다. 연습 점수는 추정치입니다."
+  - Mockday(채널 `testhub`, 2026-12-05부터 영어): "IELTS, TOEFL, TOEIC and PTE are trademarks of their owners; this channel and Mockday are not affiliated with them. Practice scores are estimates." 영상·설명란·고정 댓글에는 TestHub가 아니라 Mockday라고 쓴다.
   - 응시 자격·접수·이의 제기·시험 날짜·결과 같은 질문에는 공식 페이지 이상을 말하지 않는다(댓글 규칙 `ops/roles/comments.md` 3b).
   - 우리 제품 소개도 "5개 중 1개" 한도 안에서만 한다(제휴 상품과 같은 기준).
 - **마케팅 예산:** 전체 합쳐 월 **US$300 이하**. 돈이 드는 일은 2장대로 제안 후 승인.
 - **설정 위치:** `upload/config.ci.json`의 `brands`·`channelSchedule`·`channelIds`·`affiliate.default.wren/testhub(cta)`·`publishWindow`·`timezone`·`channelText`·`tts.voicesByChannel`·`extraTopics`(채널당 주제 10개; 정의 파일이 없는 주제는 써질 때까지 자동으로 건너뜀).
-  첫 영상: `forms/wren-tour.js`(Wren 시작 페이지 3분 안내, 가상의 학부모 Alex Sample, 결제·완료 버튼은 누르지 않음), `phrases/th-formats.json`(IELTS·TOEFL·TOEIC·PTE 비교 카드).
+  첫 영상: `forms/wren-tour.js`(Wren 시작 페이지 3분 안내, 가상의 학부모 Alex Sample, 결제·완료 버튼은 누르지 않음), `phrases/th-formats.json`(IELTS·TOEFL·TOEIC·PTE 비교 카드, 2026-12-05부터 영어).
   고정 댓글 문구: `ops/pins/wren.md`, `ops/pins/testhub.md`.
+  - **Wren 영상 주제 5개 추가(2026-12-05 대표님 승인):** 카드형(`phrases/*.json`, `channel: "wren"`, 영어, 학부모 대상)으로 `wren-timeline`(2028 입학 일정, 교육부 발표 기준) · `wren-reading-tasks`(Selective Reading 5가지 과제) · `wren-ts-01`(Thinking Skills 두 화자 문제, Wren 무료 연습 문제 tsp-201만) · `wren-vocab-01`(Wren 무료 Reading 시험지 2개에서 단어 20개 — 수학(MR)은 무료 시험지가 없어 단어편을 골랐다) · `wren-format-2027`(시험 형식).
+    `phraseQueue`에 넣었고 `phrases.js --next --channel wren`이 하루 1편씩 만든다(같은 날 run-day가 wren 영상을 만들었으면 건너뜀, `channelSchedule.wren`). `channelIds.wren`이 비어 있으면 올리지 않는다. 밤 제작 단계는 워크플로 패치에 추가해 두었다(아래 줄).
+    **영상 나레이션에는 판매 문구(가격·할인·SUMMER 출시가 등)를 넣지 않는다.** 우리 제품 링크는 설명란 CTA(`https://wrenprep.com/free/?src=yt-wren-<id>`)와 맞는 가이드 링크(`https://wrenprep.com/guides/<slug>/?src=yt-wren-<id>`)에만 둔다.
+    결과 발표 시기: 교육부 페이지 일정표는 Selective 8월·OC 9월이고, 같은 페이지의 설명회 녹취는 "OC는 Term 4"라고 해서 OC를 Term 3라고 말하지 않는다(영상은 "8월·9월, 공식 페이지 확인").
 - **대표님 할 일(9장에도 적음):** 브랜드 채널 2개 만들기 → 전화 인증 → 고급 기능 켜기 → 채널마다 refresh token 발급(`YT_REFRESH_TOKEN_WREN`, `YT_REFRESH_TOKEN_TESTHUB`) → `check-tokens` 실행해서 나온 채널 ID를 알려 주시면 `channelIds`에 적음. ~~Google 결제 월 상한 결정~~(같은 날 무료 목소리 결정으로 불필요, 5장).
   토큰이 들어오기 전에는 두 채널 제작이 자동으로 건너뛰어지고(로그에 "no token yet"), 기존 채널은 그대로 돈다.
   - **워크플로 파일(`.github/workflows/*.yml`) 변경은 패치로 둠:** 이 세션의 GitHub 토큰에 `workflow` 권한이 없어 올릴 수 없었다. `youtube-forms/ops/plans/2026-12-04-workflows-wren-testhub.patch`를 `workflow` 권한이 있는 토큰(또는 GitHub 웹 편집기)으로 적용해야 새 채널 토큰이 워크플로에 전달되고 TestHub 밤 제작 단계가 생긴다(`git apply youtube-forms/ops/plans/2026-12-04-workflows-wren-testhub.patch`). 적용 전까지 새 채널 토큰을 넣어도 워크플로가 읽지 못한다.
@@ -197,3 +210,55 @@
   - 서식을 다시 내보내려면: 맥북에서 실제 사이트를 가상의 정보로 제출·결제 직전까지 녹화 → 실제 화면 단계(`stepsLive`)를 쓰고 `liveForms`에 추가.
   - 실제 사이트가 가상의 정보로는 끝까지 진행되지 않는 서식(예: 실제 여권 스캔이 필요한 경우)은 갈 수 있는 화면까지만 실제로 찍고, 그 뒤는 만들지 않거나 대표님께 묻는다.
   - 이미 공개된 연습 화면 영상은 그대로 두되(설명란에 연습용 안내 추가 여부는 제안 사항), 실제 화면판이 준비되면 교체를 제안한다.
+
+## 13. 2026-12-05 결정 (맥북 세션 k-68)
+- **Wren 유튜브 퍼널 5개 승인**("진행할 것"):
+  - Wren 링크를 wrenprep.com/free/로 변경 — PR #139로 완료.
+  - Wren 영상 5종 추가 — PR #139로 완료.
+  - 고정 댓글 자동 달기: 맥북 09:30 작업의 2단계, `~/.follow-done-studio/pin-comments.js`. pin 파일과 채널 ID가 있는 채널만, 하루 10개 이하.
+  - Wren 채널이 생기면 자동 더빙도 켠다.
+  - 유튜브 광고 시험: 하루 A$5~10, 12월 중순~1월 말, 최대 약 A$500. Wren 채널이 생기면 시작한다. 가입·결제 개선(묶음 ①~③)은 2026-12-05 배포 완료.
+- 대표님 보고: Stripe 대표자 신분증 제출 완료, Wren 실제 결제·환불 테스트 완료. TestHub(Mockday)도 같은 과정 진행 중.
+- **SNS 연계 1~5번 전부 승인**("SNS 1~5번 전부 진행해줘"):
+  - Wren: 페이스북 + 인스타 + 스레드. Mockday: 인스타 + 스레드 중심.
+  - 계정 이름 @wrenprep, @mockdayprep.
+  - Wren 메타 광고 하루 A$5~10, 최대 약 A$500. 유튜브 광고와 합쳐 월 US$300 안.
+  - 그룹·카페 글은 초안만 쓰고 대표님이 직접 올린다.
+  - Mockday는 출시 전 "출시 알림"으로 운영한다.
+  - 세부 규칙·링크·대표님 할 일: `ops/social/README.md`.
+- **SNS 담당자 지정(2026-12-05)**: "계정 생성 이후부터는 네가 직접 관리하는 거야. 담당자라고." → 인스타·스레드·페북 계정(Wren @wrenprep.au, Mockday)이 만들어진 뒤에는 Claude가 담당자로 운영한다.
+  - 게시: 승인된 계획(`ops/social/`)에 따라 매일 자동으로 올린다.
+  - 다음 2주 게시물: Claude가 직접 쓴다.
+  - 숫자 보고: 매주 한다.
+  - 대표님이 직접 하는 것: 계정 생성, 로그인·인증, 결제·광고비.
+  - Wren 인스타 사용자 이름은 **@wrenprep.au**(대표님의 기존 계정 ji613373을 바꿔서 씀). 새로 만든 @wren.prep은 가입 직후 정지됐다가 같은 날 풀렸다. 대표님 승인("1, 2 승인"): Wren은 @wrenprep.au만 쓴다. @wren.prep은 지우지 않고 며칠 쉬게 둔 뒤(로그인·게시 안 함) 2026-12-10쯤 **@mockdayprep**으로 이름을 바꿔 Mockday 계정으로 쓴다. 새 계정은 만들지 않는다.
+- **SNS 자동 게시 방법(2026-12-05, "1, 2 승인")**:
+  - 대표님 페이스북은 2단계 인증 코드와 복구 코드가 모두 막혀 메타 개발자 앱을 만들 수 없다.
+  - ① 예약 게시 서비스 **Buffer**(무료)를 쓴다. 인스타 @wrenprep.au는 인스타그램 로그인으로 연결하고, 스레드도 되면 같이 연결한다. 연결은 대표님 휴대폰에서 한다(이 맥에서 메타 로그인 금지).
+  - Claude는 Buffer 화면에서 그림을 올리고 게시를 예약하며, 매일 예약을 채운다.
+  - ② 페이스북 계정 복구를 신청한다(며칠). 복구되면 페이지·광고·공식 API를 연결한다.
+- **Mockday SNS 언어(2026-12-05, "1 승인")**: Mockday 출시 순서가 일본·대만·동남아 먼저, 한국 나중으로 바뀌었다(k-65 전달). 그래서 Mockday SNS는 **영어로 동남아 수험생**부터 시작하고, 일본어·번체 중국어는 각 시장을 열 때 더한다. 한국어 게시물 계획은 보류한다. 유료 광고는 Google Ads만.
+- **광고 기간 변경(2026-12-05, 대표님 결정, k-65 전달)**:
+  - Wren 유튜브 광고 시험은 **2027-01-01에 끝낸다**(원래는 1월 말). Wren 채널이 생긴 날부터 시작하고, 하루 A$5~10.
+  - **2027-01-02부터 Wren Google 검색 광고를 하루 A$10**으로 시작한다(k-65 담당). 한 달이면 약 A$310(약 US$200).
+  - 마케팅+도구 상한 **월 US$300은 그대로**다. 1월에 메타 광고를 하면 검색 광고와 도구 비용을 뺀 나머지 안에서만 한다. 시작 전에 금액을 보고하고 승인받는다.
+
+## 14. 2026-12-05 결정 — 주간 데이터 점검 (Wren·Mockday와 같은 방식)
+- 대표님: "유튜브 채널도 같은 방식으로 주간 점검 만들어줘". 그리고 "테스트 메일은 grakorea.kim@gmail.com으로 통일해. mec는 어학원 업무 위주야."
+- 매주 월요일 08:20(KL)에 GitHub 작업 `weekly-analytics`가 채널별 지난주 숫자를 읽어 `seo/analytics/<날짜>.json`·`.md`에 저장한다. 읽기만 하는 작업이다.
+  - 조회, 시청 시간, 평균 시청 비율, 구독 증감, 들어온 길, 나라, 영상별 숫자, 노출·클릭률, 시청 유지 그래프의 큰 이탈 지점
+- 월요일 11:00(KL) 클라우드 점검이 이 숫자를 읽어 무엇이 잘 되고 무엇이 안 되는지 정리한다.
+  - 다음에 만들 영상, 첫 3초·제목·썸네일 시험 같은 개선 제안을 `ops/approvals/`에 번호로 올린다.
+  - 결과를 **grakorea.kim@gmail.com**으로 한국어 메일 한 통 보낸다. 대표님이 승인한 메일이라 이 메일만 예외로 보낸다.
+- 공개 영상·설정 변경은 지금처럼 승인 뒤에만 한다. 자동 제목 교체는 기존 `seo-review`(격주) 규칙 그대로다.
+- 온라인 사업의 테스트 가입·테스트 메일·자동 보고는 grakorea.kim@gmail.com(필요하면 +주소)으로 한다. mecacademy.adm@gmail.com은 어학원 업무용이다.
+- **SNS 주간 점검 (2026-12-05, 대표님: "SNS 계정들도 같은 방식으로 주간 점검")**: 매주 월요일 10:30(KL) 클라우드 점검이 SNS를 함께 본다.
+  - 사이트 숫자: Wren·Mockday 주간 데이터의 링크별 방문·무료 시험·결제(ig-/th-/fb-/community-/meta-)
+  - 공개 프로필의 팔로워 수(`ops/social/metrics/`에 기록)와 이번 주 게시물
+  - 이 숫자로 잘 된 주제와 형식을 찾는다. 다음 주 게시물 조정은 내용 규칙 안에서 PR로 올린다.
+  - 돈·광고·방향 변경은 번호 제안으로 올린다.
+  - 결과는 grakorea.kim@gmail.com으로 "[SNS 주간 점검 결과]" 메일 한 통을 보낸다. 계정·게시물은 이 점검에서 바꾸지 않는다.
+- **검색 홍보 블로그(2026-12-05, "1,3 승인")**:
+  - ① Wren 사이트(wrenprep.com/guides)에 학부모가 검색하는 질문에 답하는 영어 안내 글을 **주 2개** 더한다. 작성·게시는 Wren 담당 탭이 하고, 주제는 SNS 계획과 맞춘다.
+  - ③ Mockday 사이트(mockdayprep.com)가 열리면 영어시험 글은 그 사이트에 쓴다.
+  - ② studymec.com 소식란에 시험 글을 올리는 안은 **승인 안 함**. studymec에는 손대지 않는다.

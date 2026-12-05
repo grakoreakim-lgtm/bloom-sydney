@@ -1,5 +1,5 @@
 {
-  "_": "What a comment reply may recommend. One entry per product/service. Replies may only link to offers listed here, and only when the offer truly fits the commenter's situation. 'fits' and 'notFor' are what the reply writer matches against. Add a new channel's products (e.g. AI glasses) the same way. \"kind\": \"own\" = our own product (Wren, TestHub): no commission, so the reply must carry that entry's own 'disclosure' text instead of the affiliate line; own-product mentions count toward the 1-in-5 cap like any offer (ops/roles/comments.md 3b).",
+  "_": "What a comment reply may recommend. One entry per product/service. Replies may only link to offers listed here, and only when the offer truly fits the commenter's situation. 'fits' and 'notFor' are what the reply writer matches against. Add a new channel's products (e.g. AI glasses) the same way. \"kind\": \"own\" = our own product (Wren; Mockday after launch): no commission, so the reply must carry that entry's own 'disclosure' text instead of the affiliate line; own-product mentions count toward the 1-in-5 cap like any offer (ops/roles/comments.md 3b). 2026-12-05: the TestHub sample offer (staging link, Korean) was removed when the testhub channel switched to English for Mockday; no Mockday offer until mockdayprep.com is live. TODO then (owner confirms first): add id 'mockday', kind own, link https://mockdayprep.com/?src=yt-mockday-comment, English facts/disclosure with the trademark line (IELTS, TOEFL, TOEIC and PTE are trademarks of their owners; Mockday is not affiliated with them. Practice scores are estimates.).",
   "disclosure": {
     "ko": "(제휴 링크라 구매 시 채널에 수수료가 지급될 수 있어요. 가격은 같아요.)",
     "en": "(Affiliate link: the channel may earn a commission at no extra cost to you.)"
@@ -28,19 +28,11 @@
     },
     {
       "id": "wren", "kind": "own", "category": "course", "name": { "en": "Wren — OC & Selective practice tests" },
-      "link": { "default": "https://vocabmap-au.vercel.app/start/?src=yt-wren-comment" },
+      "link": { "default": "https://wrenprep.com/free/?src=yt-wren-comment" },
       "fits": ["parent asks where to practise OC or Selective Reading in the real format", "asks how to see which question types their child misses", "asks for a timed practice test with explanations"],
       "notFor": ["questions about eligibility, applications, appeals, test dates or placement results (point to the NSW Department of Education page only)", "asks for official past papers (link the Department's free sample papers first)", "children outside NSW OC/Selective"],
       "facts": { "en": "The first Reading practice test is free, no card needed. Wren's questions are its own original questions, not official papers. Wren is independent and not affiliated with the NSW Department of Education." },
       "disclosure": { "en": "(Wren is our own product. The first practice test is free; no card needed.)" }
-    },
-    {
-      "id": "testhub-sample", "kind": "own", "category": "course", "name": { "ko": "TestHub 무료 샘플 테스트 (IELTS Academic)" },
-      "link": { "default": "https://th-staging.studymec.com/sample/ielts_academic?src=yt-ko-comment" },
-      "fits": ["asks where to try an IELTS/TOEFL/TOEIC/PTE-style practice without signing up", "asks what the test format feels like before registering", "asks how long a short practice takes"],
-      "notFor": ["questions about registration, fees, eligibility, score appeals or official results (point to the official test maker's site only)", "asks for official practice material (link the test maker's free samples first)"],
-      "facts": { "ko": "가입 없이 15분·10문제 샘플(듣기·읽기)을 바로 해 볼 수 있어요. 연습 점수는 추정치이고 공식 점수가 아니에요. IELTS·TOEFL·TOEIC·PTE는 각 소유자의 상표이며 TestHub는 해당 기관과 관련이 없어요." },
-      "disclosure": { "ko": "(TestHub는 저희가 직접 만드는 서비스예요. 샘플은 무료·가입 없음이고, 연습 점수는 공식 점수가 아니에요.)" }
     }
   ]
 }
