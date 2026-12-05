@@ -1,0 +1,29 @@
+{
+ "title": "全家一起做家事",
+ "words": {
+  "relative": "親戚",
+  "chore": "家事、家務",
+  "tidy": "整理乾淨、收拾",
+  "laundry": "要洗或洗好的衣服",
+  "sibling": "兄弟姊妹",
+  "vacuum": "用吸塵器打掃",
+  "trash": "垃圾",
+  "grocery": "食品雜貨、買回來的菜",
+  "prepare": "準備",
+  "cozy": "溫馨舒適的",
+  "delicious": "非常好吃的",
+  "grateful": "感激的、感謝的"
+ },
+ "panels": {
+  "1": "今天晚上 relative 都要來我們家喔！",
+  "2": "客人來之前，我們一起分工做 chore 吧！",
+  "3": "房間 tidy 好了！玩具也都放回原位！",
+  "4": "幫忙把 laundry 摺好喔。爸爸去買晚餐的菜！",
+  "5": "如果有 sibling，就可以一人一半了…",
+  "6": "現在輪到客廳 vacuum 了！Kongi，沒事的！",
+  "7": "Kongi！我又要撿掉滿地的 trash 了啦！",
+  "8": "grocery 買回來了！開始 prepare 晚餐！",
+  "9": "家裡好 cozy，菜也好 delicious 呀！",
+  "10": "河俊，今天謝謝你幫忙，我真的好 grateful！"
+ }
+}
