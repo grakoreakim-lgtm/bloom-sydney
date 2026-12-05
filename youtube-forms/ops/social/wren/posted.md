@@ -4,3 +4,5 @@
 
 | 날짜(현지) | 시간 | 네트워크 | 계획 번호 | 링크 src | 비고 |
 |---|---|---|---|---|---|
+| 2026-12-05 | 12:13 | blog | guide #8 | guide-holiday | https://wrenprep.com/guides/holiday-plan-15-minutes-a-day/ |
+| 2026-12-05 | 12:13 | blog | guide #3 | guide-oc-or-sel | https://wrenprep.com/guides/oc-or-selective-which-test/ |
