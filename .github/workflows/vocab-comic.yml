@@ -1,0 +1,49 @@
+# Vocabulary comic episode from youtube-forms/vocab/units/<SERIES>/U<nn> (script JSON + panels + audio made elsewhere).
+# Only assembles and uploads. PRIVATE unless "public" is ticked (owner asked for that video to go out).
+name: vocab-comic
+
+on:
+  workflow_dispatch:
+    inputs:
+      unit: { description: 'vocab/units/<SERIES>/U<nn>', required: true, default: 'vocab/units/JR/U01' }
+      channel: { description: 'channel key (ko, en, wren, testhub)', required: true, default: 'ko' }
+      upload: { description: 'upload', type: boolean, default: true }
+      public: { description: 'publish now (otherwise private)', type: boolean, default: false }
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults: { run: { working-directory: youtube-forms } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Install
+        run: |
+          npm install --no-audit --no-fund
+          npm install --no-save playwright@1.50.0
+          npx playwright install --with-deps chromium
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-cjk > /dev/null
+      - name: Write secrets
+        env:
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
+          YT_REFRESH_TOKEN_KO: ${{ secrets.YT_REFRESH_TOKEN_KO }}
+          YT_REFRESH_TOKEN_EN: ${{ secrets.YT_REFRESH_TOKEN_EN }}
+          YT_REFRESH_TOKEN_WREN: ${{ secrets.YT_REFRESH_TOKEN_WREN }}
+          YT_REFRESH_TOKEN_TESTHUB: ${{ secrets.YT_REFRESH_TOKEN_TESTHUB }}
+        run: node upload/secrets-from-env.js
+      - name: Build (and upload)
+        env:
+          UNIT: ${{ github.event.inputs.unit }}
+          CH: ${{ github.event.inputs.channel }}
+          UP: ${{ github.event.inputs.upload }}
+          PUB: ${{ github.event.inputs.public }}
+        run: node upload/vocab-comic.js "$UNIT" --channel "$CH" --config upload/config.ci.json $([ "$UP" = "true" ] && echo --upload) $([ "$PUB" = "true" ] && echo --public) | tee -a $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'vocab-${{ github.run_id }}', path: 'youtube-forms/out/vocab/**', retention-days: 7, if-no-files-found: ignore }
