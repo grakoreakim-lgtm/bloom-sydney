@@ -10,6 +10,7 @@ on:
       channel: { description: 'channel key (blank = by language: ko→mdko, ja→mdja, zh→mdzh, en→testhub)', required: false, default: '' }
       upload: { description: 'upload', type: boolean, default: true }
       public: { description: 'publish now (otherwise private)', type: boolean, default: false }
+      native_cc: { description: 'only add ko/ja/zh subtitle tracks to this existing English-edition video id (no build, no upload)', required: false, default: '' }
 
 permissions:
   contents: read
@@ -48,7 +49,10 @@ jobs:
           CH: ${{ github.event.inputs.channel }}
           UP: ${{ github.event.inputs.upload }}
           PUB: ${{ github.event.inputs.public }}
-        run: node upload/vocab-comic.js "$UNIT" --lang "${LG:-ko}" $([ -n "$CH" ] && echo --channel "$CH") --config upload/config.ci.json $([ "$UP" = "true" ] && echo --upload) $([ "$PUB" = "true" ] && echo --public) | tee -a $GITHUB_STEP_SUMMARY
+          NCC: ${{ github.event.inputs.native_cc }}
+        run: |
+          if [ -n "$NCC" ]; then node upload/vocab-comic.js "$UNIT" --native-cc "$NCC" $([ -n "$CH" ] && echo --channel "$CH") --config upload/config.ci.json | tee -a $GITHUB_STEP_SUMMARY; exit 0; fi
+          node upload/vocab-comic.js "$UNIT" --lang "${LG:-ko}" $([ -n "$CH" ] && echo --channel "$CH") --config upload/config.ci.json $([ "$UP" = "true" ] && echo --upload) $([ "$PUB" = "true" ] && echo --public) | tee -a $GITHUB_STEP_SUMMARY
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'vocab-${{ github.run_id }}', path: 'youtube-forms/out/vocab/**', retention-days: 7, if-no-files-found: ignore }
