@@ -1,0 +1,154 @@
+{
+ "id": "wren-results",
+ "channel": "wren",
+ "lang": "en",
+ "categoryId": "27",
+ "country": "OC & Selective",
+ "topic": "Results and offers",
+ "flag": "🎓",
+ "target": {
+  "lang": "en",
+  "label": {
+   "en": "English"
+  },
+  "voice": {
+   "languageCode": "en-AU",
+   "name": "en-AU-Chirp3-HD-Leda"
+  },
+  "fallbackVoice": {
+   "languageCode": "en-AU",
+   "name": "en-AU-Chirp3-HD-Kore"
+  }
+ },
+ "checkedOn": "2026-12-05",
+ "thumbYear": "2027",
+ "compactCards": true,
+ "_note": "Wren channel card episode (OWNER-RULES §11, 2026-12-05 owner-approved topic list; batch 2). English narration (en-AU Leda via tts.voicesByChannel.wren); the key line on each card is spoken by the same voice. TTS only, no comic art. No offers or prices in the narration; the only product link is the description CTA (own ?src tag per video) and the matching guide. Description adds channelText.wren.disclaimer. All facts re-checked on the Department's pages, fetched 2026-12-05: application-process (2028 entry: outcomes 'August' for Selective and 'September' for OC; last day to change school choices 25 June 2027; no reserve decision date listed for 2028 entry yet — the only one shown is 3 December 2026 for 2027 entry, so no date is said) and outcomes (last round expected 19 August 2026 Selective and 9 September 2026 OC; outcome types Offer, Reserve list only, Offer and higher choice reserve list, Unsuccessful, Not applicable; respond by the due date or lose the offer; 'Once you decline an offer you can't get it back again'; after the reserve decision date accepted-offer holders leave higher choice reserve lists; withdrawing from a reserve list is permanent; reserve offers possibly up to end of Term 1 of the entry year (Selective) and end of Term 1 in Year 6 (OC), not guaranteed; report bands top 10% / next 15% / next 25% / lowest 50%, no score or rank; no minimum entry scores, no pass mark; no remarking; Writing marked by two examiners; talk to your child: not a measure of how they are doing at school). Mirrors Wren's guide oc-selective-results-offers (publishes 2026-12-26); guide link points to the live dates guide. Per OWNER-RULES §11, OC results are not called Term 3. No question text.",
+ "title": "OC & Selective Results Explained: Offers, Reserve Lists, Bands (2028 Entry)",
+ "lead": "OC and Selective results for 2028 entry: when they come (August for Selective, September for OC, per the Department), and what offer, reserve list, not applicable and the performance report bands mean. Exact dates come from the Department — check the official outcomes page (link below).",
+ "thumb": [
+  "OC & SELECTIVE",
+  "RESULTS EXPLAINED",
+  "OFFERS · RESERVE LISTS"
+ ],
+ "cta": "https://wrenprep.com/free/?src=yt-wren-wren-results",
+ "links": [
+  "📖 Full guide: https://wrenprep.com/guides/oc-selective-dates-2027-plan/?src=yt-wren-wren-results",
+  "🏛 Official outcomes page (NSW Department of Education): https://education.nsw.gov.au/schooling/parents-and-carers/choosing-a-school-setting/selective-high-schools/outcomes",
+  "🏛 Official dates (NSW Department of Education): https://education.nsw.gov.au/schooling/parents-and-carers/choosing-a-school-setting/selective-high-schools/application-process"
+ ],
+ "ui": {
+  "listen": "Key point",
+  "repeat": "Note it down",
+  "tip": "What to do",
+  "phrasesHead": "📋 In this video",
+  "subscribe": "🔔 Subscribe for the next practice video",
+  "ask4comments": "💬 Tell us your child's year and test (OC or Selective) in the comments and we will answer.",
+  "aiNote": "🎙 Narration is an AI voice (Google Cloud TTS). Facts are taken from the NSW Department of Education's pages and Wren's published guides.",
+  "fullN": "▶ Full video: link below",
+  "shortEnd": "The full video is linked below. Subscribe for the next one.",
+  "hookCard": "{short}.",
+  "chapters": "⏱ Chapters",
+  "recap": "Recap",
+  "start": "Start"
+ },
+ "tags": [
+  "selective test results",
+  "OC test results",
+  "selective high school offers",
+  "reserve list selective",
+  "OC reserve list",
+  "selective results 2027",
+  "performance report bands",
+  "OC test",
+  "Selective test",
+  "NSW selective school test",
+  "opportunity class test",
+  "Year 4",
+  "Year 6",
+  "Wren"
+ ],
+ "hashtags": [
+  "OCtest",
+  "SelectiveTest",
+  "NSWSelective",
+  "SelectiveResults"
+ ],
+ "intro": {
+  "title": "OC & Selective results\n**Offers · reserves**",
+  "sub": "Per the Department's outcomes page",
+  "say": "After the test in May, families wait for the outcome. When it comes, it uses words like reserve list and not applicable. Here is what each one means, from the Department's pages."
+ },
+ "phrases": [
+  {
+   "label": "When",
+   "ja": "Selective in August. OC in September.",
+   "pron": "Aug · Sep 2027",
+   "ko": "Exact days: Department page",
+   "when": "First, when. The Department's page shows outcomes in August for Selective and September for OC.",
+   "tip": "The exact days for 2028 entry are not published yet. Last round they were the nineteenth of August and the ninth of September. You see the outcome on your application dashboard."
+  },
+  {
+   "label": "Offer",
+   "ja": "A place at this school. Accept by the due date.",
+   "pron": "Offer",
+   "ko": "Miss the date, lose the offer",
+   "when": "An offer means your child has a place at that school.",
+   "tip": "Accept or decline in the dashboard by the response due date. If you do not respond in time, you lose the offer."
+  },
+  {
+   "label": "Reserve list",
+   "ja": "A waiting list. An offer may come later.",
+   "pron": "Reserve list",
+   "ko": "Not a promise",
+   "when": "A reserve list is a waiting list. If a family declines an offer, the place goes to the next child on the list.",
+   "tip": "The dashboard shows a reserve band, an estimate of when an offer might come. Offers are not guaranteed.",
+   "short": "Selective results: what does reserve list mean?"
+  },
+  {
+   "label": "Offer + higher reserve",
+   "ja": "Accept the offer and still wait for a higher choice.",
+   "pron": "Both at once",
+   "ko": "Until the reserve decision date",
+   "when": "You can have an offer at one school and a reserve place at a school you ranked higher.",
+   "tip": "You can accept the offer and still wait. After the reserve decision date, students holding an accepted offer come off higher choice reserve lists. Check the key dates."
+  },
+  {
+   "label": "Not applicable",
+   "ja": "A higher choice gave an offer, so this one doesn't apply.",
+   "pron": "Not applicable",
+   "ko": "Nothing to do",
+   "when": "Not applicable sounds worrying, but it is not.",
+   "tip": "It means your child got an offer from a school you ranked higher. Only one offer comes at first, so the order of your choices matters. You can change it until the twenty-fifth of June 2027."
+  },
+  {
+   "label": "Three rules",
+   "ja": "A declined offer can't be taken back.",
+   "pron": "Decline = final",
+   "ko": "Withdrawing is final too",
+   "when": "Three rules catch families out. First, once you decline an offer, you cannot get it back.",
+   "tip": "Second, withdrawing from a reserve list is final. Third, reserve offers can keep coming until the end of Term 1 of the start year for Selective, and Term 1 of Year 6 for OC.",
+   "short": "OC & Selective offers: three rules parents miss"
+  },
+  {
+   "label": "The report",
+   "ja": "A band per section, not a score.",
+   "pron": "Top 10 · 15 · 25 · 50",
+   "ko": "No pass mark",
+   "when": "The performance report shows a band for each section: top ten percent, the next fifteen, the next twenty-five, or the lowest fifty.",
+   "tip": "There is no score, no rank and no pass mark, and no set minimum score for any school. Test questions cannot be remarked."
+  },
+  {
+   "label": "Talking to your child",
+   "ja": "It's not a measure of how they do at school.",
+   "pron": "Sitting it is an achievement",
+   "ko": "The Department's advice",
+   "when": "Finally, the Department's advice on talking to your child about the result.",
+   "tip": "Explain that the test is not a measure of how well they are doing at school, and that sitting it is an achievement in itself."
+  }
+ ],
+ "outro": {
+  "title": "Recap: **results**",
+  "say": "Offer, reserve list, not applicable, and a band for each section. Dates come from the Department, so check the official page linked below. Subscribe, and tell us your child's year in the comments."
+ }
+}

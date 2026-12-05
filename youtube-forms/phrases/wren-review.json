@@ -1,0 +1,152 @@
+{
+ "id": "wren-review",
+ "channel": "wren",
+ "lang": "en",
+ "categoryId": "27",
+ "country": "OC & Selective",
+ "topic": "Review a practice test",
+ "flag": "🎓",
+ "target": {
+  "lang": "en",
+  "label": {
+   "en": "English"
+  },
+  "voice": {
+   "languageCode": "en-AU",
+   "name": "en-AU-Chirp3-HD-Leda"
+  },
+  "fallbackVoice": {
+   "languageCode": "en-AU",
+   "name": "en-AU-Chirp3-HD-Kore"
+  }
+ },
+ "checkedOn": "2026-12-05",
+ "thumbYear": "2027",
+ "compactCards": true,
+ "_note": "Wren channel card episode (OWNER-RULES §11, 2026-12-05 owner-approved topic list; batch 2). English narration (en-AU Leda via tts.voicesByChannel.wren); the key line on each card is spoken by the same voice. TTS only, no comic art. No offers or prices in the narration; the only product link is the description CTA (own ?src tag per video) and the matching guide. Description adds channelText.wren.disclaimer. Advice mirrors Wren's guide how-to-use-a-practice-test (Wren's advice, said so in the narration). Department fact re-checked on the outcomes page, fetched 2026-12-05: the performance report shows a band per section (top 10%, next 15%, next 25%, lowest 50% of candidates), no individual score or rank. Worked question: question 4 of Wren's FREE OC Reading paper (oc-reading-1, story 'The Boat Shed', answer C, current wording after the 2026-12-04 rework — the guide still shows the older option wording, so the paper's live wording is used here). Narration calls it a practice question, not official; no Wren name in narration. Guide link points to the live free-OC-test guide (how-to-use-a-practice-test publishes 2026-12-12).",
+ "title": "How to Review an OC or Selective Practice Test: Wrong Answers First (4 Steps)",
+ "lead": "A practice paper is a check, not a lesson. The marks come from the review: why each wrong answer happened. Here is a four-step review in about twenty minutes, worked on one practice question from Wren's free OC Reading paper (Wren's own, not an official paper).",
+ "thumb": [
+  "PRACTICE TESTS",
+  "REVIEW WRONG ANSWERS FIRST",
+  "4 STEPS · 20 MINUTES"
+ ],
+ "cta": "https://wrenprep.com/free/?src=yt-wren-wren-review",
+ "links": [
+  "📖 Full guide: https://wrenprep.com/guides/free-oc-practice-test-2027/?src=yt-wren-wren-review",
+  "🏛 Official outcomes page (NSW Department of Education): https://education.nsw.gov.au/schooling/parents-and-carers/choosing-a-school-setting/selective-high-schools/outcomes"
+ ],
+ "ui": {
+  "listen": "Step",
+  "repeat": "Your turn: think",
+  "tip": "Why it matters",
+  "phrasesHead": "📋 In this video",
+  "subscribe": "🔔 Subscribe for the next practice video",
+  "ask4comments": "💬 Tell us your child's year and test (OC or Selective) in the comments and we will answer.",
+  "aiNote": "🎙 Narration is an AI voice (Google Cloud TTS). Facts are taken from the NSW Department of Education's pages and Wren's published guides.",
+  "fullN": "▶ Full video: link below",
+  "shortEnd": "The full video is linked below. Subscribe for the next one.",
+  "hookCard": "{short}.",
+  "chapters": "⏱ Chapters",
+  "recap": "Recap",
+  "start": "Start"
+ },
+ "tags": [
+  "how to use practice tests",
+  "OC practice test",
+  "selective practice test",
+  "reviewing mistakes",
+  "OC test preparation",
+  "selective test 2027",
+  "reading practice test year 4",
+  "OC test",
+  "Selective test",
+  "NSW selective school test",
+  "opportunity class test",
+  "Year 4",
+  "Year 6",
+  "Wren"
+ ],
+ "hashtags": [
+  "OCtest",
+  "SelectiveTest",
+  "NSWSelective",
+  "PracticeTest"
+ ],
+ "intro": {
+  "title": "Practice tests\n**Wrong answers first**",
+  "sub": "A 4-step review in 20 minutes",
+  "say": "Many families do a practice paper every weekend. The score goes up and down, and little changes. The paper is only half the work. The other half is the review."
+ },
+ "phrases": [
+  {
+   "label": "A paper is a check",
+   "ja": "A paper shows what is weak. It does not fix it.",
+   "pron": "Check, not lesson",
+   "ko": "Same mistakes come back",
+   "when": "First, what a paper is for. It tells you which question types your child gets wrong.",
+   "tip": "On the real test, the Department gives a band for each section, not a score. So practice papers are where your family sees which questions went wrong, and why."
+  },
+  {
+   "label": "Step 1",
+   "ja": "Sort the wrong answers by type, not by number.",
+   "pron": "Sort by type",
+   "ko": "Five of one type = one problem",
+   "when": "Step one: sort the wrong answers by question type.",
+   "tip": "Five wrong answers on what a phrase means is one problem, not five."
+  },
+  {
+   "label": "Step 2",
+   "ja": "Ask: why did that option look right?",
+   "pron": "Explain the choice",
+   "ko": "Before seeing the reason",
+   "when": "Step two: for each wrong answer, your child explains their choice before seeing the reason.",
+   "tip": "The cause is usually one of a few: did not read the question carefully, ran out of time, chose a word that matched the text, or did not know a word.",
+   "short": "Practice tests: the one question to ask after a wrong answer"
+  },
+  {
+   "label": "Step 3",
+   "ja": "Read why the right answer is right, and why yours was wrong.",
+   "pron": "Both reasons",
+   "ko": "Stops the same mistake",
+   "when": "Step three: read the reason for the right answer, and for the wrong one. Both.",
+   "tip": "Knowing C was right is not enough. Knowing why B was wrong stops the same mistake next time."
+  },
+  {
+   "label": "Step 4",
+   "ja": "Write one rule in your child's own words.",
+   "pron": "One rule, one line",
+   "ko": "In a notebook",
+   "when": "Step four: write one rule in a notebook, in your child's own words.",
+   "tip": "Then practise three or four new questions of the weakest type before the next paper."
+  },
+  {
+   "label": "Worked · the boat shed",
+   "ja": "Customers won't take no from Nell, but take it from Grandad.",
+   "pron": "What does Nell realise?",
+   "ko": "A practice question",
+   "when": "Here is a practice question, not from an official paper. Nell, eleven, helps at her grandad's boat shed. The same people who would not take a refusal from her took it perfectly well from a man with grey hair who did not look up.",
+   "tip": "Say your child chose B: the customers hurt her feelings. Ask why. The text says the opposite: she was not offended."
+  },
+  {
+   "label": "The answer · C",
+   "ja": "They care more about who says no than why.",
+   "pron": "Answer: C",
+   "ko": "Two moments side by side",
+   "when": "The answer is C. Grandad gives the same no, without even looking up. The only thing that changed is who said it.",
+   "tip": "The rule for the notebook: when a writer puts two moments side by side, look for what is different, and check feelings against the words."
+  },
+  {
+   "label": "How often",
+   "ja": "One whole paper every one or two weeks.",
+   "pron": "Our advice",
+   "ko": "Every week near the test",
+   "when": "Finally, how often to sit a whole paper. This is our advice, not the Department's.",
+   "tip": "For most children, one paper every one or two weeks, with short practice by type in between. A paper every day leaves no time for the review, and the review is where the marks come from."
+  }
+ ],
+ "outro": {
+  "title": "Recap: **the 4-step review**",
+  "say": "Sort by type, ask why it looked right, read both reasons, write one rule. Subscribe for the next practice video, and tell us in the comments how often your child sits a paper."
+ }
+}

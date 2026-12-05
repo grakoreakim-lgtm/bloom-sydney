@@ -1,0 +1,153 @@
+{
+ "id": "wren-pacing",
+ "channel": "wren",
+ "lang": "en",
+ "categoryId": "27",
+ "country": "OC & Selective",
+ "topic": "Pacing per question",
+ "flag": "🎓",
+ "target": {
+  "lang": "en",
+  "label": {
+   "en": "English"
+  },
+  "voice": {
+   "languageCode": "en-AU",
+   "name": "en-AU-Chirp3-HD-Leda"
+  },
+  "fallbackVoice": {
+   "languageCode": "en-AU",
+   "name": "en-AU-Chirp3-HD-Kore"
+  }
+ },
+ "checkedOn": "2026-12-05",
+ "thumbYear": "2027",
+ "compactCards": true,
+ "_note": "Wren channel card episode (OWNER-RULES §11, 2026-12-05 owner-approved topic list; batch 2). English narration (en-AU Leda via tts.voicesByChannel.wren); the key line on each card is spoken by the same voice. TTS only, no comic art. No offers or prices in the narration; the only product link is the description CTA (own ?src tag per video) and the matching guide. Description adds channelText.wren.disclaimer. Department facts re-checked on the OC and Selective practice-test pages, fetched 2026-12-05: OC Reading 14 questions (3 with several parts; the Department's video says 33 answers) in 40 min; Selective Reading 17 questions (3 with several parts) in 45 min, 38 answers per Wren's count (guide selective-reading-five-tasks); Maths Reasoning 35 in 40 (both); Thinking Skills 30 in 30 (OC), 40 in 40 (Selective); all multiple choice; Selective Writing 1 task in 30 min. Arithmetic: 2,400/33 ≈ 73 s, 2,700/38 ≈ 71 s, 2,400/35 ≈ 69 s (said 'just over a minute'). Part counts for OC Reading (6, 8, 5, 6, 8) from data/test-format.json; the 8/6/6/9/9 + 2 minute plan is Wren's suggestion (guide oc-reading-test-timing, publishes 2026-12-12) and is said so. 'Never leave a blank' rests on all questions being multiple choice; the narration does not claim anything about negative marking. No question text.",
+ "title": "OC & Selective Time Management: Seconds per Question and a Pacing Plan (2027)",
+ "lead": "How much time per question in the OC and Selective tests: about a minute in every multiple-choice paper, but not evenly. Here are the seconds per answer for each paper, a minute-by-minute plan for OC Reading, and four pacing habits. Times are from the Department's practice-test pages; the plan is a suggestion.",
+ "thumb": [
+  "TIME MANAGEMENT",
+  "SECONDS PER QUESTION",
+  "A PACING PLAN"
+ ],
+ "cta": "https://wrenprep.com/free/?src=yt-wren-wren-pacing",
+ "links": [
+  "📖 Full guide: https://wrenprep.com/guides/oc-selective-test-format-2027/?src=yt-wren-wren-pacing",
+  "🏛 Official practice tests (NSW Department of Education): https://education.nsw.gov.au/schooling/parents-and-carers/choosing-a-school-setting/selective-high-schools/placement-test"
+ ],
+ "ui": {
+  "listen": "Key point",
+  "repeat": "Think about it",
+  "tip": "Why it matters",
+  "phrasesHead": "📋 In this video",
+  "subscribe": "🔔 Subscribe for the next practice video",
+  "ask4comments": "💬 Tell us your child's year and test (OC or Selective) in the comments and we will answer.",
+  "aiNote": "🎙 Narration is an AI voice (Google Cloud TTS). Facts are taken from the NSW Department of Education's pages and Wren's published guides.",
+  "fullN": "▶ Full video: link below",
+  "shortEnd": "The full video is linked below. Subscribe for the next one.",
+  "hookCard": "{short}.",
+  "chapters": "⏱ Chapters",
+  "recap": "Recap",
+  "start": "Start"
+ },
+ "tags": [
+  "OC test time management",
+  "selective test time management",
+  "how many questions OC test",
+  "OC reading test time",
+  "selective test pacing",
+  "selective test 2027",
+  "exam pacing tips",
+  "OC test",
+  "Selective test",
+  "NSW selective school test",
+  "opportunity class test",
+  "Year 4",
+  "Year 6",
+  "Wren"
+ ],
+ "hashtags": [
+  "OCtest",
+  "SelectiveTest",
+  "NSWSelective",
+  "TimeManagement"
+ ],
+ "intro": {
+  "title": "Time management\n**Pacing per question**",
+  "sub": "About a minute each · not evenly",
+  "say": "In the OC and Selective tests, every multiple-choice paper gives about a minute a question. But some questions need much more reading than others. Here is how to share the time."
+ },
+ "phrases": [
+  {
+   "label": "OC Reading",
+   "ja": "40 minutes for 33 answers.",
+   "pron": "About 73 s each",
+   "ko": "14 questions, some with parts",
+   "when": "OC Reading first. The Department lists 14 questions, three with several parts, so 33 answers in 40 minutes.",
+   "tip": "That is about 73 seconds an answer, on average. A gap-fill can take 30 seconds; a which-extract answer can take two minutes."
+  },
+  {
+   "label": "Selective Reading",
+   "ja": "45 minutes for 38 answers.",
+   "pron": "About 71 s each",
+   "ko": "Five tasks, task 5 last",
+   "when": "Selective Reading is 45 minutes, with 38 answers across 17 questions.",
+   "tip": "The last task, four extracts on one theme, has the most questions. Keep about the last ten minutes for it."
+  },
+  {
+   "label": "Maths and Thinking",
+   "ja": "Maths: 35 in 40. Thinking: about 1 a minute.",
+   "pron": "Maths ≈ 69 s · TS 60 s",
+   "ko": "Both tests",
+   "when": "Mathematical Reasoning is 35 questions in 40 minutes in both tests: just over a minute each.",
+   "tip": "Thinking Skills is 30 in 30 for OC and 40 in 40 for Selective: one minute each. Puzzles take longer than argument questions, so bank time on the quick ones."
+  },
+  {
+   "label": "Plan by part",
+   "ja": "OC Reading: 8, 6, 6, 9, 9 minutes, then 2 to check.",
+   "pron": "Set a time per part",
+   "ko": "Our suggestion, not a rule",
+   "when": "So plan by part, not by answer. Here is one way to share the forty minutes of OC Reading, as our suggestion.",
+   "tip": "Story 8 minutes, gap-fill 6, poem 6, missing sentences 9, four extracts 9, and 2 to check. If part 5 always runs out, take a minute from part 2.",
+   "short": "OC Reading: a minute-by-minute pacing plan"
+  },
+  {
+   "label": "Habit 1",
+   "ja": "Never leave a blank.",
+   "pron": "No blanks",
+   "ko": "Every answer is multiple choice",
+   "when": "Now four pacing habits. First, never leave a blank.",
+   "tip": "Every answer is multiple choice. If time is short, choose the best guess and move on. A guess has a chance of being right; a blank has none.",
+   "short": "OC & Selective: the one pacing rule"
+  },
+  {
+   "label": "Habit 2",
+   "ja": "Read the questions before the long text.",
+   "pron": "Questions first",
+   "ko": "Know what to look for",
+   "when": "Second, read the questions before the long text.",
+   "tip": "Then your child knows what to look for while reading, instead of reading everything twice."
+  },
+  {
+   "label": "Habit 3",
+   "ja": "Stuck for two minutes? Pick, note it, move on.",
+   "pron": "2-minute rule",
+   "ko": "Come back at the end",
+   "when": "Third, do not get stuck.",
+   "tip": "If one answer takes more than two minutes, pick the best option, remember the number, and come back at the end if there is time."
+  },
+  {
+   "label": "Habit 4",
+   "ja": "Practise the clock at home.",
+   "pron": "Real timer",
+   "ko": "Where did the time go?",
+   "when": "Fourth, practise the clock at home.",
+   "tip": "Sit a whole paper with the real timer. Afterwards, look at where the time went, not only at the score."
+  }
+ ],
+ "outro": {
+  "title": "Recap: **pacing**",
+  "say": "About a minute a question, planned by part, no blanks, and a real timer at home. Subscribe for the next practice video, and tell us in the comments which paper your child runs out of time in."
+ }
+}

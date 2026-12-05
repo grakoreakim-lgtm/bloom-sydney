@@ -19,5 +19,8 @@ Variants (rotate so every pin is not identical):
 - `wren-ts-01` (2026-12-05): add "The question in this video is from Wren's free practice bank — Wren's own, not an official paper."
 - `wren-vocab-01` (2026-12-05): add "The words in this video come from Wren's two free Reading papers (OC and Selective)."
 - Dates / format videos (`wren-timeline`, `wren-format-2027`, 2026-12-05): add "Dates and format are per Department announcement — the Department's page is the source; check it before you rely on them."
+- Practice-question card videos, batch 2 (`wren-ts-02`, `wren-mr-traps`, `wren-review`, `wren-insertion`, 2026-12-05): add "The questions in this video are Wren's own free practice questions, not official papers."
+- `wren-vocab-02` (2026-12-05): add "The words in this video come from Wren's two free Reading papers (OC and Selective)."
+- Advice / facts videos (`wren-holiday-plan`, `wren-oc-or-selective`, `wren-pacing`, `wren-writing-typed`, `wren-results`, 2026-12-05): add "Facts are per the Department's pages — check them before you rely on dates or rules."
 - Keep exactly ONE link in the pin (the one above); the video's guide link lives in the description only. No prices or offers in the pin.
 - "What changed" videos: add "Checked on {date}; the Department's page is the source for dates and rules."

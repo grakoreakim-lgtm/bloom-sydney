@@ -1,0 +1,145 @@
+{
+ "id": "wren-ts-02",
+ "channel": "wren",
+ "lang": "en",
+ "categoryId": "27",
+ "country": "OC & Selective",
+ "topic": "Thinking Skills",
+ "flag": "🎓",
+ "target": {
+  "lang": "en",
+  "label": {
+   "en": "English"
+  },
+  "voice": {
+   "languageCode": "en-AU",
+   "name": "en-AU-Chirp3-HD-Leda"
+  },
+  "fallbackVoice": {
+   "languageCode": "en-AU",
+   "name": "en-AU-Chirp3-HD-Kore"
+  }
+ },
+ "checkedOn": "2026-12-05",
+ "thumbYear": "2027",
+ "compactCards": true,
+ "_note": "Wren channel card episode (OWNER-RULES §11, 2026-12-05 owner-approved topic list; batch 2). English narration (en-AU Leda via tts.voicesByChannel.wren); the key line on each card is spoken by the same voice. TTS only, no comic art. No offers or prices in the narration; the only product link is the description CTA (own ?src tag per video) and the matching guide. Description adds channelText.wren.disclaimer. Facts: OC Thinking Skills 30 questions in 30 minutes, Selective 40 in 40, four options (Department's OC and Selective practice-test pages, fetched 2026-12-05); 'no previous knowledge is required' quoted from the same page. The 15/15 (OC) and 20/20 (Selective) split is Wren's count from a Department practice paper (data/test-format.json measured.problemSolving). Questions: flw-101 (magpies, answer A, data/practice/think.flaw.json) and ded-201 (bookshelf, answer B, data/practice/think.deduction.json), both free: true in Wren's FREE practice bank and both worked in Wren's guide thinking-skills-question-types. Narration calls them practice questions, not official; it does not name Wren (1-in-5 own-product rule). Guide link points to the live Thinking Skills guide (thinking-skills-question-types publishes 2026-12-19).",
+ "title": "Thinking Skills: Critical Thinking vs Problem Solving, Two Worked Questions (OC & Selective 2027)",
+ "lead": "The OC and Selective Thinking Skills test has two halves: critical thinking (judging an argument) and problem solving (working out a puzzle). Here is one worked question from each half, and the habit each one needs. Both questions are Wren's own practice questions (free bank items flw-101 and ded-201), not official papers.",
+ "thumb": [
+  "THINKING SKILLS",
+  "TWO HALVES",
+  "ONE WORKED QUESTION EACH"
+ ],
+ "cta": "https://wrenprep.com/free/?src=yt-wren-wren-ts-02",
+ "links": [
+  "📖 Full guide: https://wrenprep.com/guides/selective-thinking-skills-practice/?src=yt-wren-wren-ts-02",
+  "🏛 Official practice tests (NSW Department of Education): https://education.nsw.gov.au/schooling/parents-and-carers/choosing-a-school-setting/selective-high-schools/placement-test"
+ ],
+ "ui": {
+  "listen": "Step",
+  "repeat": "Your turn: think",
+  "tip": "Why it matters",
+  "phrasesHead": "📋 In this video",
+  "subscribe": "🔔 Subscribe for the next practice video",
+  "ask4comments": "💬 Tell us your child's year and test (OC or Selective) in the comments and we will answer.",
+  "aiNote": "🎙 Narration is an AI voice (Google Cloud TTS). Facts are taken from the NSW Department of Education's pages and Wren's published guides.",
+  "fullN": "▶ Full video: link below",
+  "shortEnd": "The full video is linked below. Subscribe for the next one.",
+  "hookCard": "{short}.",
+  "chapters": "⏱ Chapters",
+  "recap": "Recap",
+  "start": "Start"
+ },
+ "tags": [
+  "thinking skills practice",
+  "critical thinking questions",
+  "problem solving questions",
+  "OC thinking skills",
+  "selective thinking skills",
+  "thinking skills test 2027",
+  "logic puzzle year 4",
+  "OC test",
+  "Selective test",
+  "NSW selective school test",
+  "opportunity class test",
+  "Year 4",
+  "Year 6",
+  "Wren"
+ ],
+ "hashtags": [
+  "ThinkingSkills",
+  "OCtest",
+  "SelectiveTest",
+  "NSWSelective"
+ ],
+ "intro": {
+  "title": "Thinking Skills\n**Two halves**",
+  "sub": "Critical thinking · problem solving",
+  "say": "The Thinking Skills paper mixes two kinds of question: critical thinking and problem solving. They need different habits, so we will work one practice question from each half."
+ },
+ "phrases": [
+  {
+   "label": "The paper",
+   "ja": "OC: 30 questions, 30 minutes. Selective: 40 in 40.",
+   "pron": "About 1 minute each",
+   "ko": "Four options per question",
+   "when": "First, the shape. Both papers give about a minute a question, with four options each.",
+   "tip": "The Department says no previous knowledge is required. In its practice papers, about half the questions judge an argument and half are puzzles, mixed together."
+  },
+  {
+   "label": "Half 1 · Critical thinking",
+   "ja": "Find the claim, the reason, and the gap.",
+   "pron": "Claim → reason → gap",
+   "ko": "Judge the argument, not the topic",
+   "when": "Critical thinking questions ask what supports an argument, what weakens it, or what mistake it makes.",
+   "tip": "Say the claim in one short sentence. Then find the reason given for it. The answer is usually about the gap between the two."
+  },
+  {
+   "label": "Worked · the magpies",
+   "ja": "Two magpies swooped, so all magpies swoop at cyclists.",
+   "pron": "Ella's claim",
+   "ko": "What mistake has she made?",
+   "when": "Here is a practice question, not from an official paper. On the way to school, Ella saw two magpies swoop at cyclists in the park. All magpies swoop at cyclists, she tells her class.",
+   "tip": "Claim: all magpies swoop. Reason: two of them did. The gap: two birds cannot tell you about every bird.",
+   "short": "Thinking Skills: spot Ella's mistake"
+  },
+  {
+   "label": "The answer · A",
+   "ja": "She judges every magpie by the two she saw.",
+   "pron": "Answer: A",
+   "ko": "From a few examples to all",
+   "when": "So the answer is A: she judges every magpie by the two she happened to see.",
+   "tip": "Option C is true, but it is her reason, not her mistake. Option D sounds clever, but nothing in the text is about seasons. An option that needs outside facts is almost never right."
+  },
+  {
+   "label": "Half 2 · Problem solving",
+   "ja": "Draw it. Fixed facts first, then the not clues.",
+   "pron": "Draw → fix → not",
+   "ko": "Puzzles: grids, rows, times",
+   "when": "Problem solving questions are puzzles: who sits where, timetables, shapes and counting.",
+   "tip": "Children who hold a puzzle in their head lose track at the third clue. A row of boxes on paper fixes that, and working out on paper is allowed."
+  },
+  {
+   "label": "Worked · the bookshelf",
+   "ja": "Five books in a row. Which one is in the middle?",
+   "pron": "History at far left",
+   "ko": "Poems at far right",
+   "when": "Another practice question. Five books stand in a row: maths, history, poems, science and art. History is at the far left, and art is next to it. Poems is at the far right. Science is not next to poems.",
+   "tip": "Draw five boxes. History goes in box one and poems in box five. Art is next to history, so art goes in box two.",
+   "short": "Thinking Skills: which book is in the middle?"
+  },
+  {
+   "label": "The answer · B",
+   "ja": "Science is in the middle.",
+   "pron": "Answer: B",
+   "ko": "The not clue decides it",
+   "when": "Science and maths are left for boxes three and four. Science is not next to poems, so it cannot be box four.",
+   "tip": "So science is in box three, the middle: answer B. Children who forget the last not clue see maths and science as equal, and pick maths."
+  }
+ ],
+ "outro": {
+  "title": "Recap: **two halves**",
+  "say": "Critical thinking: claim, reason, gap. Problem solving: draw it, fixed facts first, then the not clues. Subscribe for the next practice video, and tell us in the comments which half your child finds harder."
+ }
+}

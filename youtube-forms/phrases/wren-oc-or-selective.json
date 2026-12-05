@@ -1,0 +1,145 @@
+{
+ "id": "wren-oc-or-selective",
+ "channel": "wren",
+ "lang": "en",
+ "categoryId": "27",
+ "country": "OC & Selective",
+ "topic": "OC or Selective?",
+ "flag": "🎓",
+ "target": {
+  "lang": "en",
+  "label": {
+   "en": "English"
+  },
+  "voice": {
+   "languageCode": "en-AU",
+   "name": "en-AU-Chirp3-HD-Leda"
+  },
+  "fallbackVoice": {
+   "languageCode": "en-AU",
+   "name": "en-AU-Chirp3-HD-Kore"
+  }
+ },
+ "checkedOn": "2026-12-05",
+ "thumbYear": "2027",
+ "compactCards": true,
+ "_note": "Wren channel card episode (OWNER-RULES §11, 2026-12-05 owner-approved topic list; batch 2). English narration (en-AU Leda via tts.voicesByChannel.wren); the key line on each card is spoken by the same voice. TTS only, no comic art. No offers or prices in the narration; the only product link is the description CTA (own ?src tag per video) and the matching guide. Description adds channelText.wren.disclaimer. Mirrors Wren's live guide oc-or-selective-which-test (facts checked 5 December 2026). Re-checked on the Department's pages, fetched 2026-12-05: application-process (OC test 11 & 12 May 2027, Selective 13 & 14 May 2027; outcomes August for Selective, September for OC; applications 5 November 2026 to 15 February 2027), OC practice tests (Reading 14 questions, 3 with several parts, 33 answers, 40 min; Maths Reasoning 35/40; Thinking Skills 30/30) and Selective practice tests (Reading 17 questions, 3 with several parts, 45 min; 38 answers per Wren's count; Maths 35/40; Thinking 40/40; Writing 1 task/30 min, answered on the computer). 'No automatic entry to a selective high school' and 'Year 6 only applications not accepted' are the Department's statements as cited in the guide. How-to-decide advice is Wren's and said so. No question text.",
+ "title": "OC or Selective Test: Which Should My Child Sit? (NSW, 2028 Entry)",
+ "lead": "OC or Selective? It mostly depends on your child's school year: OC is sat in Year 4 for an opportunity class in Years 5 and 6; Selective is sat in Year 6 for a selective high school from Year 7. Many children sit both, two years apart. Here is how the two tests differ, per the Department's pages.",
+ "thumb": [
+  "OC OR SELECTIVE?",
+  "WHICH TEST TO SIT",
+  "SIDE BY SIDE · 2028 ENTRY"
+ ],
+ "cta": "https://wrenprep.com/free/?src=yt-wren-wren-oc-or-selective",
+ "links": [
+  "📖 Full guide: https://wrenprep.com/guides/oc-or-selective-which-test/?src=yt-wren-wren-oc-or-selective",
+  "🏛 Official dates (NSW Department of Education): https://education.nsw.gov.au/schooling/parents-and-carers/choosing-a-school-setting/selective-high-schools/application-process"
+ ],
+ "ui": {
+  "listen": "Key point",
+  "repeat": "Think about it",
+  "tip": "Why it matters",
+  "phrasesHead": "📋 In this video",
+  "subscribe": "🔔 Subscribe for the next practice video",
+  "ask4comments": "💬 Tell us your child's year and test (OC or Selective) in the comments and we will answer.",
+  "aiNote": "🎙 Narration is an AI voice (Google Cloud TTS). Facts are taken from the NSW Department of Education's pages and Wren's published guides.",
+  "fullN": "▶ Full video: link below",
+  "shortEnd": "The full video is linked below. Subscribe for the next one.",
+  "hookCard": "{short}.",
+  "chapters": "⏱ Chapters",
+  "recap": "Recap",
+  "start": "Start"
+ },
+ "tags": [
+  "OC or selective",
+  "OC test vs selective test",
+  "opportunity class NSW",
+  "selective high school NSW",
+  "OC test 2027",
+  "selective test 2027",
+  "which test year 4",
+  "OC test",
+  "Selective test",
+  "NSW selective school test",
+  "opportunity class test",
+  "Year 4",
+  "Year 6",
+  "Wren"
+ ],
+ "hashtags": [
+  "OCtest",
+  "SelectiveTest",
+  "NSWSelective",
+  "OpportunityClass"
+ ],
+ "intro": {
+  "title": "OC or Selective?\n**Which test to sit**",
+  "sub": "It mostly depends on the school year",
+  "say": "OC or Selective: which test should your child sit? The answer mostly depends on their school year. Here is how the two tests differ, from the Department's pages."
+ },
+ "phrases": [
+  {
+   "label": "Year 3 now",
+   "ja": "Year 3 in 2026: the OC test, in Year 4.",
+   "pron": "OC → Years 5 & 6",
+   "ko": "An opportunity class",
+   "when": "If your child is in Year 3 now, the test for them is OC, sat in Year 4.",
+   "tip": "It is for a place in an opportunity class, full time in Years 5 and 6 at a primary school. The 2027 OC test is on the eleventh or twelfth of May."
+  },
+  {
+   "label": "Year 5 now",
+   "ja": "Year 5 in 2026: the Selective test, in Year 6.",
+   "pron": "Selective → Year 7",
+   "ko": "A selective high school",
+   "when": "If your child is in Year 5 now, the test is Selective, sat in Year 6.",
+   "tip": "It is for a place in a selective high school from Year 7. The 2027 Selective test is on the thirteenth or fourteenth of May."
+  },
+  {
+   "label": "Both?",
+   "ja": "Yes: OC in Year 4, Selective in Year 6.",
+   "pron": "Two applications",
+   "ko": "Two years apart",
+   "when": "Can a child sit both? Yes. They are two separate applications, two years apart.",
+   "tip": "A child who did not sit OC, or did not get a place, can still sit Selective in Year 6.",
+   "short": "Can my child sit both OC and Selective?"
+  },
+  {
+   "label": "No automatic entry",
+   "ja": "An OC place does not lead to a selective school.",
+   "pron": "Apply again in Year 5",
+   "ko": "Everyone sits the Selective test",
+   "when": "A common question: does an opportunity class lead straight to a selective high school?",
+   "tip": "No. The Department says there is no automatic entry. You apply again in Year 5, and your child sits the Selective test like everyone else.",
+   "short": "Does an OC place lead to a selective school?"
+  },
+  {
+   "label": "The papers",
+   "ja": "OC: three papers. Selective: four, with Writing.",
+   "pron": "Writing: Selective only",
+   "ko": "Typed, 30 minutes",
+   "when": "The tests share Reading, Mathematical Reasoning and Thinking Skills. Selective adds a typed Writing task.",
+   "tip": "OC Reading is 33 answers in 40 minutes, Selective 38 in 45. Maths is 35 in 40 for both. Thinking Skills is 30 in 30 for OC and 40 in 40 for Selective."
+  },
+  {
+   "label": "Results",
+   "ja": "Selective results in August. OC in September.",
+   "pron": "Aug · Sep",
+   "ko": "On the application dashboard",
+   "when": "Results come at different times of year.",
+   "tip": "The Department's page shows Selective outcomes in August and OC outcomes in September. Check its page for the exact dates."
+  },
+  {
+   "label": "How to decide",
+   "ja": "Would a change of school suit your child?",
+   "pron": "Our advice, not a rule",
+   "ko": "Travel · feelings · places",
+   "when": "How to decide? These questions help, and they are our advice, not the Department's.",
+   "tip": "Most OC students move school. Is there a class near you? How does your child feel about tests? Places are limited, so plan for both outcomes. Work for OC is not wasted for Year 6."
+  }
+ ],
+ "outro": {
+  "title": "Recap: **OC or Selective**",
+  "say": "Year 4 sits OC, Year 6 sits Selective, and many children sit both. The comparison table is in the guide linked below. Subscribe for the next practice video, and tell us your child's year in the comments."
+ }
+}

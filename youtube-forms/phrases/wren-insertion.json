@@ -1,0 +1,145 @@
+{
+ "id": "wren-insertion",
+ "channel": "wren",
+ "lang": "en",
+ "categoryId": "27",
+ "country": "OC & Selective",
+ "topic": "Missing sentences",
+ "flag": "🎓",
+ "target": {
+  "lang": "en",
+  "label": {
+   "en": "English"
+  },
+  "voice": {
+   "languageCode": "en-AU",
+   "name": "en-AU-Chirp3-HD-Leda"
+  },
+  "fallbackVoice": {
+   "languageCode": "en-AU",
+   "name": "en-AU-Chirp3-HD-Kore"
+  }
+ },
+ "checkedOn": "2026-12-05",
+ "thumbYear": "2027",
+ "compactCards": true,
+ "_note": "Wren channel card episode (OWNER-RULES §11, 2026-12-05 owner-approved topic list; batch 2). English narration (en-AU Leda via tts.voicesByChannel.wren); the key line on each card is spoken by the same voice. TTS only, no comic art. No offers or prices in the narration; the only product link is the description CTA (own ?src tag per video) and the matching guide. Description adds channelText.wren.disclaimer. Task shape from data/test-format.json (OC Reading task 4: an information text with six sentences removed, a bank of seven A–G, one not needed; same in Selective) and Wren's live guide selective-reading-five-tasks (anchor method). Worked gaps: questions 20 (answer D, G is the spare) and 22 (answer F) of Wren's FREE OC Reading paper (oc-reading-1, passage 'Why Bread Goes Stale', live wording 2026-12-05), with Wren's own rationale. Narration calls it a practice passage, not official; no Wren name in narration.",
+ "title": "Reading Test: Picking the Missing Sentence (OC & Selective Sentence Insertion, Worked)",
+ "lead": "The sentence-insertion task in OC and Selective Reading: an information text with six sentences taken out and a bank of seven, one of them spare. Here is the anchor method, worked on two gaps from Wren's free OC Reading paper (Wren's own passage, not an official paper).",
+ "thumb": [
+  "READING",
+  "THE MISSING SENTENCE",
+  "FIND THE ANCHOR FIRST"
+ ],
+ "cta": "https://wrenprep.com/free/?src=yt-wren-wren-insertion",
+ "links": [
+  "📖 Full guide: https://wrenprep.com/guides/selective-reading-five-tasks/?src=yt-wren-wren-insertion",
+  "🏛 Official practice tests (NSW Department of Education): https://education.nsw.gov.au/schooling/parents-and-carers/choosing-a-school-setting/selective-high-schools/placement-test"
+ ],
+ "ui": {
+  "listen": "Step",
+  "repeat": "Your turn: think",
+  "tip": "Why it matters",
+  "phrasesHead": "📋 In this video",
+  "subscribe": "🔔 Subscribe for the next practice video",
+  "ask4comments": "💬 Tell us your child's year and test (OC or Selective) in the comments and we will answer.",
+  "aiNote": "🎙 Narration is an AI voice (Google Cloud TTS). Facts are taken from the NSW Department of Education's pages and Wren's published guides.",
+  "fullN": "▶ Full video: link below",
+  "shortEnd": "The full video is linked below. Subscribe for the next one.",
+  "hookCard": "{short}.",
+  "chapters": "⏱ Chapters",
+  "recap": "Recap",
+  "start": "Start"
+ },
+ "tags": [
+  "sentence insertion",
+  "selective reading practice",
+  "OC reading practice",
+  "reading cloze sentences",
+  "selective reading test tips",
+  "selective test 2027",
+  "OC test reading",
+  "OC test",
+  "Selective test",
+  "NSW selective school test",
+  "opportunity class test",
+  "Year 4",
+  "Year 6",
+  "Wren"
+ ],
+ "hashtags": [
+  "Reading",
+  "OCtest",
+  "SelectiveTest",
+  "NSWSelective"
+ ],
+ "intro": {
+  "title": "Reading\n**The missing sentence**",
+  "sub": "Six gaps · seven sentences · one spare",
+  "say": "In the Reading paper, one task takes six sentences out of an information text and gives you seven to put back. Here is a method that works, on two gaps from a practice passage."
+ },
+ "phrases": [
+  {
+   "label": "The task",
+   "ja": "Six gaps, seven sentences A to G, one not needed.",
+   "pron": "Task 4 · 6 answers",
+   "ko": "OC and Selective alike",
+   "when": "First, the task. It is the fourth task in both the OC and Selective Reading papers.",
+   "tip": "Every removed sentence links to a neighbour. The spare sentence fits the topic but links to nothing, and it is written to catch children who choose by subject."
+  },
+  {
+   "label": "The method",
+   "ja": "Read before and after the gap. Find the anchor.",
+   "pron": "Anchor first, bank second",
+   "ko": "This · they · but · also",
+   "when": "The method: before you look at the bank, read the sentence before the gap and the sentence after it.",
+   "tip": "Look for the anchor: a pronoun with nothing to point to, a this or a that, a however that needs something to turn against. Do the easy gaps first."
+  },
+  {
+   "label": "Practice · gap 20",
+   "ja": "Most people say stale bread has simply dried out.",
+   "pron": "Before the gap",
+   "ko": "Why bread goes stale",
+   "when": "Here is a practice passage, not from an official paper: why bread goes stale. Before gap 20: most people say the loaf has simply dried out.",
+   "tip": "After the gap: a loaf sealed in a plastic bag, which can hardly lose any water, still goes stale. The two sentences disagree.",
+   "short": "Reading: which sentence fills this gap?"
+  },
+  {
+   "label": "Gap 20 · answer D",
+   "ja": "That explanation sounds sensible, but it cannot be the whole story.",
+   "pron": "Answer: D",
+   "ko": "A turning sentence",
+   "when": "So the gap needs a sentence that turns. D does: that explanation points back, and but turns towards the proof.",
+   "tip": "When the sentence after a gap disagrees with the one before, the gap needs a turning sentence, with but or however."
+  },
+  {
+   "label": "The spare · G",
+   "ja": "Stale bread is simply bread that has lost its water.",
+   "pron": "G fits nowhere",
+   "ko": "It carries the wrong idea on",
+   "when": "Sentence G looks as if it belongs at gap 20, right after the dried-out idea.",
+   "tip": "But it carries that idea further, and it crashes into the sealed loaf that still goes stale. The passage says the water is still in the bread. G is the spare.",
+   "short": "Reading: how to spot the spare sentence"
+  },
+  {
+   "label": "Practice · gap 22",
+   "ja": "As it does, it squeezes out the water.",
+   "pron": "After the gap: it",
+   "ko": "Who is it?",
+   "when": "Gap 22. Before it: once the loaf comes out of the oven, the process slowly runs backwards. After it: as it does, it squeezes out the water.",
+   "tip": "The sentence after needs something for it to point to, and that something must squeeze out water."
+  },
+  {
+   "label": "Gap 22 · answer F",
+   "ja": "As the bread cools, the starch pulls back into tight rows.",
+   "pron": "Answer: F",
+   "ko": "It = the starch",
+   "when": "F gives the starch, so it in the next sentence has something to point to.",
+   "tip": "Check every answer on both sides of the gap. A sentence can fit the one before and still clash with the one after."
+  }
+ ],
+ "outro": {
+  "title": "Recap: **the missing sentence**",
+  "say": "Read before and after the gap, find the anchor, then look at the bank, and watch for the spare. Subscribe for the next practice video, and tell us in the comments which Reading task your child finds hardest."
+ }
+}
