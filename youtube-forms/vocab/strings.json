@@ -193,6 +193,9 @@
    "learn english",
    "english vocabulary",
    "english words with pictures"
-  ]
+  ],
+  "ccHead": "Turn on subtitles (CC) for your language",
+  "ccSteps": "Tap CC  →  ⚙ Settings  →  Subtitles  →  Auto-translate  →  choose your language",
+  "ccDesc": "💬 Want the meanings in your own language? Turn on subtitles (CC), then ⚙ Settings → Subtitles → Auto-translate → your language."
  }
 }

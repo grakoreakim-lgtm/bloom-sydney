@@ -82,6 +82,10 @@ const titleCard = () => page0(`${shade(0.38)}<div style="position:absolute;inset
   <div style="font-size:46px;background:${YEL};color:${INK};padding:8px 34px;border-radius:999px;text-shadow:none">${esc(T('badge'))} · ${esc(U.level)}</div>
   <div style="font-size:120px;line-height:1.15;margin-top:26px">${esc(U.title_local)}</div>
   <div style="font-size:54px;margin-top:22px">${T('openLine', { n: `<span style="color:${YEL}">${U.words.length}</span>` })}</div></div>`);
+const ccCard = () => page0(`${shade(0.7)}<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center">
+  <div style="font-size:120px;border:10px solid #fff;border-radius:28px;padding:0 44px;line-height:1.25">CC</div>
+  <div style="font-size:84px;margin-top:30px;color:${YEL}">${esc(S.ccHead)}</div>
+  <div style="font-size:48px;margin-top:22px;font-weight:700">${esc(S.ccSteps)}</div></div>`);
 const roundCard = (n, head, sub) => page0(`${shade(0.62)}<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center">
   <div style="font-size:50px;color:${YEL}">${esc(n)}</div><div style="font-size:104px;margin-top:8px">${esc(head)}</div><div style="font-size:48px;margin-top:20px;font-weight:700">${esc(sub)}</div></div>`);
 const wordCard = (w, i) => page0(`${shade(0.5)}<div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border:8px solid ${INK};border-radius:48px;padding:50px 90px;text-align:center;min-width:900px;box-shadow:0 14px 0 rgba(29,36,51,.3)">
@@ -111,45 +115,47 @@ const endCard = () => { const cols = U.words.length > 8 ? 3 : 2; return page0(`$
   const total = U.panels.length;
 
   chapters.push({ t: 0, label: T('chStory') });
-  scene(OPEN, [{ ov: await render(titleCard()), d: 3.5 }]);
+  scene(OPEN, [{ ov: await render(titleCard()), d: 3.5, cc: `${T('badge')} — ${U.title_local}` }]);
+  if (S.ccHead) scene(OPEN, [{ ov: await render(ccCard()), d: 5, cc: `${S.ccHead} ${S.ccSteps}` }]);   // English edition: meanings in the viewer's own language come from auto-translated subtitles
 
   chapters.push({ t: now(), label: T('r1') });
-  scene(OPEN, [{ ov: await render(roundCard('ROUND 1', T('r1Head'), T('r1Sub'))), d: 2.6 }]);
+  scene(OPEN, [{ ov: await render(roundCard('ROUND 1', T('r1Head'), T('r1Sub'))), d: 2.6, cc: `${T('r1Head')} ${T('r1Sub')}` }]);
   for (const [k, p] of U.panels.entries()) {
     const lines = arr(p.step1), pos = arr(p.speaker_position), sounds = []; let t = 1.3;
     p.target_words.forEach((w) => { sounds.push({ f: wa(w).f, at: t }); t += wa(w).d + 0.7; });
-    scene(pic(p.image), [{ ov: await render(page0(bubble(lines.map((l) => hi(l, p.target_words)).join('<br>'), pos[0]) + chip(T('r1'), k + 1, total))), d: Math.max(5.5, t + 2.2) }], sounds);
+    scene(pic(p.image), [{ ov: await render(page0(bubble(lines.map((l) => hi(l, p.target_words)).join('<br>'), pos[0]) + chip(T('r1'), k + 1, total))), d: Math.max(5.5, t + 2.2), cc: lines.join(' ') }], sounds);
   }
 
   chapters.push({ t: now(), label: T('check') });
-  scene(OPEN, [{ ov: await render(roundCard('CHECK', T('check'), T('checkSub'))), d: 2.2 }]);
+  scene(OPEN, [{ ov: await render(roundCard('CHECK', T('check'), T('checkSub'))), d: 2.2, cc: `${T('check')} — ${T('checkSub')}` }]);
   for (const [i, w] of U.words.entries()) { const a = wa(w.word);
-    scene(pic(panelOf(w.panel).image), [{ ov: await render(wordCard(w, i)), d: Math.max(3.2, 0.5 + a.d * 2 + 0.9 + 0.7) }], [{ f: a.f, at: 0.5 }, { f: a.f, at: 0.5 + a.d + 0.9 }]); }
+    scene(pic(panelOf(w.panel).image), [{ ov: await render(wordCard(w, i)), d: Math.max(3.2, 0.5 + a.d * 2 + 0.9 + 0.7), cc: `${w.word} (${w.pos}) = ${w.meaning}${w.collocation ? `. ${w.collocation}` : ''}` }], [{ f: a.f, at: 0.5 }, { f: a.f, at: 0.5 + a.d + 0.9 }]); }
 
   chapters.push({ t: now(), label: T('r2') });
-  scene(OPEN, [{ ov: await render(roundCard('ROUND 2', T('r2Head'), T('r2Sub'))), d: 2.6 }]);
+  scene(OPEN, [{ ov: await render(roundCard('ROUND 2', T('r2Head'), T('r2Sub'))), d: 2.6, cc: `${T('r2Head')} — ${T('r2Sub')}` }]);
   for (const [k, p] of U.panels.entries()) {
     const pos = arr(p.speaker_position)[0], q = arr(p.step2).map(blank).join('<br>'), a = arr(p.step1).map((l) => hi(l, p.target_words)).join('<br>'), c = chip(T('r2'), k + 1, total);
-    const parts = [{ ov: await render(page0(bubble(q, pos) + c)), d: 1.6 }];
-    for (const n of [3, 2, 1]) parts.push({ ov: await render(page0(bubble(q, pos, { count: n }) + c)), d: 1 });
+    const qc = arr(p.step2).join(' ').replace(/[()]/g, '').replace(/_+/g, '…').replace(/\s+/g, ' ');
+    const parts = [{ ov: await render(page0(bubble(q, pos) + c)), d: 1.6, cc: qc }];
+    for (const n of [3, 2, 1]) parts.push({ ov: await render(page0(bubble(q, pos, { count: n }) + c)), d: 1, cc: qc });
     const sounds = []; let t = 4.6 + 0.25; p.target_words.forEach((w) => { sounds.push({ f: wa(w).f, at: t }); t += wa(w).d + 0.6; });
-    parts.push({ ov: await render(page0(bubble(a, pos) + c)), d: Math.max(2.8, t - 4.6 + 1.2) });
+    parts.push({ ov: await render(page0(bubble(a, pos) + c)), d: Math.max(2.8, t - 4.6 + 1.2), cc: arr(p.step1).join(' ') });
     scene(pic(p.image), parts, sounds);
   }
 
   chapters.push({ t: now(), label: T('r3') });
-  scene(OPEN, [{ ov: await render(roundCard('ROUND 3', T('r3Head'), T('r3Sub'))), d: 2.6 }]);
+  scene(OPEN, [{ ov: await render(roundCard('ROUND 3', T('r3Head'), T('r3Sub'))), d: 2.6, cc: `${T('r3Head')} — ${T('r3Sub')}` }]);
   for (const [k, p] of U.panels.entries()) {
     const pos = arr(p.speaker_position)[0], en = arr(p.step3).map((l) => hi(l, p.target_words, true)).join('<br>');
     const c = chip(T('r3'), k + 1, total), d = p.audio_sec || dur(aud(p.audio));
-    scene(pic(p.image), [{ ov: await render(page0(bubble(en, pos, { en: true, note: `🔊 ${T('listen')}` }) + c)), d: 0.5 + d + 0.4 }, { ov: await render(page0(bubble(en, pos, { en: true, note: `🎤 ${T('repeat')}` }) + c)), d: d + 1.1 }], [{ f: aud(p.audio), at: 0.5 }]);
+    scene(pic(p.image), [{ ov: await render(page0(bubble(en, pos, { en: true, note: `🔊 ${T('listen')}` }) + c)), d: 0.5 + d + 0.4, cc: arr(p.step3).join(' ') }, { ov: await render(page0(bubble(en, pos, { en: true, note: `🎤 ${T('repeat')}` }) + c)), d: d + 1.1, cc: arr(p.step3).join(' ') }], [{ f: aud(p.audio), at: 0.5 }]);
   }
 
   chapters.push({ t: now(), label: T('chRecall') });
-  scene(OPEN, [{ ov: await render(roundCard('FINAL', T('recall'), T('recallSub'))), d: 2.6 }]);
-  for (const [i, w] of U.words.entries()) scene(pic(panelOf(w.panel).image), [{ ov: await render(recallAsk(i)), d: 2 }, { ov: await render(recallShow(w, i)), d: Math.max(1.6, wa(w.word).d + 0.9) }], [{ f: wa(w.word).f, at: 2.15 }]);
+  scene(OPEN, [{ ov: await render(roundCard('FINAL', T('recall'), T('recallSub'))), d: 2.6, cc: `${T('recall')} — ${T('recallSub')}` }]);
+  for (const [i, w] of U.words.entries()) scene(pic(panelOf(w.panel).image), [{ ov: await render(recallAsk(i)), d: 2, cc: T('recallAsk') }, { ov: await render(recallShow(w, i)), d: Math.max(1.6, wa(w.word).d + 0.9), cc: `${w.word} = ${w.meaning}` }], [{ f: wa(w.word).f, at: 2.15 }]);
 
-  scene(END, [{ ov: await render(endCard()), d: 9 }]);
+  scene(END, [{ ov: await render(endCard()), d: 9, cc: `${T('endLine', { n: U.words.length })} ${U.words.map((w) => w.word).join(', ')}` }]);
 
   // ---------- video: per scene, picture with a slow 5% zoom, overlays switched on by time ----------
   const vids = [];
@@ -166,6 +172,11 @@ const endCard = () => { const cols = U.words.length > 8 ? 3 : 2; return page0(`$
   const vList = tmp('txt'); fs.writeFileSync(vList, vids.map((f) => `file '${f}'`).join('\n'));
   const silent = tmp('mp4'); sh(`ffmpeg -y -loglevel error -f concat -safe 0 -i "${vList}" -c copy "${silent}"`);
   const length = scenes.reduce((a, s) => a + s.d, 0);
+
+  // ---------- subtitles (.srt): what each screen says, so YouTube can auto-translate it into the viewer's language ----------
+  const cues = []; { let t = 0; for (const s of scenes) for (const p of s.parts) { if (p.cc) { const last = cues.at(-1); if (last && last.text === p.cc && Math.abs(last.b - t) < 0.01) last.b = t + p.d; else cues.push({ a: t, b: t + p.d, text: p.cc }); } t += p.d; } }
+  const st = (x) => { const ms = Math.round(x * 1000); return `${String(Math.floor(ms / 3600000)).padStart(2, '0')}:${String(Math.floor(ms / 60000) % 60).padStart(2, '0')}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')},${String(ms % 1000).padStart(3, '0')}`; };
+  const srt = path.join(OUT, `${ID}.${LANG}.srt`); fs.writeFileSync(srt, cues.map((c, i) => `${i + 1}\n${st(c.a)} --> ${st(c.b - 0.04)}\n${c.text}\n`).join('\n'));
 
   // ---------- sound: every clip placed on one timeline, music ducked under the voices ----------
   const ev = []; let t0 = 0; for (const s of scenes) { s.sounds.forEach((x) => ev.push({ f: x.f, at: t0 + x.at })); t0 += s.d; }
@@ -198,7 +209,7 @@ const endCard = () => { const cols = U.words.length > 8 ? 3 : 2; return page0(`$
   const sub = cfg.channelIds?.[CHANNEL] ? `🔔 ${T('subWord')}: https://www.youtube.com/channel/${cfg.channelIds[CHANNEL]}?sub_confirmation=1` : null;
   const description = [
     ...links.map((l) => `${l.label?.[LANG] || l.label}: ${fill(l.url)}`), ...(links.length ? [''] : []),
-    T('descLead', { n: U.words.length }), '',
+    ...(S.ccDesc ? [S.ccDesc, ''] : []), T('descLead', { n: U.words.length }), '',
     `📖 ${T('wordsHead')}`, ...U.words.map((w, i) => `${i + 1}. ${w.word} (${w.pos}) — ${w.meaning}${w.collocation ? ` · ${w.collocation}` : ''}`), '',
     `⏱ ${T('chaptersHead')}`, ...chapters.map((c) => `${mmss(c.t)} ${c.label}`), '',
     sub, T('aiNote'), '', S.hashtags.map((h) => `#${h}`).join(' '),
@@ -212,5 +223,11 @@ const endCard = () => { const cols = U.words.length > 8 ? 3 : 2; return page0(`$
   const pub = flag('public');
   const up = await upload(CHANNEL, { title, description, tags: [...S.tags, U.title_local, ...U.words.map((w) => w.word)].slice(0, 25), categoryId: '27', defaultLanguage: { zh: 'zh-TW' }[LANG] || LANG }, main, thumb, { review: !pub, publishNow: pub, expectChannel: cfg.channelIds?.[CHANNEL] || null });
   console.log(`✔ uploaded to "${CHANNEL}" (${pub ? 'PUBLIC' : 'private'}) ${up.url}${up.duplicate ? ' (already there)' : ''}`);
+  if (S.ccHead && up.id && !up.duplicate) {   // the "turn on subtitles" notice only makes sense with a real subtitle track
+    try { const { google } = require('googleapis'); const { authorize } = require('./auth'); const yt = google.youtube({ version: 'v3', auth: await authorize(CHANNEL) });
+      await yt.captions.insert({ part: ['snippet'], requestBody: { snippet: { videoId: up.id, language: 'en', name: 'English', isDraft: false } }, media: { mimeType: 'application/x-subrip', body: fs.createReadStream(srt) } });
+      console.log('✔ subtitles uploaded (English; viewers can auto-translate)'); }
+    catch (e) { console.log(`⚠ subtitles NOT uploaded (${String(e.message).split('\n')[0]}) — the .srt file is in the run's artifact`); }
+  }
   fs.writeFileSync(path.join(OUT, `${ID}.upload.json`), JSON.stringify({ unit: ID, lang: LANG, channel: CHANNEL, public: pub, ...up }, null, 1));
 })().catch((e) => { console.error(e.stderr?.toString() || e); process.exit(1); });
