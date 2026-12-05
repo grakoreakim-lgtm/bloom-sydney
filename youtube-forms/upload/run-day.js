@@ -204,7 +204,8 @@ function planChannels(date, startSlot) {
   const dayDir = path.join(ROOT, 'out', 'days', date); fs.mkdirSync(dayDir, { recursive: true });
   const log = [];
   const shortsQueue = [];   // made after all main videos, within the daily upload budget
-  const budget = cfg.uploadsPerDay || 6;   // YouTube API default quota ≈ 6 uploads/day per project
+  // YouTube API default quota ≈ 6 uploads/day per project; the slots reserved for wren/testhub (uploadsReserved, OWNER-RULES §11) are never spent here
+  const budget = Math.max(0, (cfg.uploadsPerDay || 6) - Object.values(cfg.uploadsReserved || {}).reduce((a, b) => a + b, 0));
   let uploads = 0;
 
   for (const row of rows) {
