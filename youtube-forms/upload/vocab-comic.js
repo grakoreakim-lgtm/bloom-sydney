@@ -20,7 +20,6 @@ const UNIT = path.resolve(argv.find((a) => !a.startsWith('--') && ![opt('config'
 const jsonFile = fs.readdirSync(UNIT).find((f) => /^[A-Z]{2}_U\d+\.json$/.test(f));
 if (!jsonFile) { console.error(`no <CODE>_U<nn>.json in ${UNIT}`); process.exit(1); }
 const U = JSON.parse(fs.readFileSync(path.join(UNIT, jsonFile), 'utf8'));
-if (opt('native-cc')) { nativeCc(opt('native-cc'), opt('channel') || 'testhub'); process.exit(0); }
 const ID = jsonFile.replace('.json', '');
 const LINKS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'vocab', 'links.json'), 'utf8')); } catch { return { links: [] }; } })();
 const SRTFOR = opt('srt-for');   // subtitles only: this language's text on the timeline of another edition (en), optionally added to --video <id>
@@ -30,6 +29,7 @@ const addCaption = async (channel, videoId, lang, file) => { const { google } = 
 // native-language subtitle tracks for an English-edition video: YouTube shows the track that matches the viewer's language, it never translates on its own
 const nativeCc = (videoId, channel) => { for (const l of ['ko', 'ja', 'zh']) { if (!fs.existsSync(path.join(UNIT, `${jsonFile.replace('.json', '')}.${l}.json`)) && l !== 'ko') continue;
   try { process.stdout.write(execSync(`node "${__filename}" "${UNIT}" --lang ${l} --srt-for en --video ${videoId} --channel ${channel} --config "${opt('config') || path.join(__dirname, 'config.ci.json')}"`, { stdio: ['ignore', 'pipe', 'pipe'] }).toString()); } catch (e) { console.log(`⚠ ${l} subtitles failed: ${String(e.stdout || e.message).split('\n').slice(-3).join(' ')}`); } } };
+if (opt('native-cc')) { nativeCc(opt('native-cc'), opt('channel') || 'testhub'); process.exit(0); }
 const LANG = opt('lang') || 'ko';   // ko (base JSON) | ja | zh | en — other languages read <ID>.<lang>.json: { title, words:{word:meaning}, panels:{n:step1} }
 const TR = LANG === 'ko' ? null : JSON.parse(fs.readFileSync(path.join(UNIT, `${ID}.${LANG}.json`), 'utf8'));
 const CHANNEL = opt('channel') || { ko: 'mdko', ja: 'mdja', zh: 'mdzh', en: 'testhub' }[LANG];

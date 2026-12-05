@@ -51,6 +51,7 @@ jobs:
           PUB: ${{ github.event.inputs.public }}
           NCC: ${{ github.event.inputs.native_cc }}
         run: |
+          set -o pipefail
           if [ -n "$NCC" ]; then node upload/vocab-comic.js "$UNIT" --native-cc "$NCC" $([ -n "$CH" ] && echo --channel "$CH") --config upload/config.ci.json | tee -a $GITHUB_STEP_SUMMARY; exit 0; fi
           node upload/vocab-comic.js "$UNIT" --lang "${LG:-ko}" $([ -n "$CH" ] && echo --channel "$CH") --config upload/config.ci.json $([ "$UP" = "true" ] && echo --upload) $([ "$PUB" = "true" ] && echo --public) | tee -a $GITHUB_STEP_SUMMARY
       - uses: actions/upload-artifact@v4
