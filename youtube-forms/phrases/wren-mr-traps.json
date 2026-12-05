@@ -1,0 +1,145 @@
+{
+ "id": "wren-mr-traps",
+ "channel": "wren",
+ "lang": "en",
+ "categoryId": "27",
+ "country": "OC & Selective",
+ "topic": "Maths · 5 traps",
+ "flag": "🎓",
+ "target": {
+  "lang": "en",
+  "label": {
+   "en": "English"
+  },
+  "voice": {
+   "languageCode": "en-AU",
+   "name": "en-AU-Chirp3-HD-Leda"
+  },
+  "fallbackVoice": {
+   "languageCode": "en-AU",
+   "name": "en-AU-Chirp3-HD-Kore"
+  }
+ },
+ "checkedOn": "2026-12-05",
+ "thumbYear": "2027",
+ "compactCards": true,
+ "_note": "Wren channel card episode (OWNER-RULES §11, 2026-12-05 owner-approved topic list; batch 2). English narration (en-AU Leda via tts.voicesByChannel.wren); the key line on each card is spoken by the same voice. TTS only, no comic art. No offers or prices in the narration; the only product link is the description CTA (own ?src tag per video) and the matching guide. Description adds channelText.wren.disclaimer. Facts: Mathematical Reasoning 35 questions in 40 minutes in both tests, five possible answers, no calculator, working out on paper allowed, 'concepts are based on what your child already learns at school' (Department's OC and Selective practice-test pages, fetched 2026-12-05); 2,400 s / 35 = about 68 s. Questions, all free: true in Wren's FREE practice bank and all worked in Wren's guide maths-reasoning-question-types: wp-201 (cinema, answer 67), meas-201 (tiles, answer 24), geo-201 (garden bed, answer 28), pat-101 (7, 11, 15, 19, answer 35), frac-301 (Hamish, answer $36). Arithmetic re-checked: 18×24=432, 432−365=67; 6×4=24; 8+6+8+6=28, 23=28−5, 42=48−6; 7+7×4=35; 12÷(2/3)=18, 18×2=36. Narration calls them practice questions, not official; no Wren name in narration. Guide link points to the live format guide (maths-reasoning-question-types publishes 2026-12-19).",
+ "title": "Maths Reasoning: 5 Common Traps in the OC & Selective Test (Worked Examples 2027)",
+ "lead": "Most wrong answers in OC and Selective Mathematical Reasoning are not hard maths: they are a step stopped early or a different question answered. Here are five common traps, each with a worked practice question and the habit that beats it. The questions are Wren's own practice questions, not official papers.",
+ "thumb": [
+  "MATHS REASONING",
+  "5 COMMON TRAPS",
+  "WORKED EXAMPLES"
+ ],
+ "cta": "https://wrenprep.com/free/?src=yt-wren-wren-mr-traps",
+ "links": [
+  "📖 Full guide: https://wrenprep.com/guides/oc-selective-test-format-2027/?src=yt-wren-wren-mr-traps",
+  "🏛 Official practice tests (NSW Department of Education): https://education.nsw.gov.au/schooling/parents-and-carers/choosing-a-school-setting/selective-high-schools/placement-test"
+ ],
+ "ui": {
+  "listen": "Trap",
+  "repeat": "Your turn: try it",
+  "tip": "The habit",
+  "phrasesHead": "📋 In this video",
+  "subscribe": "🔔 Subscribe for the next practice video",
+  "ask4comments": "💬 Tell us your child's year and test (OC or Selective) in the comments and we will answer.",
+  "aiNote": "🎙 Narration is an AI voice (Google Cloud TTS). Facts are taken from the NSW Department of Education's pages and Wren's published guides.",
+  "fullN": "▶ Full video: link below",
+  "shortEnd": "The full video is linked below. Subscribe for the next one.",
+  "hookCard": "{short}.",
+  "chapters": "⏱ Chapters",
+  "recap": "Recap",
+  "start": "Start"
+ },
+ "tags": [
+  "maths reasoning practice",
+  "mathematical reasoning test",
+  "OC maths reasoning",
+  "selective maths reasoning",
+  "maths reasoning tips",
+  "selective test 2027",
+  "OC test maths",
+  "OC test",
+  "Selective test",
+  "NSW selective school test",
+  "opportunity class test",
+  "Year 4",
+  "Year 6",
+  "Wren"
+ ],
+ "hashtags": [
+  "MathsReasoning",
+  "OCtest",
+  "SelectiveTest",
+  "NSWSelective"
+ ],
+ "intro": {
+  "title": "Maths Reasoning\n**5 traps**",
+  "sub": "35 questions · 40 minutes · no calculator",
+  "say": "Most wrong answers in Mathematical Reasoning are not about hard maths. They come from a step stopped early, or a different question answered. Here are five common traps, each with a practice question."
+ },
+ "phrases": [
+  {
+   "label": "The paper",
+   "ja": "35 questions in 40 minutes, five options each.",
+   "pron": "About 68 s each",
+   "ko": "Same for OC and Selective",
+   "when": "First, the paper. It is the same size in both tests, and there is no calculator.",
+   "tip": "Working out on paper is allowed. The Department says the concepts are based on what children already learn at school. The wrong options are often built from common slips."
+  },
+  {
+   "label": "Trap 1 · Stopping early",
+   "ja": "18 rows of 24 seats. 365 sold. How many empty?",
+   "pron": "Not 432: it's 67",
+   "ko": "432 is a step, not the answer",
+   "when": "A cinema has 18 rows of 24 seats, and 365 tickets were sold. How many seats were empty?",
+   "tip": "18 times 24 is 432 seats. That is a true step, and it is one of the options. Take away 365 and the answer is 67. Habit: read the question again before you choose.",
+   "short": "Maths Reasoning: the stopping-early trap"
+  },
+  {
+   "label": "Trap 2 · Wrong operation",
+   "ja": "10 cm tiles cover a table 60 by 40. How many?",
+   "pron": "Not 10: it's 24",
+   "ko": "6 rows of 4",
+   "when": "Square tiles with ten centimetre sides cover a table sixty by forty centimetres. How many tiles?",
+   "tip": "Six plus four makes 10, and 10 is an option. But the tiles make 6 rows of 4, so it is 6 times 4: 24 tiles. Habit: draw a quick sketch."
+  },
+  {
+   "label": "Trap 3 · Perimeter or area",
+   "ja": "Cut 3 by 2 from an 8 by 6 bed. Perimeter now?",
+   "pron": "Still 28 m",
+   "ko": "New edges replace old ones",
+   "when": "A garden bed is a rectangle 8 metres by 6. A 3 by 2 rectangle is cut out of one corner. What is the perimeter now?",
+   "tip": "Cutting a corner removes edges of 3 and 2, but adds two new edges of 2 and 3. So it stays 28. Option 42 is the area left, not the distance around.",
+   "short": "Maths Reasoning: does cutting a corner change the perimeter?"
+  },
+  {
+   "label": "Trap 4 · Counting steps",
+   "ja": "7, 11, 15, 19 … What is the 8th number?",
+   "pron": "7 + 7 × 4 = 35",
+   "ko": "Count the jumps",
+   "when": "Mia's pattern goes 7, 11, 15, 19, adding 4 each time. What is the eighth number?",
+   "tip": "The eighth number is seven jumps after the first, not eight. So 7 plus 7 fours is 35. The options 31 and 39 are one jump out each way."
+  },
+  {
+   "label": "Trap 5 · A fraction of what?",
+   "ja": "Half on a book, a third of the rest on lunch. $12 left.",
+   "pron": "Started with $36",
+   "ko": "Work backwards",
+   "when": "Hamish spent half his money on a book, then one third of what was left on lunch. He had 12 dollars left. How much did he start with?",
+   "tip": "Work backwards. 12 dollars is two thirds of what was left, so 18 was left after the book, and he started with 36. Option 72 treats lunch as a third of all his money."
+  },
+  {
+   "label": "How to practise",
+   "ja": "After a wrong answer, find which slip the option came from.",
+   "pron": "Slip → habit",
+   "ko": "One type at a time",
+   "when": "Finally, how to practise.",
+   "tip": "Write every step on paper, since most slips happen in the head. Practise one type at a time, then mixed papers on the clock at about 68 seconds a question."
+  }
+ ],
+ "outro": {
+  "title": "Recap: **5 traps**",
+  "say": "Stopping early, the wrong operation, perimeter or area, counting steps, and a fraction of what. Subscribe for the next practice video, and tell us in the comments which trap catches your child."
+ }
+}

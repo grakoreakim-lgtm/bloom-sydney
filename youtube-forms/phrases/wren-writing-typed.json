@@ -1,0 +1,145 @@
+{
+ "id": "wren-writing-typed",
+ "channel": "wren",
+ "lang": "en",
+ "categoryId": "27",
+ "country": "OC & Selective",
+ "topic": "Writing is typed",
+ "flag": "🎓",
+ "target": {
+  "lang": "en",
+  "label": {
+   "en": "English"
+  },
+  "voice": {
+   "languageCode": "en-AU",
+   "name": "en-AU-Chirp3-HD-Leda"
+  },
+  "fallbackVoice": {
+   "languageCode": "en-AU",
+   "name": "en-AU-Chirp3-HD-Kore"
+  }
+ },
+ "checkedOn": "2026-12-05",
+ "thumbYear": "2027",
+ "compactCards": true,
+ "_note": "Wren channel card episode (OWNER-RULES §11, 2026-12-05 owner-approved topic list; batch 2). English narration (en-AU Leda via tts.voicesByChannel.wren); the key line on each card is spoken by the same voice. TTS only, no comic art. No offers or prices in the narration; the only product link is the description CTA (own ?src tag per video) and the matching guide. Description adds channelText.wren.disclaimer. Department facts re-checked on the Selective practice-test page, fetched 2026-12-05: Writing is 1 question in 30 minutes, 25% weighting; 'All questions (multiple-choice and the writing question) are answered using the computer'; the video says students can 'brainstorm and make a plan on paper or on screen before typing', and no calculator or dictionary; assessed on creativity of ideas, writing for a purpose and audience, and (video) text structure, grammar, punctuation, style and vocabulary; online practice tests need a physical keyboard on laptops and desktops. Outcomes page: each Writing response is marked by two different examiners. OC has no Writing section (OC practice-test page lists three sections). The typing plan mirrors Wren's guide selective-writing-typing-practice (publishes 2026-12-26) and is said to be a suggestion; the Department sets no typing speed. No task text shown. Guide link points to the live format guide.",
+ "title": "Selective Writing Test Is Typed: Typing Practice for Year 6 (2027 Selective Test)",
+ "lead": "The Selective Writing test is one task in 30 minutes, typed on a computer. Many Year 6 children write well by hand but type slowly, and that costs ideas and time. Here is what the Department says about the Writing test, and a simple typing plan (a suggestion — the Department sets no typing speed).",
+ "thumb": [
+  "SELECTIVE WRITING",
+  "IT'S TYPED",
+  "TYPING PRACTICE · YEAR 6"
+ ],
+ "cta": "https://wrenprep.com/free/?src=yt-wren-wren-writing-typed",
+ "links": [
+  "📖 Full guide: https://wrenprep.com/guides/oc-selective-test-format-2027/?src=yt-wren-wren-writing-typed",
+  "🏛 Official practice tests (NSW Department of Education): https://education.nsw.gov.au/schooling/parents-and-carers/choosing-a-school-setting/selective-high-schools/placement-test"
+ ],
+ "ui": {
+  "listen": "Key point",
+  "repeat": "Note it down",
+  "tip": "Why it matters",
+  "phrasesHead": "📋 In this video",
+  "subscribe": "🔔 Subscribe for the next practice video",
+  "ask4comments": "💬 Tell us your child's year and test (OC or Selective) in the comments and we will answer.",
+  "aiNote": "🎙 Narration is an AI voice (Google Cloud TTS). Facts are taken from the NSW Department of Education's pages and Wren's published guides.",
+  "fullN": "▶ Full video: link below",
+  "shortEnd": "The full video is linked below. Subscribe for the next one.",
+  "hookCard": "{short}.",
+  "chapters": "⏱ Chapters",
+  "recap": "Recap",
+  "start": "Start"
+ },
+ "tags": [
+  "selective writing test",
+  "selective writing typed",
+  "typing practice year 6",
+  "selective test writing tips",
+  "selective test 2027",
+  "writing test year 6",
+  "touch typing kids",
+  "OC test",
+  "Selective test",
+  "NSW selective school test",
+  "opportunity class test",
+  "Year 4",
+  "Year 6",
+  "Wren"
+ ],
+ "hashtags": [
+  "SelectiveTest",
+  "SelectiveWriting",
+  "NSWSelective",
+  "Typing"
+ ],
+ "intro": {
+  "title": "Selective Writing\n**It's typed**",
+  "sub": "One task · 30 minutes · on a computer",
+  "say": "In the Selective test, your child writes one piece in thirty minutes, and types it. Many Year 6 children write well by hand but type slowly. A few minutes of practice most days fixes that well before May."
+ },
+ "phrases": [
+  {
+   "label": "The task",
+   "ja": "One writing task in 30 minutes.",
+   "pron": "Writing · 25%",
+   "ko": "Selective only, not OC",
+   "when": "First, what the Department says. Writing is one of four sections in the Selective test, each worth a quarter.",
+   "tip": "The OC test has no Writing section. Selective Writing is one task, open response, in thirty minutes."
+  },
+  {
+   "label": "Typed",
+   "ja": "The writing question is answered on the computer.",
+   "pron": "Typed, not handwritten",
+   "ko": "Computers are provided",
+   "when": "All questions, including the writing question, are answered using the computer.",
+   "tip": "The Department says students can brainstorm and plan on paper or on screen before typing. There is no dictionary and no calculator.",
+   "short": "Selective Writing 2027: is it typed?"
+  },
+  {
+   "label": "How it's marked",
+   "ja": "Ideas, purpose and audience, then the language.",
+   "pron": "Two examiners",
+   "ko": "Vocabulary counts",
+   "when": "What is marked? The creativity of the ideas, and writing for a purpose and an audience.",
+   "tip": "Text structure, grammar, punctuation, style and vocabulary also count. Each response is marked by two different examiners."
+  },
+  {
+   "label": "Why speed matters",
+   "ja": "Slow typing means fewer ideas and plainer words.",
+   "pron": "Typing costs marks",
+   "ko": "Long words are slow to type",
+   "when": "Why does typing speed matter? Thirty minutes goes fast.",
+   "tip": "A child who hunts for every key writes less than they planned, and picks short easy words. The goal is not speed: it is typing that feels as easy as a pencil."
+  },
+  {
+   "label": "Week 1 · the check",
+   "ja": "Type for 5 minutes, then write for 5. Compare.",
+   "pron": "5 min typed vs by hand",
+   "ko": "Count the words",
+   "when": "Here is a simple plan, our suggestion. Week one: your child copies a page from a book for five minutes, typed. Count the words.",
+   "tip": "Then five minutes by hand, and count again. If typing is much slower, practise. The Department does not set a typing speed."
+  },
+  {
+   "label": "Then: 10 minutes a day",
+   "ja": "Home row, eyes on the screen. Accuracy first.",
+   "pron": "Weeks 2 to 6",
+   "ko": "A free typing program",
+   "when": "Weeks two to six: ten minutes most days with a free touch-typing program.",
+   "tip": "Fingers on the home row, eyes on the screen. Accuracy first, speed later. Then type real writing: a diary, a letter, a short story."
+  },
+  {
+   "label": "Practise like the day",
+   "ja": "A real keyboard, no spell-check, a 30-minute timer.",
+   "pron": "Real keyboard",
+   "ko": "Plan · type · read back",
+   "when": "Finally, practise the way the test runs.",
+   "tip": "Use a laptop or desktop with a real keyboard; the Department's online practice tests need one. Turn off spelling suggestions. Plan, type, and keep a few minutes to read it through.",
+   "short": "Selective Writing: how to practise typing"
+  }
+ ],
+ "outro": {
+  "title": "Recap: **typed Writing**",
+  "say": "One task, thirty minutes, typed. Check typing speed now, practise ten minutes most days, then write on the clock. Subscribe for the next practice video, and tell us in the comments how your child feels about typing."
+ }
+}

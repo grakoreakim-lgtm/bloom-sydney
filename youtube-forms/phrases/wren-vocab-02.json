@@ -1,0 +1,184 @@
+{
+ "id": "wren-vocab-02",
+ "channel": "wren",
+ "lang": "en",
+ "categoryId": "27",
+ "country": "OC & Selective",
+ "topic": "Words · part 2",
+ "flag": "🎓",
+ "target": {
+  "lang": "en",
+  "label": {
+   "en": "English"
+  },
+  "voice": {
+   "languageCode": "en-AU",
+   "name": "en-AU-Chirp3-HD-Leda"
+  },
+  "fallbackVoice": {
+   "languageCode": "en-AU",
+   "name": "en-AU-Chirp3-HD-Kore"
+  }
+ },
+ "checkedOn": "2026-12-05",
+ "thumbYear": "2027",
+ "compactCards": true,
+ "_note": "Wren channel card episode (OWNER-RULES §11, 2026-12-05 owner-approved topic list; batch 2). English narration (en-AU Leda via tts.voicesByChannel.wren); the key line on each card is spoken by the same voice. TTS only, no comic art. No offers or prices in the narration; the only product link is the description CTA (own ?src tag per video) and the matching guide. Description adds channelText.wren.disclaimer. Words only from Wren's FREE Reading papers as live on 2026-12-05 (data/test-plan.json free ids oc-reading-1 and selective-reading-1; both reworked on 2026-12-04, the live wrenprep.com/data/papers/*.js match the repo): the eight cloze answers of the Selective paper 'The Christmas Visitor' (thrifty, dispensed, dismissed, high praise, prized, in deference to, curtailed, conspicuous by its absence) with Wren's own rationale wording, the OC cloze answers 'kept going' and 'shared' (not in part 1), the Selective gloss 'ute', and 'eccentricity' from the Selective comparison task (Q29 words). No paid or official material. This is the batch's one own-product mention in narration (names Wren's free papers), placed 5 after wren-vocab-01 in phraseQueue.",
+ "title": "12 Harder Words from OC & Selective Reading Practice (Cloze Answers + Meanings) Part 2",
+ "lead": "Part 2: 12 harder words and phrases from Wren's two free Reading practice papers, mostly the Selective cloze, where four close choices sit at every gap. Hear each one, say it, and hear why it beats the other options. All passages are Wren's own, not official papers.",
+ "thumb": [
+  "OC & SELECTIVE READING",
+  "12 HARDER WORDS",
+  "PART 2 · FREE PAPERS"
+ ],
+ "cta": "https://wrenprep.com/free/?src=yt-wren-wren-vocab-02",
+ "links": [
+  "📖 Full guide: https://wrenprep.com/guides/selective-reading-five-tasks/?src=yt-wren-wren-vocab-02"
+ ],
+ "ui": {
+  "listen": "Listen",
+  "repeat": "Say it with me",
+  "tip": "Meaning",
+  "phrasesHead": "📋 In this video",
+  "subscribe": "🔔 Subscribe for the next practice video",
+  "ask4comments": "💬 Tell us your child's year and test (OC or Selective) in the comments and we will answer.",
+  "aiNote": "🎙 Narration is an AI voice (Google Cloud TTS). Facts are taken from the NSW Department of Education's pages and Wren's published guides.",
+  "fullN": "▶ Full video: link below",
+  "shortEnd": "The full video is linked below. Subscribe for the next one.",
+  "hookCard": "{short}.",
+  "chapters": "⏱ Chapters",
+  "recap": "Recap",
+  "start": "Start"
+ },
+ "tags": [
+  "selective test vocabulary",
+  "OC test vocabulary",
+  "selective reading cloze",
+  "cloze practice year 6",
+  "selective reading practice",
+  "selective test 2027",
+  "vocabulary year 5",
+  "OC test",
+  "Selective test",
+  "NSW selective school test",
+  "opportunity class test",
+  "Year 4",
+  "Year 6",
+  "Wren"
+ ],
+ "hashtags": [
+  "OCtest",
+  "SelectiveTest",
+  "NSWSelective",
+  "Vocabulary"
+ ],
+ "intro": {
+  "title": "OC & Selective Reading\n**12 words · part 2**",
+  "sub": "From Wren's two free Reading papers",
+  "say": "Here are twelve harder words and phrases from Wren's two free Reading papers. Most come from the Selective cloze, where four close choices sit at every gap. Hear each one, say it, then hear why it fits."
+ },
+ "phrases": [
+  {
+   "label": "Selective paper · cloze",
+   "ja": "thrifty rather than mean",
+   "pron": "thrifty",
+   "ko": "careful not to waste",
+   "when": "From the Selective paper, The Christmas Visitor. Great-Aunt Ida was thrifty rather than mean.",
+   "tip": "She darned her own stockings but still brought everyone a present. Stingy and miserly are both mean, so rather than mean rules them out.",
+   "short": "Selective cloze: thrifty or stingy?"
+  },
+  {
+   "label": "Selective paper · cloze",
+   "ja": "dispensed advice freely",
+   "pron": "dispense",
+   "ko": "give out to everyone",
+   "when": "She dispensed advice as freely as she withheld compliments.",
+   "tip": "To dispense is to give out freely, as a chemist dispenses medicine. Rationed would mean giving out only a little."
+  },
+  {
+   "label": "Selective paper · cloze",
+   "ja": "dismissed them as cheerful",
+   "pron": "dismiss as",
+   "ko": "a small label, then forget",
+   "when": "She dismissed my mother's new curtains as cheerful, and never mentioned them again.",
+   "tip": "To dismiss something as X is to give it a small, slighting label and think no more about it."
+  },
+  {
+   "label": "Selective paper · cloze",
+   "ja": "high praise",
+   "pron": "high praise",
+   "ko": "a great compliment",
+   "when": "The pudding she called perfectly adequate, which from Aunt Ida was high praise.",
+   "tip": "Perfectly adequate sounds lukewarm, but from a woman who withheld compliments it meant a great deal. My mother glowed."
+  },
+  {
+   "label": "Selective paper · cloze",
+   "ja": "she prized her own silver",
+   "pron": "prize",
+   "ko": "value very highly",
+   "when": "She prized her own good silver, polishing it each morning.",
+   "tip": "To prize something is to treasure what you already have. Craved and envied are about wanting what you do not have."
+  },
+  {
+   "label": "Selective paper · cloze",
+   "ja": "in deference to her views",
+   "pron": "in deference to",
+   "ko": "out of respect for",
+   "when": "In deference to her views on television, the set spent the week under a tablecloth.",
+   "tip": "In deference to means giving way to someone's wishes out of respect. The family did not share her view, but covered the set for her sake.",
+   "short": "Selective cloze: what does in deference to mean?"
+  },
+  {
+   "label": "Selective paper · cloze",
+   "ja": "she curtailed it with one look",
+   "pron": "curtail",
+   "ko": "cut short",
+   "when": "My brother began a long account of why he was late. She curtailed it with one look over her spectacles.",
+   "tip": "To curtail is to cut something short before it has run its course. Postponed would mean he finished it later."
+  },
+  {
+   "label": "Selective paper · cloze",
+   "ja": "conspicuous by its absence",
+   "pron": "conspicuous",
+   "ko": "noticed because missing",
+   "when": "In January, her severity was conspicuous by its absence.",
+   "tip": "This is a fixed expression for something you notice precisely because it is gone. None of them quite knew how to sit."
+  },
+  {
+   "label": "OC paper · cloze",
+   "ja": "kept going by hand",
+   "pron": "kept going",
+   "ko": "kept running",
+   "when": "From the OC paper. The post office clock has been kept going by hand for most of a century.",
+   "tip": "It has no motor and no battery, so a volunteer turns a heavy key every Monday. Without that, the hands stop by Thursday."
+  },
+  {
+   "label": "OC paper · cloze",
+   "ja": "six families shared the job",
+   "pron": "share",
+   "ko": "do it between them",
+   "when": "In the 1960s, six families shared the job, a month each.",
+   "tip": "To share a job is for several people to do it between them. A month each shows how they passed it on."
+  },
+  {
+   "label": "Selective paper · prose",
+   "ja": "ute",
+   "pron": "ute",
+   "ko": "truck with an open tray",
+   "when": "From the Selective story, The Last Paddock, on a sheep property in a long drought.",
+   "tip": "The paper explains ute in a note: a utility truck with an open tray at the back. When a word has a note, read it first."
+  },
+  {
+   "label": "Selective paper · extracts",
+   "ja": "an eccentricity",
+   "pron": "eccentricity",
+   "ko": "an odd habit",
+   "when": "From the comparison task. A writer who turns off the tap while soaping says, in a city, it is taken as an eccentricity.",
+   "tip": "An eccentricity is a slightly odd habit. The same writer says it is occasionally taken as rudeness too."
+  }
+ ],
+ "outro": {
+  "title": "Recap: **12 words**",
+  "say": "That is twelve more words from the two free papers. Which one was new for your child? Tell us in the comments, and subscribe for the next practice video."
+ }
+}

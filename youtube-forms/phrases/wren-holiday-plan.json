@@ -1,0 +1,152 @@
+{
+ "id": "wren-holiday-plan",
+ "channel": "wren",
+ "lang": "en",
+ "categoryId": "27",
+ "country": "OC & Selective",
+ "topic": "Holiday plan · 15 min",
+ "flag": "🎓",
+ "target": {
+  "lang": "en",
+  "label": {
+   "en": "English"
+  },
+  "voice": {
+   "languageCode": "en-AU",
+   "name": "en-AU-Chirp3-HD-Leda"
+  },
+  "fallbackVoice": {
+   "languageCode": "en-AU",
+   "name": "en-AU-Chirp3-HD-Kore"
+  }
+ },
+ "checkedOn": "2026-12-05",
+ "thumbYear": "2027",
+ "compactCards": true,
+ "_note": "Wren channel card episode (OWNER-RULES §11, 2026-12-05 owner-approved topic list; batch 2). English narration (en-AU Leda via tts.voicesByChannel.wren); the key line on each card is spoken by the same voice. TTS only, no comic art. No offers or prices in the narration; the only product link is the description CTA (own ?src tag per video) and the matching guide. Description adds channelText.wren.disclaimer. Mirrors Wren's live guide holiday-plan-15-minutes-a-day (facts checked 5 December 2026). Dates re-checked on the Department's application-process page ('Last updated 03-Dec-2026', fetched 2026-12-05): applications close 15 February 2027; OC test 11 & 12 May 2027, Selective 13 & 14 May 2027, one day each. Paper times (OC Reading 40 min, Selective Reading 45 min, Selective Writing 30 min) from the Department's practice-test pages. 'Concepts based on what your child already learns at school' and 'no previous knowledge is required' quoted from the same pages. The weekly plan is Wren's suggestion and is said so. No question text.",
+ "title": "OC & Selective Holiday Plan: 15 Minutes a Day, December to January (2027 Tests)",
+ "lead": "A summer-holiday plan for the OC and Selective tests in May 2027: 15 minutes on most days, one practice paper every two weeks, and Christmas week off. The weeks are a suggestion, not a Department rule; the dates are from the Department's key dates page (link below).",
+ "thumb": [
+  "HOLIDAY PLAN",
+  "15 MINUTES A DAY",
+  "DECEMBER TO JANUARY"
+ ],
+ "cta": "https://wrenprep.com/free/?src=yt-wren-wren-holiday-plan",
+ "links": [
+  "📖 Full guide: https://wrenprep.com/guides/holiday-plan-15-minutes-a-day/?src=yt-wren-wren-holiday-plan",
+  "🏛 Official dates (NSW Department of Education): https://education.nsw.gov.au/schooling/parents-and-carers/choosing-a-school-setting/selective-high-schools/application-process"
+ ],
+ "ui": {
+  "listen": "Plan",
+  "repeat": "Note it down",
+  "tip": "Why it works",
+  "phrasesHead": "📋 In this video",
+  "subscribe": "🔔 Subscribe for the next practice video",
+  "ask4comments": "💬 Tell us your child's year and test (OC or Selective) in the comments and we will answer.",
+  "aiNote": "🎙 Narration is an AI voice (Google Cloud TTS). Facts are taken from the NSW Department of Education's pages and Wren's published guides.",
+  "fullN": "▶ Full video: link below",
+  "shortEnd": "The full video is linked below. Subscribe for the next one.",
+  "hookCard": "{short}.",
+  "chapters": "⏱ Chapters",
+  "recap": "Recap",
+  "start": "Start"
+ },
+ "tags": [
+  "OC test preparation",
+  "selective test preparation",
+  "summer holiday study plan",
+  "OC test 2027",
+  "selective test 2027",
+  "how to prepare for selective test",
+  "study plan year 5",
+  "OC test",
+  "Selective test",
+  "NSW selective school test",
+  "opportunity class test",
+  "Year 4",
+  "Year 6",
+  "Wren"
+ ],
+ "hashtags": [
+  "OCtest",
+  "SelectiveTest",
+  "NSWSelective",
+  "HolidayPlan"
+ ],
+ "intro": {
+  "title": "Holiday plan\n**15 minutes a day**",
+  "sub": "December to January",
+  "say": "The tests are in May. The summer holidays are a good time to build a habit, not to do hours of papers. Here is a plan that takes fifteen minutes on most days, and leaves room for Christmas and the beach."
+ },
+ "phrases": [
+  {
+   "label": "Two dates first",
+   "ja": "Applications close 15 February 2027.",
+   "pron": "Apply before Feb 15",
+   "ko": "Tests: 11–14 May 2027",
+   "when": "First, two dates. Your child cannot sit the test without an application, and applications close on the fifteenth of February.",
+   "tip": "The OC test is on the eleventh or twelfth of May, and Selective on the thirteenth or fourteenth. Each child is given one day. The Department says dates may change, so check its page."
+  },
+  {
+   "label": "Why 15 minutes",
+   "ja": "Short sessions happen. Long ones get skipped.",
+   "pron": "15 min × most days",
+   "ko": "The habit lasts into February",
+   "when": "Why only fifteen minutes? Children are tired at the end of the school year.",
+   "tip": "Fifteen minutes is enough for three or four questions of one type, with time to read the reason after each one. That is the part that teaches.",
+   "short": "OC & Selective: why 15 minutes a day works"
+  },
+  {
+   "label": "Week 1",
+   "ja": "Sit one Reading paper on the clock.",
+   "pron": "OC 40 min · Sel 45 min",
+   "ko": "Then find two weak types",
+   "when": "Week one, early December. Sit one Reading practice paper on the real clock, and do not teach during it.",
+   "tip": "Afterwards, mark it and write down the two question types with the most wrong answers. Those are your plan for the next weeks."
+  },
+  {
+   "label": "Weeks 2–3",
+   "ja": "15 minutes a day on the first weak type.",
+   "pron": "One type at a time",
+   "ko": "3–4 questions + reasons",
+   "when": "Weeks two and three: fifteen minutes a day on the first weak type.",
+   "tip": "Three or four questions, then read why each answer is right and why the wrong ones are wrong."
+  },
+  {
+   "label": "Christmas week",
+   "ja": "Rest. Reading a book for fun counts.",
+   "pron": "Week 4: rest",
+   "ko": "Nothing else is needed",
+   "when": "Christmas week is a rest week.",
+   "tip": "Reading a real book for fun counts, and nothing else is needed. Missing a few days does not matter. Stopping for a month does."
+  },
+  {
+   "label": "Weeks 5–8",
+   "ja": "Second weak type, then a second paper.",
+   "pron": "January",
+   "ko": "Selective: one typed task",
+   "when": "In January, work on the second weak type, then sit a different paper, Thinking Skills or Mathematical Reasoning, to pick the next two.",
+   "tip": "At the end, sit a Reading paper again to see if the first types got better. Selective families: try one thirty-minute writing task, typed."
+  },
+  {
+   "label": "One session",
+   "ja": "2 minutes back, 10 minutes new, 3 minutes reasons.",
+   "pron": "2 + 10 + 3",
+   "ko": "Stop at 15, even if it's going well",
+   "when": "Here is what one session looks like.",
+   "tip": "Two minutes on yesterday's wrong answer, ten minutes on three or four new questions, and three minutes reading the reasons. A right answer by luck is still a gap."
+  },
+  {
+   "label": "Leave out",
+   "ja": "No paper every day. No topics from a higher year.",
+   "pron": "What to skip",
+   "ko": "No comparing scores",
+   "when": "Finally, what to leave out in the holidays.",
+   "tip": "Papers show what is weak; they do not fix it. One every two weeks is plenty. The Department says the maths is based on what children already learn at school."
+  }
+ ],
+ "outro": {
+  "title": "Recap: **15 minutes a day**",
+  "say": "One paper to find the weak types, fifteen minutes a day on one type, Christmas off. The full plan is in the guide linked below. Subscribe for the next practice video, and tell us your child's year in the comments."
+ }
+}
