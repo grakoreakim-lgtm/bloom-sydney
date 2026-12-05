@@ -1,0 +1,293 @@
+{
+  "series": "JR",
+  "unit": 3,
+  "title_ko": "점심시간과 음식 취향",
+  "title_en": "Lunchtime at School",
+  "level": "A1",
+  "characters": [
+    {
+      "id": "J1",
+      "name": "Hajun",
+      "voice": "en-US child male, bright"
+    },
+    {
+      "id": "J2",
+      "name": "Seoa",
+      "voice": "en-US child female, clear"
+    },
+    {
+      "id": "J3",
+      "name": "Leo",
+      "voice": "en-AU child male, friendly"
+    },
+    {
+      "id": "female",
+      "name": "Cafeteria cook",
+      "voice": "en-US adult female, kind"
+    }
+  ],
+  "words": [
+    {
+      "word": "cafeteria",
+      "pos": "n.",
+      "meaning_ko": "구내식당, 급식실",
+      "collocation": "go to the cafeteria",
+      "panel": 1,
+      "audio_sec": 1.2,
+      "audio": "audio/W_cafeteria.mp3"
+    },
+    {
+      "word": "menu",
+      "pos": "n.",
+      "meaning_ko": "메뉴, 식단",
+      "collocation": "today's menu",
+      "panel": 2,
+      "audio_sec": 0.86,
+      "audio": "audio/W_menu.mp3"
+    },
+    {
+      "word": "appetite",
+      "pos": "n.",
+      "meaning_ko": "식욕",
+      "collocation": "have a huge appetite",
+      "panel": 3,
+      "audio_sec": 0.94,
+      "audio": "audio/W_appetite.mp3"
+    },
+    {
+      "word": "spicy",
+      "pos": "adj.",
+      "meaning_ko": "매운",
+      "collocation": "too spicy",
+      "panel": 4,
+      "audio_sec": 1.04,
+      "audio": "audio/W_spicy.mp3"
+    },
+    {
+      "word": "crunchy",
+      "pos": "adj.",
+      "meaning_ko": "바삭바삭한",
+      "collocation": "so crunchy",
+      "panel": 5,
+      "audio_sec": 0.97,
+      "audio": "audio/W_crunchy.mp3"
+    },
+    {
+      "word": "full",
+      "pos": "adj.",
+      "meaning_ko": "배부른",
+      "collocation": "I'm full",
+      "panel": 6,
+      "audio_sec": 0.86,
+      "audio": "audio/W_full.mp3"
+    },
+    {
+      "word": "leftover",
+      "pos": "n.",
+      "meaning_ko": "남은 음식",
+      "collocation": "no leftovers",
+      "panel": 7,
+      "audio_sec": 1.02,
+      "audio": "audio/W_leftover.mp3"
+    },
+    {
+      "word": "dessert",
+      "pos": "n.",
+      "meaning_ko": "후식, 디저트",
+      "collocation": "for dessert",
+      "panel": 8,
+      "audio_sec": 0.73,
+      "audio": "audio/W_dessert.mp3"
+    },
+    {
+      "word": "sour",
+      "pos": "adj.",
+      "meaning_ko": "(맛이) 신, 시큼한",
+      "collocation": "so sour",
+      "panel": 8,
+      "audio_sec": 1.1,
+      "audio": "audio/W_sour.mp3"
+    },
+    {
+      "word": "polite",
+      "pos": "adj.",
+      "meaning_ko": "예의 바른, 공손한",
+      "collocation": "so polite",
+      "panel": 9,
+      "audio_sec": 1.65,
+      "audio": "audio/W_polite.mp3"
+    },
+    {
+      "word": "snack",
+      "pos": "n.",
+      "meaning_ko": "간식",
+      "collocation": "share a snack",
+      "panel": 10,
+      "audio_sec": 0.55,
+      "audio": "audio/W_snack.mp3"
+    },
+    {
+      "word": "share",
+      "pos": "v.",
+      "meaning_ko": "나누다, 함께 먹다",
+      "collocation": "share my snack",
+      "panel": 10,
+      "audio_sec": 0.78,
+      "audio": "audio/W_share.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "JR_U03_P01.png",
+      "speaker": "J1",
+      "speaker_position": "center",
+      "target_words": [
+        "cafeteria"
+      ],
+      "step1": "점심시간이다! 얼른 cafeteria에 가자!",
+      "step2": "점심시간이다! 얼른 ( c________ )에 가자!",
+      "step3": "It's lunchtime! Let's go to the cafeteria!",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 2.35
+    },
+    {
+      "panel": 2,
+      "image": "JR_U03_P02.png",
+      "speaker": "J2",
+      "speaker_position": "right",
+      "target_words": [
+        "menu"
+      ],
+      "step1": "오늘 menu는 떡볶이랑 치킨이야!",
+      "step2": "오늘 ( m___ )는 떡볶이랑 치킨이야!",
+      "step3": "Today's menu is tteokbokki and fried chicken!",
+      "audio": "audio/P02.mp3",
+      "audio_slow": "audio/P02_slow.mp3",
+      "audio_sec": 2.93
+    },
+    {
+      "panel": 3,
+      "image": "JR_U03_P03.png",
+      "speaker": "J1",
+      "speaker_position": "left",
+      "target_words": [
+        "appetite"
+      ],
+      "step1": "오늘 appetite가 최고예요! 많이 주세요!",
+      "step2": "오늘 ( a_______ )가 최고예요! 많이 주세요!",
+      "step3": "I have a huge appetite today! Lots, please!",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 2.85
+    },
+    {
+      "panel": 4,
+      "image": "JR_U03_P04.png",
+      "speaker": "J3",
+      "speaker_position": "center",
+      "target_words": [
+        "spicy"
+      ],
+      "step1": "으악! 떡볶이가 너무 spicy해! 입에 불나!",
+      "step2": "으악! 떡볶이가 너무 ( s____ )해! 입에 불나!",
+      "step3": "Whoa! This tteokbokki is too spicy! My mouth is on fire!",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 5.9
+    },
+    {
+      "panel": 5,
+      "image": "JR_U03_P05.png",
+      "speaker": "J2",
+      "speaker_position": "right",
+      "target_words": [
+        "crunchy"
+      ],
+      "step1": "이 치킨 진짜 crunchy해! 소리 들려?",
+      "step2": "이 치킨 진짜 ( c______ )해! 소리 들려?",
+      "step3": "This chicken is so crunchy! Can you hear it?",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 2.9
+    },
+    {
+      "panel": 6,
+      "image": "JR_U03_P06.png",
+      "speaker": "J1",
+      "speaker_position": "center",
+      "target_words": [
+        "full"
+      ],
+      "step1": "으… 너무 full해. 더는 못 먹겠어.",
+      "step2": "으… 너무 ( f___ )해. 더는 못 먹겠어.",
+      "step3": "Ugh… I'm so full. I can't eat any more.",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 2.77
+    },
+    {
+      "panel": 7,
+      "image": "JR_U03_P07.png",
+      "speaker": "J2",
+      "speaker_position": "right",
+      "target_words": [
+        "leftover"
+      ],
+      "step1": "먹을 만큼만 받자. leftover는 아깝잖아!",
+      "step2": "먹을 만큼만 받자. ( l_______ )는 아깝잖아!",
+      "step3": "Take only what you can eat, so there are no leftovers!",
+      "audio": "audio/P07.mp3",
+      "audio_slow": "audio/P07_slow.mp3",
+      "audio_sec": 3.11
+    },
+    {
+      "panel": 8,
+      "image": "JR_U03_P08.png",
+      "speaker": "J3",
+      "speaker_position": "center",
+      "target_words": [
+        "dessert",
+        "sour"
+      ],
+      "step1": "dessert는 자두네! 으, 진짜 sour해!",
+      "step2": "( d______ )는 자두네! 으, 진짜 ( s___ )해!",
+      "step3": "We got plums for dessert! Ooh, they're so sour!",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 2.93
+    },
+    {
+      "panel": 9,
+      "image": "JR_U03_P09.png",
+      "speaker": "female",
+      "speaker_position": "right",
+      "target_words": [
+        "polite"
+      ],
+      "step1": "인사도 잘하고, 참 polite하구나!",
+      "step2": "인사도 잘하고, 참 ( p_____ )하구나!",
+      "step3": "You bowed and said thank you. You're so polite!",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 3.16
+    },
+    {
+      "panel": 10,
+      "image": "JR_U03_P10.png",
+      "speaker": "J1",
+      "speaker_position": "center",
+      "target_words": [
+        "snack",
+        "share"
+      ],
+      "step1": "쉬는 시간! 내 snack 같이 share하자!",
+      "step2": "쉬는 시간! 내 ( s____ ) 같이 ( s____ )하자!",
+      "step3": "Break time! Let's all share my snack!",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 2.14
+    }
+  ]
+}
