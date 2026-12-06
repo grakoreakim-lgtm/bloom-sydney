@@ -91,3 +91,23 @@ Windows 작업 스케줄러 / macOS launchd / cron 에 아침 6시로 등록하�
 - `shortFunnel`: 쇼츠 id 앞부분(`jp-` 등)이 맞으면 설명란 첫 줄과 '관련 동영상'(`plan/shorts.json` 의 `main`)을 그 나라 입국 서식 긴 영상으로 보냅니다
   (회화 본편은 둘째 줄, `phraseMain`). 그 긴 영상이 아직 없으면 예전처럼 회화 본편. 이미 공개된 쇼츠는 바꾸지 않습니다(대표님 승인 필요).
 - `affiliate.insurance.<lang>`: 여행자보험 링크(영어 채널 여행 서식 긴 영상만, eSIM 다음 줄). 비어 있으면 꺼짐. 한국어 채널은 보험업법 때문에 절대 넣지 않습니다.
+
+## 홍보 영상 올리기·고치기 (`promo-upload` 워크플로)
+
+- **mode=upload** (기본, 예전 그대로): 임시 릴리스(`tag`)의 `manifest.json` + mp4를 받아 채널마다 최대 3개 공개 업로드(`promo-upload.js`). 10:15–13:00 UTC 금지, 다 끝나면 릴리스 삭제. `dry`=시험.
+- **mode=meta** (2026-12-06): 이미 올라간 영상의 제목·설명·태그·공개 범위만 바꿉니다(`promo-meta.js`). 업로드 없음 → 시간 제한 없음.
+  - 입력: 같은 방식의 임시 릴리스에 `meta.json` 하나. 내용은 JSON 배열
+    `[{ "channel": "wren"|"testhub", "youtubeId": "<11자>", "title"?, "description"?, "tags"?, "privacyStatus"?: "private"|"unlisted"|"public" }]`.
+    빠진 칸은 지금 값 그대로(태그도 유지, `[]`면 비움). 카테고리·`defaultLanguage`·`defaultAudioLanguage`는 항상 유지.
+  - 안전장치: 실행 전에 모든 항목을 검사(키·채널·id·길이·promo-upload와 같은 금지어)하고 하나라도 틀리면 아무것도 안 바꿉니다.
+    토큰이 `channelIds.<채널>` 채널의 것인지, 영상의 `snippet.channelId`가 그 채널인지 확인하고 아니면 거부.
+    공개 범위를 바꿀 때는 다른 status 값은 그대로 두고, 예약 공개(`publishAt`)는 지웁니다(비공개로 돌린 영상이 나중에 저절로 공개되지 않게).
+  - `dry_run`(기본 true): 옛 값 → 새 값(제목, 설명 요약, 태그, 공개 범위)만 출력. `dry_run=false`(그리고 `dry=false`)일 때만 실제로 바꿉니다. 릴리스는 지우지 않습니다.
+  - 실행 예:
+    ```
+    gh release create promo-meta-<날짜> meta.json -R grakoreakim-lgtm/bloom-sydney --prerelease --title promo-meta --notes "meta.json for promo-upload mode=meta"
+    gh workflow run promo-upload.yml -R grakoreakim-lgtm/bloom-sydney -f mode=meta -f tag=promo-meta-<날짜>                     # 미리 보기
+    gh workflow run promo-upload.yml -R grakoreakim-lgtm/bloom-sydney -f mode=meta -f tag=promo-meta-<날짜> -f dry_run=false    # 실제 변경
+    gh release delete promo-meta-<날짜> -R grakoreakim-lgtm/bloom-sydney --cleanup-tag -y                                      # 끝나면
+    ```
+  - 시험: `node --test youtube-forms/upload/promo-meta.test.js` (YouTube 없이 가짜 클라이언트로).

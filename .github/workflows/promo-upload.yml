@@ -1,12 +1,16 @@
 # Uploads the Wren / Mockday how-to videos that were attached to a temporary GitHub release (owner request 2026-12-06).
 # The release holds manifest.json + the .mp4 files; this job downloads them, uploads (max 3 per channel), and deletes the release.
+# mode=meta: no upload — downloads only meta.json from the release and changes title / description / tags / privacy of videos that are
+# already on the channel (upload/promo-meta.js). dry_run (default true) only prints old → new. No window guard; the release is kept.
 name: promo-upload
 
 on:
   workflow_dispatch:
     inputs:
-      tag: { description: 'temporary release tag that holds manifest.json + the videos', required: true }
+      tag: { description: 'temporary release tag that holds manifest.json + the videos (mode=meta: meta.json)', required: true }
       dry: { description: 'dry run (nothing uploaded)', type: boolean, default: false }
+      mode: { description: 'upload = upload new videos; meta = only change title/description/tags/privacy of existing videos', type: choice, options: [upload, meta], default: upload }
+      dry_run: { description: 'mode=meta only: print old → new, change nothing (upload mode uses "dry")', type: boolean, default: true }
 
 permissions:
   contents: write   # delete the temporary release afterwards
@@ -32,6 +36,7 @@ jobs:
           YT_REFRESH_TOKEN_TESTHUB: ${{ secrets.YT_REFRESH_TOKEN_TESTHUB }}
         run: node upload/secrets-from-env.js
       - name: Guard — not on a day the daily-videos cron was re-run by hand, and well before its 11:20 UTC start
+        if: inputs.mode != 'meta'
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           H=$(date -u +%H); M=$(date -u +%M)
@@ -39,18 +44,33 @@ jobs:
           N=$(gh run list -R "$GITHUB_REPOSITORY" --workflow daily-videos.yml --event workflow_dispatch --created ">=$(date -u +%F)" -L 20 --json databaseId -q 'length')
           if [ "${{ inputs.dry }}" != "true" ] && [ "$N" -gt 0 ]; then echo "::error::daily-videos was re-run by hand today ($N run(s)) — not uploading today"; exit 1; fi
       - name: Download videos
+        if: inputs.mode != 'meta'
         env: { GH_TOKEN: '${{ github.token }}', TAG: '${{ inputs.tag }}' }
         run: gh release download "$TAG" -R "$GITHUB_REPOSITORY" -D promo-assets
       - name: Upload
+        if: inputs.mode != 'meta'
         id: up
         env: { DRY: '${{ inputs.dry }}' }
         run: |
           set -o pipefail
           node upload/promo-upload.js promo-assets/manifest.json promo-assets $([ "$DRY" = "true" ] && echo --dry) | tee -a $GITHUB_STEP_SUMMARY
+      - name: Download meta.json (mode=meta)
+        if: inputs.mode == 'meta'
+        env: { GH_TOKEN: '${{ github.token }}', TAG: '${{ inputs.tag }}' }
+        run: gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p meta.json -D promo-assets
+      - name: Change metadata (mode=meta; dry unless dry_run=false and dry=false)
+        if: inputs.mode == 'meta'
+        env: { APPLY: "${{ !inputs.dry_run && !inputs.dry && 'yes' || 'no' }}" }
+        run: |
+          set -o pipefail
+          node upload/promo-meta.js promo-assets/meta.json $([ "$APPLY" = "yes" ] && echo --apply) | tee -a $GITHUB_STEP_SUMMARY
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && inputs.mode != 'meta'
         with: { name: promo-results, path: youtube-forms/promo-results.json, if-no-files-found: ignore }
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.mode == 'meta'
+        with: { name: promo-meta-results, path: youtube-forms/promo-meta-results.json, if-no-files-found: ignore }
       - name: Delete the temporary release — only when every video is done (remaining=0 and failed=0)
-        if: always() && steps.up.outputs.remaining == '0' && steps.up.outputs.failed == '0'
+        if: always() && inputs.mode != 'meta' && steps.up.outputs.remaining == '0' && steps.up.outputs.failed == '0'
         env: { GH_TOKEN: '${{ github.token }}', TAG: '${{ inputs.tag }}' }
         run: gh release delete "$TAG" -R "$GITHUB_REPOSITORY" --cleanup-tag -y || true
