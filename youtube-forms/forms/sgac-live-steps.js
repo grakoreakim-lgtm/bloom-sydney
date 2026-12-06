@@ -41,11 +41,11 @@ const T = (ko, en) => ({ ko, en });
 
 const steps = (route) => [
   { type: 'card', hold: 4500, card: {
-    ko: { id: 'intro', speech: '싱가포르 가시죠? 도착하기 사흘 전부터 입국카드를 온라인으로 내야 해요. 에스지 어라이벌 카드라고 하는데, 무료고, 오 분이면 끝나요. 오늘은 실제 이민국 사이트 화면 그대로 보여드릴게요. 똑같이 따라 치시면 되고, 많이 틀리는 곳에서는 잠깐 멈출게요.',
+    ko: { id: 'intro', hook: '싱가포르 입국카드, 이 화면 그대로 따라 치면 5분이면 끝나요. 공식 사이트는 무료예요.', speech: '싱가포르 가시죠? 도착하기 사흘 전부터 입국카드를 온라인으로 내야 해요. 에스지 어라이벌 카드라고 하는데, 무료고, 오 분이면 끝나요. 오늘은 실제 이민국 사이트 화면 그대로 보여드릴게요. 똑같이 따라 치시면 되고, 많이 틀리는 곳에서는 잠깐 멈출게요.',
           route, title: '싱가포르 입국카드,\n**실제 화면 그대로 따라 하면 끝**', subtitle: '싱가포르 이민국(ICA) 공식 사이트 실제 화면. 제출 직전까지 보여드립니다.',
           meta: [{ k: '소요', v: '5분' }, { k: '비용', v: '무료' }, { k: '제출', v: '도착 3일 전' }, { k: '화면', v: '실제 사이트' }], stamp: '따라\n하면\n끝', flag: '🇸🇬',
           rightTitle: 'SG Arrival Card', rightText: '준비물: 여권 · 항공권 · 호텔 이름\n돈 내라는 사이트는 전부 가짜', brand: '▶ 따라하면 끝 · 입국신고서·비자' },
-    en: { id: 'intro', speech: 'Flying to Singapore? Within three days before you land, you need to file the SG Arrival Card online. It is free and takes about five minutes. Today I will use the real immigration website. Copy what I type, and I will pause where people usually slip up.',
+    en: { id: 'intro', hook: 'Copy this screen and your Singapore Arrival Card is done in five minutes, free on the official site.', speech: 'Flying to Singapore? Within three days before you land, you need to file the SG Arrival Card online. It is free and takes about five minutes. Today I will use the real immigration website. Copy what I type, and I will pause where people usually slip up.',
           route, title: 'SG Arrival Card,\n**the real site, step by step**', subtitle: 'The official ICA website, right up to the Submit button.',
           meta: [{ k: 'TIME', v: '5 min' }, { k: 'FEE', v: 'Free' }, { k: 'WHEN', v: '3 days before' }, { k: 'SCREEN', v: 'Real site' }], stamp: 'COPY\nMY\nSCREEN', flag: '🇸🇬',
           rightTitle: 'SG Arrival Card', rightText: 'Need: passport · flight · hotel name\nAny site asking for money is fake', brand: '▶ Copy My Screen · Arrival Cards & Visas' },

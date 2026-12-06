@@ -90,7 +90,8 @@ class Recorder {
     await this.ov('card', c);
     this.cue(`card-${c.id || this.stepIndex}`);
     await this.shot(`card-${c.id || this.stepIndex}`);
-    await this.holdFor(`card-${c.id || this.stepIndex}`, holdMs);
+    // intro with a hook: no designed minimum — the card stays only as long as the hook is spoken (2026-12-06, early drop-off)
+    await this.holdFor(`card-${c.id || this.stepIndex}`, c.id === 'intro' && c.hook ? 600 : holdMs);
     await this.ov('hideCard');
   }
 

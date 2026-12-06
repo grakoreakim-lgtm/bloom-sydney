@@ -94,11 +94,11 @@ module.exports = {
   steps: [
     // ---------- INTRO (ticket) ----------
     { type: 'card', hold: 4500, card: {
-      ko: { id: 'intro', speech: '일본 가시죠? 비행기에서 종이 입국카드 쓰는 대신, 비짓 재팬 웹에 미리 등록하면 큐알 코드 하나로 입국 심사랑 세관을 지나갈 수 있어요. 무료고, 칠 분이면 끝나요. 화면 그대로 따라 치시면 되고, 많이 틀리는 곳에서는 제가 잠깐 멈출게요.',
+      ko: { id: 'intro', hook: '비짓재팬웹, 이 화면 그대로 따라 치면 7분 뒤에 입국 QR 코드가 나와요.', speech: '일본 가시죠? 비행기에서 종이 입국카드 쓰는 대신, 비짓 재팬 웹에 미리 등록하면 큐알 코드 하나로 입국 심사랑 세관을 지나갈 수 있어요. 무료고, 칠 분이면 끝나요. 화면 그대로 따라 치시면 되고, 많이 틀리는 곳에서는 제가 잠깐 멈출게요.',
             route, title: '비짓 재팬 웹,\n**화면 그대로 따라 하면 끝**', subtitle: '입국 심사 + 세관 신고를 미리 등록하고 QR 코드 받기. 틀리기 쉬운 곳에서 멈춥니다.',
             meta: [{ k: '소요', v: '7분' }, { k: '비용', v: '무료' }, { k: '등록', v: '출국 전' }, { k: '기준', v: '2026' }], stamp: '따라\n하면\n끝', flag: '🇯🇵',
             rightTitle: 'Visit Japan Web', rightText: '준비물: 여권 · 항공편 · 숙소 주소와 전화번호\n돈 내라는 사이트는 전부 가짜', brand: '▶ 따라하면 끝 · 입국신고서·비자' },
-      en: { id: 'intro', speech: 'Flying to Japan? Instead of the paper card on the plane, you can register on Visit Japan Web before you go, and one QR code takes you through immigration and customs. It is free, and it takes about seven minutes. Copy what I type, and I will pause at the spots people usually get wrong.',
+      en: { id: 'intro', hook: 'Copy this screen and in seven minutes you will have your Japan entry QR code.', speech: 'Flying to Japan? Instead of the paper card on the plane, you can register on Visit Japan Web before you go, and one QR code takes you through immigration and customs. It is free, and it takes about seven minutes. Copy what I type, and I will pause at the spots people usually get wrong.',
             route, title: 'Visit Japan Web,\n**copy the screen and you are done**', subtitle: 'Register immigration + customs in advance and get your QR code. We stop where people slip up.',
             meta: [{ k: 'TIME', v: '7 min' }, { k: 'FEE', v: 'Free' }, { k: 'WHEN', v: 'Before you fly' }, { k: 'YEAR', v: '2026' }], stamp: 'COPY\nMY\nSCREEN', flag: '🇯🇵',
             rightTitle: 'Visit Japan Web', rightText: 'Need: passport · flight · hotel address & phone\nAny site asking for money is fake', brand: '▶ Copy My Screen · Arrival Cards & Visas' },
