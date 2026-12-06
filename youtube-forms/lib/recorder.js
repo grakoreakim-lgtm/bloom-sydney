@@ -146,6 +146,15 @@ class Recorder {
     await this.wait(600);
     // QA: did the screen really end up with what the narration says?
     this.checks.push({ step: this.stepIndex, field: step.field, ...(await this.verify(step, sel).catch((e) => ({ ok: false, why: e.message.split('\n')[0] }))) });
+    // `also`: more boxes filled in the same step, under the same caption (e.g. re-enter email, the rest of a contact block)
+    for (const a of step.also || []) {
+      const s2 = this.selectors[a.field]; if (!s2) throw new Error(`No selector for field "${a.field}" on target "${this.target}"`);
+      const sub = { type: a.check ? 'check' : 'type', field: a.field, value: a.value, press: a.press };
+      await this.ov('moveCursor', s2); await this.ov('highlight', s2, true); await this.wait(300);
+      await this.act(sub, s2); await this.wait(300);
+      this.checks.push({ step: this.stepIndex, field: a.field, ...(await this.verify(sub, s2).catch((e) => ({ ok: false, why: e.message.split('\n')[0] }))) });
+    }
+    if ((step.also || []).length) await this.ov('highlight', hsel, true);
 
     // 3) common mistake callout (if any) — shown AFTER the correct value is in
     if (text.mistake) {
