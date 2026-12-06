@@ -19,7 +19,7 @@ const [manifestPath, assetsDir] = process.argv.slice(2);
 const dry = process.argv.includes('--dry');
 const allowWindow = process.argv.includes('--allow-window');
 const MAX_SEC = 900;
-const PRIVATE = /\/private\/|\/Users\/|scratchpad|sk_live|sk_test|whsec_|FIRSTTEST|SUMMER|\bowner\b|대표님|password|secret|token|api[_-]?key/i;
+const { PRIVATE } = require('./promo-guard');   // blocked-word check, shared with promo-meta.js
 const setOut = (k, v) => { if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`); };
 // mp4 duration from the mvhd box (files are written with +faststart, so moov is near the start)
 function mp4Seconds(file) { const fd = fs.openSync(file, 'r'); const buf = Buffer.alloc(4 << 20); const n = fs.readSync(fd, buf, 0, buf.length, 0); fs.closeSync(fd); const i = buf.slice(0, n).indexOf('mvhd'); if (i < 0) throw new Error('cannot read duration of ' + path.basename(file)); const ver = buf[i + 4]; const o = i + 8 + (ver === 1 ? 16 : 8); const scale = buf.readUInt32BE(o); const dur = ver === 1 ? Number(buf.readBigUInt64BE(o + 4)) : buf.readUInt32BE(o + 4); return dur / scale; }
