@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write   # delete the temporary release afterwards
+  actions: read     # look for a manual daily-videos re-run today
 
 concurrency: { group: promo-upload, cancel-in-progress: false }
 
@@ -30,10 +31,18 @@ jobs:
           YT_REFRESH_TOKEN_WREN: ${{ secrets.YT_REFRESH_TOKEN_WREN }}
           YT_REFRESH_TOKEN_TESTHUB: ${{ secrets.YT_REFRESH_TOKEN_TESTHUB }}
         run: node upload/secrets-from-env.js
+      - name: Guard — not on a day the daily-videos cron was re-run by hand, and well before its 11:20 UTC start
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          H=$(date -u +%H); M=$(date -u +%M)
+          if [ "${{ inputs.dry }}" != "true" ] && [ $((10#$H*60+10#$M)) -ge 615 ] && [ $((10#$H)) -lt 13 ]; then echo "::error::too close to the 11:20 UTC daily-videos cron (run by about 10:15 UTC)"; exit 1; fi
+          N=$(gh run list -R "$GITHUB_REPOSITORY" --workflow daily-videos.yml --event workflow_dispatch --created ">=$(date -u +%F)" -L 20 --json databaseId -q 'length')
+          if [ "${{ inputs.dry }}" != "true" ] && [ "$N" -gt 0 ]; then echo "::error::daily-videos was re-run by hand today ($N run(s)) — not uploading today"; exit 1; fi
       - name: Download videos
         env: { GH_TOKEN: '${{ github.token }}', TAG: '${{ inputs.tag }}' }
         run: gh release download "$TAG" -R "$GITHUB_REPOSITORY" -D promo-assets
       - name: Upload
+        id: up
         env: { DRY: '${{ inputs.dry }}' }
         run: |
           set -o pipefail
@@ -41,7 +50,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: promo-results, path: youtube-forms/promo-results.json, if-no-files-found: ignore }
-      - name: Delete the temporary release (the videos are on YouTube now)
-        if: always()
+      - name: Delete the temporary release — only when every video is done (remaining=0 and failed=0)
+        if: always() && steps.up.outputs.remaining == '0' && steps.up.outputs.failed == '0'
         env: { GH_TOKEN: '${{ github.token }}', TAG: '${{ inputs.tag }}' }
         run: gh release delete "$TAG" -R "$GITHUB_REPOSITORY" --cleanup-tag -y || true
