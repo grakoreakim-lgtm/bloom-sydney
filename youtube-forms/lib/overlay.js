@@ -29,7 +29,7 @@ const OVERLAY_CSS = `
 #yt-easy.warn { background: #ef4444; }
 
 /* black caption bar (tip) — bottom centre */
-#yt-cap { position: fixed; left: 0; right: 0; bottom: 42px; z-index: 2147483000; text-align: center; display: none; }
+#yt-cap { position: fixed; left: 0; right: 0; bottom: 42px; z-index: 2147483000; text-align: center; display: none; pointer-events: none; }   /* never blocks the click it describes (e.g. a Next button low in a fixed dialog) */
 #yt-cap .in { display: inline-block; max-width: 1180px; background: rgba(0,0,0,.9); color: #fff; font-size: 36px; font-weight: 900; padding: 14px 26px; border-radius: 12px; border: 2px solid #222; line-height: 1.35; text-align: left; }
 #yt-cap .in small { display: block; font-size: 20px; font-weight: 600; color: #cbd5e1; margin-top: 4px; }
 .yt-ov mark { background: #facc15; color: #111; padding: 0 7px; border-radius: 6px; }
