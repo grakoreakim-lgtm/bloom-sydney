@@ -1,34 +1,31 @@
-// UK ETA — Electronic Travel Authorisation (UK Home Office), applied online on GOV.UK (web form; the official
-// "UK ETA" app also exists — the video uses the website).
+// UK ETA — Electronic Travel Authorisation (UK Home Office). Apply on GOV.UK (web) or the official "UK ETA" app.
 // Official: https://www.gov.uk/eta  ·  apply: https://www.gov.uk/eta/apply
 //
-// Sources (checked 2026-11-25 via web search — www.gov.uk itself was not reachable from the build sandbox):
-//   - GOV.UK "Get an electronic travel authorisation (ETA) to visit the UK" (gov.uk/eta, gov.uk/eta/apply):
-//     fee £20 from 8 April 2026 (was £16), no refund after applying; valid 2 years or until the passport expires,
-//     whichever is sooner; travel as many times as you want; need the passport you travel with, an email address,
-//     a credit/debit card or Apple Pay / Google Pay, a photo of your face meeting the digital photo rules; online
-//     you upload a photo of the passport and of the face; decision usually quick, allow up to 3 working days.
-//   - GOV.UK "Check if you can get an ETA" + Home Office ETA factsheets (homeofficemedia.blog.gov.uk, 2025/2026):
-//     non-European non-visa nationals (incl. South Korea, USA, Australia, Canada, Japan) need one for travel on or
-//     after 8 January 2025; EU (except Ireland) / EEA / Swiss nationals for travel on or after 2 April 2025;
-//     British and Irish citizens do not need one; every traveller, including children and babies, needs their own.
-//   - GOV.UK news "UK enforces digital permission to travel": no ETA, no boarding, from 25 February 2026.
-//   - Immigration Rules, Appendix ETA: visitors may seek entry for up to 6 months on each occasion.
-//   - GOV.UK "Using the UK ETA app": new passport = new ETA; questions on address, job, other nationalities and
-//     criminal convictions; other application services may charge more than the UK Government.
+// Two step lists: `steps` for the practice page (mock/uk-eta-form.html) and `stepsLive` for the REAL site
+// (forms/uk-eta-live-steps.js, mapped 2026-12-06 with upload/explore-live-uk.js — see forms/uk-eta-live-map.md).
+// The real web route pushes the app first, then asks for an email security code on its 5th screen; the live recording
+// stops at that code box (the fictional example.com address cannot receive it, and later steps need a real passport,
+// face scan and face photo). The live narration says so.
 //
-// NOT confirmed (kept out of the narration or phrased cautiously):
-//   - The exact screen order and wording of the GOV.UK web form. The mock page is a best-effort reconstruction
-//     from GOV.UK guidance and third-party walkthroughs; re-check against the live service before any live recording.
-//   - Whether the web form still sends a 6-digit email code (third-party guides say so; narration just says "a code").
-//   - Exact wording of the suitability questions beyond "criminal convictions" (mock shows two summarised questions).
-//   - Airside-transit rules for ETA (changed during roll-out) — not mentioned in the video.
-//   - Fee after 2026-11-25: re-check gov.uk/eta/apply before every upload.
-//   - "Usually within minutes" decision (factsheet, app route) — narration says "often quick, up to 3 working days".
+// Checked on the official pages 2026-12-06 (www.gov.uk/eta, /eta/apply, /eta/when-not-need-eta,
+// /eta/what-you-can-cannot-do, /check-uk-visa for South Korea + tourism, and the live service screens):
+//   - £20 to apply online or on the app; no refund; another website or app does not give a faster decision.
+//   - need: the passport you travel with, an email address, a credit/debit card, Apple Pay or Google Pay; photos of the face.
+//   - app: scans passport and face; applying for someone else on the app only if they are with you, otherwise online.
+//   - web: "How to apply" = passport photo → face scan (if camera; children 9 and under skip it) → face photo → questions
+//     → pay; one go, no saving, 20 minutes idle = timeout. Email gets a 6-digit code, valid 10 minutes.
+//   - decision usually by email within a day, up to 3 working days; 16-digit ETA reference; ETA linked to the passport.
+//   - lasts 2 years or until the passport expires, whichever is sooner; many trips; up to 6 months per visit.
+//   - every traveller needs one, babies and children too; British/Irish citizens do not need one.
+//   - South Korea + tourism: "You'll need an electronic travel authorisation (ETA) or a visa".
+// Earlier sources (2026-11-25, web search; not re-checked on the page): fee was £16 before 8 April 2026; new passport =
+// new ETA ("Using the UK ETA app"). The mock narration below is older and still says "결과 최대 3영업일" without "usually
+// within a day"; the live narration uses the page wording.
 //
-// The mock target is ../mock/uk-eta-form.html. The recording never uploads a real passport or photo, never pays.
+// The recording never uploads a real passport or photo, never requests a code to a real address, never pays.
 
 const path = require('path');
+const LIVE = require('./uk-eta-live-steps');
 
 // Sample traveller — obviously fake. Never use real personal data on camera.
 const S = {
@@ -50,15 +47,18 @@ module.exports = {
   id: 'uk-eta',
   pack: 'eta',
   country: { ko: '영국', en: 'UK' }, flag: '🇬🇧',
-  fee: '20파운드 (GBP, 2026.4.8~)', when: '출국 3영업일 전까지 권장', captcha: false,
+  fee: '20파운드 (2026.12.6 GOV.UK 기준)', when: '출국 3영업일 전까지 권장', captcha: false,
   title: { ko: '영국 전자여행허가 (UK ETA)', en: 'UK Electronic Travel Authorisation (ETA)' },
   shortTitle: { ko: '영국 ETA', en: 'UK ETA' },
-  videoTitle: { ko: '영국 ETA 신청 방법 {year} | 화면 따라하기 (GOV.UK 신청 순서)', en: 'How to Apply for a UK ETA {year} | Official GOV.UK Step-by-Step | Copy My Screen' },
+  videoTitle: { ko: '영국 ETA 신청 방법 {year} | GOV.UK 공식 사이트 실제 화면 (앱 vs 웹)', en: 'How to Apply for a UK ETA {year} | Official GOV.UK, Real Site | Copy My Screen' },
 
   url: {
     mock: 'file://' + path.join(__dirname, '..', 'mock', 'uk-eta-form.html'),
     live: 'https://www.gov.uk/eta/apply',
   },
+  // live only: dismiss the GOV.UK cookie banner before the intro card (Start now is a narrated step)
+  livePre: LIVE.livePre,
+  liveBypassCSP: true,   // www.gov.uk's CSP (style-src 'self') blocks the overlay's <style> otherwise
 
   selectors: {
     mock: {
@@ -70,7 +70,8 @@ module.exports = {
       jobTitle: '#jobTitle', crimeNo: '#crimeNo', crimeRow: '#crimeRow', terrorNo: '#terrorNo', terrorRow: '#terrorRow',
       declaration: '#declaration', declBox: '#declBox', payNow: '#payNow',
     },
-    // live selectors not written yet: the real GOV.UK service is one question per page (needs 'next' steps).
+    // mapped on the real site 2026-12-06 (upload/explore-live-uk.js) — see forms/uk-eta-live-steps.js
+    live: LIVE.live,
   },
 
   strings: {
@@ -216,3 +217,4 @@ module.exports = {
     }},
   ],
 };
+module.exports.stepsLive = LIVE.steps(route);
