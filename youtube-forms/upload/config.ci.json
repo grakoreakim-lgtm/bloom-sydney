@@ -512,7 +512,8 @@
   "_playlists": "Per-channel \"trip prep\" playlists, videos in this order (upload/maintain.js). '일본 여행 회화 첫걸음' (planner 2026-W49): the 4 basic episodes in series order — restaurant comic + the public card episodes (convenience, transport, hotel) that the KO Shorts point to.",
   "liveForms": [
     "sgac",
-    "wren-tour"
+    "wren-tour",
+    "vn-evisa"
   ],
   "_liveForms": "Forms recorded on the real website (form.stepsLive). Others use the practice page. wren-tour: our own site (wrenprep.com/start/), recorded live with sample data, stops before Done.",
   "affiliateByForm": {
