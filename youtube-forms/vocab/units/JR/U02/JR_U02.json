@@ -39,7 +39,8 @@
       "collocation": "relatives are coming over",
       "panel": 1,
       "audio_sec": 1.02,
-      "audio": "audio/W_relative.mp3"
+      "audio": "audio/W_relative.mp3",
+      "nuance_ko": "피로 이어진 사람들 — 명절·생일에 모이는 가족"
     },
     {
       "word": "chore",
@@ -48,7 +49,8 @@
       "collocation": "share the chores",
       "panel": 2,
       "audio_sec": 1.15,
-      "audio": "audio/W_chore.mp3"
+      "audio": "audio/W_chore.mp3",
+      "nuance_ko": "해야 해서 하는 집안일 — 살짝 귀찮은 느낌"
     },
     {
       "word": "tidy",
@@ -57,7 +59,8 @@
       "collocation": "tidy up my room",
       "panel": 3,
       "audio_sec": 0.97,
-      "audio": "audio/W_tidy.mp3"
+      "audio": "audio/W_tidy.mp3",
+      "nuance_ko": "어질러진 걸 깔끔하게 제자리로"
     },
     {
       "word": "laundry",
@@ -66,7 +69,8 @@
       "collocation": "fold the laundry",
       "panel": 4,
       "audio_sec": 1.02,
-      "audio": "audio/W_laundry.mp3"
+      "audio": "audio/W_laundry.mp3",
+      "nuance_ko": "빨 옷·빨아 놓은 옷 더미 전부"
     },
     {
       "word": "sibling",
@@ -75,7 +79,8 @@
       "collocation": "have a sibling",
       "panel": 5,
       "audio_sec": 0.89,
-      "audio": "audio/W_sibling.mp3"
+      "audio": "audio/W_sibling.mp3",
+      "nuance_ko": "형·누나·언니·오빠·동생을 한 번에 부르는 말"
     },
     {
       "word": "vacuum",
@@ -84,7 +89,8 @@
       "collocation": "vacuum the living room",
       "panel": 6,
       "audio_sec": 1.23,
-      "audio": "audio/W_vacuum.mp3"
+      "audio": "audio/W_vacuum.mp3",
+      "nuance_ko": "청소기로 위잉~ 빨아들이며 청소"
     },
     {
       "word": "trash",
@@ -93,7 +99,8 @@
       "collocation": "pick up the trash",
       "panel": 7,
       "audio_sec": 0.97,
-      "audio": "audio/W_trash.mp3"
+      "audio": "audio/W_trash.mp3",
+      "nuance_ko": "버릴 것 — 쏟아지면 다시 주워야 해요"
     },
     {
       "word": "grocery",
@@ -102,7 +109,8 @@
       "collocation": "the groceries are here",
       "panel": 8,
       "audio_sec": 1.12,
-      "audio": "audio/W_grocery.mp3"
+      "audio": "audio/W_grocery.mp3",
+      "nuance_ko": "장 봐 온 먹거리 봉지들"
     },
     {
       "word": "prepare",
@@ -111,7 +119,8 @@
       "collocation": "prepare dinner",
       "panel": 8,
       "audio_sec": 0.94,
-      "audio": "audio/W_prepare.mp3"
+      "audio": "audio/W_prepare.mp3",
+      "nuance_ko": "미리 차려 두는 '준비'"
     },
     {
       "word": "cozy",
@@ -120,7 +129,8 @@
       "collocation": "a cozy home",
       "panel": 9,
       "audio_sec": 1.04,
-      "audio": "audio/W_cozy.mp3"
+      "audio": "audio/W_cozy.mp3",
+      "nuance_ko": "따뜻하고 포근해서 마음이 편한 느낌"
     },
     {
       "word": "delicious",
@@ -129,7 +139,8 @@
       "collocation": "the food is delicious",
       "panel": 9,
       "audio_sec": 1.1,
-      "audio": "audio/W_delicious.mp3"
+      "audio": "audio/W_delicious.mp3",
+      "nuance_ko": "그냥 맛있는 게 아니라 '정말' 맛있다"
     },
     {
       "word": "grateful",
@@ -138,7 +149,8 @@
       "collocation": "grateful for your help",
       "panel": 10,
       "audio_sec": 0.97,
-      "audio": "audio/W_grateful.mp3"
+      "audio": "audio/W_grateful.mp3",
+      "nuance_ko": "마음 깊이 고마운 느낌"
     }
   ],
   "panels": [

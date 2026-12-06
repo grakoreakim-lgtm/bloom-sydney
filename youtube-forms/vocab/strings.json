@@ -47,7 +47,12 @@
    "영어 단어",
    "영단어 암기"
   ],
-  "ccNote": "이 영상은 영어로 진행돼요. 단어 뜻은 이 자막에서 한국어로 알려 드려요."
+  "ccNote": "이 영상은 영어로 진행돼요. 단어 뜻은 이 자막에서 한국어로 알려 드려요.",
+  "guess": "무슨 뜻일까?",
+  "how1": "우리말 이야기 속 영어 단어 하나!",
+  "how2": "그림과 앞뒤 말로 느낌이 와요 — 외우지 않아도 남아요",
+  "r1HeadN": "이야기 속에서 느껴 보기",
+  "r1SubN": "영어 단어가 나오면 그림과 앞뒤 말로 뜻을 짐작하고, 바로 확인해요"
  },
  "ja": {
   "badge": "マンガで覚える英単語",
@@ -97,7 +102,12 @@
    "英単語 暗記",
    "英語 勉強"
   ],
-  "ccNote": "この動画は英語で進みます。単語の意味はこの字幕で日本語でお知らせします。"
+  "ccNote": "この動画は英語で進みます。単語の意味はこの字幕で日本語でお知らせします。",
+  "guess": "どんな意味？",
+  "how1": "日本語のお話に英単語がひとつ！",
+  "how2": "絵と前後の言葉で意味がわかる — 覚えようとしなくても残ります",
+  "r1HeadN": "お話の中で感じよう",
+  "r1SubN": "英単語が出たら、絵と前後の言葉で意味を予想して、すぐに確認"
  },
  "zh": {
   "badge": "看漫畫記英文單字",
@@ -147,7 +157,12 @@
    "背單字",
    "學英文"
   ],
-  "ccNote": "這部影片以英語進行，單字的意思會在這個字幕中用中文顯示。"
+  "ccNote": "這部影片以英語進行，單字的意思會在這個字幕中用中文顯示。",
+  "guess": "是什麼意思？",
+  "how1": "中文故事裡藏著一個英文單字！",
+  "how2": "看圖和前後文就懂意思 — 不用死背也記得住",
+  "r1HeadN": "在故事裡感受",
+  "r1SubN": "英文單字一出現，就用圖和前後文猜意思，馬上確認"
  },
  "en": {
   "badge": "Learn English Words with Comics",
@@ -199,6 +214,11 @@
   ],
   "ccHead": "Turn on subtitles (CC) for your language",
   "ccSteps": "Tap CC  →  ⚙ Settings  →  Subtitles  →  Auto-translate  →  choose your language",
-  "ccDesc": "💬 Want the meanings in your own language? Turn on subtitles (CC), then ⚙ Settings → Subtitles → Auto-translate → your language."
+  "ccDesc": "💬 Want the meanings in your own language? Turn on subtitles (CC), then ⚙ Settings → Subtitles → Auto-translate → your language.",
+  "guess": "What could it mean?",
+  "how1": "One new word inside the story!",
+  "how2": "The picture and the words around it give you the meaning",
+  "r1HeadN": "Feel it in the story",
+  "r1SubN": "When a new word comes up, guess from the picture and the sentence, then check right away"
  }
 }

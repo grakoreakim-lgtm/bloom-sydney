@@ -16,7 +16,7 @@ const flag = (k) => argv.includes(`--${k}`);
 const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : null; };
 const cfg = JSON.parse(fs.readFileSync(opt('config') || path.join(__dirname, 'config.ci.json'), 'utf8'));
 const ROOT = path.join(__dirname, '..');
-const UNIT = path.resolve(argv.find((a) => !a.startsWith('--') && ![opt('config'), opt('channel'), opt('lang'), opt('srt-for'), opt('video'), opt('native-cc')].includes(a)));
+const UNIT = path.resolve(argv.find((a) => !a.startsWith('--') && ![opt('config'), opt('channel'), opt('lang'), opt('srt-for'), opt('video'), opt('native-cc'), opt('flow')].includes(a)));
 const jsonFile = fs.readdirSync(UNIT).find((f) => /^[A-Z]{2}_U\d+\.json$/.test(f));
 if (!jsonFile) { console.error(`no <CODE>_U<nn>.json in ${UNIT}`); process.exit(1); }
 const U = JSON.parse(fs.readFileSync(path.join(UNIT, jsonFile), 'utf8'));
@@ -53,6 +53,10 @@ if (TR) {
   U.title_local = TR.title; U.words.forEach((w) => { w.meaning = TR.words[w.word]; });
   U.panels.forEach((p) => { p.step1 = LANG === 'en' ? p.step3 : TR.panels[p.panel]; p.step2 = arr(p.step1).map((l) => p.target_words.reduce((a, w) => a.replace(LANG === 'en' ? reOf(w) : new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), gap), l)); if (!Array.isArray(p.step1)) p.step2 = p.step2[0]; });
 } else { U.title_local = U.title_ko; U.words.forEach((w) => { w.meaning = w.meaning_ko; }); }
+U.words.forEach((w) => { w.nuance = TR ? TR.nuances?.[w.word] : w.nuance_ko; });   // optional one-line feeling of the word, in the viewer's language
+// --flow nuance (owner 2026-12-06): a "how it works" demo up front, and each word's meaning revealed right in its scene
+// (sentence → "what could it mean?" → meaning + feeling), instead of a separate meaning round later. classic = MASTER §5 as before.
+const FLOW = opt('flow') || cfg.vocabFlow || 'classic';
 
 // ---------- inputs ----------
 const pic = (name) => { for (const e of ['png', 'jpg']) { const f = path.join(UNIT, 'panels', name.replace(/\.(png|jpg)$/, '') + '.' + e); if (fs.existsSync(f)) return f; } return null; };
@@ -86,6 +90,9 @@ function bubble(html, pos, { en = false, note = '', count = '' } = {}) {
       <div style="position:absolute;left:calc(${x}% - 24px);bottom:-36px;width:0;height:0;border-left:24px solid transparent;border-right:24px solid transparent;border-top:38px solid #fff"></div>
     </div></div>${count ? `<div style="position:absolute;right:60px;bottom:50px;width:170px;height:170px;border-radius:50%;background:${YEL};border:8px solid ${INK};display:flex;align-items:center;justify-content:center;font-size:110px">${count}</div>` : ''}`;
 }
+const guessTag = () => `<div style="position:absolute;left:0;right:0;bottom:150px;text-align:center"><span style="background:${INK};color:#fff;font-size:58px;padding:14px 46px;border-radius:999px">🤔 ${esc(T('guess'))}</span></div>`;
+const revealCard = (ws) => `<div style="position:absolute;left:0;right:0;bottom:120px;display:flex;justify-content:center"><div style="background:#fff;border:7px solid ${INK};border-radius:36px;padding:20px 54px;box-shadow:0 10px 0 rgba(29,36,51,.22);max-width:1500px">${ws.map((w) => `<div style="font-size:${ws.length > 1 ? 54 : 64}px;line-height:1.3;text-align:center"><span style="background:${YEL};border-radius:12px;padding:0 14px">${esc(w.word)}</span> 👉 ${esc(w.meaning)}${w.nuance ? `<div style="font-size:${ws.length > 1 ? 34 : 40}px;color:#3b4560;font-weight:700;margin-bottom:6px">${esc(w.nuance)}</div>` : ''}</div>`).join('')}</div></div>`;
+const howTag = (txt) => `<div style="position:absolute;left:0;right:0;bottom:150px;text-align:center"><span style="background:${YEL};color:${INK};font-size:56px;padding:14px 46px;border-radius:999px;border:6px solid ${INK}">${esc(txt)}</span></div>`;
 const shade = (a) => `<div style="position:absolute;inset:0;background:rgba(16,22,38,${a})"></div>`;
 const titleCard = () => page0(`${shade(0.38)}<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;text-shadow:0 5px 0 rgba(0,0,0,.35)">
   <div style="font-size:46px;background:${YEL};color:${INK};padding:8px 34px;border-radius:999px;text-shadow:none">${esc(T('badge'))} · ${esc(U.level)}</div>
@@ -127,17 +134,29 @@ const endCard = () => { const cols = U.words.length > 8 ? 3 : 2; return page0(`$
   scene(OPEN, [{ ov: await render(titleCard()), d: 3.5, cc: `${T('badge')} — ${U.title_local}` }]);
   if (S.ccHead || SRTFOR) scene(OPEN, [{ ov: await render(ccCard()), d: 5, cc: S.ccHead ? `${S.ccHead} ${S.ccSteps}` : T('ccNote') }]);   // English edition: meanings in the viewer's own language come from auto-translated subtitles
 
+  if (FLOW === 'nuance') {   // 7-second demo of the method on the first word, so the viewer gets the idea before the story starts
+    const p = U.panels[0], w = wordOf[p.target_words[0]], pos = arr(p.speaker_position)[0], b = bubble(arr(p.step1).map((l) => hi(l, [w.word])).join('<br>'), pos);
+    scene(pic(p.image), [{ ov: await render(page0(b + howTag(T('how1')))), d: 2.6, cc: T('how1') }, { ov: await render(page0(b + guessTag())), d: 1.4, cc: T('guess') },
+      { ov: await render(page0(b + revealCard([w]) )), d: 2.2, cc: `${w.word} = ${w.meaning}` }, { ov: await render(page0(b + revealCard([w]) + howTag(T('how2')))), d: 2.6, cc: T('how2') }], [{ f: wa(w.word).f, at: 0.6 }, { f: wa(w.word).f, at: 4.2 }]);
+  }
   chapters.push({ t: now(), label: T('r1') });
-  scene(OPEN, [{ ov: await render(roundCard('ROUND 1', T('r1Head'), T('r1Sub'))), d: 2.6, cc: `${T('r1Head')} ${T('r1Sub')}` }]);
+  scene(OPEN, [{ ov: await render(roundCard('ROUND 1', T(FLOW === 'nuance' ? 'r1HeadN' : 'r1Head'), T(FLOW === 'nuance' ? 'r1SubN' : 'r1Sub'))), d: 2.6, cc: FLOW === 'nuance' ? `${T('r1HeadN')} ${T('r1SubN')}` : `${T('r1Head')} ${T('r1Sub')}` }]);
   for (const [k, p] of U.panels.entries()) {
     const lines = arr(p.step1), pos = arr(p.speaker_position), sounds = []; let t = 1.3;
     p.target_words.forEach((w) => { sounds.push({ f: wa(w).f, at: t }); t += wa(w).d + 0.7; });
+    if (FLOW === 'nuance') {   // sentence → guess → meaning + feeling, all on the same picture
+      const b = bubble(lines.map((l) => hi(l, p.target_words)).join('<br>'), pos[0]) + chip(T('r1'), k + 1, total), ws = p.target_words.map((x) => wordOf[x]);
+      const dA = t + 0.3, dB = 1.4; let tc = dA + dB + 0.3; ws.forEach((x) => { sounds.push({ f: wa(x.word).f, at: tc }); tc += wa(x.word).d + 0.5; });
+      scene(pic(p.image), [{ ov: await render(page0(b)), d: dA, cc: lines.join(' ') }, { ov: await render(page0(b + guessTag())), d: dB, cc: T('guess') },
+        { ov: await render(page0(b + revealCard(ws))), d: Math.max(2.6 + 1.2 * (ws.length - 1), tc - dA - dB + 1.0), cc: ws.map((x) => `${x.word} = ${x.meaning}${x.nuance ? ` (${x.nuance})` : ''}`).join(' / ') }], sounds);
+      continue;
+    }
     scene(pic(p.image), [{ ov: await render(page0(bubble(lines.map((l) => hi(l, p.target_words)).join('<br>'), pos[0]) + chip(T('r1'), k + 1, total))), d: Math.max(5.5, t + 2.2), cc: lines.join(' ') }], sounds);
   }
 
-  chapters.push({ t: now(), label: T('check') });
-  scene(OPEN, [{ ov: await render(roundCard('CHECK', T('check'), T('checkSub'))), d: 2.2, cc: `${T('check')} — ${T('checkSub')}` }]);
-  for (const [i, w] of U.words.entries()) { const a = wa(w.word);
+  if (FLOW !== 'nuance') chapters.push({ t: now(), label: T('check') });
+  if (FLOW !== 'nuance') scene(OPEN, [{ ov: await render(roundCard('CHECK', T('check'), T('checkSub'))), d: 2.2, cc: `${T('check')} — ${T('checkSub')}` }]);
+  for (const [i, w] of (FLOW === 'nuance' ? [] : U.words).entries()) { const a = wa(w.word);
     scene(pic(panelOf(w.panel).image), [{ ov: await render(wordCard(w, i)), d: Math.max(3.2, 0.5 + a.d * 2 + 0.9 + 0.7), cc: `${w.word} (${w.pos}) = ${w.meaning}${w.collocation ? `. ${w.collocation}` : ''}` }], [{ f: a.f, at: 0.5 }, { f: a.f, at: 0.5 + a.d + 0.9 }]); }
 
   chapters.push({ t: now(), label: T('r2') });
