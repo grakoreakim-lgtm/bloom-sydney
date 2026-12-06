@@ -7,7 +7,7 @@ const L = {
         cta: '🎓 연습 시험 시작(무료)', ctaNote: '※ 이 채널은 Mockday를 만드는 사람들이 운영합니다.',
         lead: (p, c, f, live) => `${p} — ${c} 가기 전 꼭 해야 하는 ${f}, ${live ? '실제 사이트 화면 그대로' : '화면 그대로'} 따라 하면 끝납니다.`, faq: '🔎 이 영상에서 답하는 질문', search: '함께 찾는 검색어',
         outro: '💬 내 상황(경유, 아이 동반, 여권 종류 등)을 댓글로 남겨 주시면 맞는 방법을 답해 드려요. 구독하면 서식이 바뀔 때 최신판을 보내드립니다.', sample: '영상 속 개인정보는 모두 가상의 샘플입니다. 제출은 반드시 공식 사이트에서만 하세요.', ai: '🎙 내레이션은 AI 음성(Google TTS)이며, 화면과 내용은 직접 확인해 만들었습니다.' },
-  en: { official: '📌 Official site (free)', disclosure: '※ Links below may earn this channel a commission at no extra cost to you.', chapters: '⏱ Chapters', esim: '📱 eSIM', hotel: '🏨 Hotels', pickup: '🚆 Airport transfer', tour: '🎟 Tours & tickets',
+  en: { official: '📌 Official site (free)', disclosure: '※ Links below may earn this channel a commission at no extra cost to you.', chapters: '⏱ Chapters', esim: '📱 eSIM', insurance: '🛡 Travel insurance', hotel: '🏨 Hotels', pickup: '🚆 Airport transfer', tour: '🎟 Tours & tickets',
         cta: '🎓 Try a free practice test', ctaNote: '※ This channel is run by the people who make Wren.',
         lead: (p, c, f, live) => `${p} — fill in the ${f} for ${c} step by step, copying ${live ? 'the real site' : 'the screen'}.`, faq: '🔎 Questions answered in this video', search: 'Related searches',
         outro: '💬 Tell us your situation in the comments (transit, kids, passport type…) and we will reply with what fits. Subscribe — we re-upload whenever the form changes.', sample: 'All personal data on screen is fictional sample data. Only ever submit on the official site.', ai: '🎙 Narration uses an AI voice (Google TTS); the steps and content were checked by us.' },
@@ -43,7 +43,9 @@ function buildMetadata(row, form, timeline, aff, cfg) {
   const formName = form?.title?.[lang] || row['서식/주제'];
   const title = (kw ? fillTitle((kw.titles && kw.titles[0]) || '{primary} {year} | {hook}', kw, year) : row['제목(초안)']).slice(0, 100);
   const chapters = [{ t: 0, label: lang === 'ko' ? '시작' : 'Intro' }, ...(timeline?.chapters || [])];
-  const affLines = [aff.esim && `${t.esim}: ${aff.esim}`, aff.pickup && `${t.pickup}: ${aff.pickup}`, aff.hotel && `${t.hotel}: ${aff.hotel}`, aff.tour && `${t.tour}: ${aff.tour}`].filter(Boolean);
+  // travel insurance (2026-12-06): never on the Korean channel — Korean insurance law forbids insurance ads by unregistered people (FSC sanctioned a YouTuber 2026-12-01); other languages only once cfg.affiliate.insurance[lang] holds a link the owner signed up for
+  const ins = lang !== 'ko' && aff.esim && t.insurance ? cfg.affiliate?.insurance?.[lang] : null;
+  const affLines = [aff.esim && `${t.esim}: ${aff.esim}`, ins && `${t.insurance}: ${ins}`, aff.pickup && `${t.pickup}: ${aff.pickup}`, aff.hotel && `${t.hotel}: ${aff.hotel}`, aff.tour && `${t.tour}: ${aff.tour}`].filter(Boolean);
   // own product (cta): its link right after the official-site line, with the "run by the makers" note; no commission line
   const ctaLines = aff.cta ? [`${t.cta}: ${aff.cta}`, t.ctaNote] : [];
   const sameHost = (a, b) => { try { return new URL(a).host === new URL(b).host; } catch { return false; } };

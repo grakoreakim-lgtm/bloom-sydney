@@ -427,6 +427,7 @@ function comicShort(p, i, state) {
   const aff = cfg.affiliate?.default?.[P.affCountry || P.country] || cfg.affiliate?.default?.[P.channel] || cfg.affiliate?.fallback || {};
   const description = [
     P.lead, '',
+    ...(() => { const fn = require('./funnel')(cfg, produced, P.id, P.channel, LANG); return fn ? [fn.line, ''] : []; })(),
     UI.phrasesHead,
     ...P.phrases.map((p, i) => `${i + 1}. ${p.ja}  ${p.pron} — ${p.ko}`),
     ...(P.bonus ? [`+ ${P.bonus.ja}  ${P.bonus.pron} — ${P.bonus.ko}`] : []), '',
@@ -463,12 +464,13 @@ function comicShort(p, i, state) {
   for (const [k, s] of shorts.entries()) {
     if (BUDGET < 1) { console.log(`  ⏭ short ${s.p.label}: no upload budget left today`); continue; }
     const t = `${(QUIZ && COMIC) || !s.p.short ? UI.quizTitle(s.p) : `${s.p.short} | ${s.p.pron}`} #Shorts`.slice(0, 100);
-    const d = [`${UI.fullVideo(N)}: ${up.url}`, '', `${s.p.ja}  ${s.p.pron} — ${s.p.ko}`, '', subLine(cfg, P.channel, LANG), '', P.hashtags.map((h) => `#${h}`).join(' ')].filter(Boolean).join('\n');
+    const fn = require('./funnel')(cfg, produced, P.id, P.channel, LANG);   // Short → the long tutorial that earns (config.shortFunnel)
+    const d = [fn ? fn.line : null, `${UI.fullVideo(N)}: ${up.url}`, '', `${s.p.ja}  ${s.p.pron} — ${s.p.ko}`, '', subLine(cfg, P.channel, LANG), '', P.hashtags.map((h) => `#${h}`).join(' ')].filter(Boolean).join('\n');
     const u = await upload(P.channel, { title: t, description: d, tags: P.tags, categoryId: CATEGORY, defaultLanguage: LANG, ...when(k + 1) }, s.file, null, opts(k + 1));
     BUDGET--; console.log(`✔ short (${sched ? 'scheduled' : 'private'}) ${u.url}  ${t}`); res.shorts.push(u.url);
     if (sched && /youtu\.be\//.test(u.url)) {   // remember Short → main so the Mac helper can set the related-video link
       const SH = path.join(ROOT, 'plan', 'shorts.json'); const map = fs.existsSync(SH) ? JSON.parse(fs.readFileSync(SH, 'utf8')) : {};
-      map[u.url.split('youtu.be/')[1]] = { main: up.url.split('youtu.be/')[1], channel: P.channel, lang: LANG, form: `phrases:${P.id}`, idx: s.i, date: DATE }; fs.writeFileSync(SH, JSON.stringify(map, null, 1));
+      map[u.url.split('youtu.be/')[1]] = { main: fn ? fn.id : up.url.split('youtu.be/')[1], ...(fn ? { phraseMain: up.url.split('youtu.be/')[1], funnel: fn.form } : {}), channel: P.channel, lang: LANG, form: `phrases:${P.id}`, idx: s.i, date: DATE }; fs.writeFileSync(SH, JSON.stringify(map, null, 1));
     }
   }
   fs.writeFileSync(path.join(OUT, `${P.id}.upload.json`), JSON.stringify(res, null, 1));

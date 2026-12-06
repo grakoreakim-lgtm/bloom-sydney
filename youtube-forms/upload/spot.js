@@ -420,6 +420,7 @@ const recapCard = () => { const n = WORDS.length, cols = n > 16 ? 3 : 2, fs = n 
   const tags = P.hashtags.map((h) => `#${h}`).join(' ');
   const description = [
     P.lead, '',
+    ...(() => { const fn = require('./funnel')(cfg, produced, P.id, P.channel, LANG); return fn ? [fn.line, ''] : []; })(),
     UI.wordsHead, ...WORDS.map((w, i) => `${i + 1}. ${w.ja}  ${w.pron} — ${w.ko}`), '',
     ...(related.length ? ['▶ 이 단어로 말해 보기 (만화 회화)', ...related.map(([, u]) => u), ''] : []),
     UI.chapters, ...chapters.map((c) => `${mmss(c.t)} ${c.label}`), '',
@@ -445,12 +446,13 @@ const recapCard = () => { const n = WORDS.length, cols = n > 16 ? 3 : 2, fs = n 
   for (const [k, s] of shorts.entries()) {
     if (k < skipN || k >= skipN + limN) continue;
     const t = `${s.pz.short} #Shorts`.slice(0, 100);
-    const d = [`▶ 전체 ${NQ}문제: ${up.url}`, '', ...shown(s.pz).map((x) => `${x.ja}  ${word(x).pron} — ${word(x).ko}`), '', subLine(cfg, P.channel, LANG), '', tags].filter(Boolean).join('\n');
+    const fn = require('./funnel')(cfg, produced, P.id, P.channel, LANG);   // Short → the long tutorial that earns (config.shortFunnel)
+    const d = [fn ? fn.line : null, `▶ 전체 ${NQ}문제: ${up.url}`, '', ...shown(s.pz).map((x) => `${x.ja}  ${word(x).pron} — ${word(x).ko}`), '', subLine(cfg, P.channel, LANG), '', tags].filter(Boolean).join('\n');
     const u = await upload(P.channel, { title: t, description: d, tags: P.tags, categoryId: '19', defaultLanguage: LANG, ...when(k + 1) }, s.file, null, opts);
     console.log(`✔ short (${DATE ? 'scheduled' : 'private'}) ${u.url}  ${t}`); res.shorts.push(u.url);
     if (DATE && /youtu\.be\//.test(u.url) && /youtu\.be\//.test(up.url)) {   // Short → main, so the Mac helper can set the related-video link (same file as phrases.js)
       const SH = path.join(ROOT, 'plan', 'shorts.json'); const map = fs.existsSync(SH) ? JSON.parse(fs.readFileSync(SH, 'utf8')) : {};
-      map[u.url.split('youtu.be/')[1]] = { main: up.url.split('youtu.be/')[1], channel: P.channel, lang: LANG, form: `spot:${P.id}`, idx: s.qi, date: DATE }; fs.writeFileSync(SH, JSON.stringify(map, null, 1));
+      map[u.url.split('youtu.be/')[1]] = { main: fn ? fn.id : up.url.split('youtu.be/')[1], ...(fn ? { phraseMain: up.url.split('youtu.be/')[1], funnel: fn.form } : {}), channel: P.channel, lang: LANG, form: `spot:${P.id}`, idx: s.qi, date: DATE }; fs.writeFileSync(SH, JSON.stringify(map, null, 1));
     }
   }
   fs.writeFileSync(path.join(OUT, `${P.id}.upload.json`), JSON.stringify(res, null, 1));
