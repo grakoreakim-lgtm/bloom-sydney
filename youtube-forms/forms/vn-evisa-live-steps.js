@@ -94,7 +94,7 @@ const steps = (route) => [
   { type: 'check', field: 'note2', noPause: true, text: T(
     { label: '안내문 확인', speech: { tip: '두 번째 칸, 안내문을 읽었다는 데도 체크해요.' }, tip: '두 번째 칸도 **체크**' },
     { label: 'Instructions', speech: { tip: 'Tick the second box too: you have read the instructions.' }, tip: 'Tick the **second box** too' }) },
-  { type: 'next', field: 'noteNext', text: T(
+  { type: 'next', field: 'noteNext', waitUrl: '/e-visa/foreigners', text: T(
     { label: '다음', speech: { tip: '두 칸 다 체크해야 넥스트가 눌려요. 넥스트.' }, tip: '두 칸 체크해야 **Next** 활성' },
     { label: 'Next', speech: { tip: 'Next only works once both boxes are ticked. Next.' }, tip: '**Next** unlocks after both ticks' }) },
 
