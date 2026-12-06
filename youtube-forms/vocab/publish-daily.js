@@ -97,7 +97,8 @@ for (const id of picks) {
     // -uall: a new series folder (e.g. units/AD/) would otherwise show as one untracked directory outside the unit.
     // Folders of today's other picks are fine (they are committed or skipped on their own).
     const mine = picks.map((x) => `youtube-forms/vocab/units/${x.split('_')[0]}/${x.split('_')[1]}/`);
-    const extra = git(PUB, ['status', '--porcelain', '-uall']).split('\n').filter((l) => l && !mine.some((m) => l.slice(3).startsWith(m)));
+    // -z: paths unquoted (git quotes non-ASCII names like W_résumé.mp3, which then never matched the unit path)
+    const extra = git(PUB, ['status', '--porcelain', '-uall', '-z']).split('\0').filter((l) => l && !mine.some((m) => l.slice(3).startsWith(m)));
     if (extra.length) throw new Error(`unexpected changes outside ${rel}: ${extra.join(', ')}`);
     prepared.push(id);
   } catch (e) { problems.push(`${id} 준비 실패: ${String(e.stderr || e.message).split('\n').slice(-4).join(' ')}`); rec.status = 'partial'; log(problems.at(-1)); }
@@ -122,21 +123,25 @@ const runIdOf = (out) => (/actions\/runs\/(\d+)/.exec(out) || [])[1];
 const onMain = (id) => { try { git(PUB, ['cat-file', '-e', `origin/main:youtube-forms/vocab/units/${id.split('_')[0]}/${id.split('_')[1]}/${id}.en.json`]); return true; } catch { return false; } };
 git(PUB, ['fetch', '-q', 'origin']);
 for (const id of picks.filter((x) => prepared.includes(x) && onMain(x))) {
-  const rec = ledger.units[id]; const rel = `vocab/units/${id.split('_')[0]}/${id.split('_')[1]}`;
+  const rec = ledger.units[id]; const rel = `vocab/units/${id.split('_')[0]}/${id.split('_')[1]}`; let limitHit = false;
   for (const [l, ch] of LANGS) {
     if (rec.videos[l]) continue;
     try {
       const run = runIdOf(gh(['workflow', 'run', 'vocab-comic.yml', '-R', REPO, '--ref', 'main', '-f', `unit=${rel}`, '-f', `lang=${l}`, '-f', 'upload=true', '-f', 'public=true']));
       if (!run) throw new Error('no run id');
       try { gh(['run', 'watch', run, '-R', REPO, '--exit-status'], { timeout: 3600e3 }); } catch { /* read the log either way */ }
+      // gh run watch can return early (seen 2026-12-06: run not visible yet) → wait until the run really completed
+      for (let w = 0; w < 120 && gh(['run', 'view', run, '-R', REPO, '--json', 'status', '-q', '.status']).trim() !== 'completed'; w++) sh('sleep', ['30']);
       const lg = gh(['run', 'view', run, '-R', REPO, '--log']);
       const m = new RegExp(`uploaded to "${ch}" \\(PUBLIC\\) (https://youtu\\.be/[\\w-]+)`).exec(lg);
+      if (!m && /uploadLimitExceeded/.test(lg)) { limitHit = true; throw new Error(`${ch} 채널 하루 업로드 한도(uploadLimitExceeded) — 다음 실행에 다시 (run ${run})`); }
       if (!m) throw new Error(`run ${run}: no public upload line`);
       rec.videos[l] = m[1]; log(`${id} ${l} → ${m[1]}`);
       if (l === 'en' && /subtitles NOT uploaded|subtitles failed/.test(lg)) problems.push(`${id} 영어판 자막 일부 실패 (run ${run})`);
     } catch (e) { problems.push(`${id} ${l} 업로드 실패: ${String(e.stderr || e.message).split('\n').slice(-2).join(' ')}`); log(problems.at(-1)); }
   }
   rec.status = LANGS.every(([l]) => rec.videos[l]) ? 'done' : 'partial'; rec.date = rec.date || today;
+  if (limitHit && rec.status === 'partial') rec.tries = Math.max(0, (rec.tries || 1) - 1);   // a channel's daily limit is not the unit's fault
 }
 
 // ---- ledger + alert (private repo) ----
