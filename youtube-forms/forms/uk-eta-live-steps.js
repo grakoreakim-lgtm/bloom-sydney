@@ -16,7 +16,7 @@ const live = {
   fee: `${G} > p:nth-of-type(1)`,
   faster: `${G} > p:nth-of-type(2)`,
   need: `${G} > p:nth-of-type(3) || ${G} > p:nth-of-type(4)`,
-  // steps with a "mistake" card point at ONE short line: the card opens below the box and must fit the 576 px frame
+  // steps with a "mistake" card point at ONE short line (and two-line warnings skip bad/good): the card opens below the box and must fit the 576 px frame
   appOrWeb: '#applying-for-someone-else + p + p',
   after: '#after-you-apply || #after-you-apply ~ p@@2',
   linked: '#after-you-apply ~ p@@5',
@@ -73,9 +73,9 @@ const steps = (route) => [
       tip: 'The **passport you travel with** · email · card / Apple Pay / Google Pay · face photo' }) },
   { type: 'manual', field: 'appOrWeb', tipHold: 3000, text: T(
     { label: '앱 vs 웹', speech: { tip: '신청 방법은 두 가지예요. 공식 유케이 이티에이 앱, 아니면 웹사이트. 앱은 휴대폰 카메라로 여권이랑 얼굴을 스캔해요.', mistake: '가족 것을 대신 신청할 때 많이 막혀요. 앱으로 대신하려면 그 사람이 옆에 있어야 하고, 같이 있지 않으면 웹으로 신청해야 해요. 그리고 아기까지 한 사람에 하나씩 따로 필요해요.' },
-      tip: '공식 **UK ETA 앱** 또는 **웹** 두 가지', mistake: '앱으로 대신 신청은 **본인이 옆에 있을 때만**. 아니면 웹. 아기도 1인 1건.', bad: '멀리 있는 가족을 앱으로', good: '옆에 없으면 웹으로' },
+      tip: '공식 **UK ETA 앱** 또는 **웹** 두 가지', mistake: '앱으로 대신 신청은 **본인이 옆에 있을 때만**. 아니면 웹. 아기도 1인 1건.' },
     { label: 'App or website', speech: { tip: 'There are two ways to apply: the official UK ETA app, or the website. The app uses your phone camera to scan the passport and your face.', mistake: 'Applying for family trips people up. On the app, the other person must be with you. If they are not, apply for them on the website. Every traveller needs their own ETA, babies included.' },
-      tip: 'The official **UK ETA app** or the **website**', mistake: 'For someone else on the app, they **must be with you**. Otherwise use the website. One ETA per person, babies too.', bad: 'app, person not with you', good: 'website, person not with you' }) },
+      tip: 'The official **UK ETA app** or the **website**', mistake: 'For someone else on the app, they **must be with you**. Otherwise use the website. One ETA per person, babies too.' }) },
   { type: 'manual', field: 'after', tipHold: 3000, text: T(
     { label: '결과는 이메일로', speech: { tip: '신청하면 보통 하루 안에 이메일로 결과가 오는데, 최대 삼 영업일까지 걸릴 수 있어요. 메일에 열여섯 자리 이티에이 번호가 있고, 승인 메일을 받은 다음에 출발해야 해요.' },
       tip: '보통 **하루 안**, 최대 **3영업일** · 16자리 ETA 번호 · 승인 메일 받고 출발' },
@@ -83,9 +83,9 @@ const steps = (route) => [
       tip: 'Usually **within a day**, up to **3 working days** · 16-digit reference · wait for it' }) },
   { type: 'manual', field: 'linked', tipHold: 2200, text: T(
     { label: '여권에 연결', speech: { tip: '공항에서는 여권만 보여주면 돼요.', mistake: '이티에이는 신청한 그 여권에 연결되거든요. 그러니까 신청한 여권을 꼭 들고 가세요. 내용을 바꿔야 하면 새로 신청해야 하고, 환불은 안 돼요.' },
-      tip: '공항에서는 **여권만**', mistake: 'ETA는 **신청한 여권**에 연결. 그 여권으로 출국. 수정 = 재신청.', bad: '다른 여권으로 출국', good: '신청한 그 여권' },
+      tip: '공항에서는 **여권만**', mistake: 'ETA는 **신청한 여권**에 연결. 그 여권으로 출국. 수정 = 재신청.' },
     { label: 'Linked to your passport', speech: { tip: 'At the airport you only show your passport.', mistake: 'That is because the ETA is linked to the passport you applied with. Travel with that same passport. Need to change something? You apply again, with no refund.' },
-      tip: 'At the airport, **just your passport**', mistake: 'The ETA is linked to **the passport you applied with**. Changes = a new application.', bad: 'travelling on another passport', good: 'the passport you applied with' }) },
+      tip: 'At the airport, **just your passport**', mistake: 'The ETA is linked to **the passport you applied with**. Changes = a new application.' }) },
   { type: 'manual', field: 'lasts', tipHold: 2600, text: T(
     { label: '유효기간', speech: { tip: '한 번 받으면 이 년 동안, 아니면 여권 만료일 중 빠른 날까지 써요. 그 사이에는 몇 번이든 영국에 갈 수 있고, 한 번에 최대 여섯 달까지 머물 수 있어요.' },
       tip: '**2년** 또는 **여권 만료일** 중 빠른 날까지 · 여러 번 입국' },
