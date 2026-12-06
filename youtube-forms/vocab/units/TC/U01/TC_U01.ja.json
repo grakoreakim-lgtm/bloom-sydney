@@ -1,0 +1,34 @@
+{
+ "title": "求人募集と書類選考",
+ "words": {
+  "vacancy": "欠員、空きポスト",
+  "recruit": "（人材を）募集する",
+  "applicant": "応募者",
+  "résumé": "履歴書",
+  "qualification": "資格要件",
+  "screen": "（応募者を）選考する",
+  "eligible": "資格のある",
+  "shortlist": "最終候補者リスト",
+  "credential": "資格の証明",
+  "reference": "推薦状、身元照会",
+  "competent": "有能な",
+  "proficient": "堪能な、熟達した",
+  "tentative": "仮の、暫定的な",
+  "notify": "（正式に）知らせる",
+  "promising": "有望な"
+ },
+ "panels": {
+  "1": "vacancyが出ました。すぐにrecruitしましょう！",
+  "2": "applicantが200人！résuméが山積み！",
+  "3": "経験3年、これが必須のqualificationです。",
+  "4": "screenしてみたら、eligibleなのは12人！",
+  "5": "いいですね。そのうち5人だけshortlistに載せましょう。",
+  "6": "credentialがすごいです。資格だけで5つも！",
+  "7": "ミラーさんが前の上司だそうです！referenceをもらってみます。",
+  "8": "私が保証します。本当にcompetentな人ですよ。",
+  "9": "スペイン語のテストも完璧！本当にproficientです。",
+  "10": "面接は金曜日で押さえておいて。まだtentativeです。",
+  "11": "5人全員に面接の日程をnotifyしました。",
+  "12": "本当にpromisingな応募者ですね。楽しみです！"
+ }
+}
