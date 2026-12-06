@@ -13,6 +13,7 @@ const path = require('path');
 const { google } = require('googleapis');
 const { authorize } = require('./auth');
 const { upload } = require('./upload');
+const { createSlots } = require('./promo-slots');
 
 const [manifestPath, assetsDir] = process.argv.slice(2);
 const dry = process.argv.includes('--dry');
@@ -29,7 +30,7 @@ const MAX_PER_CHANNEL = 3;
 const LANGS = { en: 'en', ko: 'ko', ja: 'ja', hi: 'hi', vi: 'vi', zh: 'zh-Hans', 'zh-Hant': 'zh-Hant', 'zh-TW': 'zh-Hant' };
 
 (async () => {
-  const count = {}; const results = []; let remaining = 0, failed = 0;
+  const slots = createSlots(MAX_PER_CHANNEL); const results = []; let remaining = 0, failed = 0;
   try {
     if (!dry) checkWindow();
     for (const v of manifest.videos) {
@@ -39,8 +40,7 @@ const LANGS = { en: 'en', ko: 'ko', ja: 'ja', hi: 'hi', vi: 'vi', zh: 'zh-Hans',
         for (const k of Object.keys(v)) if (!allowed.includes(k)) throw new Error(`manifest key "${k}" not allowed`);
         const text = [v.title, v.description, (v.tags || []).join(' '), v.comment || ''].join('\n');
         const hit = PRIVATE.exec(text); if (hit) throw new Error(`manifest text for ${v.id} contains "${hit[0]}" — refusing`);
-        count[v.channel] = (count[v.channel] || 0) + 1;
-        if (count[v.channel] > MAX_PER_CHANNEL) { console.log(`⏭ ${v.id}: over the ${MAX_PER_CHANNEL}-per-channel limit for this run — left in the queue`); results.push({ id: v.id, skipped: 'limit' }); remaining++; continue; }
+        if (!slots.take(v.channel)) { console.log(`⏭ ${v.id}: over the ${MAX_PER_CHANNEL}-per-channel limit for this run — left in the queue`); results.push({ id: v.id, skipped: 'limit' }); remaining++; continue; }
         const file = path.join(assetsDir, v.file);
         if (!fs.existsSync(file)) throw new Error(`missing ${v.file}`);
         const secs = mp4Seconds(file); if (!(secs > 0 && secs <= MAX_SEC)) throw new Error(`${v.file} is ${Math.round(secs)} s — over the 15-minute limit for an unverified channel`);
@@ -57,6 +57,7 @@ const LANGS = { en: 'en', ko: 'ko', ja: 'ja', hi: 'hi', vi: 'vi', zh: 'zh-Hans',
             commented = true;
           } catch (e) { console.log(`  comment not posted (${String(e.message).slice(0, 120)}) — pinning stays a Studio step`); }
         }
+        if (r.duplicate) slots.release(v.channel);   // already on the channel: not a real upload, give the slot back
         results.push({ id: v.id, channel: v.channel, youtubeId: r.id, url: r.url, duplicate: !!r.duplicate, commented, title: meta.title });
         console.log(`  ✓ ${r.url}${r.duplicate ? ' (already on the channel)' : ''}${commented ? ' + comment' : ''}`);
       } catch (e) { failed++; console.error(`✖ ${v.id}: ${String(e.message).slice(0, 200)}`); results.push({ id: v.id, failed: String(e.message).slice(0, 200) }); }
