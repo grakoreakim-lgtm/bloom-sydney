@@ -79,11 +79,11 @@ module.exports = {
   steps: [
     // ---------- INTRO (ticket) ----------
     { type: 'card', hold: 5000, card: {
-      ko: { id: 'intro', speech: '미국 가시죠? 한국 여권이면 비자 대신, 에스타라는 전자여행허가를 미리 받아야 해요. 공식 수수료는 사십 달러 조금 넘어요. 그런데 검색하면, 두세 배 받는 대행 사이트가 먼저 나와요. 오늘은 공식 사이트 화면 그대로, 결제 직전까지 같이 가 볼게요. 많이 틀리는 곳에서는 제가 잠깐 멈출게요.',
+      ko: { id: 'intro', hook: '미국 이스타, 이 화면 그대로 따라 치면 15분이면 신청서가 끝나요. 많이 틀리는 칸에서 멈춰 드릴게요.', speech: '미국 가시죠? 한국 여권이면 비자 대신, 에스타라는 전자여행허가를 미리 받아야 해요. 공식 수수료는 사십 달러 조금 넘어요. 그런데 검색하면, 두세 배 받는 대행 사이트가 먼저 나와요. 오늘은 공식 사이트 화면 그대로, 결제 직전까지 같이 가 볼게요. 많이 틀리는 곳에서는 제가 잠깐 멈출게요.',
             route, title: '미국 ESTA,\n**화면 그대로 따라 하면 끝**', subtitle: '공식 사이트 신청 화면 그대로. 틀리기 쉬운 6곳에서 멈춥니다.',
             meta: [{ k: '소요', v: '15분' }, { k: '비용', v: '$40.62' }, { k: '신청', v: '출국 72시간 전' }, { k: '기준', v: '2026' }], stamp: '따라\n하면\n끝', flag: '🇺🇸',
             rightTitle: 'ESTA', rightText: '준비물: 여권 · 이메일 · 결제 카드 · 숙소 주소\n공식 주소는 esta.cbp.dhs.gov 하나뿐', brand: '▶ 따라하면 끝 · 입국신고서·비자' },
-      en: { id: 'intro', speech: 'Flying to the US on a visa waiver passport? You need an ESTA, an electronic travel authorization, before you board. The official fee is just over forty dollars, but search results are full of agency sites charging two or three times that. Today we go through the official site, screen by screen, right up to the payment page. I will pause at the six spots people usually get wrong.',
+      en: { id: 'intro', hook: 'Copy this screen and your US ESTA form is done in fifteen minutes. I will stop at the boxes people get wrong.', speech: 'Flying to the US on a visa waiver passport? You need an ESTA, an electronic travel authorization, before you board. The official fee is just over forty dollars, but search results are full of agency sites charging two or three times that. Today we go through the official site, screen by screen, right up to the payment page. I will pause at the six spots people usually get wrong.',
             route, title: 'US ESTA,\n**copy the screen and you are done**', subtitle: 'The official application, step by step. We stop at the 6 spots people get wrong.',
             meta: [{ k: 'TIME', v: '15 min' }, { k: 'FEE', v: '$40.62' }, { k: 'WHEN', v: '72 h before' }, { k: 'YEAR', v: '2026' }], stamp: 'COPY\nMY\nSCREEN', flag: '🇺🇸',
             rightTitle: 'ESTA', rightText: 'Need: passport · email · card · US address\nThe only official site: esta.cbp.dhs.gov', brand: '▶ Copy My Screen · Arrival Cards & Visas' },

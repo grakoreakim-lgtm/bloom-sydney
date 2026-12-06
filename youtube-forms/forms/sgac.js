@@ -67,11 +67,11 @@ module.exports = {
   steps: [
     // ---------- INTRO (ticket) ----------
     { type: 'card', hold: 4500, card: {
-      ko: { id: 'intro', speech: '싱가포르 가시죠? 도착하기 사흘 전부터 입국카드를 온라인으로 내야 해요. 에스지 어라이벌 카드라고 하는데, 무료고, 오 분이면 끝나요. 화면 그대로 따라 치시면 되고, 많이 틀리는 곳에서는 제가 잠깐 멈출게요.',
+      ko: { id: 'intro', hook: '싱가포르 입국카드, 이 화면 그대로 따라 치면 5분이면 끝나요. 공식 사이트는 무료예요.', speech: '싱가포르 가시죠? 도착하기 사흘 전부터 입국카드를 온라인으로 내야 해요. 에스지 어라이벌 카드라고 하는데, 무료고, 오 분이면 끝나요. 화면 그대로 따라 치시면 되고, 많이 틀리는 곳에서는 제가 잠깐 멈출게요.',
             route, title: '싱가포르 입국카드,\n**화면 그대로 따라 하면 끝**', subtitle: '실제 신청 화면 그대로. 틀리기 쉬운 곳에서 멈춥니다.',
             meta: [{ k: '소요', v: '5분' }, { k: '비용', v: '무료' }, { k: '제출', v: '도착 3일 전' }, { k: '기준', v: '2026' }], stamp: '따라\n하면\n끝', flag: '🇸🇬',
             rightTitle: 'SG Arrival Card', rightText: '준비물: 여권 · 항공편 · 숙소 우편번호\n돈 내라는 사이트는 전부 가짜', brand: '▶ 따라하면 끝 · 입국신고서·비자' },
-      en: { id: 'intro', speech: 'Flying to Singapore? Within three days before you land, you need to file the SG Arrival Card online. It is free, and it takes about five minutes. Copy what I type, and I will pause at the spots people usually get wrong.',
+      en: { id: 'intro', hook: 'Copy this screen and your Singapore Arrival Card is done in five minutes, free on the official site.', speech: 'Flying to Singapore? Within three days before you land, you need to file the SG Arrival Card online. It is free, and it takes about five minutes. Copy what I type, and I will pause at the spots people usually get wrong.',
             route, title: 'SG Arrival Card,\n**copy the screen and you are done**', subtitle: 'The real application page, step by step. We stop where people slip up.',
             meta: [{ k: 'TIME', v: '5 min' }, { k: 'FEE', v: 'Free' }, { k: 'WHEN', v: '3 days before' }, { k: 'YEAR', v: '2026' }], stamp: 'COPY\nMY\nSCREEN', flag: '🇸🇬',
             rightTitle: 'SG Arrival Card', rightText: 'Need: passport · flight · hotel postal code\nAny site asking for money is fake', brand: '▶ Copy My Screen · Arrival Cards & Visas' },

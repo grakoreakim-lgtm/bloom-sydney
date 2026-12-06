@@ -32,7 +32,10 @@ function buildScript(form, lang, target = 'mock') {
       const c = step.card[lang];
       let text = clean(c.speech || [c.title, c.subtitle, ...(c.chips || [])].filter(Boolean).join('. '));
       // short intro: the hook (first two sentences) and any "unofficial guide" notice, then straight to the screen
-      if (c.id === 'intro') { const ss = text.match(/[^.!?。]+[.!?。]+["'”’]?\s*/g) || [text]; text = ss.filter((x, i) => i < INTRO_SENTENCES || /unofficial|not affiliated|비공식|공식 기관이 아/i.test(x)).join('').trim(); }
+      // 2026-12-06 (retention: 33–46% of viewers left in the first 4–5 s of the static title card): a form's one-line `hook`
+      // (result + time, spoken first) replaces the opening sentences; the unofficial-guide notice is still kept
+      if (c.id === 'intro' && c.hook) { const ss = text.match(/[^.!?。]+[.!?。]+["'”’]?\s*/g) || []; text = [clean(c.hook), ...ss.filter((x) => /unofficial|not affiliated|비공식|공식 기관이 아/i.test(x))].join(' ').trim(); }
+      else if (c.id === 'intro') { const ss = text.match(/[^.!?。]+[.!?。]+["'”’]?\s*/g) || [text]; text = ss.filter((x, i) => i < INTRO_SENTENCES || /unofficial|not affiliated|비공식|공식 기관이 아/i.test(x)).join('').trim(); }
       // one short spoken reason to subscribe at the very end (skipped when the outro already asks)
       if (c.id === 'outro' && !/구독|subscribe/i.test(text)) text += lang === 'ko' ? ' 궁금한 건 댓글로 물어보세요, 답해 드려요. 도움이 됐다면 구독도 해 두세요.' : ' Questions? Ask in the comments and we will answer. If this helped, subscribe.';
       lines.push({ id: `card-${c.id}`, text });
