@@ -32,4 +32,6 @@ if (target === 'live') {
   const out = await rec.run();
   console.log('✔ video :', out.mp4 || out.webm);
   console.log('✔ shots :', out.shots.length, 'screenshots in', path.dirname(out.webm));
+  const c0 = out.timeline.cues[0];
+  console.log('✔ lead  :', `trimmed ${out.timeline.leadTrimMs || 0} ms before the first cue; first cue "${c0 && c0.id}" now at ${c0 ? c0.t : '-'} ms; sync ${JSON.stringify(out.timeline.sync)}`);
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -330,24 +330,32 @@ class Recorder {
     const base = `${this.form.id}-${this.target}-${this.lang}`;
     const finalWebm = path.join(this.outDir, `${base}.webm`);
     fs.renameSync(webm, finalWebm);
+    // put every cue on the video's own clock (see lib/align.js) — on the untouched webm, before any trimming
+    let sync = null;
+    try { const r = align(finalWebm, this.cues); this.cues = r.cues; sync = { found: r.found, total: r.total, maxShiftMs: r.maxShiftMs }; }
+    catch (e) { sync = { error: e.message.split('\n')[0] }; }
+    // 2026-12-06 hook rule: the first cue (the intro card with its hook) must open the video. Everything recorded before it —
+    // page load, a cookie banner closed by livePre, dismissDialogs — is cut from the mp4 (keeping LEAD_KEEP_MS), and every
+    // cue is moved back by the same amount, so mux, chapters, Shorts and sync-check all stay on the trimmed clock.
+    const LEAD_KEEP_MS = 300;
+    const firstT = this.cues.length ? this.cues[0].t : 0;
+    const trimMs = firstT - LEAD_KEEP_MS > 800 ? Math.round(firstT - LEAD_KEEP_MS) : 0;
+    if (trimMs) this.cues = this.cues.map((c) => ({ ...c, t: c.t - trimMs }));
     let mp4 = null;
     try {
       mp4 = path.join(this.outDir, `${base}.mp4`);
       // scale to the output size and hide the corner sync marker (copy the strip just above it over it)
       const W = this.outSize.width, H = this.outSize.height, mw = Math.ceil(72 * W / this.size.width) + 2, mh = Math.ceil(12 * H / this.size.height) + 2;
       const vf = `scale=${W}:${H}:flags=lanczos,split[a][b];[b]crop=${mw}:${mh}:0:${H - 2 * mh}[p];[a][p]overlay=0:${H - mh}`;
-      execSync(`ffmpeg -y -loglevel error -i "${finalWebm}" -filter_complex "${vf}" -c:v libx264 -pix_fmt yuv420p -crf 20 -movflags +faststart "${mp4}"`);
+      const ss = trimMs ? `-ss ${(trimMs / 1000).toFixed(3)} ` : '';
+      execSync(`ffmpeg -y -loglevel error ${ss}-i "${finalWebm}" -filter_complex "${vf}" -c:v libx264 -pix_fmt yuv420p -crf 20 -movflags +faststart "${mp4}"`);
     } catch (e) { mp4 = null; }
-    // put every cue on the video's own clock (see lib/align.js)
-    let sync = null;
-    try { const r = align(finalWebm, this.cues); this.cues = r.cues; sync = { found: r.found, total: r.total, maxShiftMs: r.maxShiftMs }; }
-    catch (e) { sync = { error: e.message.split('\n')[0] }; }
     // cue timeline (for narration muxing + chapter timestamps)
     const steps = this.steps.filter((s) => s.type !== 'card');
     const chapters = this.cues.filter((c) => /^s\d+-tip$/.test(c.id)).map((c) => {
       const i = Number(c.id.match(/^s(\d+)-/)[1]); return { t: c.t, label: steps[i - 1].text[this.lang].label };
     });
-    const timeline = { cues: this.cues, sync, chapters, checks: this.checks, steps: steps.map((st, i) => ({ n: i + 1, field: st.field, type: st.type, hasTip: !!(st.text[this.lang].speech?.tip || st.text[this.lang].tip), hasMistake: !!(st.text[this.lang].speech?.mistake || st.text[this.lang].mistake) })) };
+    const timeline = { cues: this.cues, sync, leadTrimMs: trimMs, chapters, checks: this.checks, steps: steps.map((st, i) => ({ n: i + 1, field: st.field, type: st.type, hasTip: !!(st.text[this.lang].speech?.tip || st.text[this.lang].tip), hasMistake: !!(st.text[this.lang].speech?.mistake || st.text[this.lang].mistake) })) };
     fs.writeFileSync(path.join(this.outDir, `${base}.timeline.json`), JSON.stringify(timeline, null, 1));
     return { webm: finalWebm, mp4, shots: this.shots, timeline };
   }
