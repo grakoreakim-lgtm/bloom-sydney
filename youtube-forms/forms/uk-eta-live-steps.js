@@ -6,7 +6,9 @@
 // Fee: the narration names what the official page showed on 2026-12-06 (checked date is spoken) and points at the
 // real line on screen. Re-check www.gov.uk/eta/apply before each recording and update FEE_CHECKED if it changed.
 
-const FEE_CHECKED = { ko: '2026년 12월 6일', en: '6 December 2026', amount: '£20' };
+// The date is the recording day; the fee step carries expectText so the recording fails QA (→ private upload) if GOV.UK no longer shows this amount.
+const _d = new Date();
+const FEE_CHECKED = { ko: `${_d.getFullYear()}년 ${_d.getMonth() + 1}월 ${_d.getDate()}일`, en: _d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), amount: '£20' };
 
 // selectors on the real pages (overlay accepts "css@@n", "a || b" (box around all), "btn:Text")
 const G = '#guide-contents .gem-c-govspeak';
@@ -45,18 +47,18 @@ const steps = (route) => [
   { type: 'card', hold: 4500, card: {
     ko: { id: 'intro', hook: '영국 ETA, 대행 사이트 말고 영국 정부 공식 사이트 실제 화면으로 신청 길을 그대로 보여드릴게요.',
           speech: '영국 가시죠? 한국 여권도 이제 영국에 가려면 이티에이라는 전자여행허가가 있어야 해요. 오늘은 영국 정부 공식 사이트, 거브 점 유케이의 실제 화면 그대로 보여드릴게요. 참고로 저희는 영국 정부나 공식 기관이 아닌 개인 안내 채널이에요. 웹 신청은 이메일 확인 코드 화면까지 실제로 보여드리고, 그 뒤 여권·얼굴 사진 단계는 순서로 정리해 드릴게요.',
-          route, title: '영국 ETA 신청,\n**공식 실제 화면**', subtitle: 'GOV.UK 실제 화면 · 이메일 코드 화면까지',
+          route, title: '영국 ETA,\n**공식 사이트 신청 길 안내**', subtitle: 'GOV.UK 실제 화면 · 이메일 코드 화면까지',
           meta: [{ k: '유효', v: '2년' }, { k: '화면', v: '실제' }, { k: '기준', v: '2026.12' }], stamp: '실제\n화면', flag: '🇬🇧',
           rightTitle: 'UK ETA', rightText: '준비물: 여권 · 이메일 · 얼굴 사진 · 결제 카드\n공식 신청은 GOV.UK 또는 공식 UK ETA 앱\n이 채널은 영국 정부와 무관한 개인 안내 채널', brand: BRAND.ko },
     en: { id: 'intro', hook: 'The UK ETA on the real, official GOV.UK site, screen by screen, with no agency fees.',
           speech: 'Flying to the UK without a visa? You now need an ETA, an electronic travel authorisation. Today I use the real official GOV.UK service. This channel is not affiliated with the UK government. On the website I can show you every screen up to the email security code, and then I will walk you through the passport and photo steps that follow.',
-          route, title: 'UK ETA,\n**the real official site**', subtitle: 'Real GOV.UK screens, up to the email code',
+          route, title: 'UK ETA,\n**the official route, real site**', subtitle: 'Real GOV.UK screens, up to the email code',
           meta: [{ k: 'VALID', v: '2 years' }, { k: 'SCREEN', v: 'Real' }, { k: 'AS OF', v: '2026.12' }], stamp: 'REAL\nSITE', flag: '🇬🇧',
           rightTitle: 'UK ETA', rightText: 'Need: passport · email · face photo · card\nApply only on GOV.UK or the official UK ETA app\nThis channel is not affiliated with the UK government', brand: BRAND.en },
   }},
 
   // ---------- GOV.UK guide page (www.gov.uk/eta/apply) ----------
-  { type: 'manual', field: 'fee', tipHold: 3000, text: T(
+  { type: 'manual', field: 'fee', tipHold: 3000, expectText: FEE_CHECKED.amount, text: T(
     { label: '공식 비용', speech: { tip: `여기가 영국 정부 공식 안내 페이지, 거브 점 유케이예요. 첫 줄에 비용이 나와요. 제가 확인한 ${FEE_CHECKED.ko}에는 한 사람에 이십 파운드였고, 신청하고 나면 환불이 안 돼요. 신청하실 때 이 줄의 금액을 꼭 다시 보세요.` },
       tip: `첫 줄 금액이 공식 비용 (${FEE_CHECKED.ko} 확인: 1인 **${FEE_CHECKED.amount}**) · 환불 불가` },
     { label: 'Official fee', speech: { tip: `This is the official GOV.UK guide. The first line shows the fee. When I checked on ${FEE_CHECKED.en}, it was twenty pounds per person, with no refund once you apply. Check this line again on the day you apply.` },
