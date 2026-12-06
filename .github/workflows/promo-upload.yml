@@ -1,0 +1,47 @@
+# Uploads the Wren / Mockday how-to videos that were attached to a temporary GitHub release (owner request 2026-12-06).
+# The release holds manifest.json + the .mp4 files; this job downloads them, uploads (max 3 per channel), and deletes the release.
+name: promo-upload
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag: { description: 'temporary release tag that holds manifest.json + the videos', required: true }
+      dry: { description: 'dry run (nothing uploaded)', type: boolean, default: false }
+
+permissions:
+  contents: write   # delete the temporary release afterwards
+
+concurrency: { group: promo-upload, cancel-in-progress: false }
+
+jobs:
+  upload:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults: { run: { working-directory: youtube-forms } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm install --no-audit --no-fund
+      - name: Write secrets
+        env:
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
+          YT_REFRESH_TOKEN_WREN: ${{ secrets.YT_REFRESH_TOKEN_WREN }}
+          YT_REFRESH_TOKEN_TESTHUB: ${{ secrets.YT_REFRESH_TOKEN_TESTHUB }}
+        run: node upload/secrets-from-env.js
+      - name: Download videos
+        env: { GH_TOKEN: '${{ github.token }}', TAG: '${{ inputs.tag }}' }
+        run: gh release download "$TAG" -R "$GITHUB_REPOSITORY" -D promo-assets
+      - name: Upload
+        env: { DRY: '${{ inputs.dry }}' }
+        run: |
+          set -o pipefail
+          node upload/promo-upload.js promo-assets/manifest.json promo-assets $([ "$DRY" = "true" ] && echo --dry) | tee -a $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: promo-results, path: youtube-forms/promo-results.json, if-no-files-found: ignore }
+      - name: Delete the temporary release (the videos are on YouTube now)
+        if: always()
+        env: { GH_TOKEN: '${{ github.token }}', TAG: '${{ inputs.tag }}' }
+        run: gh release delete "$TAG" -R "$GITHUB_REPOSITORY" --cleanup-tag -y || true
