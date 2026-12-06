@@ -818,7 +818,7 @@
     "gov": "Copy My Screen: Gov Edition",
     "apps": "Copy My Screen: Apps & AI",
     "wren": "Wren Practice Room — OC & Selective",
-    "testhub": "Mockday — IELTS · TOEFL · TOEIC · PTE Practice"
+    "testhub": "Mockday — IELTS · TOEFL · TOEIC · English Level Test"
   },
   "channelTitles": {
     "ko": "따라하면 끝",
@@ -826,13 +826,13 @@
     "gov": "Copy My Screen: Gov Edition",
     "apps": "Copy My Screen: Apps & AI",
     "wren": "Wren Practice Room — OC & Selective",
-    "testhub": "Mockday — IELTS · TOEFL · TOEIC · PTE Practice",
+    "testhub": "Mockday — IELTS · TOEFL · TOEIC · English Level Test",
     "mdko": "Mockday 만화 영단어",
     "mdja": "Mockday マンガ英単語",
     "mdzh": "Mockday 漫畫英文單字"
   },
   "channelHandles": { "ko": "@followanddone", "en": "@CopyMyScreen", "wren": "@wrenpractice", "testhub": "@mockdayprep", "mdko": "@mockdaymangako", "mdja": "@mockdaymangaja", "mdzh": "@mockdaymangatw" },
-  "_channelTitles": "Channel names as shown on youtube.com/channel_switcher (upload/link-shorts-pc.js picks the account item by channelIds, else by @handle in channelHandles, else by this name). Fill channelHandles ({\"wren\": \"@…\"}) from the channel page once the channels exist. 2026-12-05: testhub public name \"Mockday — IELTS · TOEFL · TOEIC · PTE Practice\", planned handle @mockdayprep (add to channelHandles once the channel exists; the key stays testhub).",
+  "_channelTitles": "Channel names as shown on youtube.com/channel_switcher (upload/link-shorts-pc.js picks the account item by channelIds, else by @handle in channelHandles, else by this name). Fill channelHandles ({\"wren\": \"@…\"}) from the channel page once the channels exist. 2026-12-05: testhub public name \"Mockday — IELTS · TOEFL · TOEIC · English Level Test\", planned handle @mockdayprep (add to channelHandles once the channel exists; the key stays testhub).",
   "channelText": {
     "wren": {
       "outro": "💬 Tell us your child's year and test (OC or Selective) in the comments and we will answer. Subscribe for the next practice walkthrough.",

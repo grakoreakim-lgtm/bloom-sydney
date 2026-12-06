@@ -68,7 +68,7 @@ Windows 작업 스케줄러 / macOS launchd / cron 에 아침 6시로 등록하�
 
 ## 새 채널 wren · testhub (2026-12-04, `ops/OWNER-RULES.md` 11장)
 
-- 같은 저장소·같은 Google Cloud 프로젝트. 채널 키 `wren`(영어, 호주 학부모, Wren 소개)·`testhub`(2026-12-05부터 영어, 동남아 영어 시험 수험생, 공개 이름 "Mockday — IELTS · TOEFL · TOEIC · PTE Practice" @mockdayprep; mockdayprep.com 출시 전에는 링크 없음 — `cta` 빈 값).
+- 같은 저장소·같은 Google Cloud 프로젝트. 채널 키 `wren`(영어, 호주 학부모, Wren 소개)·`testhub`(2026-12-05부터 영어, 동남아 영어 시험 수험생, 공개 이름 "Mockday — IELTS · TOEFL · TOEIC · English Level Test" @mockdayprep; mockdayprep.com 출시 전에는 링크 없음 — `cta` 빈 값).
   토큰은 `YT_REFRESH_TOKEN_WREN`·`YT_REFRESH_TOKEN_TESTHUB`; 토큰 파일이 없으면 `run-day`·`phrases`·`maintain`·`comments`가 그 채널만 건너뜁니다("no token yet").
 - 설정은 모두 채널 키로: `brands`·`channelTitles`·`channelSchedule`(매일 1편)·`channelIds`(check-tokens 결과로 채움)·`publishWindow`/`timezone`(채널 → 언어 → 기본 순으로 찾음)·
   `channelText`(설명란 맺음말·해시태그·태그·면책·카테고리 27)·`tts.voicesByChannel`(채널별 목소리)·`affiliate.default.<채널>.cta`(우리 제품 링크: 공식 사이트 줄 뒤에 "🎓 …" + "이 채널은 ○○를 만드는 사람들이 운영합니다", 수수료 고지 없음).
