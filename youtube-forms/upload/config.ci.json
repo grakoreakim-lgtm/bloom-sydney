@@ -516,6 +516,8 @@
     "vn-evisa",
     "uk-eta"
   ],
+  "liveFrom": { "uk-eta": "2026-12-08" },
+  "_liveFrom": "First day a live form is used under liveOnly (run-day.js isLive). 2026-12-06: vn-evisa:ko goes first on 12-07 (full fill-along), uk-eta:ko from 12-08.",
   "_liveForms": "Forms recorded on the real website (form.stepsLive). Others use the practice page. wren-tour: our own site (wrenprep.com/start/), recorded live with sample data, stops before Done.",
   "affiliateByForm": {
     "sgac": "싱가포르",
