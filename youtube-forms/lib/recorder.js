@@ -57,6 +57,8 @@ class Recorder {
       recordVideo: { dir: this.outDir, size: this.size },
       // live sites: keep the browser in the site's language (the narration names its English labels)
       locale: this.target === 'live' ? (this.form.liveLocale || 'en-US') : (this.lang === 'ko' ? 'ko-KR' : 'en-US'),
+      // live sites whose Content-Security-Policy blocks the overlay's <style> (e.g. www.gov.uk: style-src 'self') opt in
+      ...(this.target === 'live' && this.form.liveBypassCSP ? { bypassCSP: true } : {}),
     });
     await this.context.addInitScript(overlay.bundle);
     this.page = await this.context.newPage();
@@ -202,6 +204,8 @@ class Recorder {
         break;
       case 'next':         // wizard "Next" — moves to the next page of the same form (never Submit)
         await loc.click();
+        // multi-page sites: wait until the next page's URL is there (a late navigation would destroy the page mid-step)
+        if (step.waitUrl) await page.waitForURL(new RegExp(step.waitUrl), { timeout: 30000 });
         await page.waitForLoadState('networkidle').catch(() => {});
         await this.wait(1800);
         await page.evaluate(() => window.scrollTo(0, 0));
