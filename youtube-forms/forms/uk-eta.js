@@ -50,7 +50,7 @@ module.exports = {
   fee: '20파운드 (2026.12.6 GOV.UK 기준)', when: '출국 3영업일 전까지 권장', captcha: false,
   title: { ko: '영국 전자여행허가 (UK ETA)', en: 'UK Electronic Travel Authorisation (ETA)' },
   shortTitle: { ko: '영국 ETA', en: 'UK ETA' },
-  videoTitle: { ko: '영국 ETA 신청 방법 {year} | GOV.UK 공식 사이트 실제 화면 (앱 vs 웹)', en: 'How to Apply for a UK ETA {year} | Official GOV.UK, Real Site | Copy My Screen' },
+  videoTitle: { ko: '영국 ETA {year} | 공식 사이트 신청 길 안내 (실제 화면) · 앱 vs 웹', en: 'UK ETA {year} | The Official Route on GOV.UK (Real Site) · App vs Web | Copy My Screen' },
 
   url: {
     mock: 'file://' + path.join(__dirname, '..', 'mock', 'uk-eta-form.html'),

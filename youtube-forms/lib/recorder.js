@@ -287,6 +287,8 @@ class Recorder {
     const page = this.page; const loc = this.loc(sel);
     const value = typeof step.value === 'function' ? step.value() : step.value;
     const norm = (x) => String(x ?? '').replace(/\s+/g, ' ').trim().toUpperCase();
+    // expectText: the highlighted element must show this text (e.g. a fee quoted in the narration). A mismatch fails QA → the video is uploaded private for review.
+    if (step.expectText) { const t = (await loc.innerText().catch(() => '')).replace(/\s+/g, ' ').trim(); return { ok: t.includes(step.expectText), expected: step.expectText, actual: t.slice(0, 80) }; }
     switch (step.type) {
       case 'type': {
         const v = await loc.inputValue().catch(() => '');

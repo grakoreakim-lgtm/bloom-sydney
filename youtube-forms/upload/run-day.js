@@ -65,6 +65,8 @@ function guardFor(chKey) {
 // so every slot of the day is used; a row whose video was already produced (pulled forward) is skipped.
 const PRODUCED = path.join(ROOT, 'plan', 'produced.json');
 const produced = fs.existsSync(PRODUCED) ? JSON.parse(fs.readFileSync(PRODUCED, 'utf8')) : {};
+// liveFrom { form: 'YYYY-MM-DD' }: a live form counts as live (for liveOnly) only from that calendar date — to order first runs
+const isLive = (f) => (cfg.liveForms || []).includes(f) && !(cfg.liveFrom?.[f] > date);
 const comboOf = (r) => `${FORM_MAP[r['서식/주제']]}:${r['언어'].toLowerCase()}`;
 
 function planDay(all, date) {
@@ -117,7 +119,7 @@ function planDay(all, date) {
   // tutorialRules: make sure each language still gets its daily main (perLang) when the day's own rows are filtered out
   const TRq = cfg.tutorialRules;
   if (TRq?.perLang) {
-    const ok = (l, f) => !(TRq.skipLangs || []).includes(l) && !(l === 'en' && TRq.enForms && !TRq.enForms.includes(f)) && !(TRq.liveOnly && f && !(cfg.liveForms || []).includes(f));
+    const ok = (l, f) => !(TRq.skipLangs || []).includes(l) && !(l === 'en' && TRq.enForms && !TRq.enForms.includes(f)) && !(TRq.liveOnly && f && !isLive(f));
     for (const [l, quota] of Object.entries(TRq.perLang)) {
       let have = out.filter((r) => r['언어'].toLowerCase() === l && ok(l, FORM_MAP[r['서식/주제']]) && FORM_MAP[r['서식/주제']]).length;
       for (const b of backlog) {
@@ -193,7 +195,7 @@ function planChannels(date, startSlot) {
       if (!f) return false;   // no definition yet → nothing to build, and it must not use up the language's daily slot
       if ((TR.skipLangs || []).includes(l)) return false;
       if (l === 'en' && TR.enForms && !TR.enForms.includes(f)) return false;
-      if (TR.liveOnly && !(cfg.liveForms || []).includes(f)) return false;   // owner 2026-12-04: tutorials only from real-site recordings; practice-page forms wait for a live recording
+      if (TR.liveOnly && !isLive(f)) return false;   // owner 2026-12-04: tutorials only from real-site recordings; practice-page forms wait for a live recording
       per[l] = (per[l] || 0) + 1; return TR.perLang?.[l] == null || per[l] <= TR.perLang[l];   // 0 = no mains for that language (EN tutorials paused until 2027-01-27)
     });
     if (rows.length < before) console.log(`  tutorialRules: ${before - rows.length} row(s) left out`);
