@@ -1,0 +1,31 @@
+{
+ "title": "空港のチェックインと保安検査",
+ "words": {
+  "itinerary": "旅程表",
+  "check-in": "搭乗手続き",
+  "baggage": "手荷物",
+  "overweight": "重量オーバーの",
+  "fragile": "割れやすい",
+  "security": "保安検査（場）",
+  "liquids": "液体類",
+  "gate": "搭乗口",
+  "delay": "遅れ、遅延",
+  "layover": "乗り継ぎ待ち",
+  "boarding pass": "搭乗券",
+  "aisle": "（座席の間の）通路",
+  "turbulence": "乱気流",
+  "destination": "目的地"
+ },
+ "panels": {
+  "1": "旅のitineraryを1時間ごとに全部組んだよ！",
+  "2": "check-inですね？baggageをはかりに載せてください。",
+  "3": "3キロoverweightだって！追加料金を払わなきゃ！",
+  "4": "このティーカップはfragileなので、機内に持ち込みます。",
+  "5": "securityでは、大きなliquidsは通せません。",
+  "6": "gateに着いたのに、2時間のdelayだって…",
+  "7": "大丈夫！乗り継ぎのlayoverが3時間あるよ。",
+  "8": "僕のboarding passだと、aisle側の席だって。",
+  "9": "心配しないで、少しのあいだのturbulenceだけだよ。",
+  "10": "最終destinationのシドニーに到着！ようこそ！"
+ }
+}

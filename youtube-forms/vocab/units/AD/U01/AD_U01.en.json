@@ -1,0 +1,20 @@
+{
+ "title": "Check-in and Security",
+ "words": {
+  "itinerary": "a plan of where and when you travel",
+  "check-in": "the first airport step before your flight",
+  "baggage": "the bags you take on a trip",
+  "overweight": "heavier than allowed",
+  "fragile": "easy to break",
+  "security": "where the airport checks people and bags",
+  "liquids": "things like water, juice or shampoo",
+  "gate": "the door where you get on a plane",
+  "delay": "a time when something is late",
+  "layover": "a stop between two flights",
+  "boarding pass": "a ticket to get on the plane",
+  "aisle": "the path between rows of seats",
+  "turbulence": "rough, shaky air that moves a plane",
+  "destination": "the place you are going to"
+ },
+ "panels": {}
+}
