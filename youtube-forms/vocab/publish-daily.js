@@ -94,7 +94,10 @@ for (const id of picks) {
       log(out.trim().split('\n').slice(-2).join(' | '));
     }
     for (const [l] of LANGS) sh('node', ['upload/vocab-comic.js', rel, '--lang', l, '--check', '--config', 'upload/config.ci.json'], { cwd: path.join(PUB, 'youtube-forms') });
-    const extra = git(PUB, ['status', '--porcelain']).split('\n').filter((l) => l && !l.slice(3).startsWith(`youtube-forms/${rel}`));
+    // -uall: a new series folder (e.g. units/AD/) would otherwise show as one untracked directory outside the unit.
+    // Folders of today's other picks are fine (they are committed or skipped on their own).
+    const mine = picks.map((x) => `youtube-forms/vocab/units/${x.split('_')[0]}/${x.split('_')[1]}/`);
+    const extra = git(PUB, ['status', '--porcelain', '-uall']).split('\n').filter((l) => l && !mine.some((m) => l.slice(3).startsWith(m)));
     if (extra.length) throw new Error(`unexpected changes outside ${rel}: ${extra.join(', ')}`);
     prepared.push(id);
   } catch (e) { problems.push(`${id} 준비 실패: ${String(e.stderr || e.message).split('\n').slice(-4).join(' ')}`); rec.status = 'partial'; log(problems.at(-1)); }
