@@ -1,0 +1,31 @@
+{
+ "title": "機場報到與安全檢查",
+ "words": {
+  "itinerary": "旅遊行程表",
+  "check-in": "報到劃位",
+  "baggage": "行李",
+  "overweight": "超重的",
+  "fragile": "易碎的",
+  "security": "安全檢查（處）",
+  "liquids": "液體類",
+  "gate": "登機門",
+  "delay": "延誤",
+  "layover": "轉機停留",
+  "boarding pass": "登機證",
+  "aisle": "（座位間的）走道",
+  "turbulence": "亂流",
+  "destination": "目的地"
+ },
+ "panels": {
+  "1": "我把 itinerary 按小時全部排好了！",
+  "2": "要 check-in 嗎？請把 baggage 放上磅秤。",
+  "3": "三公斤 overweight！得付額外費用了！",
+  "4": "這些茶杯很 fragile，所以我要帶上飛機。",
+  "5": "security 這裡不能帶大瓶的 liquids。",
+  "6": "到 gate 了，結果 delay 兩個小時…",
+  "7": "沒關係！轉機的 layover 有三個小時。",
+  "8": "我的 boarding pass 上寫的是 aisle 座位。",
+  "9": "別擔心，只是一下子的 turbulence 而已。",
+  "10": "抵達最終 destination 雪梨！歡迎！"
+ }
+}

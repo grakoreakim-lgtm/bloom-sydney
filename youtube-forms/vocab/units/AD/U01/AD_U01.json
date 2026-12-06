@@ -1,0 +1,318 @@
+{
+  "series": "AD",
+  "unit": 1,
+  "title_ko": "공항 체크인과 보안 검색",
+  "title_en": "Check-in and Security",
+  "level": "A2~B1",
+  "characters": [
+    {
+      "id": "A1",
+      "name": "Jiwoo",
+      "voice": "en-US adult female, warm"
+    },
+    {
+      "id": "A2",
+      "name": "Minjae",
+      "voice": "en-US adult male, calm"
+    },
+    {
+      "id": "A3",
+      "name": "Chloe",
+      "voice": "en-AU adult female, bright"
+    },
+    {
+      "id": "female",
+      "name": "Check-in agent",
+      "voice": "en-US adult female, polite"
+    },
+    {
+      "id": "male",
+      "name": "Security officer",
+      "voice": "en-US adult male, firm"
+    }
+  ],
+  "words": [
+    {
+      "word": "itinerary",
+      "pos": "n.",
+      "meaning_ko": "여행 일정(표)",
+      "collocation": "plan an itinerary",
+      "panel": 1,
+      "audio_sec": 1.25,
+      "audio": "audio/W_itinerary.mp3"
+    },
+    {
+      "word": "check-in",
+      "pos": "n.",
+      "meaning_ko": "탑승 수속, 체크인",
+      "collocation": "be here for check-in",
+      "panel": 2,
+      "audio_sec": 0.97,
+      "audio": "audio/W_check-in.mp3"
+    },
+    {
+      "word": "baggage",
+      "pos": "n.",
+      "meaning_ko": "(여행) 짐, 수하물",
+      "collocation": "put your baggage on the scale",
+      "panel": 2,
+      "audio_sec": 1.1,
+      "audio": "audio/W_baggage.mp3"
+    },
+    {
+      "word": "overweight",
+      "pos": "adj.",
+      "meaning_ko": "중량 초과의",
+      "collocation": "three kilos overweight",
+      "panel": 3,
+      "audio_sec": 1.04,
+      "audio": "audio/W_overweight.mp3"
+    },
+    {
+      "word": "fragile",
+      "pos": "adj.",
+      "meaning_ko": "깨지기 쉬운",
+      "collocation": "be fragile",
+      "panel": 4,
+      "audio_sec": 0.84,
+      "audio": "audio/W_fragile.mp3"
+    },
+    {
+      "word": "security",
+      "pos": "n.",
+      "meaning_ko": "보안 검색(대)",
+      "collocation": "go through security",
+      "panel": 5,
+      "audio_sec": 1.28,
+      "audio": "audio/W_security.mp3"
+    },
+    {
+      "word": "liquids",
+      "pos": "n.",
+      "meaning_ko": "액체류",
+      "collocation": "large liquids",
+      "panel": 5,
+      "audio_sec": 1.2,
+      "audio": "audio/W_liquids.mp3"
+    },
+    {
+      "word": "gate",
+      "pos": "n.",
+      "meaning_ko": "탑승구, 게이트",
+      "collocation": "at the gate",
+      "panel": 6,
+      "audio_sec": 0.73,
+      "audio": "audio/W_gate.mp3"
+    },
+    {
+      "word": "delay",
+      "pos": "n.",
+      "meaning_ko": "지연, 연착",
+      "collocation": "a two-hour delay",
+      "panel": 6,
+      "audio_sec": 1.02,
+      "audio": "audio/W_delay.mp3"
+    },
+    {
+      "word": "layover",
+      "pos": "n.",
+      "meaning_ko": "(비행기 갈아타기 전) 경유 대기",
+      "collocation": "a three-hour layover",
+      "panel": 7,
+      "audio_sec": 1.31,
+      "audio": "audio/W_layover.mp3"
+    },
+    {
+      "word": "boarding pass",
+      "pos": "n.",
+      "meaning_ko": "탑승권",
+      "collocation": "my boarding pass says",
+      "panel": 8,
+      "audio_sec": 1.07,
+      "audio": "audio/W_boarding_pass.mp3"
+    },
+    {
+      "word": "aisle",
+      "pos": "n.",
+      "meaning_ko": "(좌석 사이) 통로",
+      "collocation": "an aisle seat",
+      "panel": 8,
+      "audio_sec": 0.73,
+      "audio": "audio/W_aisle.mp3"
+    },
+    {
+      "word": "turbulence",
+      "pos": "n.",
+      "meaning_ko": "난기류",
+      "collocation": "hit some turbulence",
+      "panel": 9,
+      "audio_sec": 1.23,
+      "audio": "audio/W_turbulence.mp3"
+    },
+    {
+      "word": "destination",
+      "pos": "n.",
+      "meaning_ko": "목적지",
+      "collocation": "reach your destination",
+      "panel": 10,
+      "audio_sec": 1.33,
+      "audio": "audio/W_destination.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "AD_U01_P01.png",
+      "speaker": "A2",
+      "speaker_position": "left",
+      "target_words": [
+        "itinerary"
+      ],
+      "step1": "내가 itinerary를 시간별로 다 짰어!",
+      "step2": "내가 ( i________ )를 시간별로 다 짰어!",
+      "step3": "I planned our itinerary hour by hour!",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 2.48
+    },
+    {
+      "panel": 2,
+      "image": "AD_U01_P02.png",
+      "speaker": "female",
+      "speaker_position": "right",
+      "target_words": [
+        "check-in",
+        "baggage"
+      ],
+      "step1": "check-in이죠? baggage 올려 주세요.",
+      "step2": "( c_______ )이죠? ( b______ ) 올려 주세요.",
+      "step3": "Here for check-in? Please put your baggage on the scale.",
+      "audio": "audio/P02.mp3",
+      "audio_slow": "audio/P02_slow.mp3",
+      "audio_sec": 3.34
+    },
+    {
+      "panel": 3,
+      "image": "AD_U01_P03.png",
+      "speaker": "A2",
+      "speaker_position": "left",
+      "target_words": [
+        "overweight"
+      ],
+      "step1": "3킬로 overweight래! 추가 요금 내야 돼!",
+      "step2": "3킬로 ( o_________ )래! 추가 요금 내야 돼!",
+      "step3": "It's three kilos overweight! We have to pay extra!",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 3.84
+    },
+    {
+      "panel": 4,
+      "image": "AD_U01_P04.png",
+      "speaker": "A1",
+      "speaker_position": "center",
+      "target_words": [
+        "fragile"
+      ],
+      "step1": "이 찻잔들은 fragile해서 들고 탈게요.",
+      "step2": "이 찻잔들은 ( f______ )해서 들고 탈게요.",
+      "step3": "These teacups are fragile, so I'll carry them on.",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 2.72
+    },
+    {
+      "panel": 5,
+      "image": "AD_U01_P05.png",
+      "speaker": "male",
+      "speaker_position": "right",
+      "target_words": [
+        "security",
+        "liquids"
+      ],
+      "step1": "security에선 큰 liquids는 안 돼요.",
+      "step2": "( s_______ )에선 큰 ( l______ )는 안 돼요.",
+      "step3": "Sorry, large liquids can't go through security.",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 2.64
+    },
+    {
+      "panel": 6,
+      "image": "AD_U01_P06.png",
+      "speaker": "A2",
+      "speaker_position": "left",
+      "target_words": [
+        "gate",
+        "delay"
+      ],
+      "step1": "gate에 왔는데 두 시간 delay래…",
+      "step2": "( g___ )에 왔는데 두 시간 ( d____ )래…",
+      "step3": "We're at the gate, but there's a two-hour delay…",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 2.93
+    },
+    {
+      "panel": 7,
+      "image": "AD_U01_P07.png",
+      "speaker": "A1",
+      "speaker_position": "right",
+      "target_words": [
+        "layover"
+      ],
+      "step1": "괜찮아! 갈아타는 layover가 세 시간이야.",
+      "step2": "괜찮아! 갈아타는 ( l______ )가 세 시간이야.",
+      "step3": "Relax! We have a three-hour layover. We're fine.",
+      "audio": "audio/P07.mp3",
+      "audio_slow": "audio/P07_slow.mp3",
+      "audio_sec": 3.53
+    },
+    {
+      "panel": 8,
+      "image": "AD_U01_P08.png",
+      "speaker": "A2",
+      "speaker_position": "center",
+      "target_words": [
+        "boarding pass",
+        "aisle"
+      ],
+      "step1": "내 boarding pass엔 aisle 자리래.",
+      "step2": "내 ( b_______ p___ )엔 ( a____ ) 자리래.",
+      "step3": "My boarding pass says I have an aisle seat.",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 2.87
+    },
+    {
+      "panel": 9,
+      "image": "AD_U01_P09.png",
+      "speaker": "A1",
+      "speaker_position": "left",
+      "target_words": [
+        "turbulence"
+      ],
+      "step1": "걱정 마, 잠깐 turbulence일 뿐이야.",
+      "step2": "걱정 마, 잠깐 ( t_________ )일 뿐이야.",
+      "step3": "Don't worry, we just hit some turbulence.",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 2.19
+    },
+    {
+      "panel": 10,
+      "image": "AD_U01_P10.png",
+      "speaker": "A3",
+      "speaker_position": "right",
+      "target_words": [
+        "destination"
+      ],
+      "step1": "최종 destination 시드니 도착! 환영해!",
+      "step2": "최종 ( d__________ ) 시드니 도착! 환영해!",
+      "step3": "You've reached your destination! Welcome to Sydney!",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 2.72
+    }
+  ]
+}
