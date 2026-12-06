@@ -6,12 +6,13 @@ English since 2026-12-05 (owner decision, OWNER-RULES §11): SEA adult and unive
 Post this as the channel's own comment on every new video and pin it (YouTube Studio → video → Comments → ⋮ → Pin).
 No API can pin a comment, so this is a Mac / owner task (RUNBOOK, no-approval table). Keep the disclaimer line.
 Replace the `{…}` parts per video. Do not add discounts, prices, launch dates or promises.
+Scope (owner 2026-12-06: "왜 IELTS·TOEFL·TOEIC만 나오나"): name the English level test (CEFR, general English) too, and the academy/institution tests. Never name PTE as on sale — it is not offered.
 
 **Link live since 2026-12-05** (mockdayprep.com launched in browse mode with the owner's approval: free sample and sign-up work, payments off). Exactly one link in the pin. The old staging address stays banned (OWNER-RULES §12).
 
 ```
-📌 Try a free 15-minute Mockday sample test (IELTS, TOEFL, TOEIC): https://mockdayprep.com/?src=yt-mockday-pin
-(Mockday is our own mock-test service. Practice scores are estimates, not official scores.)
+📌 Try a free 15-minute Mockday sample (IELTS, TOEFL, TOEIC mock tests, or the English level test with a CEFR level per skill): https://mockdayprep.com/?src=yt-mockday-pin
+(Mockday is our own mock-test service. Practice scores and CEFR levels are estimates, not official results. Schools and academies: Mockday also runs junior and placement tests with class reports.)
 
 IELTS, TOEFL, TOEIC and PTE are trademarks of their owners; this channel and Mockday are not affiliated with them. Practice scores are estimates. For registration, eligibility and score reviews, check each test's official site.
 
