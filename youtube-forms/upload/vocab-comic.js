@@ -162,7 +162,7 @@ const endCard = () => { const cols = U.words.length > 8 ? 3 : 2; return page0(`$
         { ov: await render(page0(b + revealCard(ws))), d: Math.max(2.6 + 1.2 * (ws.length - 1), tc - dA - dB + 1.0), cc: ws.map((x) => `${x.word} = ${x.meaning}${x.nuance ? ` (${x.nuance})` : ''}`).join(' / ') }], sounds);
       continue;
     }
-    // owner 2026-12-06: back to the first version — the natural sentence alone (the meaning box is kept below as an option: cfg.vocabGloss)
+    // owner 2026-12-06 (final): first version + small word/meaning box bottom right (cfg.vocabGloss true; false = sentence only)
     const b1 = bubble(lines.map((l) => hi(l, p.target_words)).join('<br>'), pos[0]) + chip(T('r1'), k + 1, total);
     if (!cfg.vocabGloss) { scene(pic(p.image), [{ ov: await render(page0(b1)), d: Math.max(5.5, t + 2.2), cc: lines.join(' ') }], sounds); continue; }
     const dA = t + 0.4, dB = Math.max(2.6, 5.5 - dA), G = await renderGloss(page0(b1 + glossBox(p.target_words.map((x) => wordOf[x]))));
