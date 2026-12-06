@@ -1,0 +1,346 @@
+{
+  "series": "TC",
+  "unit": 1,
+  "title_ko": "채용 공고와 서류 심사",
+  "title_en": "Recruitment & Screening",
+  "level": "B1~C1",
+  "characters": [
+    {
+      "id": "T1",
+      "name": "Seojun Park",
+      "voice": "en-US adult male, earnest"
+    },
+    {
+      "id": "T2",
+      "name": "Yuna Han",
+      "voice": "en-US adult female, firm"
+    },
+    {
+      "id": "T3",
+      "name": "David Miller",
+      "voice": "en-US adult male, relaxed"
+    }
+  ],
+  "words": [
+    {
+      "word": "vacancy",
+      "pos": "n.",
+      "meaning_ko": "결원, 빈자리",
+      "collocation": "fill a vacancy",
+      "panel": 1,
+      "audio_sec": 1.28,
+      "audio": "audio/W_vacancy.mp3"
+    },
+    {
+      "word": "recruit",
+      "pos": "v.",
+      "meaning_ko": "(신입 사원을) 모집하다, 채용하다",
+      "collocation": "recruit new staff",
+      "panel": 1,
+      "audio_sec": 1.04,
+      "audio": "audio/W_recruit.mp3"
+    },
+    {
+      "word": "applicant",
+      "pos": "n.",
+      "meaning_ko": "지원자",
+      "collocation": "job applicants",
+      "panel": 2,
+      "audio_sec": 1.04,
+      "audio": "audio/W_applicant.mp3"
+    },
+    {
+      "word": "résumé",
+      "pos": "n.",
+      "meaning_ko": "이력서",
+      "collocation": "submit a résumé",
+      "panel": 2,
+      "audio_sec": 1.02,
+      "audio": "audio/W_résumé.mp3"
+    },
+    {
+      "word": "qualification",
+      "pos": "n.",
+      "meaning_ko": "자격 (요건)",
+      "collocation": "a required qualification",
+      "panel": 3,
+      "audio_sec": 1.33,
+      "audio": "audio/W_qualification.mp3"
+    },
+    {
+      "word": "screen",
+      "pos": "v.",
+      "meaning_ko": "(지원자를) 심사하다, 걸러 내다",
+      "collocation": "screen applicants",
+      "panel": 4,
+      "audio_sec": 0.97,
+      "audio": "audio/W_screen.mp3"
+    },
+    {
+      "word": "eligible",
+      "pos": "adj.",
+      "meaning_ko": "자격이 있는, 적격의",
+      "collocation": "be eligible for",
+      "panel": 4,
+      "audio_sec": 1.02,
+      "audio": "audio/W_eligible.mp3"
+    },
+    {
+      "word": "shortlist",
+      "pos": "n.",
+      "meaning_ko": "최종 후보 명단",
+      "collocation": "put on the shortlist",
+      "panel": 5,
+      "audio_sec": 1.04,
+      "audio": "audio/W_shortlist.mp3"
+    },
+    {
+      "word": "credential",
+      "pos": "n.",
+      "meaning_ko": "자격 증명, 자격증",
+      "collocation": "impressive credentials",
+      "panel": 6,
+      "audio_sec": 1.2,
+      "audio": "audio/W_credential.mp3"
+    },
+    {
+      "word": "reference",
+      "pos": "n.",
+      "meaning_ko": "추천(서), 평판 조회",
+      "collocation": "get a reference from",
+      "panel": 7,
+      "audio_sec": 0.89,
+      "audio": "audio/W_reference.mp3"
+    },
+    {
+      "word": "competent",
+      "pos": "adj.",
+      "meaning_ko": "유능한, 능력 있는",
+      "collocation": "highly competent",
+      "panel": 8,
+      "audio_sec": 0.94,
+      "audio": "audio/W_competent.mp3"
+    },
+    {
+      "word": "proficient",
+      "pos": "adj.",
+      "meaning_ko": "능숙한, 숙달된",
+      "collocation": "be proficient in",
+      "panel": 9,
+      "audio_sec": 0.97,
+      "audio": "audio/W_proficient.mp3"
+    },
+    {
+      "word": "tentative",
+      "pos": "adj.",
+      "meaning_ko": "잠정적인, 임시의",
+      "collocation": "a tentative date",
+      "panel": 10,
+      "audio_sec": 0.97,
+      "audio": "audio/W_tentative.mp3"
+    },
+    {
+      "word": "notify",
+      "pos": "v.",
+      "meaning_ko": "(공식적으로) 알리다, 통지하다",
+      "collocation": "notify A of B",
+      "panel": 11,
+      "audio_sec": 0.94,
+      "audio": "audio/W_notify.mp3"
+    },
+    {
+      "word": "promising",
+      "pos": "adj.",
+      "meaning_ko": "유망한, 장래가 촉망되는",
+      "collocation": "a promising candidate",
+      "panel": 12,
+      "audio_sec": 1.12,
+      "audio": "audio/W_promising.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "TC_U01_P01.png",
+      "speaker": "T2",
+      "speaker_position": "right",
+      "target_words": [
+        "vacancy",
+        "recruit"
+      ],
+      "step1": "vacancy가 났어요. 바로 recruit해요!",
+      "step2": "( v______ )가 났어요. 바로 ( r______ )해요!",
+      "step3": "We have a vacancy. Let's recruit someone right away!",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 3.11
+    },
+    {
+      "panel": 2,
+      "image": "TC_U01_P02.png",
+      "speaker": "T1",
+      "speaker_position": "center",
+      "target_words": [
+        "applicant",
+        "résumé"
+      ],
+      "step1": "applicant 200명! résumé 산더미!",
+      "step2": "( a________ ) 200명! ( r_____ ) 산더미!",
+      "step3": "Two hundred applicants! A mountain of résumés!",
+      "audio": "audio/P02.mp3",
+      "audio_slow": "audio/P02_slow.mp3",
+      "audio_sec": 2.66
+    },
+    {
+      "panel": 3,
+      "image": "TC_U01_P03.png",
+      "speaker": "T2",
+      "speaker_position": "left",
+      "target_words": [
+        "qualification"
+      ],
+      "step1": "경력 3년, 이게 필수 qualification이에요.",
+      "step2": "경력 3년, 이게 필수 ( q____________ )이에요.",
+      "step3": "Three years' experience is a required qualification.",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 3.24
+    },
+    {
+      "panel": 4,
+      "image": "TC_U01_P04.png",
+      "speaker": "T1",
+      "speaker_position": "center",
+      "target_words": [
+        "screen",
+        "eligible"
+      ],
+      "step1": "screen해 보니 eligible한 건 12명!",
+      "step2": "( s_____ )해 보니 ( e_______ )한 건 12명!",
+      "step3": "We screened them all. Only twelve are eligible.",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 2.95
+    },
+    {
+      "panel": 5,
+      "image": "TC_U01_P05.png",
+      "speaker": "T2",
+      "speaker_position": "right",
+      "target_words": [
+        "shortlist"
+      ],
+      "step1": "좋아요. 그중 다섯 명만 shortlist에 올려요.",
+      "step2": "좋아요. 그중 다섯 명만 ( s________ )에 올려요.",
+      "step3": "Good. Let's put the top five on the shortlist.",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 2.35
+    },
+    {
+      "panel": 6,
+      "image": "TC_U01_P06.png",
+      "speaker": "T1",
+      "speaker_position": "center",
+      "target_words": [
+        "credential"
+      ],
+      "step1": "credential이 대단해요. 자격증만 다섯 개예요!",
+      "step2": "( c_________ )이 대단해요. 자격증만 다섯 개예요!",
+      "step3": "Her credentials are impressive. Five certifications!",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 3.06
+    },
+    {
+      "panel": 7,
+      "image": "TC_U01_P07.png",
+      "speaker": "T1",
+      "speaker_position": "left",
+      "target_words": [
+        "reference"
+      ],
+      "step1": "밀러 씨가 전 상사래요! reference 받아 볼게요.",
+      "step2": "밀러 씨가 전 상사래요! ( r________ ) 받아 볼게요.",
+      "step3": "Mr. Miller was her boss! I'll get a reference from him.",
+      "audio": "audio/P07.mp3",
+      "audio_slow": "audio/P07_slow.mp3",
+      "audio_sec": 3.37
+    },
+    {
+      "panel": 8,
+      "image": "TC_U01_P08.png",
+      "speaker": "T3",
+      "speaker_position": "right",
+      "target_words": [
+        "competent"
+      ],
+      "step1": "제가 보증해요. 정말 competent한 사람이에요.",
+      "step2": "제가 보증해요. 정말 ( c________ )한 사람이에요.",
+      "step3": "I can vouch for her. She's highly competent.",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 2.77
+    },
+    {
+      "panel": 9,
+      "image": "TC_U01_P09.png",
+      "speaker": "T1",
+      "speaker_position": "left",
+      "target_words": [
+        "proficient"
+      ],
+      "step1": "스페인어 테스트도 완벽! 정말 proficient해요.",
+      "step2": "스페인어 테스트도 완벽! 정말 ( p_________ )해요.",
+      "step3": "She aced the test. She's proficient in Spanish!",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 3.16
+    },
+    {
+      "panel": 10,
+      "image": "TC_U01_P10.png",
+      "speaker": "T2",
+      "speaker_position": "right",
+      "target_words": [
+        "tentative"
+      ],
+      "step1": "면접은 금요일로 잡아 둬요. 아직 tentative예요.",
+      "step2": "면접은 금요일로 잡아 둬요. 아직 ( t________ )예요.",
+      "step3": "Friday is a tentative date. Let's pencil it in.",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 3.24
+    },
+    {
+      "panel": 11,
+      "image": "TC_U01_P11.png",
+      "speaker": "T1",
+      "speaker_position": "center",
+      "target_words": [
+        "notify"
+      ],
+      "step1": "다섯 명 모두에게 면접 일정을 notify했어요.",
+      "step2": "다섯 명 모두에게 면접 일정을 ( n_____ )했어요.",
+      "step3": "I notified all five candidates of the interview.",
+      "audio": "audio/P11.mp3",
+      "audio_slow": "audio/P11_slow.mp3",
+      "audio_sec": 2.8
+    },
+    {
+      "panel": 12,
+      "image": "TC_U01_P12.png",
+      "speaker": "T2",
+      "speaker_position": "right",
+      "target_words": [
+        "promising"
+      ],
+      "step1": "정말 promising한 지원자네요. 기대돼요!",
+      "step2": "정말 ( p________ )한 지원자네요. 기대돼요!",
+      "step3": "She's a very promising candidate. I have high hopes!",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 3.34
+    }
+  ]
+}
