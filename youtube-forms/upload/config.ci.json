@@ -306,6 +306,8 @@
     "mdzh": "UC5M0Ykd-BaFxczOvdGGOwMg"
   },
   "vocabChannels": ["mdko", "mdja", "mdzh"],
+  "vocabGloss": true,
+  "_vocabGloss": "2026-12-06: owner wants the first version of the story round plus only a small word + meaning box at the bottom right (light, blurred backdrop). false = sentence only.",
   "_vocabChannels": "2026-12-05: Mockday vocab-comic channels (만화 영단어 ko/ja/zh-TW). Tokens YT_REFRESH_TOKEN_MDKO/MDJA/MDZH issued and verified against these ids. Only the vocab-comic workflow uploads to them. maintain.js and comments.js skip these keys (no automatic description edits or comment inbox for them yet); check-tokens and weekly-analytics read them.",
   "_channelIds": "Token → YouTube channel id. wren / testhub (2026-12-04): fill from check-tokens — after the owner adds YT_REFRESH_TOKEN_WREN / YT_REFRESH_TOKEN_TESTHUB, run the check-tokens workflow and paste the UC… id here. Empty id = channel not set up yet: run-day.js and phrases.js refuse to upload for it ('channelIds.<ch> is empty — run check-tokens and fill it'), and maintain/comments skip it with a log line. A SET id with a missing token file is an error in maintain/comments (established channel).",
   "bgmVolume": 0.14,
