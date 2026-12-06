@@ -181,7 +181,9 @@ function planChannels(date, startSlot) {
     all.splice(0, all.length); pend.forEach((r) => all.push(r));
   }
   const cap = Math.max(minSlots, cfg.maxVideosPerDay || 99);
-  let rows = (onlyForms ? all : planDay(all, date)).slice(0, cap);
+  // the cap is applied AFTER tutorialRules: otherwise filled slots that the rules drop (practice-page forms under liveOnly,
+  // EN forms outside enForms) took the first `cap` places and a buildable live form further down was cut (2026-12-07 plan: vn-evisa:ko lost)
+  let rows = onlyForms ? all : planDay(all, date);
   // owner's volume rules (tutorialRules): skip some languages, at most N mains per language, EN only for listed forms
   const TR = cfg.tutorialRules;
   if (TR && !onlyForms) {
@@ -196,6 +198,7 @@ function planChannels(date, startSlot) {
     });
     if (rows.length < before) console.log(`  tutorialRules: ${before - rows.length} row(s) left out`);
   }
+  rows = rows.slice(0, cap);
   if (!onlyForms) rows = rows.concat(planChannels(date, rows.length));
   // pauseTutorials: no new tutorials from the calendar (e.g. while existing videos are being re-made); --forms still works
   if (cfg.pauseTutorials && !onlyForms) { console.log(`⏸ tutorials paused (config.pauseTutorials) — ${rows.length} planned row(s) skipped`); rows = []; }
