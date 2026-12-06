@@ -44,7 +44,10 @@ if (flag('next') && CH && opt('date') && cfg.channelSchedule?.[CH]) {
   if (made >= (sch.perDay || 1)) { console.log(`PHRASES skipped: ${CH} already has ${made} video(s) for ${D} (channelSchedule.${CH}.perDay ${sch.perDay || 1})`); process.exit(0); }
 }
 if (flag('next')) {
-  const id = (cfg.phraseQueue || []).find((x) => !produced[`phrases:${x}`] && chOk(x));
+  // phraseLimits (2026-12-06 owner: fewer Japanese conversation long videos for now): at most max mains per prefix in the last days
+  const D0 = opt('date') || new Date().toISOString().slice(0, 10);
+  const limited = (x) => (cfg.phraseLimits || []).some((l) => x.startsWith(l.prefix) && Object.entries(produced).filter(([k, v]) => k.startsWith(`phrases:${l.prefix}`) && v?.date && (Date.parse(D0) - Date.parse(v.date)) / 864e5 < (l.days || 7) && (Date.parse(D0) - Date.parse(v.date)) >= 0).length >= (l.max ?? 1));
+  const id = (cfg.phraseQueue || []).find((x) => !produced[`phrases:${x}`] && chOk(x) && !limited(x));
   if (!id) { console.log('PHRASES none left in config.phraseQueue'); process.exit(0); }
   file = path.join(ROOT, 'phrases', `${id}.json`);
 }

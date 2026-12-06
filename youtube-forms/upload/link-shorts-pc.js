@@ -67,7 +67,7 @@ async function switchChannel(page, ch) {
   fs.mkdirSync(PROFILE, { recursive: true });
   const map = JSON.parse(fs.readFileSync(path.join(ROOT, 'plan', 'shorts.json'), 'utf8'));
   const done = fs.existsSync(DONE) ? JSON.parse(fs.readFileSync(DONE, 'utf8')) : {};
-  const todo = Object.entries(map).filter(([sid]) => !done[sid]);
+  const todo = Object.entries(map).filter(([sid, m]) => !done[sid] || done[sid].main !== m.main);   // also redo a Short whose target changed (replace.js, shortFunnel)
   console.log(`Shorts to link: ${todo.length} (already linked: ${Object.keys(done).length})`);
   if (!todo.length) return;
 
