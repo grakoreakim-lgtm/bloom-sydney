@@ -20,11 +20,15 @@
 //  - Exact field labels/order on the live form (mock mirrors the commonly documented order; verify before a live recording).
 //  - Fees and rules change: re-check evisa.gov.vn before every upload.
 //
-// ⚠ "live" selectors are best-effort guesses and MUST be verified against the real page before a live recording.
-//    The "mock" target is ../mock/vn-evisa-form.html, which mirrors the field set.
-//    The recording never uploads a real photo or passport, never solves the CAPTCHA, never pays.
+// Two step lists: `steps` for the practice page (../mock/vn-evisa-form.html) and `stepsLive` for the REAL site,
+// mapped 2026-12-06 with upload/explore-live-vn.js (see forms/vn-evisa-live-map.md). Checked on the real site that day:
+// fee USD 25 single / USD 50 multiple and "non-refundable if not granted" (home page), up to 90 days, photo 4x6 cm
+// jpg <2MB, entry/exit only via the listed border gates, 3-step wizard Fill out → Review → Payment.
+// The live recording never uploads a photo or passport image (real or fabricated), so it fills the form and stops
+// pointing at Next; it never pays, never creates an account and never touches a CAPTCHA.
 
 const path = require('path');
+const LIVE = require('./vn-evisa-live-steps');
 
 // Sample traveller — obviously fake. Never use real personal data on camera.
 const S = {
@@ -51,15 +55,19 @@ module.exports = {
   id: 'vn-evisa',
   pack: 'evisa',
   country: { ko: '베트남', en: 'Vietnam' }, flag: '🇻🇳',
-  fee: '25달러 (단수) / 50달러 (복수)', when: '입국 1주 전까지 권장 (처리 약 3영업일)', captcha: true,
+  fee: '25달러 (단수) / 50달러 (복수) · 2026-12-06 공식 사이트 기준', when: '입국 전 미리 (처리 기간은 공식 사이트 확인)', captcha: true,
   title: { ko: '베트남 전자비자 (e-Visa)', en: 'Vietnam e-Visa' },
   shortTitle: { ko: '베트남 e-Visa', en: 'Vietnam e-Visa' },
-  videoTitle: { ko: '베트남 e-Visa 신청 방법 {year} | 공식 사이트 화면 그대로 따라하기', en: 'How to Apply for a Vietnam e-Visa {year} | Official Site Step-by-Step | Copy My Screen' },
+  videoTitle: { ko: '베트남 e-Visa 신청 방법 {year} | 공식 사이트 실제 화면 그대로 따라하기', en: 'How to Apply for a Vietnam e-Visa {year} | The Real Official Site, Step by Step | Copy My Screen' },
 
   url: {
     mock: 'file://' + path.join(__dirname, '..', 'mock', 'vn-evisa-form.html'),
     live: 'https://evisa.gov.vn/',
   },
+  // live only: the site rejects bursts of script files (HTTP 400 → blank page), so load assets a few at a time and
+  // wait for "Apply now" (one reload at most). The home page → note → form path is part of stepsLive.
+  liveThrottle: true,
+  liveReady: 'btn:Apply now',
 
   selectors: {
     mock: {
@@ -71,21 +79,8 @@ module.exports = {
       purpose: '#purpose', entryDate: '#entryDate', vnAddress: '#vnAddress', entryPort: '#entryPort',
       declare: '#declare', declareBox: '#declareBox', captcha: '#captcha', payNow: '#payNow',
     },
-    // TODO verify on the real page before a live recording (node upload/verify-live.js vn-evisa)
-    live: {
-      notice: 'input[type="checkbox"] >> nth=0', noticeBox: '.ant-modal-body, section >> nth=0',
-      photoUpload: 'input[type="file"] >> nth=0', passportUpload: 'input[type="file"] >> nth=1',
-      surname: 'input[id*="surname" i], input[name*="surname" i]', givenName: 'input[id*="given" i], input[name*="given" i]',
-      dob: 'input[id*="birth" i]', sex: 'select[id*="sex" i], [id*="gender" i]', nationality: '[id*="nationality" i] >> nth=0',
-      email: 'input[type="email"] >> nth=0, input[id*="email" i] >> nth=0',
-      otherNatRow: 'div:has-text("other nationality") >> nth=-1', otherNatNo: 'input[type="radio"][value*="N" i] >> nth=0',
-      entryType: '[id*="visaType" i], [id*="entry" i] >> nth=0', validFrom: 'input[id*="from" i]', validTo: 'input[id*="to" i] >> nth=-1',
-      passport: 'input[id*="passport" i][id*="num" i], input[id*="passport" i] >> nth=0', passportExpiry: 'input[id*="expir" i]',
-      purpose: '[id*="purpose" i]', entryDate: 'input[id*="entryDate" i], input[id*="intended" i] >> nth=0',
-      vnAddress: 'input[id*="address" i] >> nth=-1', entryPort: '[id*="entryGate" i], [id*="checkpoint" i] >> nth=0',
-      declareBox: 'div:has-text("declare") >> nth=-1', declare: 'input[type="checkbox"] >> nth=-1',
-      captcha: 'input[id*="captcha" i], img[src*="captcha" i]', payNow: 'button:has-text("Next")',
-    },
+    // mapped on the real site 2026-12-06 (upload/explore-live-vn.js) — see forms/vn-evisa-live-steps.js
+    live: LIVE.live,
   },
 
   strings: {
@@ -279,3 +274,4 @@ module.exports = {
     }},
   ],
 };
+module.exports.stepsLive = LIVE.steps(route);

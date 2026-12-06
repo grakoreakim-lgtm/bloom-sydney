@@ -63,7 +63,13 @@ class Recorder {
     await this.context.addInitScript(overlay.bundle);
     this.page = await this.context.newPage();
     this.t0 = Date.now();                       // video recording starts with the page
+    // live sites that reject bursts of script files (evisa.gov.vn): load assets a few at a time, one retry each
+    if (this.target === 'live' && this.form.liveThrottle) await require('./live-throttle').throttleAssets(this.page, () => {}, this.form.liveThrottle === true ? {} : this.form.liveThrottle);
     await this.page.goto(this.url, { waitUntil: 'domcontentloaded' });
+    // single-page apps can stay blank on a bad load: wait for a known control, reload once (never loop)
+    if (this.target === 'live' && this.form.liveReady && !(await this.loc(this.form.liveReady).waitFor({ timeout: 30000 }).then(() => true).catch(() => false))) {
+      await this.page.reload({ waitUntil: 'domcontentloaded' }); await this.loc(this.form.liveReady).waitFor({ timeout: 45000 });
+    }
     if (this.target === 'live') await this.dismissDialogs();
     if (this.target === 'live') for (const p of this.form.livePre || []) { if (p.goto) await this.page.goto(p.goto, { waitUntil: 'networkidle' }); else await this.page.locator(p.click).first().click({ timeout: 15000 }); await this.page.waitForLoadState('networkidle').catch(() => {}); await sleep(1500); }
     await this.page.evaluate(() => window.__ytOverlay.install());
@@ -199,6 +205,26 @@ class Recorder {
         }
         break;
       }
+      case 'pick': {       // Ant Design select: open it, optionally type to filter, scroll the virtual list to the option
+        const box = loc.locator('xpath=ancestor-or-self::div[contains(concat(" ", normalize-space(@class), " "), " ant-select ")][1]');
+        await box.click();
+        if (step.search) { await this.wait(400); await loc.pressSequentially(String(step.search), { delay: 110 * this.speed }); }
+        await this.wait(1100);
+        const dd = page.locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden):visible').last();
+        const re = new RegExp(step.pick || `^\\s*${value}`, 'i');
+        const items = dd.locator('.ant-select-item-option');
+        await items.first().waitFor({ timeout: 10000 });
+        let picked = false;
+        for (let i = 0; i < 60 && !picked; i++) {
+          const texts = (await items.allInnerTexts()).map((t) => t.trim());
+          const idx = texts.findIndex((t) => re.test(t));
+          if (idx >= 0) { await this.wait(400); await items.nth(idx).click(); picked = true; break; }
+          const end = await dd.locator('.rc-virtual-list-holder').first().evaluate((h) => { const b = h.scrollTop; h.scrollTop += 160; return h.scrollTop === b; }).catch(() => true);
+          await this.wait(120); if (end) break;
+        }
+        if (!picked) throw new Error(`no option matching ${re} in the drop-down`);
+        break;
+      }
       case 'tick':         // Material checkbox: click its label/box
         await loc.click();
         break;
@@ -223,6 +249,7 @@ class Recorder {
           await loc.fill('');
           await loc.pressSequentially(String(step.value), { delay: 90 * this.speed });
         }
+        for (const k of [].concat(step.press || [])) { await this.wait(250); await loc.press(k); }   // e.g. Enter + Escape to commit a typed date picker
         break;
       }
       case 'select':
@@ -266,6 +293,10 @@ class Recorder {
         const v = await loc.evaluate((g) => { const i = g.querySelector('input:checked'); return i ? (i.closest('mat-radio-button')?.innerText || i.value || '').trim() : ''; });
         const okv = typeof value === 'number' ? !!v : norm(v).startsWith(norm(value));
         return { ok: okv, expected: value, actual: v };
+      }
+      case 'pick': {
+        const v = await loc.evaluate((e) => e.closest('.ant-select')?.querySelector('.ant-select-selection-item')?.innerText || '').catch(() => '');
+        return { ok: new RegExp(step.pick || `^\\s*${value}`, 'i').test(v.trim()), expected: step.pick || value, actual: v };
       }
       case 'auto': {
         const v = await loc.inputValue().catch(() => '');
