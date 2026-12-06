@@ -93,6 +93,9 @@ function bubble(html, pos, { en = false, note = '', count = '' } = {}) {
 const guessTag = () => `<div style="position:absolute;left:0;right:0;bottom:150px;text-align:center"><span style="background:${INK};color:#fff;font-size:58px;padding:14px 46px;border-radius:999px">🤔 ${esc(T('guess'))}</span></div>`;
 const revealCard = (ws) => `<div style="position:absolute;left:0;right:0;bottom:120px;display:flex;justify-content:center"><div style="background:#fff;border:7px solid ${INK};border-radius:36px;padding:20px 54px;box-shadow:0 10px 0 rgba(29,36,51,.22);max-width:1500px">${ws.map((w) => `<div style="font-size:${ws.length > 1 ? 54 : 64}px;line-height:1.3;text-align:center"><span style="background:${YEL};border-radius:12px;padding:0 14px">${esc(w.word)}</span> 👉 ${esc(w.meaning)}${w.nuance ? `<div style="font-size:${ws.length > 1 ? 34 : 40}px;color:#3b4560;font-weight:700;margin-bottom:6px">${esc(w.nuance)}</div>` : ''}</div>`).join('')}</div></div>`;
 const howTag = (txt) => `<div style="position:absolute;left:0;right:0;bottom:150px;text-align:center"><span style="background:${YEL};color:${INK};font-size:56px;padding:14px 46px;border-radius:999px;border:6px solid ${INK}">${esc(txt)}</span></div>`;
+// small meaning box, bottom right (owner 2026-12-06: natural sentence stays the focus; the meaning sits small in a light box,
+// the picture behind it slightly blurred — the blur is done in ffmpeg from the box position, see renderGloss / scene video)
+const glossBox = (ws) => `<div id="gloss" style="position:absolute;right:40px;bottom:40px;background:rgba(255,255,255,0.72);border:2px solid rgba(255,255,255,0.95);border-radius:22px;padding:12px 28px;box-shadow:0 6px 20px rgba(16,22,38,.16)">${ws.map((w) => `<div style="font-size:38px;line-height:1.3;white-space:nowrap"><span style="color:${INK}">${esc(w.word)}</span> <span style="font-size:33px;font-weight:700;color:#3b4560">${esc(w.meaning)}</span></div>`).join('')}</div>`;
 const shade = (a) => `<div style="position:absolute;inset:0;background:rgba(16,22,38,${a})"></div>`;
 const titleCard = () => page0(`${shade(0.38)}<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;text-shadow:0 5px 0 rgba(0,0,0,.35)">
   <div style="font-size:46px;background:${YEL};color:${INK};padding:8px 34px;border-radius:999px;text-shadow:none">${esc(T('badge'))} · ${esc(U.level)}</div>
@@ -122,6 +125,14 @@ const endCard = () => { const cols = U.words.length > 8 ? 3 : 2; return page0(`$
   const page = SRTFOR ? null : await browser.newPage({ viewport: { width: W, height: H } });
   const render = async (html, out, opaque) => { if (SRTFOR) return null; const o = out || tmp('png'), f = o.replace(/\.png$/, '.html'); fs.writeFileSync(f, `<!doctype html><meta charset="utf-8">${html}`);
     await page.goto(`file://${f}`); await page.evaluate(() => document.fonts.ready); await page.screenshot({ path: o, omitBackground: !opaque }); return o; };
+  // overlay + where #gloss is + a rounded white-on-black mask of it (for the blurred backdrop)
+  const renderGloss = async (html) => { const ov = await render(html); if (!ov) return { ov: null };
+    const r = await page.evaluate(() => { const b = document.getElementById('gloss').getBoundingClientRect(); const g = document.getElementById('gloss');
+      document.body.style.background = '#000'; [...document.body.children].forEach((e) => { if (e !== g) e.style.visibility = 'hidden'; });
+      g.style.background = '#fff'; g.style.boxShadow = 'none'; g.style.border = '2px solid #fff'; g.style.color = '#fff'; g.querySelectorAll('*').forEach((e) => { e.style.color = '#fff'; });
+      const ev = (v) => v + (v % 2); const x = Math.floor(b.x / 2) * 2, y = Math.floor(b.y / 2) * 2; return { x, y, w: ev(Math.ceil(b.right) - x), h: ev(Math.ceil(b.bottom) - y) }; });   // even numbers: the video is yuv420
+    const mask = tmp('png'); await page.screenshot({ path: mask, clip: { x: r.x, y: r.y, width: r.w, height: r.h } });
+    return { ov, blur: { ...r, mask } }; };
 
   // ---------- timeline: scenes = one picture (slow zoom) + overlays shown for part of the scene + sounds ----------
   const scenes = [], chapters = [];
@@ -151,7 +162,9 @@ const endCard = () => { const cols = U.words.length > 8 ? 3 : 2; return page0(`$
         { ov: await render(page0(b + revealCard(ws))), d: Math.max(2.6 + 1.2 * (ws.length - 1), tc - dA - dB + 1.0), cc: ws.map((x) => `${x.word} = ${x.meaning}${x.nuance ? ` (${x.nuance})` : ''}`).join(' / ') }], sounds);
       continue;
     }
-    scene(pic(p.image), [{ ov: await render(page0(bubble(lines.map((l) => hi(l, p.target_words)).join('<br>'), pos[0]) + chip(T('r1'), k + 1, total))), d: Math.max(5.5, t + 2.2), cc: lines.join(' ') }], sounds);
+    const b1 = bubble(lines.map((l) => hi(l, p.target_words)).join('<br>'), pos[0]) + chip(T('r1'), k + 1, total), dA = t + 0.4, dB = Math.max(2.6, 5.5 - dA);
+    const G = await renderGloss(page0(b1 + glossBox(p.target_words.map((x) => wordOf[x]))));
+    scene(pic(p.image), [{ ov: await render(page0(b1)), d: dA, cc: lines.join(' ') }, { ov: G.ov, blur: G.blur, d: dB, cc: lines.join(' ') }], sounds);
   }
 
   if (FLOW !== 'nuance') chapters.push({ t: now(), label: T('check') });
@@ -197,11 +210,15 @@ const endCard = () => { const cols = U.words.length > 8 ? 3 : 2; return page0(`$
   const vids = [];
   for (const [i, s] of scenes.entries()) {
     const o = tmp('mp4'), n = Math.round(s.d * FPS); let t = 0;
-    const ins = s.parts.map((p) => `-loop 1 -t ${s.d.toFixed(3)} -i "${p.ov}"`).join(' ');
+    const ins = s.parts.map((p) => `-loop 1 -t ${s.d.toFixed(3)} -i "${p.ov}"`).join(' '), masks = s.parts.filter((p) => p.blur);
+    const mIns = masks.map((p) => `-loop 1 -t ${s.d.toFixed(3)} -i "${p.blur.mask}"`).join(' ');
     let chain = `[0:v]scale=${W * 2}:${H * 2},zoompan=z='1+0.05*on/${n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${n}:s=${W}x${H}:fps=${FPS}[b0]`;
-    s.parts.forEach((p, k) => { chain += `;[b${k}][${k + 1}:v]overlay=0:0:enable='between(t,${t.toFixed(3)},${(t + p.d - 0.001).toFixed(3)})'[b${k + 1}]`; t += p.d; });
+    s.parts.forEach((p, k) => { const en = `enable='between(t,${t.toFixed(3)},${(t + p.d - 0.001).toFixed(3)})'`; let src = `b${k}`;
+      if (p.blur) { const B = p.blur, mi = s.parts.length + 1 + masks.indexOf(p);
+        chain += `;[b${k}]split[s${k}a][s${k}b];[s${k}b]crop=${B.w}:${B.h}:${B.x}:${B.y},boxblur=14:2,format=rgba[bl${k}];[${mi}:v]format=gray,scale=${B.w}:${B.h}[mk${k}];[bl${k}][mk${k}]alphamerge[bm${k}];[s${k}a][bm${k}]overlay=${B.x}:${B.y}:${en}[c${k}]`; src = `c${k}`; }
+      chain += `;[${src}][${k + 1}:v]overlay=0:0:${en}[b${k + 1}]`; t += p.d; });
     chain += `;[b${s.parts.length}]fade=t=in:st=0:d=0.25,format=yuv420p[v]`;
-    sh(`ffmpeg -y -loglevel error -i "${s.img}" ${ins} -filter_complex "${chain}" -map "[v]" -frames:v ${n} -r ${FPS} -c:v libx264 -preset veryfast -crf 20 "${o}"`);
+    sh(`ffmpeg -y -loglevel error -i "${s.img}" ${ins} ${mIns} -filter_complex "${chain}" -map "[v]" -frames:v ${n} -r ${FPS} -c:v libx264 -preset veryfast -crf 20 "${o}"`);
     vids.push(o); s.d = n / FPS; if (i % 10 === 9) console.log(`  scenes ${i + 1}/${scenes.length}`);
   }
   await browser.close();
