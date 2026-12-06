@@ -26,6 +26,10 @@ const GH = `${HOME}/.local/bin/gh`, CLAUDE = opt('claude', `${HOME}/.local/node/
 const ORDER = ['JR', 'AD', 'TC', 'IE', 'TF'];
 const LANGS = [['ko', 'mdko'], ['ja', 'mdja'], ['zh', 'mdzh'], ['en', 'testhub']];
 const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);   // MYT date
+// English editions go to testhub, whose daily upload limit is low (unverified channel) and shared with its daily mains and promos.
+// k-83 2026-12-06: no vocab en uploads 12-07..12-10 (promo batch days); from 12-11 at most EN_PER_RUN per run so a backlog does not burst.
+const EN_PAUSE_UNTIL = '2026-12-10', EN_PER_RUN = 2;
+const enPaused = today >= '2026-12-07' && today <= EN_PAUSE_UNTIL;
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 const sh = (cmd, args, o = {}) => execFileSync(cmd, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64e6, ...o });
 const env = { ...process.env, GH_TOKEN: sh(GH, ['auth', 'token', '-u', 'grakoreakim-lgtm']).trim() };
@@ -51,7 +55,11 @@ for (const code of ORDER) {
   avail[code] = fs.readdirSync(base).map((d) => /^U(\d+)$/.exec(d)).filter(Boolean).map((m) => Number(m[1])).sort((a, b) => a - b)
     .filter((n) => ready(unitDir(code, n)) && !ledger.units[idOf(code, n)]);   // anything in the ledger is done or retried below
 }
-const retry = Object.entries(ledger.units).filter(([, u]) => u.status === 'partial' && (u.tries || 0) < 3).map(([id]) => id);
+const missing = (u) => LANGS.map(([l]) => l).filter((l) => !(u.videos || {})[l]);
+const enOnly = (u) => missing(u).length === 1 && missing(u)[0] === 'en';
+let retry = Object.entries(ledger.units).filter(([, u]) => u.status === 'partial' && (u.tries || 0) < 3 && !(enPaused && enOnly(u)));
+// units waiting only for their en edition: at most EN_PER_RUN of them per run (oldest first)
+retry = [...retry.filter(([, u]) => !enOnly(u)), ...retry.filter(([, u]) => enOnly(u)).slice(0, EN_PER_RUN)].map(([id]) => id);
 const picks = [...retry];
 const lastSeries = ledger.lastSeries || 'TF';
 let i = (ORDER.indexOf(lastSeries) + 1) % ORDER.length, guard = 0;
@@ -119,6 +127,7 @@ if (prepared.length && git(PUB, ['status', '--porcelain']).trim()) {
 }
 
 // ---- upload (each language once; skip languages already done) ----
+let enDone = 0;
 const runIdOf = (out) => (/actions\/runs\/(\d+)/.exec(out) || [])[1];
 const onMain = (id) => { try { git(PUB, ['cat-file', '-e', `origin/main:youtube-forms/vocab/units/${id.split('_')[0]}/${id.split('_')[1]}/${id}.en.json`]); return true; } catch { return false; } };
 git(PUB, ['fetch', '-q', 'origin']);
@@ -126,6 +135,8 @@ for (const id of picks.filter((x) => prepared.includes(x) && onMain(x))) {
   const rec = ledger.units[id]; const rel = `vocab/units/${id.split('_')[0]}/${id.split('_')[1]}`; let limitHit = false;
   for (const [l, ch] of LANGS) {
     if (rec.videos[l]) continue;
+    if (l === 'en' && (enPaused || enDone >= EN_PER_RUN)) { limitHit = true; log(`${id} en: testhub ${enPaused ? `paused until ${EN_PAUSE_UNTIL}` : `cap ${EN_PER_RUN}/run`} — later`); continue; }
+    if (l === 'en') enDone++;
     try {
       const run = runIdOf(gh(['workflow', 'run', 'vocab-comic.yml', '-R', REPO, '--ref', 'main', '-f', `unit=${rel}`, '-f', `lang=${l}`, '-f', 'upload=true', '-f', 'public=true']));
       if (!run) throw new Error('no run id');
