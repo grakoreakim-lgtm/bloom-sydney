@@ -1,0 +1,35 @@
+{
+ "title": "公共教育改革與未來課程",
+ "words": {
+  "syllabus": "課程大綱",
+  "outdated": "過時的",
+  "rigid": "死板的、僵化的",
+  "disparity": "（不公平的）差距",
+  "attainment": "（學業）成就",
+  "literacy": "讀寫能力",
+  "dropout": "輟學生",
+  "reform": "改革",
+  "holistic": "全人的、全面的",
+  "vocational": "職業教育的",
+  "tailor": "量身調整",
+  "proficiency": "熟練程度",
+  "allocate": "分配（資金）",
+  "faculty": "師資、教職員",
+  "inclusive": "包容的、不排斥人",
+  "competence": "能力、實力"
+ },
+ "panels": {
+  "1": "這份 syllabus 二十年都沒變過！",
+  "2": "教材很 outdated，規定又很 rigid。",
+  "3": "跟隔壁區學校的 disparity 好大。",
+  "4": "學業 attainment 也遠低於地區平均。",
+  "5": "literacy 低的話，就會變成 dropout。",
+  "6": "答案只有一個：教育 reform！",
+  "7": "不只看分數，而是看整個孩子的 holistic 教育。",
+  "8": "上大學不是唯一的路。也來辦 vocational 教育吧！",
+  "9": "依照 proficiency 來 tailor 課程。",
+  "10": "先把經費 allocate 到聘請 faculty 上。",
+  "11": "打造沒有人被冷落的 inclusive 學校！",
+  "12": "一年後，孩子們的 competence 大幅提升了！"
+ }
+}
