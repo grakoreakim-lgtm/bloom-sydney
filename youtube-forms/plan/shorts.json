@@ -403,5 +403,54 @@
   "form": "phrases:wren-reading-tasks",
   "idx": 5,
   "date": "2026-12-07"
+ },
+ "vYQoj2G5HeU": {
+  "main": "frayySHkQ5s",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "uk-eta",
+  "date": "2026-12-08"
+ },
+ "bfLlmYlNKSw": {
+  "main": "2aXCdezlmgg",
+  "phraseMain": "hl0UktSTmHk",
+  "funnel": "vjw",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:jp-restaurant",
+  "idx": 7,
+  "date": "2026-12-08"
+ },
+ "L7vL2-QO6oU": {
+  "main": "BJSq1ioGOgY",
+  "channel": "testhub",
+  "lang": "en",
+  "form": "phrases:th-ielts-tfng",
+  "idx": 0,
+  "date": "2026-12-08"
+ },
+ "TCUmU-C3QQM": {
+  "main": "BJSq1ioGOgY",
+  "channel": "testhub",
+  "lang": "en",
+  "form": "phrases:th-ielts-tfng",
+  "idx": 2,
+  "date": "2026-12-08"
+ },
+ "3QYH2mhUaEk": {
+  "main": "HDmA-f742YQ",
+  "channel": "wren",
+  "lang": "en",
+  "form": "phrases:wren-ts-01",
+  "idx": 4,
+  "date": "2026-12-08"
+ },
+ "VEgCRDgoe9A": {
+  "main": "HDmA-f742YQ",
+  "channel": "wren",
+  "lang": "en",
+  "form": "phrases:wren-ts-01",
+  "idx": 6,
+  "date": "2026-12-08"
  }
 }
