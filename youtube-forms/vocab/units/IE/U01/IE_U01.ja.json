@@ -1,0 +1,35 @@
+{
+ "title": "公教育改革と未来のカリキュラム",
+ "words": {
+  "syllabus": "授業計画、シラバス",
+  "outdated": "時代遅れの",
+  "rigid": "融通のきかない",
+  "disparity": "（不公平な）格差",
+  "attainment": "（学業の）達成度",
+  "literacy": "読み書きの能力",
+  "dropout": "中退者",
+  "reform": "改革",
+  "holistic": "全人的な、総合的な",
+  "vocational": "職業教育の",
+  "tailor": "（ニーズに）合わせる",
+  "proficiency": "熟達度、習熟度",
+  "allocate": "（資金を）割り当てる",
+  "faculty": "教員陣",
+  "inclusive": "誰も排除しない",
+  "competence": "能力、力量"
+ },
+ "panels": {
+  "1": "このsyllabus、20年間ずっと同じなんです！",
+  "2": "教科書はoutdatedだし、規則はrigidだし。",
+  "3": "隣町の学校とのdisparityがすごいんです。",
+  "4": "学業のattainmentも地域平均よりずっと下です。",
+  "5": "literacyが低いと、dropoutになってしまうんです。",
+  "6": "答えはひとつ。教育のreformです！",
+  "7": "点数じゃなく、子ども全体を見るholisticな教育です。",
+  "8": "大学だけが答えじゃない。vocationalな教育もしよう！",
+  "9": "proficiencyに合わせてtailorしましょう。",
+  "10": "まずfacultyの採用に予算をallocateしましょう。",
+  "11": "誰も取り残されない、inclusiveな学校に！",
+  "12": "1年後、子どもたちのcompetenceがぐんと伸びました！"
+ }
+}

@@ -1,0 +1,356 @@
+{
+  "series": "IE",
+  "unit": 1,
+  "title_ko": "공교육 개혁과 미래형 커리큘럼",
+  "title_en": "Education Reform",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    }
+  ],
+  "words": [
+    {
+      "word": "syllabus",
+      "pos": "n.",
+      "meaning_ko": "강의 계획서, 교수요목",
+      "collocation": "a course syllabus",
+      "panel": 1,
+      "audio_sec": 1.04,
+      "audio": "audio/W_syllabus.mp3"
+    },
+    {
+      "word": "outdated",
+      "pos": "adj.",
+      "meaning_ko": "구식인, 시대에 뒤떨어진",
+      "collocation": "outdated textbooks",
+      "panel": 2,
+      "audio_sec": 0.68,
+      "audio": "audio/W_outdated.mp3"
+    },
+    {
+      "word": "rigid",
+      "pos": "adj.",
+      "meaning_ko": "융통성 없는, 경직된",
+      "collocation": "rigid rules",
+      "panel": 2,
+      "audio_sec": 0.86,
+      "audio": "audio/W_rigid.mp3"
+    },
+    {
+      "word": "disparity",
+      "pos": "n.",
+      "meaning_ko": "(불공평한) 격차, 차이",
+      "collocation": "a huge disparity between A and B",
+      "panel": 3,
+      "audio_sec": 0.97,
+      "audio": "audio/W_disparity.mp3"
+    },
+    {
+      "word": "attainment",
+      "pos": "n.",
+      "meaning_ko": "(학업) 성취, 성취도",
+      "collocation": "academic attainment",
+      "panel": 4,
+      "audio_sec": 0.84,
+      "audio": "audio/W_attainment.mp3"
+    },
+    {
+      "word": "literacy",
+      "pos": "n.",
+      "meaning_ko": "읽고 쓰는 능력, 문해력",
+      "collocation": "low literacy",
+      "panel": 5,
+      "audio_sec": 1.15,
+      "audio": "audio/W_literacy.mp3"
+    },
+    {
+      "word": "dropout",
+      "pos": "n.",
+      "meaning_ko": "중퇴자",
+      "collocation": "end up as a dropout",
+      "panel": 5,
+      "audio_sec": 0.78,
+      "audio": "audio/W_dropout.mp3"
+    },
+    {
+      "word": "reform",
+      "pos": "n.",
+      "meaning_ko": "개혁",
+      "collocation": "education reform",
+      "panel": 6,
+      "audio_sec": 1.07,
+      "audio": "audio/W_reform.mp3"
+    },
+    {
+      "word": "holistic",
+      "pos": "adj.",
+      "meaning_ko": "전인적인, 전체를 아우르는",
+      "collocation": "a holistic approach",
+      "panel": 7,
+      "audio_sec": 0.99,
+      "audio": "audio/W_holistic.mp3"
+    },
+    {
+      "word": "vocational",
+      "pos": "adj.",
+      "meaning_ko": "직업의, 직업 교육의",
+      "collocation": "vocational training",
+      "panel": 8,
+      "audio_sec": 1.1,
+      "audio": "audio/W_vocational.mp3"
+    },
+    {
+      "word": "tailor",
+      "pos": "v.",
+      "meaning_ko": "(필요·수준에) 맞추다, 맞춤으로 만들다",
+      "collocation": "tailor A to B",
+      "panel": 9,
+      "audio_sec": 0.84,
+      "audio": "audio/W_tailor.mp3"
+    },
+    {
+      "word": "proficiency",
+      "pos": "n.",
+      "meaning_ko": "숙달, 능숙도",
+      "collocation": "proficiency level",
+      "panel": 9,
+      "audio_sec": 1.12,
+      "audio": "audio/W_proficiency.mp3"
+    },
+    {
+      "word": "allocate",
+      "pos": "v.",
+      "meaning_ko": "(자금·자원을) 배정하다, 할당하다",
+      "collocation": "allocate funds to",
+      "panel": 10,
+      "audio_sec": 0.94,
+      "audio": "audio/W_allocate.mp3"
+    },
+    {
+      "word": "faculty",
+      "pos": "n.",
+      "meaning_ko": "(학교의) 교사진, 교수진",
+      "collocation": "hire more faculty",
+      "panel": 10,
+      "audio_sec": 1.15,
+      "audio": "audio/W_faculty.mp3"
+    },
+    {
+      "word": "inclusive",
+      "pos": "adj.",
+      "meaning_ko": "(아무도 배제하지 않는) 포용적인",
+      "collocation": "an inclusive school",
+      "panel": 11,
+      "audio_sec": 0.97,
+      "audio": "audio/W_inclusive.mp3"
+    },
+    {
+      "word": "competence",
+      "pos": "n.",
+      "meaning_ko": "역량, 능력",
+      "collocation": "gain competence",
+      "panel": 12,
+      "audio_sec": 1.12,
+      "audio": "audio/W_competence.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U01_P01.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "syllabus"
+      ],
+      "step1": "이 syllabus, 20년째 그대로예요!",
+      "step2": "이 ( s_______ ), 20년째 그대로예요!",
+      "step3": "This course syllabus hasn't changed in twenty years!",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 2.93
+    },
+    {
+      "panel": 2,
+      "image": "IE_U01_P02.png",
+      "speaker": "I3",
+      "speaker_position": "right",
+      "target_words": [
+        "outdated",
+        "rigid"
+      ],
+      "step1": "교재는 outdated하고 규칙은 rigid해.",
+      "step2": "교재는 ( o_______ )하고 규칙은 ( r____ )해.",
+      "step3": "The textbooks are outdated, and the rules are so rigid.",
+      "audio": "audio/P02.mp3",
+      "audio_slow": "audio/P02_slow.mp3",
+      "audio_sec": 3.55
+    },
+    {
+      "panel": 3,
+      "image": "IE_U01_P03.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "disparity"
+      ],
+      "step1": "옆 동네 학교와 disparity가 엄청나죠.",
+      "step2": "옆 동네 학교와 ( d________ )가 엄청나죠.",
+      "step3": "There's a huge disparity between the two schools.",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 2.53
+    },
+    {
+      "panel": 4,
+      "image": "IE_U01_P04.png",
+      "speaker": "I2",
+      "speaker_position": "left",
+      "target_words": [
+        "attainment"
+      ],
+      "step1": "학업 attainment도 지역 평균보다 한참 아래예요.",
+      "step2": "학업 ( a_________ )도 지역 평균보다 한참 아래예요.",
+      "step3": "Academic attainment is far below the local average.",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 3.0
+    },
+    {
+      "panel": 5,
+      "image": "IE_U01_P05.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "literacy",
+        "dropout"
+      ],
+      "step1": "literacy가 낮으면 dropout이 돼요.",
+      "step2": "( l_______ )가 낮으면 ( d______ )이 돼요.",
+      "step3": "Kids with low literacy often end up as dropouts.",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 2.82
+    },
+    {
+      "panel": 6,
+      "image": "IE_U01_P06.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "reform"
+      ],
+      "step1": "답은 하나예요. 교육 reform이요!",
+      "step2": "답은 하나예요. 교육 ( r_____ )이요!",
+      "step3": "There's only one answer: education reform!",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 3.06
+    },
+    {
+      "panel": 7,
+      "image": "IE_U01_P07.png",
+      "speaker": "I2",
+      "speaker_position": "right",
+      "target_words": [
+        "holistic"
+      ],
+      "step1": "점수 말고 아이 전체를 보는 holistic 교육이요.",
+      "step2": "점수 말고 아이 전체를 보는 ( h_______ ) 교육이요.",
+      "step3": "Not just test scores. A holistic approach to each child.",
+      "audio": "audio/P07.mp3",
+      "audio_slow": "audio/P07_slow.mp3",
+      "audio_sec": 3.87
+    },
+    {
+      "panel": 8,
+      "image": "IE_U01_P08.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "vocational"
+      ],
+      "step1": "대학만 답은 아니죠. vocational 교육도 해요!",
+      "step2": "대학만 답은 아니죠. ( v_________ ) 교육도 해요!",
+      "step3": "Uni isn't for everyone. Let's offer vocational training!",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 3.55
+    },
+    {
+      "panel": 9,
+      "image": "IE_U01_P09.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "tailor",
+        "proficiency"
+      ],
+      "step1": "proficiency에 맞춰 tailor해요.",
+      "step2": "( p__________ )에 맞춰 ( t_____ )해요.",
+      "step3": "Let's tailor lessons to each student's proficiency level.",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 2.98
+    },
+    {
+      "panel": 10,
+      "image": "IE_U01_P10.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "allocate",
+        "faculty"
+      ],
+      "step1": "faculty 채용에 먼저 allocate해요.",
+      "step2": "( f______ ) 채용에 먼저 ( a_______ )해요.",
+      "step3": "Let's allocate funds to hiring more faculty first.",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 3.11
+    },
+    {
+      "panel": 11,
+      "image": "IE_U01_P11.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "inclusive"
+      ],
+      "step1": "아무도 소외되지 않는 inclusive한 학교로!",
+      "step2": "아무도 소외되지 않는 ( i________ )한 학교로!",
+      "step3": "An inclusive school where nobody gets left out!",
+      "audio": "audio/P11.mp3",
+      "audio_slow": "audio/P11_slow.mp3",
+      "audio_sec": 2.48
+    },
+    {
+      "panel": 12,
+      "image": "IE_U01_P12.png",
+      "speaker": "I1",
+      "speaker_position": "right",
+      "target_words": [
+        "competence"
+      ],
+      "step1": "1년 뒤, 아이들의 competence가 확 늘었어요!",
+      "step2": "1년 뒤, 아이들의 ( c_________ )가 확 늘었어요!",
+      "step3": "A year later, the students have gained real competence!",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 3.16
+    }
+  ]
+}
