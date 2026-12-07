@@ -1,14 +1,255 @@
 {
  "_comment": "Written by upload/seo-review.js every two weeks. terms = real YouTube search terms that brought views (per form/lang), merged into tags and the description of new videos. videos = per-video title variant state.",
- "updatedAt": "2026-11-23T10:47:06.823Z",
+ "updatedAt": "2026-12-07T11:35:20.708Z",
  "terms": {
-  "esim:ko": [],
+  "esim:ko": [
+   {
+    "term": "세일리 이심",
+    "views": 2
+   },
+   {
+    "term": "esim 사용법",
+    "views": 2
+   }
+  ],
   "grab:ko": [],
-  "sgac:ko": [],
-  "mdac:ko": [],
+  "sgac:ko": [
+   {
+    "term": "싱가포르 입국신고서 작성",
+    "views": 33
+   }
+  ],
+  "mdac:ko": [
+   {
+    "term": "말레이시아 입국신고서",
+    "views": 13
+   }
+  ],
   "grab:en": [],
-  "sgac:en": [],
-  "mdac:en": []
+  "sgac:en": [
+   {
+    "term": "myica sg arrival card",
+    "views": 2
+   }
+  ],
+  "mdac:en": [
+   {
+    "term": "malaysia arrival card registration",
+    "views": 3
+   },
+   {
+    "term": "malaysia digital arrival card",
+    "views": 2
+   }
+  ],
+  "vjw:ko": [
+   {
+    "term": "비짓재팬웹 등록방법",
+    "views": 37
+   },
+   {
+    "term": "일본입국신고서 작성",
+    "views": 6
+   },
+   {
+    "term": "비짓재팬웹",
+    "views": 6
+   },
+   {
+    "term": "일본입국심사",
+    "views": 5
+   },
+   {
+    "term": "한능검 꿀팁",
+    "views": 5
+   },
+   {
+    "term": "점천수",
+    "views": 4
+   },
+   {
+    "term": "어린 신부",
+    "views": 2
+   },
+   {
+    "term": "visit japan web 등록 방법",
+    "views": 2
+   },
+   {
+    "term": "비짓재팬 등록방법",
+    "views": 2
+   },
+   {
+    "term": "일본 입국",
+    "views": 2
+   },
+   {
+    "term": "에이나",
+    "views": 2
+   },
+   {
+    "term": "아타타메테",
+    "views": 2
+   },
+   {
+    "term": "꼬막눈 쌍수",
+    "views": 2
+   }
+  ],
+  "china-arrival:ko": [
+   {
+    "term": "중국 전자입국신고서",
+    "views": 6
+   },
+   {
+    "term": "중국입국신고서 작성",
+    "views": 3
+   },
+   {
+    "term": "중국 입국신고서",
+    "views": 3
+   },
+   {
+    "term": "중국출입국신고서",
+    "views": 2
+   }
+  ],
+  "tdac:ko": [
+   {
+    "term": "태국 입국신고서",
+    "views": 13
+   },
+   {
+    "term": "tdac 작성",
+    "views": 7
+   },
+   {
+    "term": "태국 입국신고서 작성법",
+    "views": 7
+   },
+   {
+    "term": "치앙마이 입국신고서",
+    "views": 5
+   },
+   {
+    "term": "태국입국신고서 작성",
+    "views": 4
+   },
+   {
+    "term": "태국tdac",
+    "views": 3
+   },
+   {
+    "term": "tdac",
+    "views": 3
+   },
+   {
+    "term": "땅스부대찌개",
+    "views": 2
+   }
+  ],
+  "esta:ko": [
+   {
+    "term": "esta 비자 신청 방법",
+    "views": 15
+   },
+   {
+    "term": "esta 비자 모바일 신청 방법",
+    "views": 4
+   },
+   {
+    "term": "esta",
+    "views": 2
+   }
+  ],
+  "vjw:en": [
+   {
+    "term": "visit japan web 教學",
+    "views": 2
+   },
+   {
+    "term": "south park kyle",
+    "views": 2
+   }
+  ],
+  "esim:en": [
+   {
+    "term": "esim for travel",
+    "views": 4
+   }
+  ],
+  "tdac:en": [
+   {
+    "term": "tdac thailand",
+    "views": 5
+   },
+   {
+    "term": "how to fill tdac thailand for indian",
+    "views": 3
+   },
+   {
+    "term": "tdac thailand for indian",
+    "views": 3
+   },
+   {
+    "term": "tdac",
+    "views": 2
+   },
+   {
+    "term": "thailand tdac form",
+    "views": 2
+   },
+   {
+    "term": "tdac form thailand",
+    "views": 2
+   }
+  ],
+  "esta:en": [
+   {
+    "term": "esta",
+    "views": 2
+   }
+  ]
  },
- "videos": {}
+ "videos": {
+  "e8X4kCAmbbY": {
+   "variant": 1,
+   "history": [
+    {
+     "at": "2026-12-07T11:35:00.503Z",
+     "from": "2026 여행용 이심 사용법, 화면 그대로 따라 하면 끝 (데이터 로밍 설정 주의)",
+     "to": "2026 여행용 이심 사용법, 화면 그대로 따라 하면 끝 (데이터 로밍 설정 주의)",
+     "ctr": 0.031746031746031744,
+     "impressions": 441
+    }
+   ],
+   "changedAt": "2026-12-07T11:35:00.503Z"
+  },
+  "o4MeIaCCng8": {
+   "variant": 1,
+   "history": [
+    {
+     "at": "2026-12-07T11:35:18.019Z",
+     "from": "TDAC Thailand How to Fill 2026 — Copy My Screen",
+     "to": "TDAC Thailand How to Fill 2026 — Copy My Screen",
+     "ctr": 0.02168021680216802,
+     "impressions": 369
+    }
+   ],
+   "changedAt": "2026-12-07T11:35:18.019Z"
+  },
+  "vaKIpRQWx_U": {
+   "variant": 1,
+   "history": [
+    {
+     "at": "2026-12-07T11:35:19.499Z",
+     "from": "ESTA Application Step by Step 2026 — Copy My Screen (Avoid Fake ESTA Sites)",
+     "to": "ESTA Application Step by Step 2026 — Copy My Screen (Avoid Fake ESTA Sites)",
+     "ctr": 0.0199203187250996,
+     "impressions": 502
+    }
+   ],
+   "changedAt": "2026-12-07T11:35:19.499Z"
+  }
+ }
 }
