@@ -16,7 +16,7 @@ const flag = (k) => argv.includes(`--${k}`);
 const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : null; };
 const cfg = JSON.parse(fs.readFileSync(opt('config') || path.join(__dirname, 'config.ci.json'), 'utf8'));
 const ROOT = path.join(__dirname, '..');
-const UNIT = path.resolve(argv.find((a) => !a.startsWith('--') && ![opt('config'), opt('channel'), opt('lang'), opt('srt-for'), opt('video'), opt('native-cc'), opt('flow')].includes(a)));
+const UNIT = path.resolve(argv.find((a) => !a.startsWith('--') && ![opt('config'), opt('channel'), opt('lang'), opt('srt-for'), opt('video'), opt('native-cc'), opt('flow'), opt('retitle')].includes(a)));
 const jsonFile = fs.readdirSync(UNIT).find((f) => /^[A-Z]{2}_U\d+\.json$/.test(f));
 if (!jsonFile) { console.error(`no <CODE>_U<nn>.json in ${UNIT}`); process.exit(1); }
 const U = JSON.parse(fs.readFileSync(path.join(UNIT, jsonFile), 'utf8'));
@@ -72,8 +72,62 @@ U.panels.forEach((p) => {
 U.words.forEach((w) => { if (!w.meaning) problems.push(`word ${w.word}: no meaning for "${LANG}"`); if (!w.audio || !fs.existsSync(aud(w.audio))) problems.push(`word ${w.word}: audio is missing`); if (!U.panels.find((p) => p.panel === w.panel)) problems.push(`word ${w.word}: panel ${w.panel} does not exist`); });
 if (problems.length) { console.log('QA FAIL (before build)\n' + problems.map((x) => '  ✖ ' + x).join('\n')); process.exit(1); }
 if (flag('check')) { console.log(`QA OK ${ID} ${LANG}`); process.exit(0); }   // input check only (vocab/publish-daily.js)
+// owner 2026-12-08: the title says you learn from the situation in the picture ("상황 보고 뉘앙스로 외우는 …", strings.json title/series)
+// YouTube allows 100 characters: drop example words from the "(a, b, c…)" part until it fits, never cut a word in half
+const titleOf = () => { const t = (k) => T('title', { series: S.series[U.series] || S.series.JR, n: U.words.length, topic: U.title_local, lead: U.words.slice(0, k).map((w) => w.word).join(', '), level: U.level });
+  for (const k of [3, 2, 1]) if (t(k).length <= 100) return t(k);
+  return t(0).replace(/\s*[(（]…[)）]/, '').replace(/\s+/g, ' ').slice(0, 100); };
+// --retitle <videoId>: give an already-uploaded video of this unit + language the current title (no build, no upload; 51 quota units)
+if (opt('retitle')) (async () => { const { google } = require('googleapis'); const { authorize } = require('./auth'); const yt = google.youtube({ version: 'v3', auth: await authorize(CHANNEL) });
+  const v = (await yt.videos.list({ part: ['snippet'], id: [opt('retitle')] })).data.items?.[0]; if (!v) throw new Error(`video ${opt('retitle')} not found on "${CHANNEL}"`);
+  if (v.snippet.channelId !== cfg.channelIds?.[CHANNEL]) throw new Error(`video ${opt('retitle')} is not on channel "${CHANNEL}"`);
+  const title = titleOf(); if (v.snippet.title === title) { console.log(`= ${opt('retitle')} already "${title}"`); return; }
+  await yt.videos.update({ part: ['snippet'], requestBody: { id: v.id, snippet: { title, description: v.snippet.description, tags: v.snippet.tags, categoryId: v.snippet.categoryId, defaultLanguage: v.snippet.defaultLanguage } } });
+  console.log(`✔ ${ID} ${LANG} ${opt('retitle')}: "${v.snippet.title}" → "${title}"`); })().catch((e) => { console.error(String(e.message || e)); process.exit(1); });
 const OPEN = extra('OPEN') || pic(U.panels[0].image), END = extra('END') || pic(U.panels.at(-1).image), THUMB = extra('THUMB') || OPEN;
 const panelOf = (n) => U.panels.find((p) => p.panel === n);
+
+// ---------- Round 1 voice (owner 2026-12-08): the whole sentence is read aloud in the viewer's language, only the target word in English ----------
+// ko/ja/zh: a native Chirp 3 HD narrator reads the parts around the word, and the word itself is the unit's own English word clip
+// (the same sound as in the later rounds). en edition (and subtitles made for it): the panel's English line, p.audio.
+const VOICE_LANG = SRTFOR || LANG;
+const NATIVE_VOICE = { ko: { languageCode: 'ko-KR', name: 'ko-KR-Chirp3-HD-Leda' }, ja: { languageCode: 'ja-JP', name: 'ja-JP-Chirp3-HD-Leda' }, zh: { languageCode: 'cmn-CN', name: 'cmn-CN-Chirp3-HD-Leda' } };   // zh: no Chirp 3 HD voice for cmn-TW; Mandarin reads Traditional text the same
+const reEsc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const TTSDIR = path.join(ROOT, 'out', 'vocab', '_tts'); fs.mkdirSync(TTSDIR, { recursive: true });
+// one fixed gain to -18 LUFS (single-pass loudnorm ramps up and made the first half second too quiet), then trim the edges.
+// Loudness is measured on the clip played 16 times: a 0.2 s piece ("이") is too short to measure on its own.
+// Native pieces start at -38 dB so the narrator's breath (up to 0.5 s) goes; English word clips keep -45 dB so a soft "s" stays.
+const level = (src, out, startDb = -45) => {
+  const m = sh(`ffmpeg -hide_banner -nostats -stream_loop 15 -i "${src}" -af ebur128 -f null - 2>&1 || true`).match(/I:\s+(-?[\d.]+) LUFS\s*\n\s*Threshold/g); const i = m ? Number(m.at(-1).match(/-?[\d.]+/)[0]) : -18;
+  sh(`ffmpeg -y -loglevel error -i "${src}" -af "volume=${Math.max(-12, Math.min(12, -18 - (i < -60 ? -18 : i))).toFixed(2)}dB,silenceremove=start_periods=1:start_threshold=${startDb}dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,alimiter=limit=0.89" -ar 44100 -ac 1 "${out}"`); };
+async function nativeTts(text) {   // one native-voice clip, edge silence trimmed, cached by text
+  const f = path.join(TTSDIR, `${VOICE_LANG}-${require('crypto').createHash('sha1').update(NATIVE_VOICE[VOICE_LANG].name + text).digest('hex').slice(0, 16)}.wav`);
+  if (fs.existsSync(f)) return f;
+  const raw = f.replace('.wav', '.mp3'); await require('./narration').synthesize(text, VOICE_LANG, raw, { [VOICE_LANG]: { ...NATIVE_VOICE[VOICE_LANG], split: false } });
+  level(raw, f, -38); fs.rmSync(raw);
+  return f;
+}
+const mixedCache = {};
+async function sentenceVoice(p) {   // → { f, d } for the panel's Round 1 line(s), or null = old way (English word clips only)
+  if (VOICE_LANG === 'en') return { f: aud(p.audio), d: p.audio_sec || dur(aud(p.audio)) };
+  if (cfg.vocabSentenceVoice === false || !NATIVE_VOICE[VOICE_LANG]) return null;
+  if (!process.env.GOOGLE_TTS_API_KEY && !process.env.GOOGLE_TTS_KEY_VIA_PROXY) { if (process.env.CI) throw new Error('GOOGLE_TTS_API_KEY is not set: Round 1 reads the whole sentence in the native voice'); console.log('⚠ no GOOGLE_TTS_API_KEY: Round 1 plays only the English words (local test)'); return null; }
+  if (mixedCache[p.panel]) return mixedCache[p.panel];
+  const ws = [...p.target_words].sort((a, b) => b.length - a.length), re = new RegExp(`(${ws.map(reEsc).join('|')})`, 'i'), files = [];
+  const gap = (s) => { const f = path.join(TTSDIR, `sil-${s}.wav`); if (!fs.existsSync(f)) sh(`ffmpeg -y -loglevel error -f lavfi -i anullsrc=r=44100:cl=mono -t ${s} "${f}"`); return f; };
+  for (const [i, line] of arr(p.step1).entries()) {
+    if (i) files.push(gap(0.45));
+    for (const [j, seg] of line.split(re).entries()) {
+      if (j % 2) { const w = U.words.find((x) => x.word.toLowerCase() === seg.toLowerCase()); const wf = path.join(TTSDIR, `w-${ID}-${w.word.replace(/\W+/g, '_')}.wav`);
+        if (!fs.existsSync(wf)) level(aud(w.audio), wf);
+        files.push(gap(0.12), wf, gap(0.12)); }
+      else if (/[\p{L}\p{N}]/u.test(seg)) files.push(await nativeTts(seg.trim()));
+    }
+  }
+  const out = path.join(TTSDIR, `${ID}-${VOICE_LANG}-P${p.panel}.wav`);
+  sh(`ffmpeg -y -loglevel error ${files.map((f) => `-i "${f}"`).join(' ')} -filter_complex "${files.map((_, i) => `[${i}:a]`).join('')}concat=n=${files.length}:v=0:a=1[a]" -map "[a]" -ar 44100 -ac 1 "${out}"`);
+  return (mixedCache[p.panel] = { f: out, d: dur(out) });
+}
 
 // ---------- overlays (transparent PNGs laid over the moving picture) ----------
 const hi = (text, words, en) => { let h = esc(text); [...words].sort((a, b) => b.length - a.length).forEach((w) => { h = h.replace(en || LANG === 'en' ? reOf(w) : new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), (m) => `<b style="background:${YEL};border-radius:12px;padding:0 12px">${m}</b>`); }); return h; };
@@ -120,7 +174,7 @@ const endCard = () => { const cols = U.words.length > 8 ? 3 : 2; return page0(`$
   <div style="font-size:48px;margin-top:46px;background:#ff2d2d;padding:10px 36px;border-radius:16px">🔔 ${esc(T('subscribe'))}</div>
   ${LINKS.endLine ? `<div style="font-size:40px;margin-top:20px;font-weight:700">${esc(LINKS.endLine)}</div>` : ''}</div>`); };
 
-(async () => {
+if (!opt('retitle')) (async () => {
   const browser = SRTFOR ? { close() {} } : await chromium.launch();
   const page = SRTFOR ? null : await browser.newPage({ viewport: { width: W, height: H } });
   const render = async (html, out, opaque) => { if (SRTFOR) return null; const o = out || tmp('png'), f = o.replace(/\.png$/, '.html'); fs.writeFileSync(f, `<!doctype html><meta charset="utf-8">${html}`);
@@ -154,7 +208,9 @@ const endCard = () => { const cols = U.words.length > 8 ? 3 : 2; return page0(`$
   scene(OPEN, [{ ov: await render(roundCard('ROUND 1', T(FLOW === 'nuance' ? 'r1HeadN' : 'r1Head'), T(FLOW === 'nuance' ? 'r1SubN' : 'r1Sub'))), d: 2.6, cc: FLOW === 'nuance' ? `${T('r1HeadN')} ${T('r1SubN')}` : `${T('r1Head')} ${T('r1Sub')}` }]);
   for (const [k, p] of U.panels.entries()) {
     const lines = arr(p.step1), pos = arr(p.speaker_position), sounds = []; let t = 1.3;
-    p.target_words.forEach((w) => { sounds.push({ f: wa(w).f, at: t }); t += wa(w).d + 0.7; });
+    const sv = await sentenceVoice(p);   // whole sentence: native language with the English word (owner 2026-12-08)
+    if (sv) { sounds.push({ f: sv.f, at: 0.6 }); t = 0.6 + sv.d + 0.5; }
+    else p.target_words.forEach((w) => { sounds.push({ f: wa(w).f, at: t }); t += wa(w).d + 0.7; });
     if (FLOW === 'nuance') {   // sentence → guess → meaning + feeling, all on the same picture
       const b = bubble(lines.map((l) => hi(l, p.target_words)).join('<br>'), pos[0]) + chip(T('r1'), k + 1, total), ws = p.target_words.map((x) => wordOf[x]);
       const dA = t + 0.3, dB = 1.4; let tc = dA + dB + 0.3; ws.forEach((x) => { sounds.push({ f: wa(x.word).f, at: tc }); tc += wa(x.word).d + 0.5; });
@@ -165,7 +221,10 @@ const endCard = () => { const cols = U.words.length > 8 ? 3 : 2; return page0(`$
     // owner 2026-12-06 (final): first version + small word/meaning box bottom right (cfg.vocabGloss true; false = sentence only)
     const b1 = bubble(lines.map((l) => hi(l, p.target_words)).join('<br>'), pos[0]) + chip(T('r1'), k + 1, total);
     if (!cfg.vocabGloss) { scene(pic(p.image), [{ ov: await render(page0(b1)), d: Math.max(5.5, t + 2.2), cc: lines.join(' ') }], sounds); continue; }
-    const dA = t + 0.4, dB = Math.max(2.6, 5.5 - dA), G = await renderGloss(page0(b1 + glossBox(p.target_words.map((x) => wordOf[x]))));
+    // with the sentence voice, the English word is heard once more while its meaning box is up
+    let dB = Math.max(2.6, 5.5 - (t + 0.4)); const dA = t + 0.4;
+    if (sv) { let tw = dA + 0.3; p.target_words.forEach((x) => { sounds.push({ f: wa(x).f, at: tw }); tw += wa(x).d + 0.5; }); dB = Math.max(2.2, tw - dA + 0.6); }
+    const G = await renderGloss(page0(b1 + glossBox(p.target_words.map((x) => wordOf[x]))));
     scene(pic(p.image), [{ ov: await render(page0(b1)), d: dA, cc: lines.join(' ') }, { ov: G.ov, blur: G.blur, d: dB, cc: lines.join(' ') }], sounds);
   }
 
@@ -251,8 +310,7 @@ const endCard = () => { const cols = U.words.length > 8 ? 3 : 2; return page0(`$
   // ---------- QA + metadata ----------
   const warnings = []; if (length > 8 * 60) warnings.push(`video is ${mmss(length)} (longer than 8 minutes)`);
   const real = dur(main); if (Math.abs(real - length) > 0.5) warnings.push(`file is ${real.toFixed(1)} s, timeline is ${length.toFixed(1)} s`);
-  const lead = U.words.slice(0, 3).map((w) => w.word).join(', ');
-  const title = T('title', { series: S.series[U.series] || S.series.JR, n: U.words.length, topic: U.title_local, lead, level: U.level }).slice(0, 100);
+  const title = titleOf();
   const { subLine } = require('./metadata');
   const fill = (u) => u.replace(/\{series\}/g, U.series).replace(/\{unit\}/g, String(U.unit).padStart(2, '0')).replace(/\{lang\}/g, LANG);
   const links = (LINKS.links || []).filter((l) => l.url && (!l.series || l.series.includes(U.series)) && (!l.langs || l.langs.includes(LANG)) && (l.slots || ['description']).includes('description')).sort((a, b) => (a.priority || 9) - (b.priority || 9));
