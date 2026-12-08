@@ -91,16 +91,17 @@ const VOICE_LANG = SRTFOR || LANG;
 const NATIVE_VOICE = { ko: { languageCode: 'ko-KR', name: 'ko-KR-Chirp3-HD-Leda' }, ja: { languageCode: 'ja-JP', name: 'ja-JP-Chirp3-HD-Leda' }, zh: { languageCode: 'cmn-CN', name: 'cmn-CN-Chirp3-HD-Leda' } };   // zh: no Chirp 3 HD voice for cmn-TW; Mandarin reads Traditional text the same
 const reEsc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const TTSDIR = path.join(ROOT, 'out', 'vocab', '_tts'); fs.mkdirSync(TTSDIR, { recursive: true });
-// trim edge silence, then one fixed gain to -18 LUFS (single-pass loudnorm ramps up and made the first half second too quiet);
-// loudness is measured on the clip played 16 times, because a 0.2 s piece ("이") is too short to measure on its own
-const level = (src, out) => { const trimmed = out.replace('.wav', '.t.wav'); sh(`ffmpeg -y -loglevel error -i "${src}" -af "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse" -ar 44100 -ac 1 "${trimmed}"`);
-  const m = sh(`ffmpeg -hide_banner -nostats -stream_loop 15 -i "${trimmed}" -af ebur128 -f null - 2>&1 || true`).match(/I:\s+(-?[\d.]+) LUFS\s*\n\s*Threshold/g); const i = m ? Number(m.at(-1).match(/-?[\d.]+/)[0]) : -18;
-  sh(`ffmpeg -y -loglevel error -i "${trimmed}" -af "volume=${Math.max(-12, Math.min(12, -18 - i)).toFixed(2)}dB,alimiter=limit=0.89" -ar 44100 -ac 1 "${out}"`); fs.rmSync(trimmed); };
+// one fixed gain to -18 LUFS (single-pass loudnorm ramps up and made the first half second too quiet), then trim the edges.
+// Loudness is measured on the clip played 16 times: a 0.2 s piece ("이") is too short to measure on its own.
+// Native pieces start at -38 dB so the narrator's breath (up to 0.5 s) goes; English word clips keep -45 dB so a soft "s" stays.
+const level = (src, out, startDb = -45) => {
+  const m = sh(`ffmpeg -hide_banner -nostats -stream_loop 15 -i "${src}" -af ebur128 -f null - 2>&1 || true`).match(/I:\s+(-?[\d.]+) LUFS\s*\n\s*Threshold/g); const i = m ? Number(m.at(-1).match(/-?[\d.]+/)[0]) : -18;
+  sh(`ffmpeg -y -loglevel error -i "${src}" -af "volume=${Math.max(-12, Math.min(12, -18 - (i < -60 ? -18 : i))).toFixed(2)}dB,silenceremove=start_periods=1:start_threshold=${startDb}dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,alimiter=limit=0.89" -ar 44100 -ac 1 "${out}"`); };
 async function nativeTts(text) {   // one native-voice clip, edge silence trimmed, cached by text
   const f = path.join(TTSDIR, `${VOICE_LANG}-${require('crypto').createHash('sha1').update(NATIVE_VOICE[VOICE_LANG].name + text).digest('hex').slice(0, 16)}.wav`);
   if (fs.existsSync(f)) return f;
   const raw = f.replace('.wav', '.mp3'); await require('./narration').synthesize(text, VOICE_LANG, raw, { [VOICE_LANG]: { ...NATIVE_VOICE[VOICE_LANG], split: false } });
-  level(raw, f); fs.rmSync(raw);
+  level(raw, f, -38); fs.rmSync(raw);
   return f;
 }
 const mixedCache = {};
