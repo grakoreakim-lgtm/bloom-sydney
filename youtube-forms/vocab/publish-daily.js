@@ -96,7 +96,7 @@ for (const id of picks) {
     }
     if (!['ja', 'zh', 'en'].every((l) => fs.existsSync(path.join(abs, `${id}.${l}.json`)))) {
       log(`${id}: writing ja/zh/en with claude`);
-      const out = sh(CLAUDE, ['-p', TR_PROMPT(id, rel, code), '--allowedTools', `Read,Glob,Grep,Write(./${rel}/**),Edit(./${rel}/**),Bash(node upload/vocab-comic.js:*)`,
+      const out = sh(CLAUDE, ['-p', TR_PROMPT(id, rel, code), '--allowedTools', `Read,Glob,Grep,Edit(./${rel}/**),Bash(node upload/vocab-comic.js:*)`,
         '--disallowedTools', 'WebFetch', 'WebSearch', '--strict-mcp-config', '--permission-mode', 'dontAsk', '--max-turns', '60'],
         { cwd: path.join(PUB, 'youtube-forms'), timeout: 1800e3 });
       log(out.trim().split('\n').slice(-2).join(' | '));
