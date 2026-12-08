@@ -73,7 +73,10 @@ U.words.forEach((w) => { if (!w.meaning) problems.push(`word ${w.word}: no meani
 if (problems.length) { console.log('QA FAIL (before build)\n' + problems.map((x) => '  ✖ ' + x).join('\n')); process.exit(1); }
 if (flag('check')) { console.log(`QA OK ${ID} ${LANG}`); process.exit(0); }   // input check only (vocab/publish-daily.js)
 // owner 2026-12-08: the title says you learn from the situation in the picture ("상황 보고 뉘앙스로 외우는 …", strings.json title/series)
-const titleOf = () => T('title', { series: S.series[U.series] || S.series.JR, n: U.words.length, topic: U.title_local, lead: U.words.slice(0, 3).map((w) => w.word).join(', '), level: U.level }).slice(0, 100);
+// YouTube allows 100 characters: drop example words from the "(a, b, c…)" part until it fits, never cut a word in half
+const titleOf = () => { const t = (k) => T('title', { series: S.series[U.series] || S.series.JR, n: U.words.length, topic: U.title_local, lead: U.words.slice(0, k).map((w) => w.word).join(', '), level: U.level });
+  for (const k of [3, 2, 1]) if (t(k).length <= 100) return t(k);
+  return t(0).replace(/\s*[(（]…[)）]/, '').replace(/\s+/g, ' ').slice(0, 100); };
 // --retitle <videoId>: give an already-uploaded video of this unit + language the current title (no build, no upload; 51 quota units)
 if (opt('retitle')) (async () => { const { google } = require('googleapis'); const { authorize } = require('./auth'); const yt = google.youtube({ version: 'v3', auth: await authorize(CHANNEL) });
   const v = (await yt.videos.list({ part: ['snippet'], id: [opt('retitle')] })).data.items?.[0]; if (!v) throw new Error(`video ${opt('retitle')} not found on "${CHANNEL}"`);
