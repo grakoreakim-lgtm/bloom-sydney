@@ -452,5 +452,64 @@
   "form": "phrases:wren-ts-01",
   "idx": 6,
   "date": "2026-12-08"
+ },
+ "xfCJH61wu6g": {
+  "main": "LYr2HpnG5zQ",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "vn-evisa",
+  "date": "2026-12-09"
+ },
+ "xlC6MPK5hEY": {
+  "main": "hdrrJdiMf-Q",
+  "phraseMain": "Uv5GdSIs0Vg",
+  "funnel": "vjw",
+  "channel": "en",
+  "lang": "en",
+  "form": "phrases:jp-restaurant-en",
+  "idx": 6,
+  "date": "2026-12-09"
+ },
+ "Bw9zMDFSe30": {
+  "main": "hdrrJdiMf-Q",
+  "phraseMain": "Uv5GdSIs0Vg",
+  "funnel": "vjw",
+  "channel": "en",
+  "lang": "en",
+  "form": "phrases:jp-restaurant-en",
+  "idx": 7,
+  "date": "2026-12-09"
+ },
+ "05bkpsv9IYo": {
+  "main": "Y_Wme8z6h-8",
+  "channel": "testhub",
+  "lang": "en",
+  "form": "phrases:th-toeic-01",
+  "idx": 0,
+  "date": "2026-12-09"
+ },
+ "mwc3TRY-UPE": {
+  "main": "Y_Wme8z6h-8",
+  "channel": "testhub",
+  "lang": "en",
+  "form": "phrases:th-toeic-01",
+  "idx": 5,
+  "date": "2026-12-09"
+ },
+ "SNRcuw03kDA": {
+  "main": "QtBcRink_2c",
+  "channel": "wren",
+  "lang": "en",
+  "form": "phrases:wren-format-2027",
+  "idx": 2,
+  "date": "2026-12-09"
+ },
+ "2aMNlQmqAVs": {
+  "main": "QtBcRink_2c",
+  "channel": "wren",
+  "lang": "en",
+  "form": "phrases:wren-format-2027",
+  "idx": 5,
+  "date": "2026-12-09"
  }
 }
