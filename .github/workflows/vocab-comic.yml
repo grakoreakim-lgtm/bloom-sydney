@@ -11,6 +11,7 @@ on:
       upload: { description: 'upload', type: boolean, default: true }
       public: { description: 'publish now (otherwise private)', type: boolean, default: false }
       native_cc: { description: 'only add ko/ja/zh subtitle tracks to this existing English-edition video id (no build, no upload)', required: false, default: '' }
+      retitle: { description: 'only give existing videos the current title: UNIT:lang:videoId, comma-separated (e.g. JR/U01:ko:abc123,JR/U01:ja:def456); no build, no upload', required: false, default: '' }
 
 permissions:
   contents: read
@@ -50,8 +51,11 @@ jobs:
           UP: ${{ github.event.inputs.upload }}
           PUB: ${{ github.event.inputs.public }}
           NCC: ${{ github.event.inputs.native_cc }}
+          RT: ${{ github.event.inputs.retitle }}
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
         run: |
           set -o pipefail
+          if [ -n "$RT" ]; then rc=0; for x in ${RT//,/ }; do IFS=: read -r u l v <<< "$x"; node upload/vocab-comic.js "vocab/units/$u" --lang "$l" --retitle "$v" --config upload/config.ci.json | tee -a $GITHUB_STEP_SUMMARY || rc=1; done; exit $rc; fi
           if [ -n "$NCC" ]; then node upload/vocab-comic.js "$UNIT" --native-cc "$NCC" $([ -n "$CH" ] && echo --channel "$CH") --config upload/config.ci.json | tee -a $GITHUB_STEP_SUMMARY; exit 0; fi
           node upload/vocab-comic.js "$UNIT" --lang "${LG:-ko}" $([ -n "$CH" ] && echo --channel "$CH") --config upload/config.ci.json $([ "$UP" = "true" ] && echo --upload) $([ "$PUB" = "true" ] && echo --public) | tee -a $GITHUB_STEP_SUMMARY
       - uses: actions/upload-artifact@v4
