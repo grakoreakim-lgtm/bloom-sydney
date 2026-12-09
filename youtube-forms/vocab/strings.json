@@ -58,7 +58,9 @@
   "nextLine": "다음 편 예고: {topic}",
   "prevEp": "이전 편",
   "nextEp": "다음 편",
-  "allEp": "시리즈 전체 보기"
+  "allEp": "시리즈 전체 보기",
+  "reviewHead": "지난 편 복습",
+  "reviewSub": "지난 시간 단어 3개, 그림 보고 3초 안에 떠올려 보세요"
  },
  "ja": {
   "badge": "マンガで覚える英単語",
@@ -119,7 +121,9 @@
   "nextLine": "次回予告：{topic}",
   "prevEp": "前の回",
   "nextEp": "次の回",
-  "allEp": "シリーズをまとめて見る"
+  "allEp": "シリーズをまとめて見る",
+  "reviewHead": "前回の復習",
+  "reviewSub": "前回の単語を3つ、絵を見て3秒で思い出そう"
  },
  "zh": {
   "badge": "看漫畫記英文單字",
@@ -180,7 +184,9 @@
   "nextLine": "下一集預告：{topic}",
   "prevEp": "上一集",
   "nextEp": "下一集",
-  "allEp": "看整個系列"
+  "allEp": "看整個系列",
+  "reviewHead": "上一集複習",
+  "reviewSub": "上一集的3個單字，看圖3秒內想起來"
  },
  "en": {
   "badge": "Learn English Words with Comics",
@@ -243,6 +249,8 @@
   "nextLine": "Next time: {topic}",
   "prevEp": "Previous lesson",
   "nextEp": "Next lesson",
-  "allEp": "Watch the whole series"
+  "allEp": "Watch the whole series",
+  "reviewHead": "Review from last time",
+  "reviewSub": "3 words from the last lesson — recall each one in 3 seconds"
  }
 }
