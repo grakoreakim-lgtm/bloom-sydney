@@ -109,6 +109,8 @@ if (opt('retitle')) (async () => { const { google } = require('googleapis'); con
   console.log(`✔ ${ID} ${LANG} ${opt('retitle')}: "${v.snippet.title}" → "${title}"`); })().catch((e) => { console.error(String(e.message || e)); process.exit(1); });
 const OPEN = extra('OPEN') || pic(U.panels[0].image), END = extra('END') || pic(U.panels.at(-1).image), THUMB = extra('THUMB') || OPEN;
 const panelOf = (n) => U.panels.find((p) => p.panel === n);
+// the opening quiz word (panel 2's first word); the thumbnail asks the same question, so the click and the first frame match
+const HOOKP = U.panels[Math.min(1, U.panels.length - 1)], HOOKW = wordOf[HOOKP.target_words[0]];
 
 // ---------- Round 1 voice (owner 2026-12-08): the whole sentence is read aloud in the viewer's language, only the target word in English ----------
 // ko/ja/zh: a native Chirp 3 HD narrator reads the parts around the word, and the word itself is the unit's own English word clip
@@ -206,7 +208,28 @@ const endCard = () => { const cols = U.words.length > 8 ? 3 : 2; return page0(`$
 const KIDS = U.series === 'JR';   // owner 2026-12-09 (#9): elementary series = made for kids
 const seriesLink = (videoId) => require('./vocab-series').linkSeries({ channel: CHANNEL, videoId, series: U.series, S, lang: { zh: 'zh-TW' }[LANG] || LANG, kids: KIDS });
 if (opt('series-link')) seriesLink(opt('series-link')).catch((e) => { console.error(String(e.message || e)); process.exit(1); });
-if (!opt('retitle') && !opt('series-link')) (async () => {
+// ---------- thumbnail: a quiz (owner 2026-12-09 #6) ----------
+// the opening quiz's picture and word, big "word = ?", the series name in its own fixed colour (one look per series), the topic small.
+const SERIES_COLOR = { JR: '#FFD400', AD: '#3DDC84', TC: '#4FA3FF', IE: '#B98CFF', TF: '#FF9F43' };
+async function renderThumb() {
+  const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 1280, height: 720 } });
+  const thumb = path.join(OUT, `${ID}.thumb.png`), th = thumb.replace('.png', '.html'), col = SERIES_COLOR[U.series] || YEL;
+  const w = HOOKW.word, fsz = w.length > 11 ? 112 : w.length > 8 ? 136 : 160;
+  fs.writeFileSync(th, `<!doctype html><meta charset="utf-8"><style>html,body{margin:0;width:1280px;height:720px;overflow:hidden}</style><body style="margin:0;width:1280px;height:720px;font-family:${FONT};font-weight:900;position:relative;overflow:hidden">
+    <img src="file://${pic(HOOKP.image)}" style="position:absolute;inset:0;width:1280px;height:720px;object-fit:cover">
+    <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,22,38,.55),rgba(16,22,38,0) 70%)"></div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:200px;background:linear-gradient(transparent,rgba(16,22,38,.92))"></div>
+    <div style="position:absolute;left:34px;top:28px;background:${col};color:${INK};font-size:46px;padding:6px 26px;border-radius:16px;border:5px solid ${INK}">${esc(S.series[U.series] || T('thumbBadge'))} · ${esc(U.level)}</div>
+    <div style="position:absolute;left:40px;top:170px;background:#fff;border:8px solid ${INK};border-radius:36px;padding:14px 44px 22px;box-shadow:0 12px 0 rgba(0,0,0,.35);transform:rotate(-2deg)">
+      <span style="font-size:${fsz}px;color:${INK};line-height:1.1">${esc(w)}</span><span style="font-size:${fsz}px;color:#ff2d2d;line-height:1.1"> = ?</span></div>
+    <div style="position:absolute;left:40px;bottom:30px;max-width:760px;color:#fff;font-size:56px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 4px 0 #000">${esc(U.title_local)}</div>
+    <div style="position:absolute;right:36px;bottom:30px;background:${col};color:${INK};font-size:42px;padding:6px 24px;border-radius:14px;border:5px solid ${INK};white-space:nowrap">${esc(T('thumbLine', { n: U.words.length }))}</div></body>`);
+  await pg.goto(`file://${th}`); await pg.evaluate(() => document.fonts.ready); await pg.screenshot({ path: thumb }); await b.close(); fs.rmSync(th);
+  return thumb;
+}
+// --thumb-only: just the thumbnail (no video), for checking the look
+if (flag('thumb-only')) renderThumb().then((f) => console.log(`✔ ${f}`)).catch((e) => { console.error(e); process.exit(1); });
+if (!opt('retitle') && !opt('series-link') && !flag('thumb-only')) (async () => {
   const browser = SRTFOR ? { close() {} } : await chromium.launch();
   const page = SRTFOR ? null : await browser.newPage({ viewport: { width: W, height: H } });
   const render = async (html, out, opaque) => { if (SRTFOR) return null; const o = out || tmp('png'), f = o.replace(/\.png$/, '.html'); fs.writeFileSync(f, `<!doctype html><meta charset="utf-8">${html}`);
@@ -227,7 +250,7 @@ if (!opt('retitle') && !opt('series-link')) (async () => {
   const wa = (w) => ({ f: aud(wordOf[w].audio), d: wordOf[w].audio_sec || dur(aud(wordOf[w].audio)) });
   const total = U.panels.length;
 
-  { const hp = U.panels[Math.min(1, U.panels.length - 1)], hw = wordOf[hp.target_words[0]], ha = wa(hw.word);   // panel 2's word: the answer comes ~15 s later in Round 1
+  { const hp = HOOKP, hw = HOOKW, ha = wa(hw.word);   // panel 2's word: the answer comes ~15 s later in Round 1
     scene(pic(hp.image), [{ ov: await render(hookCard(hp, hw)), d: Math.max(4.2, 2.0 + ha.d + 1.0), cc: `${T('hookAsk', { word: hw.word })} ${T('hookSub')}` }], [{ f: ha.f, at: 0.5 }, { f: ha.f, at: 2.0 }]); }
   if (S.ccHead || SRTFOR) scene(OPEN, [{ ov: await render(ccCard()), d: 5, cc: S.ccHead ? `${S.ccHead} ${S.ccSteps}` : T('ccNote') }]);   // English edition: meanings in the viewer's own language come from auto-translated subtitles
 
@@ -340,14 +363,7 @@ if (!opt('retitle') && !opt('series-link')) (async () => {
   sh(`ffmpeg -y -loglevel error -i "${silent}" -i "${voice}" ${mix} -c:v copy -c:a aac -b:a 160k -ar 44100 -ac 2 -t ${length.toFixed(3)} -movflags +faststart "${main}"`);
 
   // ---------- thumbnail ----------
-  const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 1280, height: 720 } });
-  const thumb = path.join(OUT, `${ID}.thumb.png`), th = thumb.replace('.png', '.html');
-  fs.writeFileSync(th, `<!doctype html><meta charset="utf-8"><body style="margin:0;width:1280px;height:720px;font-family:${FONT};font-weight:900;position:relative;overflow:hidden">
-    <img src="file://${THUMB}" style="position:absolute;inset:0;width:1280px;height:720px;object-fit:cover">
-    <div style="position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(transparent,rgba(16,22,38,.92))"></div>
-    <div style="position:absolute;left:34px;top:28px;background:${YEL};color:${INK};font-size:50px;padding:6px 26px;border-radius:16px;border:5px solid ${INK}">${esc(T('thumbBadge'))} ${esc(U.level)}</div>
-    <div style="position:absolute;left:40px;right:40px;bottom:26px;color:#fff;font-size:92px;line-height:1.12;text-shadow:0 5px 0 #000">${esc(U.title_local)}<br><span style="color:${YEL}">${esc(T('thumbLine', { n: U.words.length }))}</span></div></body>`);
-  await pg.goto(`file://${th}`); await pg.evaluate(() => document.fonts.ready); await pg.screenshot({ path: thumb }); await b.close(); fs.rmSync(th);
+  await renderThumb();
   fs.rmSync(TMP, { recursive: true, force: true });
 
   // ---------- QA + metadata ----------
