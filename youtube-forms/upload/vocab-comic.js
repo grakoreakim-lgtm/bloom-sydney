@@ -366,6 +366,41 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only')) (async () => 
   await renderThumb();
   fs.rmSync(TMP, { recursive: true, force: true });
 
+  // ---------- one-word Short (owner 2026-12-09 #7): the opening quiz as a ~15 s vertical video that sends viewers to this one ----------
+  // only for the native-language channels in cfg.vocabShorts (en/testhub has a low upload limit). Built on every run (artifact),
+  // uploaded only together with a public main video.
+  let shortFile = null;
+  if ((cfg.vocabShorts || []).includes(CHANNEL)) {
+    const SW = 1080, SH = 1920, w = HOOKW, p = HOOKP, col = { JR: '#FFD400', AD: '#3DDC84', TC: '#4FA3FF', IE: '#B98CFF', TF: '#FF9F43' }[U.series] || YEL;
+    const sb = await chromium.launch(); const sp = await sb.newPage({ viewport: { width: SW, height: SH } });
+    const shot = async (inner) => { const o = tmp('png'), f = o.replace(/\.png$/, '.html');
+      fs.writeFileSync(f, `<!doctype html><meta charset="utf-8"><style>html,body{margin:0;width:${SW}px;height:${SH}px;overflow:hidden}</style><body style="background:linear-gradient(#141b2e,#0b1220);color:#fff;font-family:${FONT};font-weight:900;position:relative;word-break:keep-all">${inner}</body>`);
+      await sp.goto(`file://${f}`); await sp.evaluate(() => document.fonts.ready); await sp.screenshot({ path: o }); return o; };
+    const sentence = arr(p.step1).map((l) => hi(l, [w.word])).join('<br>');
+    const frame = (top, mid = '', dim = false) => `<div style="position:absolute;left:60px;top:90px;background:${col};color:${INK};font-size:44px;padding:8px 30px;border-radius:16px;border:5px solid ${INK}">${esc(S.series[U.series] || T('badge'))} · ${esc(U.level)}</div>
+      <div style="position:absolute;left:0;right:0;top:230px;height:400px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 50px">${top}</div>
+      <img src="file://${pic(p.image)}" style="position:absolute;left:0;top:660px;width:${SW}px;height:${Math.round(SW * 9 / 16)}px;object-fit:cover;${dim ? 'filter:brightness(.45)' : ''}">
+      <div style="position:absolute;left:50px;right:50px;top:1320px;background:#fff;color:${INK};border:7px solid ${INK};border-radius:36px;padding:26px 36px;font-size:54px;line-height:1.35;text-align:center">${sentence}</div>${mid}`;
+    const ask = `<div style="font-size:92px;line-height:1.2">🤔 ${T('hookAsk', { word: `<span style="color:${YEL}">${esc(w.word)}</span>` })}</div>`;
+    const count = (n) => `<div style="position:absolute;left:50%;top:1640px;transform:translateX(-50%);width:200px;height:200px;border-radius:50%;background:${YEL};border:9px solid ${INK};color:${INK};display:flex;align-items:center;justify-content:center;font-size:130px">${n}</div>`;
+    const reveal = `<div style="background:#fff;color:${INK};border:8px solid ${INK};border-radius:40px;padding:24px 50px"><div style="font-size:${w.word.length > 10 ? 96 : 120}px;line-height:1.1">${esc(w.word)}</div><div style="font-size:${w.meaning.length > 14 ? 54 : 70}px;margin-top:12px"><span style="background:${YEL};border-radius:14px;padding:0 18px">${esc(w.meaning)}</span></div></div>`;
+    const more = `<div style="position:absolute;left:0;right:0;top:1660px;text-align:center"><span style="background:#ff2d2d;color:#fff;font-size:56px;padding:16px 40px;border-radius:20px">${esc(T('shortMore', { n: U.words.length }))}</span></div>`;
+    const sv = await sentenceVoice(p), wa1 = wa(w.word), dA = Math.max(2.4, (sv ? sv.d : wa1.d) + 1.0);
+    const parts = [{ f: await shot(frame(ask)), d: dA }];
+    for (const n of [3, 2, 1]) parts.push({ f: await shot(frame(ask, count(n))), d: 0.8 });
+    const dR = Math.max(3.0, 0.3 + wa1.d * 2 + 1.4); parts.push({ f: await shot(frame(reveal)), d: dR });
+    parts.push({ f: await shot(frame(reveal, more, true)), d: 3.2 });
+    await sb.close();
+    const sl = parts.reduce((a, x) => a + x.d, 0), sil = tmp('mp4');
+    sh(`ffmpeg -y -loglevel error ${parts.map((x) => `-loop 1 -t ${x.d.toFixed(3)} -framerate ${FPS} -i "${x.f}"`).join(' ')} -filter_complex "${parts.map((_, k) => `[${k}:v]fps=${FPS},format=yuv420p,setsar=1[v${k}]`).join(';')};${parts.map((_, k) => `[v${k}]`).join('')}concat=n=${parts.length}:v=1:a=0[v]" -map "[v]" -c:v libx264 -preset veryfast -crf 21 -r ${FPS} "${sil}"`);
+    const tR = dA + 2.4, sev = [{ f: sv ? sv.f : wa1.f, at: 0.4 }, { f: wa1.f, at: tR + 0.3 }, { f: wa1.f, at: tR + 0.3 + wa1.d + 0.6 }];
+    const svoice = tmp('wav'); sh(`ffmpeg -y -loglevel error ${sev.map((e) => `-i "${e.f}"`).join(' ')} -filter_complex "${sev.map((e, k) => `[${k}:a]aresample=44100,aformat=channel_layouts=mono,adelay=${Math.round(e.at * 1000)}[a${k}]`).join(';')};${sev.map((_, k) => `[a${k}]`).join('')}amix=inputs=${sev.length}:normalize=0:duration=longest,apad=whole_dur=${sl.toFixed(3)}[a]" -map "[a]" -t ${sl.toFixed(3)} -c:a pcm_s16le "${svoice}"`);
+    shortFile = path.join(OUT, `${ID}.short.mp4`); const sbgm = pickBgm(cfg.bgm, ID + '-short', ROOT);
+    const smix = sbgm ? `-stream_loop -1 -i "${sbgm}" -filter_complex "[1:a]asplit=2[v1][sc];[2:a]volume=${vol},afade=t=in:d=1,afade=t=out:st=${Math.max(0, sl - 1.5).toFixed(2)}:d=1.5[bg];[bg][sc]sidechaincompress=threshold=0.015:ratio=6:attack=30:release=600[bgd];[v1][bgd]amix=inputs=2:duration=first:normalize=0[a]" -map 0:v -map "[a]"` : '-map 0:v -map 1:a';
+    sh(`ffmpeg -y -loglevel error -i "${sil}" -i "${svoice}" ${smix} -c:v copy -c:a aac -b:a 160k -ar 44100 -ac 2 -t ${sl.toFixed(3)} -movflags +faststart "${shortFile}"`);
+    console.log(`✔ short ${shortFile} (${sl.toFixed(1)} s, word "${w.word}")`);
+  }
+
   // ---------- QA + metadata ----------
   const warnings = []; if (length > 8 * 60) warnings.push(`video is ${mmss(length)} (longer than 8 minutes)`);
   const real = dur(main); if (Math.abs(real - length) > 0.5) warnings.push(`file is ${real.toFixed(1)} s, timeline is ${length.toFixed(1)} s`);
@@ -394,6 +429,14 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only')) (async () => 
     try { await addCaption(CHANNEL, up.id, 'en', srt); console.log('✔ subtitles uploaded (English)'); } catch (e) { console.log(`⚠ subtitles NOT uploaded (${String(e.message).split('\n')[0]}) — the .srt file is in the run's artifact`); }
     nativeCc(up.id, CHANNEL);
   }
+  // the Short goes up only with a public main video; its first description line points to it. The publisher records
+  // "short uploaded … for <main>" and lists the pair in plan/shorts.json, so the PC helper sets the Shorts "Related video" (no API for that).
+  if (shortFile && pub && up.id) { try {
+    const sTitle = `${T('hookAsk', { word: HOOKW.word })} | ${S.series[U.series] || T('badge')} #shorts`.slice(0, 100);
+    const sDesc = [`▶ ${T('shortMore', { n: U.words.length })}: https://youtu.be/${up.id}`, '', `${HOOKW.word} — ${HOOKW.meaning}`, '', T('aiNote'), '', [...S.hashtags, 'shorts'].map((h) => `#${h}`).join(' ')].join('\n');
+    const su = await upload(CHANNEL, { title: sTitle, description: sDesc, tags: [...S.tags, HOOKW.word, 'shorts'].slice(0, 20), categoryId: '27', defaultLanguage: { zh: 'zh-TW' }[LANG] || LANG }, shortFile, null, { review: false, publishNow: true, expectChannel: cfg.channelIds?.[CHANNEL] || null, madeForKids: KIDS });
+    console.log(`✔ short uploaded to "${CHANNEL}" (PUBLIC) ${su.url} for ${up.url}${su.duplicate ? ' (already there)' : ''}`);
+  } catch (e) { console.log(`⚠ short NOT uploaded (${String(e.message).split('\n')[0]})`); } }
   if (pub && up.id && cfg.vocabSeriesLink !== false) { try { await seriesLink(up.id); } catch (e) { console.log(`⚠ series playlist/links NOT done (${String(e.message).split('\n')[0]}) — run again with --series-link ${up.id}`); } }
   fs.writeFileSync(path.join(OUT, `${ID}.upload.json`), JSON.stringify({ unit: ID, lang: LANG, channel: CHANNEL, public: pub, ...up }, null, 1));
 })().catch((e) => { console.error(e.stderr?.toString() || e); process.exit(1); });
