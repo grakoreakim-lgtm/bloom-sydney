@@ -368,7 +368,7 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only')) (async () => 
   sh(`ffmpeg -y -loglevel error -i "${silent}" -i "${voice}" ${mix} -c:v copy -c:a aac -b:a 160k -ar 44100 -ac 2 -t ${length.toFixed(3)} -movflags +faststart "${main}"`);
 
   // ---------- thumbnail ----------
-  await renderThumb();
+  const thumb = await renderThumb();
   fs.rmSync(TMP, { recursive: true, force: true });
 
   // ---------- one-word Short (owner 2026-12-09 #7): the opening quiz as a ~15 s vertical video that sends viewers to this one ----------
