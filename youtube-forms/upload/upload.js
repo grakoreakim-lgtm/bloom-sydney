@@ -30,7 +30,7 @@ async function upload(channel, meta, videoFile, thumbFile, opts = {}) {
     notifySubscribers: true,
     requestBody: {
       snippet: { title: meta.title, description: meta.description, tags: meta.tags, categoryId: meta.categoryId, defaultLanguage: meta.defaultLanguage, defaultAudioLanguage: meta.defaultLanguage },
-      status: { privacyStatus: opts.publishNow && !opts.review ? 'public' : 'private', ...(opts.review || opts.publishNow ? {} : { publishAt: meta.publishAt }), selfDeclaredMadeForKids: false, containsSyntheticMedia: true, embeddable: true, license: 'youtube' },   // AI narration → disclose
+      status: { privacyStatus: opts.publishNow && !opts.review ? 'public' : 'private', ...(opts.review || opts.publishNow ? {} : { publishAt: meta.publishAt }), selfDeclaredMadeForKids: Boolean(opts.madeForKids), containsSyntheticMedia: true, embeddable: true, license: 'youtube' },   // AI narration → disclose
     },
     media: { body: fs.createReadStream(videoFile) },
   }, { onUploadProgress: (e) => { const q = Math.floor((e.bytesRead / size) * 4); if (q > shown) { shown = q; console.log(`  upload ${Math.min(100, q * 25)}%`); } } });   // 25% steps keep the log readable
