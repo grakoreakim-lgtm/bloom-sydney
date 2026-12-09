@@ -62,6 +62,25 @@ U.words.forEach((w) => { w.nuance = TR ? TR.nuances?.[w.word] : w.nuance_ko; });
 // (sentence → "what could it mean?" → meaning + feeling), instead of a separate meaning round later. classic = MASTER §5 as before.
 const FLOW = opt('flow') || cfg.vocabFlow || 'classic';
 
+// previous unit of the same series, for the review quiz at the start (owner 2026-12-09 #5: spaced recall across episodes).
+// Read from the sibling folder in this repo (published units stay there). Used only when that unit has ja/zh/en files too, so
+// every edition and every subtitle track made on the en timeline has the same scenes. 3 words on different panels.
+const PREV = (() => {
+  const pn = String(Number(U.unit) - 1).padStart(2, '0'), dir = path.join(UNIT, '..', `U${pn}`), pid = `${U.series}_U${pn}`;
+  if (!(Number(U.unit) > 1) || !['', '.ja', '.zh', '.en'].every((x) => fs.existsSync(path.join(dir, `${pid}${x}.json`)))) return null;
+  const P = JSON.parse(fs.readFileSync(path.join(dir, `${pid}.json`), 'utf8')), PT = LANG === 'ko' ? null : JSON.parse(fs.readFileSync(path.join(dir, `${pid}.${LANG}.json`), 'utf8'));
+  const img = (name) => ['png', 'jpg'].map((e) => path.join(dir, 'panels', name.replace(/\.(png|jpg)$/, '') + '.' + e)).find((f) => fs.existsSync(f));
+  const out = [], used = new Set(), n = P.words.length;
+  for (const k of [Math.floor(n / 6), Math.floor(n / 2), Math.floor((5 * n) / 6), 0, n - 1, 1]) {   // spread over the story
+    const w = P.words[Math.min(k, n - 1)]; const pan = P.panels.find((x) => x.panel === w.panel);
+    if (!w || used.has(w.panel) || out.some((o) => o.word === w.word) || !pan || !img(pan.image) || !fs.existsSync(path.join(dir, w.audio))) continue;
+    const meaning = PT ? PT.words?.[w.word] : w.meaning_ko; if (!meaning) continue;
+    used.add(w.panel); out.push({ word: w.word, meaning, img: img(pan.image), f: path.join(dir, w.audio), d: w.audio_sec || 0 });
+    if (out.length === 3) break;
+  }
+  return out.length === 3 ? out : null;
+})();
+
 // ---------- inputs ----------
 const pic = (name) => { for (const e of ['png', 'jpg']) { const f = path.join(UNIT, 'panels', name.replace(/\.(png|jpg)$/, '') + '.' + e); if (fs.existsSync(f)) return f; } return null; };
 const extra = (k) => pic(`${ID}_${k}`);
@@ -174,7 +193,7 @@ const wordCard = (w, i) => page0(`${shade(0.5)}<div style="position:absolute;lef
   <div style="font-size:${w.meaning.length > 22 ? 54 : w.meaning.length > 12 ? 68 : 84}px;margin-top:18px;max-width:1300px"><span style="background:${YEL};border-radius:16px;padding:0 22px;box-decoration-break:clone;-webkit-box-decoration-break:clone">${esc(w.meaning)}</span></div>
   ${w.collocation ? `<div style="font-size:46px;color:#3b4560;font-weight:700;margin-top:26px">${esc(w.collocation)}</div>` : ''}</div>${chip(T('check'), i + 1, U.words.length)}`);
 const recallAsk = (i) => page0(`<div style="position:absolute;left:0;right:0;top:40px;text-align:center"><span style="background:${INK};color:#fff;font-size:60px;padding:14px 44px;border-radius:999px">${esc(T('recallAsk'))}</span></div>${chip(T('recall'), i + 1, U.words.length)}`);
-const recallShow = (w, i) => page0(`<div style="position:absolute;left:0;right:0;top:30px;text-align:center"><span style="display:inline-block;background:#fff;border:7px solid ${INK};border-radius:40px;padding:10px 60px;box-shadow:0 10px 0 rgba(29,36,51,.22)"><span style="font-size:${w.meaning.length > 22 ? 84 : 118}px">${esc(w.word)}</span> <span style="font-size:${w.meaning.length > 22 ? 40 : 58}px;background:${YEL};border-radius:14px;padding:0 18px;vertical-align:middle">${esc(w.meaning)}</span></span></div>${chip(T('recall'), i + 1, U.words.length)}`);
+const recallShow = (w, i, c = chip(T('recall'), i + 1, U.words.length)) => page0(`<div style="position:absolute;left:0;right:0;top:30px;text-align:center"><span style="display:inline-block;background:#fff;border:7px solid ${INK};border-radius:40px;padding:10px 60px;box-shadow:0 10px 0 rgba(29,36,51,.22)"><span style="font-size:${w.meaning.length > 22 ? 84 : 118}px">${esc(w.word)}</span> <span style="font-size:${w.meaning.length > 22 ? 40 : 58}px;background:${YEL};border-radius:14px;padding:0 18px;vertical-align:middle">${esc(w.meaning)}</span></span></div>${c}`);
 const endCard = () => { const cols = U.words.length > 8 ? 3 : 2; return page0(`${shade(0.66)}<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff">
   <div style="font-size:70px">${T('endLine', { n: `<span style="color:${YEL}">${U.words.length}</span>` })}</div>
   <div style="display:grid;grid-template-columns:repeat(${cols},auto);gap:14px 70px;margin-top:36px;font-size:46px">${U.words.map((w) => `<div><span style="color:${YEL}">${esc(w.word)}</span> <span style="font-weight:700">${esc(w.meaning)}</span></div>`).join('')}</div>
@@ -208,17 +227,26 @@ if (!opt('retitle') && !opt('series-link')) (async () => {
   const wa = (w) => ({ f: aud(wordOf[w].audio), d: wordOf[w].audio_sec || dur(aud(wordOf[w].audio)) });
   const total = U.panels.length;
 
-  chapters.push({ t: 0, label: T('chStory') });
   { const hp = U.panels[Math.min(1, U.panels.length - 1)], hw = wordOf[hp.target_words[0]], ha = wa(hw.word);   // panel 2's word: the answer comes ~15 s later in Round 1
     scene(pic(hp.image), [{ ov: await render(hookCard(hp, hw)), d: Math.max(4.2, 2.0 + ha.d + 1.0), cc: `${T('hookAsk', { word: hw.word })} ${T('hookSub')}` }], [{ f: ha.f, at: 0.5 }, { f: ha.f, at: 2.0 }]); }
   if (S.ccHead || SRTFOR) scene(OPEN, [{ ov: await render(ccCard()), d: 5, cc: S.ccHead ? `${S.ccHead} ${S.ccSteps}` : T('ccNote') }]);   // English edition: meanings in the viewer's own language come from auto-translated subtitles
 
+  if (PREV) {   // owner 2026-12-09 (#5): three words from the previous unit, picture → 3-2-1 → word + meaning
+    chapters.push({ t: 0, label: T('reviewHead') });
+    scene(OPEN, [{ ov: await render(roundCard('REVIEW', T('reviewHead'), T('reviewSub'))), d: 2.4, cc: `${T('reviewHead')} — ${T('reviewSub')}` }]);
+    for (const [i, w] of PREV.entries()) {
+      const d = w.d || dur(w.f), c = chip(T('reviewHead'), i + 1, 3), ask = (n) => page0(`<div style="position:absolute;left:0;right:0;top:40px;text-align:center"><span style="background:${INK};color:#fff;font-size:60px;padding:14px 44px;border-radius:999px">${esc(T('recallAsk'))}</span></div><div style="position:absolute;right:60px;bottom:50px;width:150px;height:150px;border-radius:50%;background:${YEL};border:8px solid ${INK};display:flex;align-items:center;justify-content:center;font-size:96px;color:${INK}">${n}</div>${c}`);
+      const parts = []; for (const n of [3, 2, 1]) parts.push({ ov: await render(ask(n)), d: 0.8, cc: T('recallAsk') });
+      parts.push({ ov: await render(recallShow(w, i, c)), d: Math.max(1.8, d + 1.0), cc: `${w.word} = ${w.meaning}` });
+      scene(w.img, parts, [{ f: w.f, at: 2.5 }]);
+    }
+  }
   if (FLOW === 'nuance') {   // 7-second demo of the method on the first word, so the viewer gets the idea before the story starts
     const p = U.panels[0], w = wordOf[p.target_words[0]], pos = arr(p.speaker_position)[0], b = bubble(arr(p.step1).map((l) => hi(l, [w.word])).join('<br>'), pos);
     scene(pic(p.image), [{ ov: await render(page0(b + howTag(T('how1')))), d: 2.6, cc: T('how1') }, { ov: await render(page0(b + guessTag())), d: 1.4, cc: T('guess') },
       { ov: await render(page0(b + revealCard([w]) )), d: 2.2, cc: `${w.word} = ${w.meaning}` }, { ov: await render(page0(b + revealCard([w]) + howTag(T('how2')))), d: 2.6, cc: T('how2') }], [{ f: wa(w.word).f, at: 0.6 }, { f: wa(w.word).f, at: 4.2 }]);
   }
-  chapters.push({ t: now(), label: T('r1') });
+  chapters.push({ t: chapters.length ? now() : 0, label: T('r1') });   // no review: Round 1 is the first chapter (00:00, hook included)
   scene(OPEN, [{ ov: await render(roundCard('ROUND 1', T(FLOW === 'nuance' ? 'r1HeadN' : 'r1Head'), T(FLOW === 'nuance' ? 'r1SubN' : 'r1Sub'))), d: 2.6, cc: FLOW === 'nuance' ? `${T('r1HeadN')} ${T('r1SubN')}` : `${T('r1Head')} ${T('r1Sub')}` }]);
   for (const [k, p] of U.panels.entries()) {
     const lines = arr(p.step1), pos = arr(p.speaker_position), sounds = []; let t = 1.3;
