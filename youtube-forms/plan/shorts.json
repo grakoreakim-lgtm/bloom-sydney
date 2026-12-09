@@ -511,5 +511,26 @@
   "form": "phrases:wren-format-2027",
   "idx": 5,
   "date": "2026-12-09"
+ },
+ "744YMCDJb-Q": {
+  "main": "yU8a5QEFMf8",
+  "channel": "mdko",
+  "lang": "ko",
+  "form": "vocab:AD_U02",
+  "date": "2026-12-09"
+ },
+ "UVV9GEbr_NU": {
+  "main": "OKCkhMeIpf8",
+  "channel": "mdja",
+  "lang": "ja",
+  "form": "vocab:AD_U02",
+  "date": "2026-12-09"
+ },
+ "nuAsd7SvuZM": {
+  "main": "3ludeZjwKAI",
+  "channel": "mdzh",
+  "lang": "zh",
+  "form": "vocab:AD_U02",
+  "date": "2026-12-09"
  }
 }

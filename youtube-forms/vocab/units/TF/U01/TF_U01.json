@@ -1,0 +1,442 @@
+{
+  "series": "TF",
+  "unit": 1,
+  "title_ko": "진화론과 자연선택의 메커니즘",
+  "title_en": "Evolution",
+  "level": "C1",
+  "characters": [
+    {
+      "id": "F1",
+      "name": "Dohyun Lee",
+      "voice": "en-US young adult male, slightly nervous"
+    },
+    {
+      "id": "F2",
+      "name": "Prof. Eleanor Grant",
+      "voice": "en-US older female, lecturing"
+    },
+    {
+      "id": "F3",
+      "name": "Maya Chen",
+      "voice": "en-US young adult female, friendly"
+    }
+  ],
+  "words": [
+    {
+      "word": "evolution",
+      "pos": "n.",
+      "meaning_ko": "진화",
+      "collocation": "the result of evolution",
+      "panel": 1,
+      "audio_sec": 1.12,
+      "audio": "audio/W_evolution.mp3"
+    },
+    {
+      "word": "variation",
+      "pos": "n.",
+      "meaning_ko": "변이, 차이",
+      "collocation": "a lot of variation",
+      "panel": 2,
+      "audio_sec": 1.23,
+      "audio": "audio/W_variation.mp3"
+    },
+    {
+      "word": "mutation",
+      "pos": "n.",
+      "meaning_ko": "돌연변이",
+      "collocation": "a mutation in the DNA",
+      "panel": 3,
+      "audio_sec": 1.2,
+      "audio": "audio/W_mutation.mp3"
+    },
+    {
+      "word": "inherit",
+      "pos": "v.",
+      "meaning_ko": "물려받다, 유전되다",
+      "collocation": "be inherited from parent to offspring",
+      "panel": 3,
+      "audio_sec": 0.81,
+      "audio": "audio/W_inherit.mp3"
+    },
+    {
+      "word": "camouflage",
+      "pos": "n.",
+      "meaning_ko": "위장, 보호색",
+      "collocation": "perfect camouflage",
+      "panel": 4,
+      "audio_sec": 1.1,
+      "audio": "audio/W_camouflage.mp3"
+    },
+    {
+      "word": "predator",
+      "pos": "n.",
+      "meaning_ko": "포식자",
+      "collocation": "natural predators",
+      "panel": 5,
+      "audio_sec": 0.94,
+      "audio": "audio/W_predator.mp3"
+    },
+    {
+      "word": "natural selection",
+      "pos": "n.",
+      "meaning_ko": "자연선택",
+      "collocation": "natural selection at work",
+      "panel": 6,
+      "audio_sec": 1.49,
+      "audio": "audio/W_natural_selection.mp3"
+    },
+    {
+      "word": "survival of the fittest",
+      "pos": "phr.",
+      "meaning_ko": "적자생존",
+      "collocation": "a case of survival of the fittest",
+      "panel": 7,
+      "audio_sec": 2.22,
+      "audio": "audio/W_survival_of_the_fittest.mp3"
+    },
+    {
+      "word": "ancestor",
+      "pos": "n.",
+      "meaning_ko": "조상",
+      "collocation": "a common ancestor",
+      "panel": 8,
+      "audio_sec": 1.25,
+      "audio": "audio/W_ancestor.mp3"
+    },
+    {
+      "word": "diverge",
+      "pos": "v.",
+      "meaning_ko": "갈라지다, 분화하다",
+      "collocation": "diverge over time",
+      "panel": 9,
+      "audio_sec": 1.36,
+      "audio": "audio/W_diverge.mp3"
+    },
+    {
+      "word": "trait",
+      "pos": "n.",
+      "meaning_ko": "특성, 형질",
+      "collocation": "physical traits",
+      "panel": 9,
+      "audio_sec": 0.76,
+      "audio": "audio/W_trait.mp3"
+    },
+    {
+      "word": "adapt",
+      "pos": "v.",
+      "meaning_ko": "적응하다",
+      "collocation": "adapt to",
+      "panel": 10,
+      "audio_sec": 1.07,
+      "audio": "audio/W_adapt.mp3"
+    },
+    {
+      "word": "speciation",
+      "pos": "n.",
+      "meaning_ko": "종 분화",
+      "collocation": "speciation is complete",
+      "panel": 10,
+      "audio_sec": 1.23,
+      "audio": "audio/W_speciation.mp3"
+    },
+    {
+      "word": "extinction",
+      "pos": "n.",
+      "meaning_ko": "멸종",
+      "collocation": "be driven to extinction",
+      "panel": 11,
+      "audio_sec": 1.1,
+      "audio": "audio/W_extinction.mp3"
+    },
+    {
+      "word": "mechanism",
+      "pos": "n.",
+      "meaning_ko": "작동 원리, 메커니즘",
+      "collocation": "the mechanism behind",
+      "panel": 12,
+      "audio_sec": 0.97,
+      "audio": "audio/W_mechanism.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "TF_U01_P01.png",
+      "speaker": "F2",
+      "speaker_position": "center",
+      "target_words": [
+        "evolution"
+      ],
+      "step1": "단세포에서 인간까지, 모두 evolution의 결과죠.",
+      "step2": "단세포에서 인간까지, 모두 ( e________ )의 결과죠.",
+      "step3": "From single cells to us, it's all the result of evolution.",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 3.68
+    },
+    {
+      "panel": 2,
+      "image": "TF_U01_P02.png",
+      "speaker": "F3",
+      "speaker_position": "right",
+      "target_words": [
+        "variation"
+      ],
+      "step1": "같은 나방인데 희고 검고, variation이 크죠?",
+      "step2": "같은 나방인데 희고 검고, ( v________ )이 크죠?",
+      "step3": "Same species, pale and dark. There's a lot of variation.",
+      "audio": "audio/P02.mp3",
+      "audio_slow": "audio/P02_slow.mp3",
+      "audio_sec": 4.47
+    },
+    {
+      "panel": 3,
+      "image": "TF_U01_P03.png",
+      "speaker": [
+        "F1",
+        "F3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "mutation",
+        "inherit"
+      ],
+      "step1": [
+        "DNA 복제 실수로 생긴 mutation이라고요?",
+        "그 검은 색이 부모에서 새끼로 inherit되죠."
+      ],
+      "step2": [
+        "DNA 복제 실수로 생긴 ( m_______ )이라고요?",
+        "그 검은 색이 부모에서 새끼로 ( i______ )되죠."
+      ],
+      "step3": [
+        "So it came from a copying error, a mutation in the DNA?",
+        "And that dark color is inherited from parent to offspring."
+      ],
+      "audio": [
+        "audio/P03_a.mp3",
+        "audio/P03_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P03_a_slow.mp3",
+        "audio/P03_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.74,
+        4.15
+      ]
+    },
+    {
+      "panel": 4,
+      "image": "TF_U01_P04.png",
+      "speaker": "F2",
+      "speaker_position": "center",
+      "target_words": [
+        "camouflage"
+      ],
+      "step1": "매연에 검어진 나무에선 camouflage로 안 보이죠.",
+      "step2": "매연에 검어진 나무에선 ( c_________ )로 안 보이죠.",
+      "step3": "On sooty trees, perfect camouflage made them invisible.",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 3.92
+    },
+    {
+      "panel": 5,
+      "image": "TF_U01_P05.png",
+      "speaker": "F3",
+      "speaker_position": "right",
+      "target_words": [
+        "predator"
+      ],
+      "step1": "새 같은 predator가 흰 나방만 잡아먹었죠.",
+      "step2": "새 같은 ( p_______ )가 흰 나방만 잡아먹었죠.",
+      "step3": "Their natural predators, birds, ate the pale ones first.",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 4.26
+    },
+    {
+      "panel": 6,
+      "image": "TF_U01_P06.png",
+      "speaker": "F2",
+      "speaker_position": "center",
+      "target_words": [
+        "natural selection"
+      ],
+      "step1": "자연이 알아서 골랐죠. natural selection!",
+      "step2": "자연이 알아서 골랐죠. ( n______ s________ )!",
+      "step3": "Nature did the choosing. That's natural selection at work.",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 3.79
+    },
+    {
+      "panel": 7,
+      "image": "TF_U01_P07.png",
+      "speaker": [
+        "F1",
+        "F3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "survival of the fittest"
+      ],
+      "step1": [
+        "그럼 제일 힘센 놈이 살아남는 거죠?",
+        "맞아야 산다! survival of the fittest"
+      ],
+      "step2": [
+        "그럼 제일 힘센 놈이 살아남는 거죠?",
+        "맞아야 산다! ( s_______ o_ t__ f______ )"
+      ],
+      "step3": [
+        "So the strongest ones survive, right?",
+        "No, the best fit survives. Survival of the fittest."
+      ],
+      "audio": [
+        "audio/P07_a.mp3",
+        "audio/P07_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P07_a_slow.mp3",
+        "audio/P07_b_slow.mp3"
+      ],
+      "audio_sec": [
+        1.96,
+        3.74
+      ]
+    },
+    {
+      "panel": 8,
+      "image": "TF_U01_P08.png",
+      "speaker": "F2",
+      "speaker_position": "center",
+      "target_words": [
+        "ancestor"
+      ],
+      "step1": "여기 핀치 모두 한 ancestor의 후손이에요.",
+      "step2": "여기 핀치 모두 한 ( a_______ )의 후손이에요.",
+      "step3": "All these finches are descendants of one common ancestor.",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 3.87
+    },
+    {
+      "panel": 9,
+      "image": "TF_U01_P09.png",
+      "speaker": [
+        "F1",
+        "F3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "diverge",
+        "trait"
+      ],
+      "step1": [
+        "한 줄기에서 갈라지듯, 섬마다 diverge했네요!",
+        "굵은 부리, 가는 부리… trait이 다 달라요."
+      ],
+      "step2": [
+        "한 줄기에서 갈라지듯, 섬마다 ( d______ )했네요!",
+        "굵은 부리, 가는 부리… ( t____ )이 다 달라요."
+      ],
+      "step3": [
+        "Like one stem splitting, they diverged over time!",
+        "Thick beaks, thin beaks. Their physical traits differ."
+      ],
+      "audio": [
+        "audio/P09_a.mp3",
+        "audio/P09_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P09_a_slow.mp3",
+        "audio/P09_b_slow.mp3"
+      ],
+      "audio_sec": [
+        2.82,
+        3.19
+      ]
+    },
+    {
+      "panel": 10,
+      "image": "TF_U01_P10.png",
+      "speaker": [
+        "F3",
+        "F2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "adapt",
+        "speciation"
+      ],
+      "step1": [
+        "딱딱한 씨앗에 맞게 굵은 부리로 adapt했죠.",
+        "이젠 서로 짝짓기도 안 해요, speciation이죠."
+      ],
+      "step2": [
+        "딱딱한 씨앗에 맞게 굵은 부리로 ( a____ )했죠.",
+        "이젠 서로 짝짓기도 안 해요, ( s_________ )이죠."
+      ],
+      "step3": [
+        "They adapted to the hard seeds with thick, strong beaks.",
+        "They don't even mate anymore. Speciation is complete."
+      ],
+      "audio": [
+        "audio/P10_a.mp3",
+        "audio/P10_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P10_a_slow.mp3",
+        "audio/P10_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.66,
+        4.39
+      ]
+    },
+    {
+      "panel": 11,
+      "image": "TF_U01_P11.png",
+      "speaker": "F1",
+      "speaker_position": "center",
+      "target_words": [
+        "extinction"
+      ],
+      "step1": "적응 못 한 도도새는 extinction으로 사라졌군요.",
+      "step2": "적응 못 한 도도새는 ( e_________ )으로 사라졌군요.",
+      "step3": "The dodo couldn't adapt, so it was driven to extinction.",
+      "audio": "audio/P11.mp3",
+      "audio_slow": "audio/P11_slow.mp3",
+      "audio_sec": 3.47
+    },
+    {
+      "panel": 12,
+      "image": "TF_U01_P12.png",
+      "speaker": "F1",
+      "speaker_position": "center",
+      "target_words": [
+        "mechanism"
+      ],
+      "step1": "톱니처럼 맞물려 돌아가는 mechanism이네요!",
+      "step2": "톱니처럼 맞물려 돌아가는 ( m________ )이네요!",
+      "step3": "So that's the mechanism behind it, like interlocking gears!",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 3.32
+    }
+  ]
+}

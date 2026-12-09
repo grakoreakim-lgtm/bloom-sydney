@@ -1,0 +1,38 @@
+{
+ "title": "Evolution",
+ "words": {
+  "evolution": "slow change of living things over many generations",
+  "variation": "differences between members of the same kind",
+  "mutation": "a sudden change in DNA",
+  "inherit": "to get a feature from your parents",
+  "camouflage": "colors that hide an animal in its surroundings",
+  "predator": "an animal that hunts and eats others",
+  "natural selection": "nature letting the best-suited survive and breed",
+  "survival of the fittest": "only the best-suited live on",
+  "ancestor": "an early relative all later ones came from",
+  "diverge": "to split off and become different",
+  "trait": "a feature of a living thing",
+  "adapt": "to change to fit new conditions",
+  "speciation": "the forming of a new separate kind",
+  "extinction": "a whole kind of living thing dying out",
+  "mechanism": "the way parts work together to do something"
+ },
+ "panels": {},
+ "synonyms": {
+  "evolution": "gradual development",
+  "variation": "difference, diversity",
+  "mutation": "genetic change, alteration",
+  "inherit": "receive, be passed down",
+  "camouflage": "disguise, protective coloring",
+  "predator": "hunter",
+  "natural selection": "differential survival, nature's filtering",
+  "survival of the fittest": "natural selection, the best-adapted win out",
+  "ancestor": "forebear, forefather",
+  "diverge": "split off, branch apart",
+  "trait": "characteristic, feature",
+  "adapt": "adjust, acclimatize",
+  "speciation": "formation of new species",
+  "extinction": "dying out, disappearance",
+  "mechanism": "process, workings"
+ }
+}
