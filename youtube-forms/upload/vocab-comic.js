@@ -54,6 +54,10 @@ if (TR) {
   U.panels.forEach((p) => { p.step1 = LANG === 'en' ? p.step3 : TR.panels[p.panel]; p.step2 = arr(p.step1).map((l) => p.target_words.reduce((a, w) => a.replace(LANG === 'en' ? reOf(w) : new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), gap), l)); if (!Array.isArray(p.step1)) p.step2 = p.step2[0]; });
 } else { U.title_local = U.title_ko; U.words.forEach((w) => { w.meaning = w.meaning_ko; }); }
 U.words.forEach((w) => { w.nuance = TR ? TR.nuances?.[w.word] : w.nuance_ko; });
+// exam series (owner 2026-12-09 #8): one or two English synonyms/paraphrases per word — tests reward paraphrase. They live in
+// <ID>.en.json "synonyms" (written with the translations) and show in every language edition, on the check card and in the word list.
+if (['TC', 'IE', 'TF'].includes(U.series)) { try { const E = JSON.parse(fs.readFileSync(path.join(UNIT, `${ID}.en.json`), 'utf8')).synonyms || {};
+  U.words.forEach((w) => { const x = String(E[w.word] || '').trim(); if (x && x.toLowerCase() !== w.word.toLowerCase()) w.synonym = x; }); } catch { /* no en file yet */ } }
 // next unit of the same series, for the end-card teaser (owner 2026-12-09 #3): <ID>.next.json { unit, title_ko, title_en } written by
 // vocab/import-unit.js when the next unit is already produced; ja/zh titles come from "next" in <ID>.ja/.zh.json. Missing → no teaser.
 { const f = path.join(UNIT, `${ID}.next.json`); const N = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null;
@@ -193,7 +197,8 @@ const wordCard = (w, i) => page0(`${shade(0.5)}<div style="position:absolute;lef
   <div style="font-size:150px;line-height:1.1">${esc(w.word)}</div>
   <div style="font-size:44px;color:#5b6477;font-weight:700;margin-top:6px">${esc(w.pos)}</div>
   <div style="font-size:${w.meaning.length > 22 ? 54 : w.meaning.length > 12 ? 68 : 84}px;margin-top:18px;max-width:1300px"><span style="background:${YEL};border-radius:16px;padding:0 22px;box-decoration-break:clone;-webkit-box-decoration-break:clone">${esc(w.meaning)}</span></div>
-  ${w.collocation ? `<div style="font-size:46px;color:#3b4560;font-weight:700;margin-top:26px">${esc(w.collocation)}</div>` : ''}</div>${chip(T('check'), i + 1, U.words.length)}`);
+  ${w.synonym ? `<div style="font-size:50px;color:#0b7a3b;margin-top:22px">≈ ${esc(w.synonym)}</div>` : ''}
+  ${w.collocation ? `<div style="font-size:46px;color:#3b4560;font-weight:700;margin-top:${w.synonym ? 12 : 26}px">${esc(w.collocation)}</div>` : ''}</div>${chip(T('check'), i + 1, U.words.length)}`);
 const recallAsk = (i) => page0(`<div style="position:absolute;left:0;right:0;top:40px;text-align:center"><span style="background:${INK};color:#fff;font-size:60px;padding:14px 44px;border-radius:999px">${esc(T('recallAsk'))}</span></div>${chip(T('recall'), i + 1, U.words.length)}`);
 const recallShow = (w, i, c = chip(T('recall'), i + 1, U.words.length)) => page0(`<div style="position:absolute;left:0;right:0;top:30px;text-align:center"><span style="display:inline-block;background:#fff;border:7px solid ${INK};border-radius:40px;padding:10px 60px;box-shadow:0 10px 0 rgba(29,36,51,.22)"><span style="font-size:${w.meaning.length > 22 ? 84 : 118}px">${esc(w.word)}</span> <span style="font-size:${w.meaning.length > 22 ? 40 : 58}px;background:${YEL};border-radius:14px;padding:0 18px;vertical-align:middle">${esc(w.meaning)}</span></span></div>${c}`);
 const endCard = () => { const cols = U.words.length > 8 ? 3 : 2; return page0(`${shade(0.66)}<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff">
@@ -297,7 +302,7 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only')) (async () => 
   if (FLOW !== 'nuance') chapters.push({ t: now(), label: T('check') });
   if (FLOW !== 'nuance') scene(OPEN, [{ ov: await render(roundCard('CHECK', T('check'), T('checkSub'), subStrip())), d: 3.2, cc: `${T('check')} — ${T('checkSub')}` }]);
   for (const [i, w] of (FLOW === 'nuance' ? [] : U.words).entries()) { const a = wa(w.word);
-    scene(pic(panelOf(w.panel).image), [{ ov: await render(wordCard(w, i)), d: Math.max(2.4, 0.4 + a.d + 1.2), cc: `${w.word} (${w.pos}) = ${w.meaning}${w.collocation ? `. ${w.collocation}` : ''}` }], [{ f: a.f, at: 0.4 }]); }   // owner 2026-12-09 (#2): shorter check
+    scene(pic(panelOf(w.panel).image), [{ ov: await render(wordCard(w, i)), d: Math.max(2.4, 0.4 + a.d + 1.2), cc: `${w.word} (${w.pos}) = ${w.meaning}${w.synonym ? ` (≈ ${w.synonym})` : ''}${w.collocation ? `. ${w.collocation}` : ''}` }], [{ f: a.f, at: 0.4 }]); }   // owner 2026-12-09 (#2): shorter check
 
   chapters.push({ t: now(), label: T('r2') });
   scene(OPEN, [{ ov: await render(roundCard('ROUND 2', T('r2Head'), T('r2Sub'), FLOW === 'nuance' ? subStrip() : '')), d: FLOW === 'nuance' ? 3.2 : 2.6, cc: `${T('r2Head')} — ${T('r2Sub')}` }]);
@@ -377,7 +382,7 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only')) (async () => 
   const description = [
     ...links.map((l) => `${l.label?.[LANG] || l.label}: ${fill(l.url)}`), ...(links.length ? [''] : []),
     ...(S.ccDesc ? [S.ccDesc, ''] : []), T('descLead', { n: U.words.length }), '',
-    `📖 ${T('wordsHead')}`, ...U.words.map((w, i) => `${i + 1}. ${w.word} (${w.pos}) — ${w.meaning}${w.collocation ? ` · ${w.collocation}` : ''}`), '',
+    `📖 ${T('wordsHead')}`, ...U.words.map((w, i) => `${i + 1}. ${w.word} (${w.pos}) — ${w.meaning}${w.collocation ? ` · ${w.collocation}` : ''}${w.synonym ? ` · ≈ ${w.synonym}` : ''}`), '',
     `⏱ ${T('chaptersHead')}`, ...chapters.map((c) => `${mmss(c.t)} ${c.label}`), '',
     sub, T('aiNote'), '', S.hashtags.map((h) => `#${h}`).join(' '),
   ].filter((x) => x !== null).join('\n').slice(0, 4900);
