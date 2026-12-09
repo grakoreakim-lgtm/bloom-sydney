@@ -16,7 +16,7 @@ const flag = (k) => argv.includes(`--${k}`);
 const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : null; };
 const cfg = JSON.parse(fs.readFileSync(opt('config') || path.join(__dirname, 'config.ci.json'), 'utf8'));
 const ROOT = path.join(__dirname, '..');
-const UNIT = path.resolve(argv.find((a) => !a.startsWith('--') && ![opt('config'), opt('channel'), opt('lang'), opt('srt-for'), opt('video'), opt('native-cc'), opt('flow'), opt('retitle')].includes(a)));
+const UNIT = path.resolve(argv.find((a) => !a.startsWith('--') && ![opt('config'), opt('channel'), opt('lang'), opt('srt-for'), opt('video'), opt('native-cc'), opt('flow'), opt('retitle'), opt('series-link')].includes(a)));
 const jsonFile = fs.readdirSync(UNIT).find((f) => /^[A-Z]{2}_U\d+\.json$/.test(f));
 if (!jsonFile) { console.error(`no <CODE>_U<nn>.json in ${UNIT}`); process.exit(1); }
 const U = JSON.parse(fs.readFileSync(path.join(UNIT, jsonFile), 'utf8'));
@@ -53,7 +53,11 @@ if (TR) {
   U.title_local = TR.title; U.words.forEach((w) => { w.meaning = TR.words[w.word]; });
   U.panels.forEach((p) => { p.step1 = LANG === 'en' ? p.step3 : TR.panels[p.panel]; p.step2 = arr(p.step1).map((l) => p.target_words.reduce((a, w) => a.replace(LANG === 'en' ? reOf(w) : new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), gap), l)); if (!Array.isArray(p.step1)) p.step2 = p.step2[0]; });
 } else { U.title_local = U.title_ko; U.words.forEach((w) => { w.meaning = w.meaning_ko; }); }
-U.words.forEach((w) => { w.nuance = TR ? TR.nuances?.[w.word] : w.nuance_ko; });   // optional one-line feeling of the word, in the viewer's language
+U.words.forEach((w) => { w.nuance = TR ? TR.nuances?.[w.word] : w.nuance_ko; });
+// next unit of the same series, for the end-card teaser (owner 2026-12-09 #3): <ID>.next.json { unit, title_ko, title_en } written by
+// vocab/import-unit.js when the next unit is already produced; ja/zh titles come from "next" in <ID>.ja/.zh.json. Missing → no teaser.
+{ const f = path.join(UNIT, `${ID}.next.json`); const N = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null;
+  U.next_local = N ? (LANG === 'ko' ? N.title_ko : LANG === 'en' ? N.title_en : TR?.next) || null : null; }   // optional one-line feeling of the word, in the viewer's language
 // --flow nuance (owner 2026-12-06): a "how it works" demo up front, and each word's meaning revealed right in its scene
 // (sentence → "what could it mean?" → meaning + feeling), instead of a separate meaning round later. classic = MASTER §5 as before.
 const FLOW = opt('flow') || cfg.vocabFlow || 'classic';
@@ -151,16 +155,19 @@ const howTag = (txt) => `<div style="position:absolute;left:0;right:0;bottom:150
 // the picture behind it slightly blurred — the blur is done in ffmpeg from the box position, see renderGloss / scene video)
 const glossBox = (ws) => `<div id="gloss" style="position:absolute;right:40px;bottom:40px;background:rgba(255,255,255,0.72);border:2px solid rgba(255,255,255,0.95);border-radius:22px;padding:12px 28px;box-shadow:0 6px 20px rgba(16,22,38,.16)">${ws.map((w) => `<div style="font-size:38px;line-height:1.3;white-space:nowrap"><span style="color:${INK}">${esc(w.word)}</span> <span style="font-size:33px;font-weight:700;color:#3b4560">${esc(w.meaning)}</span></div>`).join('')}</div>`;
 const shade = (a) => `<div style="position:absolute;inset:0;background:rgba(16,22,38,${a})"></div>`;
-const titleCard = () => page0(`${shade(0.38)}<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;text-shadow:0 5px 0 rgba(0,0,0,.35)">
-  <div style="font-size:46px;background:${YEL};color:${INK};padding:8px 34px;border-radius:999px;text-shadow:none">${esc(T('badge'))} · ${esc(U.level)}</div>
-  <div style="font-size:120px;line-height:1.15;margin-top:26px">${esc(U.title_local)}</div>
-  <div style="font-size:54px;margin-top:22px">${T('openLine', { n: `<span style="color:${YEL}">${U.words.length}</span>` })}</div></div>`);
 const ccCard = () => page0(`${shade(0.7)}<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center">
   <div style="font-size:120px;border:10px solid #fff;border-radius:28px;padding:0 44px;line-height:1.25">CC</div>
   <div style="font-size:84px;margin-top:30px;color:${YEL}">${esc(S.ccHead)}</div>
   <div style="font-size:48px;margin-top:22px;font-weight:700">${esc(S.ccSteps)}</div></div>`);
-const roundCard = (n, head, sub) => page0(`${shade(0.62)}<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center">
-  <div style="font-size:50px;color:${YEL}">${esc(n)}</div><div style="font-size:104px;margin-top:8px">${esc(head)}</div><div style="font-size:48px;margin-top:20px;font-weight:700">${esc(sub)}</div></div>`);
+const roundCard = (n, head, sub, extra = '') => page0(`${shade(0.62)}<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center">
+  <div style="font-size:50px;color:${YEL}">${esc(n)}</div><div style="font-size:104px;margin-top:8px">${esc(head)}</div><div style="font-size:48px;margin-top:20px;font-weight:700">${esc(sub)}</div></div>${extra}`);
+// owner 2026-12-09 (#3): a light subscribe strip right after Round 1, where most viewers still are (the end card alone is seen by few)
+const subStrip = () => `<div style="position:absolute;left:0;right:0;bottom:70px;text-align:center"><span style="background:#ff2d2d;color:#fff;font-size:46px;padding:12px 38px;border-radius:16px">🔔 ${esc(T('subscribe'))}</span></div>`;
+// owner 2026-12-09 (#1): the video opens on a quiz, not on a still title card — one word of the story, "what does it mean?"
+const hookCard = (p, w) => page0(bubble(arr(p.step1).map((l) => hi(l, [w.word])).join('<br>'), arr(p.speaker_position)[0]) +
+  `<div style="position:absolute;left:0;right:0;bottom:120px;text-align:center"><div style="display:inline-block;background:${INK};color:#fff;font-size:66px;padding:16px 50px;border-radius:999px">🤔 ${T('hookAsk', { word: `<span style="color:${YEL}">${esc(w.word)}</span>` })}</div>
+  <div style="margin-top:16px"><span style="background:rgba(255,255,255,.92);font-size:40px;font-weight:700;padding:8px 28px;border-radius:999px">${esc(T('hookSub'))}</span></div></div>` +
+  `<div style="position:absolute;left:40px;bottom:36px;background:${YEL};color:${INK};font-size:30px;padding:8px 24px;border-radius:999px;border:4px solid ${INK}">${esc(T('badge'))} · ${esc(U.title_local)} · ${esc(U.level)}</div>`);
 const wordCard = (w, i) => page0(`${shade(0.5)}<div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border:8px solid ${INK};border-radius:48px;padding:50px 90px;text-align:center;min-width:900px;box-shadow:0 14px 0 rgba(29,36,51,.3)">
   <div style="font-size:150px;line-height:1.1">${esc(w.word)}</div>
   <div style="font-size:44px;color:#5b6477;font-weight:700;margin-top:6px">${esc(w.pos)}</div>
@@ -171,10 +178,16 @@ const recallShow = (w, i) => page0(`<div style="position:absolute;left:0;right:0
 const endCard = () => { const cols = U.words.length > 8 ? 3 : 2; return page0(`${shade(0.66)}<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff">
   <div style="font-size:70px">${T('endLine', { n: `<span style="color:${YEL}">${U.words.length}</span>` })}</div>
   <div style="display:grid;grid-template-columns:repeat(${cols},auto);gap:14px 70px;margin-top:36px;font-size:46px">${U.words.map((w) => `<div><span style="color:${YEL}">${esc(w.word)}</span> <span style="font-weight:700">${esc(w.meaning)}</span></div>`).join('')}</div>
-  <div style="font-size:48px;margin-top:46px;background:#ff2d2d;padding:10px 36px;border-radius:16px">🔔 ${esc(T('subscribe'))}</div>
+  ${U.next_local ? `<div style="font-size:52px;margin-top:40px;color:${YEL}">➡ ${esc(T('nextLine', { topic: U.next_local }))}</div>` : ''}
+  <div style="font-size:48px;margin-top:${U.next_local ? 26 : 46}px;background:#ff2d2d;padding:10px 36px;border-radius:16px">🔔 ${esc(T('subscribe'))}</div>
   ${LINKS.endLine ? `<div style="font-size:40px;margin-top:20px;font-weight:700">${esc(LINKS.endLine)}</div>` : ''}</div>`); };
 
-if (!opt('retitle')) (async () => {
+// --series-link <videoId>: put an already-uploaded video of this unit + language into its series playlist, add ⬅/➡ links, and set
+// the made-for-kids flag (JR) — no build, no upload (owner 2026-12-09 #4, #9; upload/vocab-series.js). Run them in unit order.
+const KIDS = U.series === 'JR';   // owner 2026-12-09 (#9): elementary series = made for kids
+const seriesLink = (videoId) => require('./vocab-series').linkSeries({ channel: CHANNEL, videoId, series: U.series, S, lang: { zh: 'zh-TW' }[LANG] || LANG, kids: KIDS });
+if (opt('series-link')) seriesLink(opt('series-link')).catch((e) => { console.error(String(e.message || e)); process.exit(1); });
+if (!opt('retitle') && !opt('series-link')) (async () => {
   const browser = SRTFOR ? { close() {} } : await chromium.launch();
   const page = SRTFOR ? null : await browser.newPage({ viewport: { width: W, height: H } });
   const render = async (html, out, opaque) => { if (SRTFOR) return null; const o = out || tmp('png'), f = o.replace(/\.png$/, '.html'); fs.writeFileSync(f, `<!doctype html><meta charset="utf-8">${html}`);
@@ -196,7 +209,8 @@ if (!opt('retitle')) (async () => {
   const total = U.panels.length;
 
   chapters.push({ t: 0, label: T('chStory') });
-  scene(OPEN, [{ ov: await render(titleCard()), d: 3.5, cc: `${T('badge')} — ${U.title_local}` }]);
+  { const hp = U.panels[Math.min(1, U.panels.length - 1)], hw = wordOf[hp.target_words[0]], ha = wa(hw.word);   // panel 2's word: the answer comes ~15 s later in Round 1
+    scene(pic(hp.image), [{ ov: await render(hookCard(hp, hw)), d: Math.max(4.2, 2.0 + ha.d + 1.0), cc: `${T('hookAsk', { word: hw.word })} ${T('hookSub')}` }], [{ f: ha.f, at: 0.5 }, { f: ha.f, at: 2.0 }]); }
   if (S.ccHead || SRTFOR) scene(OPEN, [{ ov: await render(ccCard()), d: 5, cc: S.ccHead ? `${S.ccHead} ${S.ccSteps}` : T('ccNote') }]);   // English edition: meanings in the viewer's own language come from auto-translated subtitles
 
   if (FLOW === 'nuance') {   // 7-second demo of the method on the first word, so the viewer gets the idea before the story starts
@@ -222,19 +236,20 @@ if (!opt('retitle')) (async () => {
     const b1 = bubble(lines.map((l) => hi(l, p.target_words)).join('<br>'), pos[0]) + chip(T('r1'), k + 1, total);
     if (!cfg.vocabGloss) { scene(pic(p.image), [{ ov: await render(page0(b1)), d: Math.max(5.5, t + 2.2), cc: lines.join(' ') }], sounds); continue; }
     // with the sentence voice, the English word is heard once more while its meaning box is up
-    let dB = Math.max(2.6, 5.5 - (t + 0.4)); const dA = t + 0.4;
-    if (sv) { let tw = dA + 0.3; p.target_words.forEach((x) => { sounds.push({ f: wa(x).f, at: tw }); tw += wa(x).d + 0.5; }); dB = Math.max(2.2, tw - dA + 0.6); }
+    // owner 2026-12-09 (#2): a 1-second "what could it mean?" beat before the meaning box, so Round 1 really is a guess
+    let dB = Math.max(2.6, 5.5 - (t + 0.4)); const dA = t + 0.4, dQ = 1.0;
+    if (sv) { let tw = dA + dQ + 0.3; p.target_words.forEach((x) => { sounds.push({ f: wa(x).f, at: tw }); tw += wa(x).d + 0.5; }); dB = Math.max(2.2, tw - dA - dQ + 0.6); }
     const G = await renderGloss(page0(b1 + glossBox(p.target_words.map((x) => wordOf[x]))));
-    scene(pic(p.image), [{ ov: await render(page0(b1)), d: dA, cc: lines.join(' ') }, { ov: G.ov, blur: G.blur, d: dB, cc: lines.join(' ') }], sounds);
+    scene(pic(p.image), [{ ov: await render(page0(b1)), d: dA, cc: lines.join(' ') }, { ov: await render(page0(b1 + guessTag())), d: dQ, cc: T('guess') }, { ov: G.ov, blur: G.blur, d: dB, cc: lines.join(' ') }], sounds);
   }
 
   if (FLOW !== 'nuance') chapters.push({ t: now(), label: T('check') });
-  if (FLOW !== 'nuance') scene(OPEN, [{ ov: await render(roundCard('CHECK', T('check'), T('checkSub'))), d: 2.2, cc: `${T('check')} — ${T('checkSub')}` }]);
+  if (FLOW !== 'nuance') scene(OPEN, [{ ov: await render(roundCard('CHECK', T('check'), T('checkSub'), subStrip())), d: 3.2, cc: `${T('check')} — ${T('checkSub')}` }]);
   for (const [i, w] of (FLOW === 'nuance' ? [] : U.words).entries()) { const a = wa(w.word);
-    scene(pic(panelOf(w.panel).image), [{ ov: await render(wordCard(w, i)), d: Math.max(3.2, 0.5 + a.d * 2 + 0.9 + 0.7), cc: `${w.word} (${w.pos}) = ${w.meaning}${w.collocation ? `. ${w.collocation}` : ''}` }], [{ f: a.f, at: 0.5 }, { f: a.f, at: 0.5 + a.d + 0.9 }]); }
+    scene(pic(panelOf(w.panel).image), [{ ov: await render(wordCard(w, i)), d: Math.max(2.4, 0.4 + a.d + 1.2), cc: `${w.word} (${w.pos}) = ${w.meaning}${w.collocation ? `. ${w.collocation}` : ''}` }], [{ f: a.f, at: 0.4 }]); }   // owner 2026-12-09 (#2): shorter check
 
   chapters.push({ t: now(), label: T('r2') });
-  scene(OPEN, [{ ov: await render(roundCard('ROUND 2', T('r2Head'), T('r2Sub'))), d: 2.6, cc: `${T('r2Head')} — ${T('r2Sub')}` }]);
+  scene(OPEN, [{ ov: await render(roundCard('ROUND 2', T('r2Head'), T('r2Sub'), FLOW === 'nuance' ? subStrip() : '')), d: FLOW === 'nuance' ? 3.2 : 2.6, cc: `${T('r2Head')} — ${T('r2Sub')}` }]);
   for (const [k, p] of U.panels.entries()) {
     const pos = arr(p.speaker_position)[0], q = arr(p.step2).map(blank).join('<br>'), a = arr(p.step1).map((l) => hi(l, p.target_words)).join('<br>'), c = chip(T('r2'), k + 1, total);
     const qc = arr(p.step2).join(' ').replace(/[()]/g, '').replace(/_+/g, '…').replace(/\s+/g, ' ');
@@ -329,11 +344,12 @@ if (!opt('retitle')) (async () => {
   if (!cfg.channelIds?.[CHANNEL]) { console.log(`not uploading: channel "${CHANNEL}" has no channelIds entry yet (never upload without the channel guard)`); process.exit(1); }
   const { upload } = require('./upload');
   const pub = flag('public');
-  const up = await upload(CHANNEL, { title, description, tags: [...S.tags, U.title_local, ...U.words.map((w) => w.word)].slice(0, 25), categoryId: '27', defaultLanguage: { zh: 'zh-TW' }[LANG] || LANG }, main, thumb, { review: !pub, publishNow: pub, expectChannel: cfg.channelIds?.[CHANNEL] || null });
+  const up = await upload(CHANNEL, { title, description, tags: [...S.tags, U.title_local, ...U.words.map((w) => w.word)].slice(0, 25), categoryId: '27', defaultLanguage: { zh: 'zh-TW' }[LANG] || LANG }, main, thumb, { review: !pub, publishNow: pub, expectChannel: cfg.channelIds?.[CHANNEL] || null, madeForKids: KIDS });
   console.log(`✔ uploaded to "${CHANNEL}" (${pub ? 'PUBLIC' : 'private'}) ${up.url}${up.duplicate ? ' (already there)' : ''}`);
   if (S.ccHead && up.id && !up.duplicate) {   // the "turn on subtitles" notice only makes sense with a real subtitle track
     try { await addCaption(CHANNEL, up.id, 'en', srt); console.log('✔ subtitles uploaded (English)'); } catch (e) { console.log(`⚠ subtitles NOT uploaded (${String(e.message).split('\n')[0]}) — the .srt file is in the run's artifact`); }
     nativeCc(up.id, CHANNEL);
   }
+  if (pub && up.id) { try { await seriesLink(up.id); } catch (e) { console.log(`⚠ series playlist/links NOT done (${String(e.message).split('\n')[0]}) — run again with --series-link ${up.id}`); } }
   fs.writeFileSync(path.join(OUT, `${ID}.upload.json`), JSON.stringify({ unit: ID, lang: LANG, channel: CHANNEL, public: pub, ...up }, null, 1));
 })().catch((e) => { console.error(e.stderr?.toString() || e); process.exit(1); });

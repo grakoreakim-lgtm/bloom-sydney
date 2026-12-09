@@ -52,7 +52,13 @@
   "how1": "우리말 이야기 속 영어 단어 하나!",
   "how2": "그림과 앞뒤 말로 느낌이 와요 — 외우지 않아도 남아요",
   "r1HeadN": "이야기 속에서 느껴 보기",
-  "r1SubN": "영어 단어가 나오면 그림과 앞뒤 말로 뜻을 짐작하고, 바로 확인해요"
+  "r1SubN": "영어 단어가 나오면 그림과 앞뒤 말로 뜻을 짐작하고, 바로 확인해요",
+  "hookAsk": "{word}, 무슨 뜻일까요?",
+  "hookSub": "그림을 보고 짐작해 보세요 — 정답은 곧 나와요",
+  "nextLine": "다음 편 예고: {topic}",
+  "prevEp": "이전 편",
+  "nextEp": "다음 편",
+  "allEp": "시리즈 전체 보기"
  },
  "ja": {
   "badge": "マンガで覚える英単語",
@@ -107,7 +113,13 @@
   "how1": "日本語のお話に英単語がひとつ！",
   "how2": "絵と前後の言葉で意味がわかる — 覚えようとしなくても残ります",
   "r1HeadN": "お話の中で感じよう",
-  "r1SubN": "英単語が出たら、絵と前後の言葉で意味を予想して、すぐに確認"
+  "r1SubN": "英単語が出たら、絵と前後の言葉で意味を予想して、すぐに確認",
+  "hookAsk": "{word} ってどんな意味？",
+  "hookSub": "絵を見て予想してみよう — 答えはすぐ出ます",
+  "nextLine": "次回予告：{topic}",
+  "prevEp": "前の回",
+  "nextEp": "次の回",
+  "allEp": "シリーズをまとめて見る"
  },
  "zh": {
   "badge": "看漫畫記英文單字",
@@ -162,7 +174,13 @@
   "how1": "中文故事裡藏著一個英文單字！",
   "how2": "看圖和前後文就懂意思 — 不用死背也記得住",
   "r1HeadN": "在故事裡感受",
-  "r1SubN": "英文單字一出現，就用圖和前後文猜意思，馬上確認"
+  "r1SubN": "英文單字一出現，就用圖和前後文猜意思，馬上確認",
+  "hookAsk": "{word} 是什麼意思？",
+  "hookSub": "看圖猜猜看 — 答案馬上揭曉",
+  "nextLine": "下一集預告：{topic}",
+  "prevEp": "上一集",
+  "nextEp": "下一集",
+  "allEp": "看整個系列"
  },
  "en": {
   "badge": "Learn English Words with Comics",
@@ -219,6 +237,12 @@
   "how1": "One new word inside the story!",
   "how2": "The picture and the words around it give you the meaning",
   "r1HeadN": "Feel it in the story",
-  "r1SubN": "When a new word comes up, guess from the picture and the sentence, then check right away"
+  "r1SubN": "When a new word comes up, guess from the picture and the sentence, then check right away",
+  "hookAsk": "What does “{word}” mean?",
+  "hookSub": "Guess from the picture — the answer is coming up",
+  "nextLine": "Next time: {topic}",
+  "prevEp": "Previous lesson",
+  "nextEp": "Next lesson",
+  "allEp": "Watch the whole series"
  }
 }

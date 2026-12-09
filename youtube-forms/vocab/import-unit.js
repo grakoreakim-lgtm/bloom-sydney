@@ -26,6 +26,10 @@ for (const p of Object.keys(ready.files)) {
   else continue;
   n++;
 }
+// next unit of the same series (owner 2026-12-09): its title goes on the end card as a teaser, if that unit is already written
+{ const nn = String(Number(m[2]) + 1).padStart(2, '0'), nf = path.join(src, '..', `U${nn}`, `${m[1]}_U${nn}.json`);
+  try { const N = JSON.parse(fs.readFileSync(nf, 'utf8'));
+    if (N.title_ko && N.title_en) fs.writeFileSync(path.join(dst, `${ready.unit}.next.json`), JSON.stringify({ unit: `${m[1]}_U${nn}`, title_ko: N.title_ko, title_en: N.title_en }, null, 1) + '\n'); } catch { /* not written yet: no teaser */ } }
 console.log(`✔ ${ready.unit}: ${Object.keys(ready.files).length} files matched READY.json, ${n} copied → ${path.relative(process.cwd(), dst)}`);
 const missing = ['ja', 'zh', 'en'].filter((l) => !fs.existsSync(path.join(dst, `${ready.unit}.${l}.json`)));
 if (missing.length) console.log(`  next: write ${missing.map((l) => `${ready.unit}.${l}.json`).join(', ')} (format: units/JR/U01)`);
