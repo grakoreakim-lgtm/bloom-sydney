@@ -93,7 +93,7 @@ const wordOf = Object.fromEntries(U.words.map((w) => [w.word, w]));
 const problems = [];
 U.panels.forEach((p) => {
   if (!pic(p.image)) problems.push(`panel ${p.panel}: picture ${p.image} is missing`);
-  if (!p.audio || !fs.existsSync(aud(p.audio))) problems.push(`panel ${p.panel}: audio ${p.audio || '(none)'} is missing`);
+  if (!p.audio || !arr(p.audio).every((a) => fs.existsSync(aud(a)))) problems.push(`panel ${p.panel}: audio ${p.audio || '(none)'} is missing`);   // two speakers = two files
   p.target_words.forEach((w) => { if (!wordOf[w]) problems.push(`panel ${p.panel}: "${w}" is not in words[]`); else if (!(LANG === 'en' ? reOf(w).test(arr(p.step1).join(' ')) : arr(p.step1).join(' ').includes(w))) problems.push(`panel ${p.panel}: step1 does not contain "${w}"`); });
 });
 U.words.forEach((w) => { if (!w.meaning) problems.push(`word ${w.word}: no meaning for "${LANG}"`); if (!w.audio || !fs.existsSync(aud(w.audio))) problems.push(`word ${w.word}: audio is missing`); if (!U.panels.find((p) => p.panel === w.panel)) problems.push(`word ${w.word}: panel ${w.panel} does not exist`); });
@@ -137,8 +137,17 @@ async function nativeTts(text) {   // one native-voice clip, edge silence trimme
   return f;
 }
 const mixedCache = {};
+// the panel's English line(s) as one clip: a panel with two speakers has audio [a, b] (TF_U01 P03), joined with a short pause
+const panelVoiceCache = {};
+function panelVoice(p) {
+  if (!Array.isArray(p.audio)) return { f: aud(p.audio), d: p.audio_sec || dur(aud(p.audio)) };
+  if (panelVoiceCache[p.panel]) return panelVoiceCache[p.panel];
+  const out = path.join(TTSDIR, `${ID}-en-P${p.panel}.wav`), n = p.audio.length;
+  sh(`ffmpeg -y -loglevel error ${p.audio.map((a) => `-i "${aud(a)}"`).join(' ')} -f lavfi -t 0.45 -i anullsrc=r=44100:cl=mono -filter_complex "${p.audio.map((_, i) => `[${i}:a]aresample=44100,aformat=channel_layouts=mono[s${i}]`).join(';')};[${n}:a]asplit=${Math.max(1, n - 1)}${Array.from({ length: Math.max(1, n - 1) }, (_, i) => `[g${i}]`).join('')};${p.audio.map((_, i) => `[s${i}]${i < n - 1 ? `[g${i}]` : ''}`).join('')}concat=n=${2 * n - 1}:v=0:a=1[a]" -map "[a]" "${out}"`);
+  return (panelVoiceCache[p.panel] = { f: out, d: dur(out) });
+}
 async function sentenceVoice(p) {   // → { f, d } for the panel's Round 1 line(s), or null = old way (English word clips only)
-  if (VOICE_LANG === 'en') return { f: aud(p.audio), d: p.audio_sec || dur(aud(p.audio)) };
+  if (VOICE_LANG === 'en') return panelVoice(p);
   if (cfg.vocabSentenceVoice === false || !NATIVE_VOICE[VOICE_LANG]) return null;
   if (!process.env.GOOGLE_TTS_API_KEY && !process.env.GOOGLE_TTS_KEY_VIA_PROXY) { if (process.env.CI) throw new Error('GOOGLE_TTS_API_KEY is not set: Round 1 reads the whole sentence in the native voice'); console.log('⚠ no GOOGLE_TTS_API_KEY: Round 1 plays only the English words (local test)'); return null; }
   if (mixedCache[p.panel]) return mixedCache[p.panel];
@@ -320,8 +329,8 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only')) (async () => 
   scene(OPEN, [{ ov: await render(roundCard('ROUND 3', T('r3Head'), T('r3Sub'))), d: 2.6, cc: `${T('r3Head')} — ${T('r3Sub')}` }]);
   for (const [k, p] of U.panels.entries()) {
     const pos = arr(p.speaker_position)[0], en = arr(p.step3).map((l) => hi(l, p.target_words, true)).join('<br>');
-    const c = chip(T('r3'), k + 1, total), d = p.audio_sec || dur(aud(p.audio)), r3cc = SRTFOR ? arr(p.step1).join(' ') : arr(p.step3).join(' ');
-    scene(pic(p.image), [{ ov: await render(page0(bubble(en, pos, { en: true, note: `🔊 ${T('listen')}` }) + c)), d: 0.5 + d + 0.4, cc: r3cc }, { ov: await render(page0(bubble(en, pos, { en: true, note: `🎤 ${T('repeat')}` }) + c)), d: d + 1.1, cc: r3cc }], [{ f: aud(p.audio), at: 0.5 }]);
+    const pv = panelVoice(p), c = chip(T('r3'), k + 1, total), d = pv.d, r3cc = SRTFOR ? arr(p.step1).join(' ') : arr(p.step3).join(' ');
+    scene(pic(p.image), [{ ov: await render(page0(bubble(en, pos, { en: true, note: `🔊 ${T('listen')}` }) + c)), d: 0.5 + d + 0.4, cc: r3cc }, { ov: await render(page0(bubble(en, pos, { en: true, note: `🎤 ${T('repeat')}` }) + c)), d: d + 1.1, cc: r3cc }], [{ f: pv.f, at: 0.5 }]);
   }
 
   chapters.push({ t: now(), label: T('chRecall') });
