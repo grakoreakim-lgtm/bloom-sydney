@@ -987,5 +987,7 @@
     "jp-transport",
     "jp-convenience"
   ],
+  "quizExtraOtherLang": 1,
+  "_quizExtraOtherLang": "2026-12-09 owner approved YT-2 (일일 통합 보고 12-09 승인 2): daily-videos.yml makes this many extra one-liner quiz Shorts from already-drawn art in the language that is NOT the day's main quiz language (main: KO on even days, EN on odd days), so KO and EN each get a Short every day. No new art (OWNER-RULES §15). Same upload budget; 0 = off.",
   "_quizCards": "Planner 2026-W49: KO card episodes (already public) that also feed --quiz-next, after the comic episodes. Card-style Short (listen → repeat), title = its 'short' line when it has one. Evidence: the card Short 호텔 체크인 got 909 views in 1 day; KO comic quiz material is only jp-restaurant until the convenience art is redrawn."
 }
