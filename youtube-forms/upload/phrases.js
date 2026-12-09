@@ -27,7 +27,7 @@ const ROOT = path.join(__dirname, '..');
 // (daily production; uploads are scheduled for that date's publish window instead of private)
 const PRODUCED = path.join(ROOT, 'plan', 'produced.json');
 const produced = fs.existsSync(PRODUCED) ? JSON.parse(fs.readFileSync(PRODUCED, 'utf8')) : {};
-let file = argv.find((a) => !a.startsWith('--') && ![opt('config'), opt('date'), opt('budget'), opt('max'), opt('channel')].includes(a));
+let file = argv.find((a) => !a.startsWith('--') && ![opt('config'), opt('date'), opt('budget'), opt('max'), opt('channel'), opt('lang')].includes(a));
 // --channel <ch>: only episodes of that channel (e.g. testhub). Without it, episodes of the extra channels
 // (keys of cfg.channelSchedule: gov, apps, wren, testhub …) are left out, so the main nightly pass (KO/EN) never
 // spends its one slot on them — each extra channel gets its own pass with --channel.
@@ -55,6 +55,10 @@ if (flag('next')) {
 // except the short hook line). Picks the first episode whose main video is on YouTube, whose art exists, and that still
 // has phrases without a Short. Each phrase gets at most one Short (plan/shorts.json records form + idx).
 const QUIZ = flag('quiz-next');
+// --lang ko|en (with --quiz-next): only episodes of that language, no fallback — the extra daily one-liner Short in the
+// language that is not the day's main quiz language (YT-2, owner 2026-12-09), so both KO and EN get a Short every day.
+const QLANG = opt('lang');
+const isEnId = (id) => String(id).endsWith('-en');
 const SHORTS_FILE = path.join(ROOT, 'plan', 'shorts.json');
 const shortsMap = fs.existsSync(SHORTS_FILE) ? JSON.parse(fs.readFileSync(SHORTS_FILE, 'utf8')) : {};
 const mainOf = (id) => cfg.comicMains?.[id] || produced[`phrases:${id}`]?.url || null;
@@ -69,7 +73,7 @@ if (QUIZ) {
   // Comic episodes first; then the card episodes listed in cfg.quizCards (already public, no art needed: card-style Short).
   const all = [...new Set([...Object.keys(cfg.comicMains || {}), ...(cfg.phraseQueue || []).filter((x) => !(cfg.quizCards || []).includes(x)), ...(cfg.quizCards || [])])];
   const enDay = Number((opt('date') || new Date().toISOString()).slice(8, 10)) % 2 === 1;
-  const ids = [...all.filter((x) => x.endsWith('-en') === enDay), ...all.filter((x) => x.endsWith('-en') !== enDay)];
+  const ids = QLANG ? all.filter((x) => isEnId(x) === (QLANG === 'en')) : [...all.filter((x) => x.endsWith('-en') === enDay), ...all.filter((x) => x.endsWith('-en') !== enDay)];
   const pick = ids.find((id) => {
     if (!chOk(id)) return false;
     const fp = path.join(ROOT, 'phrases', `${id}.json`); if (!fs.existsSync(fp) || !mainOf(id)) return false;
@@ -99,7 +103,7 @@ if (flag('next') && P.comic) {
 const DATE = opt('date');   // with --next: the publish date (KST)
 let BUDGET = opt('budget') != null ? Number(opt('budget')) : 99;   // uploads left today (shared YouTube quota)
 // a second run for the same date (hand run + late scheduled run, 2026-11-30) must not add more quiz Shorts to that day
-if (QUIZ && DATE) { const made = Object.values(shortsMap).filter((v) => v.date === DATE && v.idx != null && String(v.form).startsWith('phrases:')).length;
+if (QUIZ && DATE) { const made = Object.values(shortsMap).filter((v) => v.date === DATE && v.idx != null && String(v.form).startsWith('phrases:') && (!QLANG || isEnId(String(v.form).slice(8)) === (QLANG === 'en'))).length;
   if (made) { BUDGET = Math.min(BUDGET, Number(opt('max') || 2) - made); console.log(`QUIZ ${DATE}: ${made} phrase Short(s) already scheduled for this date`); } }
 if ((flag('next') || QUIZ) && BUDGET < 1) { console.log(`PHRASES skipped ${P.id}: no upload budget left today`); process.exit(0); }
 const OUT = path.join(ROOT, 'out', 'phrases', P.id); fs.mkdirSync(OUT, { recursive: true });

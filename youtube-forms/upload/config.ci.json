@@ -307,6 +307,8 @@
   },
   "vocabChannels": ["mdko", "mdja", "mdzh"],
   "vocabGloss": true,
+  "vocabShorts": ["mdko", "mdja", "mdzh"],
+  "_vocabShorts": "2026-12-09 owner (#7): with each public vocab main video on these channels, a ~15 s one-word Short (the opening quiz word) whose description first line links the main video; the publisher lists Short → main in plan/shorts.json for the PC helper (Related video). en/testhub left out (low upload limit). JR Shorts are made for kids like their mains.",
   "vocabSeriesLink": false,
   "_vocabSeriesLink": "2026-12-09: off until the videos already up are put into the series playlists in unit order (workflow input series_link); then true, and every public vocab upload joins its playlist with ⬅/➡ links (upload/vocab-series.js).",
   "_vocabGloss": "2026-12-06: owner wants the first version of the story round plus only a small word + meaning box at the bottom right (light, blurred backdrop). false = sentence only.",
@@ -987,5 +989,7 @@
     "jp-transport",
     "jp-convenience"
   ],
+  "quizExtraOtherLang": 1,
+  "_quizExtraOtherLang": "2026-12-09 owner approved YT-2 (일일 통합 보고 12-09 승인 2): daily-videos.yml makes this many extra one-liner quiz Shorts from already-drawn art in the language that is NOT the day's main quiz language (main: KO on even days, EN on odd days), so KO and EN each get a Short every day. No new art (OWNER-RULES §15). Same upload budget; 0 = off.",
   "_quizCards": "Planner 2026-W49: KO card episodes (already public) that also feed --quiz-next, after the comic episodes. Card-style Short (listen → repeat), title = its 'short' line when it has one. Evidence: the card Short 호텔 체크인 got 909 views in 1 day; KO comic quiz material is only jp-restaurant until the convenience art is redrawn."
 }

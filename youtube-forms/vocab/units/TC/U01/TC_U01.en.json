@@ -17,5 +17,22 @@
   "notify": "to tell someone officially",
   "promising": "likely to be good or successful"
  },
- "panels": {}
+ "panels": {},
+ "synonyms": {
+  "vacancy": "opening, open position",
+  "recruit": "hire, take on",
+  "applicant": "candidate",
+  "résumé": "CV",
+  "qualification": "requirement",
+  "screen": "evaluate, vet",
+  "eligible": "qualified",
+  "shortlist": "list of finalists",
+  "credential": "certification",
+  "reference": "recommendation",
+  "competent": "capable, skilled",
+  "proficient": "skilled, fluent",
+  "tentative": "provisional",
+  "notify": "inform",
+  "promising": "full of potential"
+ }
 }

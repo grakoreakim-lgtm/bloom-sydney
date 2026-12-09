@@ -25,6 +25,7 @@ const REPO = 'grakoreakim-lgtm/bloom-sydney', OPS_REPO = 'grakoreakim-lgtm/follo
 const GH = `${HOME}/.local/bin/gh`, CLAUDE = opt('claude', `${HOME}/.local/node/bin/claude`);
 const ORDER = ['JR', 'AD', 'TC', 'IE', 'TF'];
 const LANGS = [['ko', 'mdko'], ['ja', 'mdja'], ['zh', 'mdzh'], ['en', 'testhub']];
+const VOCAB_SHORTS = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'upload', 'config.ci.json'), 'utf8')).vocabShorts || []; } catch { return []; } })();
 const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);   // MYT date
 // English editions go to testhub, whose daily upload limit is low (unverified channel) and shared with its daily mains and promos.
 // k-83 2026-12-06: no vocab en uploads 12-07..12-10 (promo batch days); from 12-11 at most EN_PER_RUN per run so a backlog does not burst.
@@ -78,7 +79,8 @@ Read the finished examples first and copy their exact format: vocab/units/JR/U01
 Write exactly three files:
 - ${rel}/${id}.ja.json — Japanese: {"title": natural Japanese title, "words": {<every word in words[], exact spelling>: short Japanese meaning}, "panels": {"1": ..., one per panel}}. Each panel line = the Korean step1 rewritten in natural Japanese, keeping every English target word of that panel verbatim (same spelling, Latin letters).
 - ${rel}/${id}.zh.json — the same in Traditional Chinese for Taiwan (繁體中文), target words verbatim in English with a space on each side.
-- ${rel}/${id}.en.json — {"title": the unit's title_en, "words": {word: very simple English definition a learner at this level understands, no use of the word itself}, "panels": {}}.
+- ${rel}/${id}.en.json — {"title": the unit's title_en, "words": {word: very simple English definition a learner at this level understands, no use of the word itself}, "panels": {}}.${['TC', 'IE', 'TF'].includes(code) ? `
+  Exam series: also add "synonyms": {<every word>: one or two common English synonyms or short paraphrases, comma-separated, in the same sense and part of speech as the word is used in its panel's step3 line, the kind a TOEIC/IELTS/TOEFL question would use (e.g. "notify": "inform", "outdated": "obsolete, old-fashioned"); never the word itself or its own word family; if nothing fits well, a short plain paraphrase}.` : ''}
 Names: Hajun = ハジュン / 河俊, Kongi = コンイ / Kongi, Seoa = ソア / 瑞雅, Leo = レオ / Leo; other names: katakana in Japanese, keep Latin letters in Chinese.
 Tone: ${code === 'JR' ? 'children (elementary school), short and friendly' : 'teens/adults, natural everyday language'}. Keep each line about as short as the Korean.
 Clues (owner 2026-12-06, script style B): many Korean lines hint at the target word's meaning inside the same line (an example or list, a reason or result, an opposite, an easy restatement, the action in the picture). Keep that hint in your line so a viewer can still guess the meaning from that one line; do not drop or flatten it.
@@ -113,16 +115,30 @@ for (const id of picks) {
   } catch (e) { problems.push(`${id} 준비 실패: ${String(e.stderr || e.message).split('\n').slice(-4).join(' ')}`); rec.status = 'partial'; log(problems.at(-1)); }
 }
 
-// ---- one PR for the prepared units ----
-if (prepared.length && git(PUB, ['status', '--porcelain']).trim()) {
+// ---- Shorts → main pairs for the PC helper's "Related video" (plan/shorts.json; JR left out: made for kids) ----
+const SHORTS_FILE = path.join(PUB, 'youtube-forms', 'plan', 'shorts.json');
+const pendingShorts = [];
+for (const [uid, u] of Object.entries(ledger.units)) for (const [l, url] of Object.entries(u.shorts || {})) {
+  if (uid.startsWith('JR_') || (u.shortsListed || {})[l] || !u.videos?.[l]) continue;
+  pendingShorts.push({ uid, l, sid: url.split('/').pop(), main: u.videos[l].split('/').pop(), channel: Object.fromEntries(LANGS)[l], date: u.date || today });
+}
+if (pendingShorts.length) {
+  const map = JSON.parse(fs.readFileSync(SHORTS_FILE, 'utf8'));
+  for (const x of pendingShorts) map[x.sid] = { main: x.main, channel: x.channel, lang: x.l, form: `vocab:${x.uid}`, date: x.date };
+  fs.writeFileSync(SHORTS_FILE, JSON.stringify(map, null, 1) + '\n');
+}
+
+// ---- one PR for the prepared units (and the Shorts list) ----
+if ((prepared.length || pendingShorts.length) && git(PUB, ['status', '--porcelain']).trim()) {
   const br = `vocab-daily-${today}-${Date.now() % 1e5}`;
   try {
-    git(PUB, ['checkout', '-q', '-b', br]); git(PUB, ['add', '-A', ...prepared.map((id) => `youtube-forms/vocab/units/${id.split('_')[0]}/${id.split('_')[1]}`)]);
-    git(PUB, ['-c', 'user.name=vocab-publish', '-c', 'user.email=vocab-publish@users.noreply.github.com', 'commit', '-q', '-m', `Vocab comics: ${prepared.join(', ')} (daily publish)\n\nImported with vocab/import-unit.js (READY.json gate); ja/zh/en written by Claude; input check OK for ko/ja/zh/en.`]);
+    git(PUB, ['checkout', '-q', '-b', br]); git(PUB, ['add', '-A', ...prepared.map((id) => `youtube-forms/vocab/units/${id.split('_')[0]}/${id.split('_')[1]}`), ...(pendingShorts.length ? ['youtube-forms/plan/shorts.json'] : [])]);
+    git(PUB, ['-c', 'user.name=vocab-publish', '-c', 'user.email=vocab-publish@users.noreply.github.com', 'commit', '-q', '-m', `Vocab comics: ${prepared.join(', ') || 'Shorts list'}${pendingShorts.length ? ` + ${pendingShorts.length} Shorts` : ''} (daily publish)\n\nImported with vocab/import-unit.js (READY.json gate); ja/zh/en written by Claude; input check OK for ko/ja/zh/en.`]);
     git(PUB, ['push', '-q', 'origin', br]);
-    const url = gh(['pr', 'create', '-R', REPO, '--base', 'main', '--head', br, '--title', `Vocab comics: ${prepared.join(', ')} (daily publish)`, '--body', `Daily vocab-comic publish (vocab/publish-daily.js): ${prepared.join(', ')}. Imported through the READY.json gate; ja/zh/en text written by Claude; the input check passed for all four languages.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)`]).trim().split('\n').pop();
+    const url = gh(['pr', 'create', '-R', REPO, '--base', 'main', '--head', br, '--title', `Vocab comics: ${prepared.join(', ') || 'Shorts list'}${pendingShorts.length ? ` + ${pendingShorts.length} Shorts` : ''} (daily publish)`, '--body', `Daily vocab-comic publish (vocab/publish-daily.js): ${prepared.join(', ')}. Imported through the READY.json gate; ja/zh/en text written by Claude; the input check passed for all four languages.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)`]).trim().split('\n').pop();
     gh(['pr', 'merge', br, '-R', REPO, '--squash', '--delete-branch']);
     for (const id of prepared) ledger.units[id].pr = url;
+    for (const x of pendingShorts) { const u = ledger.units[x.uid]; u.shortsListed = { ...(u.shortsListed || {}), [x.l]: true }; }
     log(`merged ${url}`);
   } catch (e) { problems.push(`PR 실패: ${String(e.stderr || e.message).split('\n').slice(-3).join(' ')}`); for (const id of prepared) ledger.units[id].status = 'partial'; prepared.length = 0; }
 }
@@ -149,6 +165,10 @@ for (const id of picks.filter((x) => prepared.includes(x) && onMain(x))) {
       if (!m && /uploadLimitExceeded/.test(lg)) { limitHit = true; throw new Error(`${ch} 채널 하루 업로드 한도(uploadLimitExceeded) — 다음 실행에 다시 (run ${run})`); }
       if (!m) throw new Error(`run ${run}: no public upload line`);
       rec.videos[l] = m[1]; log(`${id} ${l} → ${m[1]}`);
+      // one-word Short (owner 2026-12-09 #7, cfg.vocabShorts): remember it; it is listed in plan/shorts.json on the next PR
+      const sm = new RegExp(`short uploaded to "${ch}" \\(PUBLIC\\) (https://youtu\\.be/[\\w-]+)`).exec(lg);
+      if (sm) { rec.shorts = { ...(rec.shorts || {}), [l]: sm[1] }; log(`${id} ${l} short → ${sm[1]}`); }
+      else if (VOCAB_SHORTS.includes(ch)) problems.push(`${id} ${l} 쇼츠가 올라가지 않음 (run ${run}, 본편은 정상)`);
       if (l === 'en' && /subtitles NOT uploaded|subtitles failed/.test(lg)) problems.push(`${id} 영어판 자막 일부 실패 (run ${run})`);
     } catch (e) { problems.push(`${id} ${l} 업로드 실패: ${String(e.stderr || e.message).split('\n').slice(-2).join(' ')}`); log(problems.at(-1)); }
   }

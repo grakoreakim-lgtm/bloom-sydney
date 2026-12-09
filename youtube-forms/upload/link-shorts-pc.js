@@ -67,7 +67,12 @@ async function switchChannel(page, ch) {
   fs.mkdirSync(PROFILE, { recursive: true });
   const map = JSON.parse(fs.readFileSync(path.join(ROOT, 'plan', 'shorts.json'), 'utf8'));
   const done = fs.existsSync(DONE) ? JSON.parse(fs.readFileSync(DONE, 'utf8')) : {};
-  const todo = Object.entries(map).filter(([sid, m]) => !done[sid] || done[sid].main !== m.main);   // also redo a Short whose target changed (replace.js, shortFunnel)
+  let todo = Object.entries(map).filter(([sid, m]) => !done[sid] || done[sid].main !== m.main);   // also redo a Short whose target changed (replace.js, shortFunnel)
+  // Google signs the profile out after many channel switches (2026-12-06: ~45 in 80 min). Group the Shorts by channel so each
+  // channel is switched to once, and visit at most MAX_SWITCH_CHANNELS channels per run; the rest wait for the next run.
+  const MAX_SWITCH_CHANNELS = 6, chans = [...new Set(todo.map(([, m]) => m.channel))];
+  if (chans.length > MAX_SWITCH_CHANNELS) console.log(`  (channels this run: ${chans.slice(0, MAX_SWITCH_CHANNELS).join(', ')}; later: ${chans.slice(MAX_SWITCH_CHANNELS).join(', ')})`);
+  todo = todo.filter(([, m]) => chans.indexOf(m.channel) < MAX_SWITCH_CHANNELS).sort((a, b) => chans.indexOf(a[1].channel) - chans.indexOf(b[1].channel));
   console.log(`Shorts to link: ${todo.length} (already linked: ${Object.keys(done).length})`);
   if (!todo.length) return;
 

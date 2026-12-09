@@ -18,5 +18,23 @@
   "inclusive": "letting everyone take part",
   "competence": "the ability to do something well"
  },
- "panels": {}
+ "panels": {},
+ "synonyms": {
+  "syllabus": "course outline",
+  "outdated": "obsolete, old-fashioned",
+  "rigid": "inflexible, strict",
+  "disparity": "gap, inequality",
+  "attainment": "achievement",
+  "literacy": "reading and writing skills",
+  "dropout": "early school leaver",
+  "reform": "overhaul",
+  "holistic": "all-round, whole-person",
+  "vocational": "job-related, career-focused",
+  "tailor": "adapt, customise",
+  "proficiency": "skill level",
+  "allocate": "assign, set aside",
+  "faculty": "teaching staff",
+  "inclusive": "open to all",
+  "competence": "ability, capability"
+ }
 }
