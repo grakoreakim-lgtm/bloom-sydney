@@ -1,0 +1,293 @@
+{
+  "series": "JR",
+  "unit": 5,
+  "title_ko": "주말 공원 나들이",
+  "title_en": "A Weekend at the Park",
+  "level": "A1",
+  "characters": [
+    {
+      "id": "J1",
+      "name": "Hajun",
+      "voice": "en-US child male, bright"
+    },
+    {
+      "id": "J2",
+      "name": "Seoa",
+      "voice": "en-US child female, clear"
+    },
+    {
+      "id": "J3",
+      "name": "Leo",
+      "voice": "en-AU child male, friendly"
+    },
+    {
+      "id": "J4",
+      "name": "Kongi",
+      "voice": "none (dog)"
+    }
+  ],
+  "words": [
+    {
+      "word": "picnic",
+      "pos": "n.",
+      "meaning_ko": "소풍, 피크닉",
+      "collocation": "have a picnic",
+      "panel": 1,
+      "audio_sec": 0.84,
+      "audio": "audio/W_picnic.mp3"
+    },
+    {
+      "word": "blanket",
+      "pos": "n.",
+      "meaning_ko": "담요, 돗자리 천",
+      "collocation": "spread out a blanket",
+      "panel": 1,
+      "audio_sec": 0.86,
+      "audio": "audio/W_blanket.mp3"
+    },
+    {
+      "word": "breeze",
+      "pos": "n.",
+      "meaning_ko": "산들바람, 미풍",
+      "collocation": "a cool breeze",
+      "panel": 2,
+      "audio_sec": 1.18,
+      "audio": "audio/W_breeze.mp3"
+    },
+    {
+      "word": "playground",
+      "pos": "n.",
+      "meaning_ko": "놀이터",
+      "collocation": "a big playground",
+      "panel": 3,
+      "audio_sec": 0.89,
+      "audio": "audio/W_playground.mp3"
+    },
+    {
+      "word": "swing",
+      "pos": "n.",
+      "meaning_ko": "그네",
+      "collocation": "go on the swing",
+      "panel": 4,
+      "audio_sec": 0.86,
+      "audio": "audio/W_swing.mp3"
+    },
+    {
+      "word": "slide",
+      "pos": "n.",
+      "meaning_ko": "미끄럼틀",
+      "collocation": "go down the slide",
+      "panel": 4,
+      "audio_sec": 0.94,
+      "audio": "audio/W_slide.mp3"
+    },
+    {
+      "word": "skateboard",
+      "pos": "n.",
+      "meaning_ko": "스케이트보드",
+      "collocation": "a new skateboard",
+      "panel": 5,
+      "audio_sec": 1.04,
+      "audio": "audio/W_skateboard.mp3"
+    },
+    {
+      "word": "ride",
+      "pos": "v.",
+      "meaning_ko": "(올라)타다",
+      "collocation": "ride a skateboard",
+      "panel": 6,
+      "audio_sec": 0.65,
+      "audio": "audio/W_ride.mp3"
+    },
+    {
+      "word": "careful",
+      "pos": "adj.",
+      "meaning_ko": "조심하는, 주의 깊은",
+      "collocation": "be careful",
+      "panel": 7,
+      "audio_sec": 0.89,
+      "audio": "audio/W_careful.mp3"
+    },
+    {
+      "word": "hurt",
+      "pos": "v.",
+      "meaning_ko": "아프다, 다치다",
+      "collocation": "my knee hurts",
+      "panel": 8,
+      "audio_sec": 0.71,
+      "audio": "audio/W_hurt.mp3"
+    },
+    {
+      "word": "bandage",
+      "pos": "n.",
+      "meaning_ko": "붕대, 반창고",
+      "collocation": "put a bandage on",
+      "panel": 9,
+      "audio_sec": 1.02,
+      "audio": "audio/W_bandage.mp3"
+    },
+    {
+      "word": "cheerful",
+      "pos": "adj.",
+      "meaning_ko": "쾌활한, 명랑한",
+      "collocation": "a cheerful smile",
+      "panel": 10,
+      "audio_sec": 1.15,
+      "audio": "audio/W_cheerful.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "JR_U05_P01.png",
+      "speaker": "J2",
+      "speaker_position": "center",
+      "target_words": [
+        "picnic",
+        "blanket"
+      ],
+      "step1": "여기서 picnic하자! blanket 쫙 펴!",
+      "step2": "여기서 ( p_____ )하자! ( b______ ) 쫙 펴!",
+      "step3": "Let's have a picnic here! Spread out the blanket!",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 3.03
+    },
+    {
+      "panel": 2,
+      "image": "JR_U05_P02.png",
+      "speaker": "J3",
+      "speaker_position": "left",
+      "target_words": [
+        "breeze"
+      ],
+      "step1": "와, 시원한 breeze가 불어와. 기분 좋다!",
+      "step2": "와, 시원한 ( b_____ )가 불어와. 기분 좋다!",
+      "step3": "Ah, a cool breeze! It feels so nice!",
+      "audio": "audio/P02.mp3",
+      "audio_slow": "audio/P02_slow.mp3",
+      "audio_sec": 2.69
+    },
+    {
+      "panel": 3,
+      "image": "JR_U05_P03.png",
+      "speaker": "J1",
+      "speaker_position": "right",
+      "target_words": [
+        "playground"
+      ],
+      "step1": "저기 봐, 큰 playground다! 놀러 가자!",
+      "step2": "저기 봐, 큰 ( p_________ )다! 놀러 가자!",
+      "step3": "Look, a big playground! Let's go play there!",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 2.69
+    },
+    {
+      "panel": 4,
+      "image": "JR_U05_P04.png",
+      "speaker": "J2",
+      "speaker_position": "left",
+      "target_words": [
+        "swing",
+        "slide"
+      ],
+      "step1": "난 swing 탈래! 하준이는 slide 타!",
+      "step2": "난 ( s____ ) 탈래! 하준이는 ( s____ ) 타!",
+      "step3": "I'll go on the swing! Hajun, go down the slide!",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 3.53
+    },
+    {
+      "panel": 5,
+      "image": "JR_U05_P05.png",
+      "speaker": "J3",
+      "speaker_position": "center",
+      "target_words": [
+        "skateboard"
+      ],
+      "step1": "짠! 내 새 skateboard야. 멋지지?",
+      "step2": "짠! 내 새 ( s_________ )야. 멋지지?",
+      "step3": "Ta-da! Check out my new skateboard!",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 2.25
+    },
+    {
+      "panel": 6,
+      "image": "JR_U05_P06.png",
+      "speaker": "J1",
+      "speaker_position": "center",
+      "target_words": [
+        "ride"
+      ],
+      "step1": "나도 ride해 볼래! 헬멧도 썼어!",
+      "step2": "나도 ( r___ )해 볼래! 헬멧도 썼어!",
+      "step3": "Can I ride it too? I've got my helmet on!",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 2.43
+    },
+    {
+      "panel": 7,
+      "image": "JR_U05_P07.png",
+      "speaker": "J2",
+      "speaker_position": "right",
+      "target_words": [
+        "careful"
+      ],
+      "step1": "하준아, 너무 빨라! careful해!",
+      "step2": "하준아, 너무 빨라! ( c______ )해!",
+      "step3": "Hajun, you're going too fast! Be careful!",
+      "audio": "audio/P07.mp3",
+      "audio_slow": "audio/P07_slow.mp3",
+      "audio_sec": 3.45
+    },
+    {
+      "panel": 8,
+      "image": "JR_U05_P08.png",
+      "speaker": "J1",
+      "speaker_position": "center",
+      "target_words": [
+        "hurt"
+      ],
+      "step1": "아야! 넘어져서 무릎이 너무 hurt해…",
+      "step2": "아야! 넘어져서 무릎이 너무 ( h___ )해…",
+      "step3": "Ouch! I fell down, and my knee really hurts…",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 2.8
+    },
+    {
+      "panel": 9,
+      "image": "JR_U05_P09.png",
+      "speaker": "J3",
+      "speaker_position": "left",
+      "target_words": [
+        "bandage"
+      ],
+      "step1": "괜찮아? 무릎에 이 bandage 붙여.",
+      "step2": "괜찮아? 무릎에 이 ( b______ ) 붙여.",
+      "step3": "Are you okay? Put this bandage on your knee.",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 2.38
+    },
+    {
+      "panel": 10,
+      "image": "JR_U05_P10.png",
+      "speaker": "J2",
+      "speaker_position": "right",
+      "target_words": [
+        "cheerful"
+      ],
+      "step1": "하준이가 다시 cheerful하게 웃네! 이제 먹자!",
+      "step2": "하준이가 다시 ( c_______ )하게 웃네! 이제 먹자!",
+      "step3": "Hajun has a cheerful smile again! Let's eat!",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 3.42
+    }
+  ]
+}

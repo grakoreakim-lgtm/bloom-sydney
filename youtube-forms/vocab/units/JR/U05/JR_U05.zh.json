@@ -1,0 +1,30 @@
+{
+ "title": "週末去公園玩",
+ "next": "我的興趣和課後活動",
+ "words": {
+  "picnic": "野餐",
+  "blanket": "毯子、野餐墊",
+  "breeze": "微風",
+  "playground": "遊樂場",
+  "swing": "鞦韆",
+  "slide": "溜滑梯",
+  "skateboard": "滑板",
+  "ride": "騎、搭乘",
+  "careful": "小心的",
+  "hurt": "痛、受傷",
+  "bandage": "OK繃、繃帶",
+  "cheerful": "開朗的、快樂的"
+ },
+ "panels": {
+  "1": "我們在這裡 picnic 吧！把 blanket 鋪開！",
+  "2": "哇，涼涼的 breeze 吹過來了。好舒服！",
+  "3": "你看，好大的 playground！我們去玩吧！",
+  "4": "我要盪 swing！河俊，你去溜 slide！",
+  "5": "鏘鏘！這是我的新 skateboard。很酷吧？",
+  "6": "我也想 ride 看看！安全帽也戴好了！",
+  "7": "河俊，太快了！要 careful！",
+  "8": "哎唷！我跌倒了，膝蓋好 hurt…",
+  "9": "你還好嗎？把這個 bandage 貼在膝蓋上。",
+  "10": "河俊又 cheerful 地笑了！我們來吃東西吧！"
+ }
+}
