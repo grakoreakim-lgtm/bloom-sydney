@@ -133,13 +133,18 @@ if ((prepared.length || pendingShorts.length) && git(PUB, ['status', '--porcelai
   const br = `vocab-daily-${today}-${Date.now() % 1e5}`;
   try {
     git(PUB, ['checkout', '-q', '-b', br]); git(PUB, ['add', '-A', ...prepared.map((id) => `youtube-forms/vocab/units/${id.split('_')[0]}/${id.split('_')[1]}`), ...(pendingShorts.length ? ['youtube-forms/plan/shorts.json'] : [])]);
-    git(PUB, ['-c', 'user.name=vocab-publish', '-c', 'user.email=vocab-publish@users.noreply.github.com', 'commit', '-q', '-m', `Vocab comics: ${prepared.join(', ') || 'Shorts list'}${pendingShorts.length ? ` + ${pendingShorts.length} Shorts` : ''} (daily publish)\n\nImported with vocab/import-unit.js (READY.json gate); ja/zh/en written by Claude; input check OK for ko/ja/zh/en.`]);
-    git(PUB, ['push', '-q', 'origin', br]);
-    const url = gh(['pr', 'create', '-R', REPO, '--base', 'main', '--head', br, '--title', `Vocab comics: ${prepared.join(', ') || 'Shorts list'}${pendingShorts.length ? ` + ${pendingShorts.length} Shorts` : ''} (daily publish)`, '--body', `Daily vocab-comic publish (vocab/publish-daily.js): ${prepared.join(', ')}. Imported through the READY.json gate; ja/zh/en text written by Claude; the input check passed for all four languages.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)`]).trim().split('\n').pop();
-    gh(['pr', 'merge', br, '-R', REPO, '--squash', '--delete-branch']);
-    for (const id of prepared) ledger.units[id].pr = url;
-    for (const x of pendingShorts) { const u = ledger.units[x.uid]; u.shortsListed = { ...(u.shortsListed || {}), [x.l]: true }; }
-    log(`merged ${url}`);
+    // nothing staged = the prepared units are already on main (a retry) and only a failed unit left files behind: no PR, upload anyway
+    // (2026-12-09: an empty commit here failed the run and cancelled JR_U05's uploads)
+    if (!git(PUB, ['diff', '--cached', '--name-only']).trim()) { git(PUB, ['checkout', '-q', '-f', 'main']); git(PUB, ['branch', '-q', '-D', br]); log('nothing new to commit for the prepared units — no PR'); }
+    else {
+      git(PUB, ['-c', 'user.name=vocab-publish', '-c', 'user.email=vocab-publish@users.noreply.github.com', 'commit', '-q', '-m', `Vocab comics: ${prepared.join(', ') || 'Shorts list'}${pendingShorts.length ? ` + ${pendingShorts.length} Shorts` : ''} (daily publish)\n\nImported with vocab/import-unit.js (READY.json gate); ja/zh/en written by Claude; input check OK for ko/ja/zh/en.`]);
+      git(PUB, ['push', '-q', 'origin', br]);
+      const url = gh(['pr', 'create', '-R', REPO, '--base', 'main', '--head', br, '--title', `Vocab comics: ${prepared.join(', ') || 'Shorts list'}${pendingShorts.length ? ` + ${pendingShorts.length} Shorts` : ''} (daily publish)`, '--body', `Daily vocab-comic publish (vocab/publish-daily.js): ${prepared.join(', ')}. Imported through the READY.json gate; ja/zh/en text written by Claude; the input check passed for all four languages.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)`]).trim().split('\n').pop();
+      gh(['pr', 'merge', br, '-R', REPO, '--squash', '--delete-branch']);
+      for (const id of prepared) ledger.units[id].pr = url;
+      for (const x of pendingShorts) { const u = ledger.units[x.uid]; u.shortsListed = { ...(u.shortsListed || {}), [x.l]: true }; }
+      log(`merged ${url}`);
+    }
   } catch (e) { problems.push(`PR 실패: ${String(e.stderr || e.message).split('\n').slice(-3).join(' ')}`); for (const id of prepared) ledger.units[id].status = 'partial'; prepared.length = 0; }
 }
 
