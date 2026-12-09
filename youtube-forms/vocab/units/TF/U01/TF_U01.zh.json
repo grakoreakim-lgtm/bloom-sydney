@@ -1,0 +1,47 @@
+{
+ "title": "演化與天擇的機制",
+ "next": "生態系的食物鏈與共生",
+ "words": {
+  "evolution": "演化",
+  "variation": "變異、差異",
+  "mutation": "突變",
+  "inherit": "遺傳、繼承",
+  "camouflage": "偽裝、保護色",
+  "predator": "掠食者",
+  "natural selection": "天擇、自然選擇",
+  "survival of the fittest": "適者生存",
+  "ancestor": "祖先",
+  "diverge": "分化、分歧",
+  "trait": "特徵、性狀",
+  "adapt": "適應",
+  "speciation": "物種形成",
+  "extinction": "滅絕",
+  "mechanism": "機制、運作原理"
+ },
+ "panels": {
+  "1": "從單細胞到人類，全都是 evolution 的結果。",
+  "2": "同一種蛾卻有白有黑，彼此的 variation 很大吧？",
+  "3": [
+   "是 DNA 複製出錯產生的 mutation 嗎？",
+   "那黑色就由親代 inherit 給子代。"
+  ],
+  "4": "在被煤煙燻黑的樹上，靠 camouflage 就看不見了。",
+  "5": "像鳥這樣的 predator 只吃掉了白蛾。",
+  "6": "大自然自己挑選的。這就是 natural selection ！",
+  "7": [
+   "那就是最強壯的活下來，對吧？",
+   "合適的才活得下來！這就是 survival of the fittest 。"
+  ],
+  "8": "這裡的雀鳥全是同一個 ancestor 的後代。",
+  "9": [
+   "像一條枝幹分岔，每座島的雀鳥都 diverge 了！",
+   "粗嘴、細嘴… trait 都不一樣。"
+  ],
+  "10": [
+   "為了吃硬種子，它們 adapt 出了粗壯的嘴。",
+   "現在彼此也不交配了，這就是 speciation 。"
+  ],
+  "11": "無法適應的渡渡鳥，就因 extinction 消失了。",
+  "12": "像齒輪互相咬合運轉的 mechanism 啊！"
+ }
+}

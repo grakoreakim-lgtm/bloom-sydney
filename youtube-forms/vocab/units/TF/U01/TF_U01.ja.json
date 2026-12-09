@@ -1,0 +1,47 @@
+{
+ "title": "進化と自然選択のしくみ",
+ "next": "生態系の食物連鎖と共生",
+ "words": {
+  "evolution": "進化",
+  "variation": "変異、個体差",
+  "mutation": "突然変異",
+  "inherit": "受け継ぐ、遺伝する",
+  "camouflage": "擬態、保護色",
+  "predator": "捕食者、天敵",
+  "natural selection": "自然選択",
+  "survival of the fittest": "適者生存",
+  "ancestor": "祖先",
+  "diverge": "分岐する、枝分かれする",
+  "trait": "特徴、形質",
+  "adapt": "適応する",
+  "speciation": "種分化",
+  "extinction": "絶滅",
+  "mechanism": "仕組み、メカニズム"
+ },
+ "panels": {
+  "1": "単細胞から人間まで、すべてevolutionの結果です。",
+  "2": "同じガなのに白と黒、variationが大きいでしょ？",
+  "3": [
+   "DNAの複製ミスで生まれたmutationなんですか？",
+   "その黒い色が親から子へinheritされるの。"
+  ],
+  "4": "すすで黒くなった木では、camouflageで見えなくなるの。",
+  "5": "鳥のようなpredatorが白いガだけを食べたのね。",
+  "6": "自然が自分で選んだのです。natural selection！",
+  "7": [
+   "じゃあ、一番強いやつが生き残るんですね？",
+   "合う者が生きる！survival of the fittest"
+  ],
+  "8": "ここのフィンチはみんな、一つのancestorの子孫です。",
+  "9": [
+   "一本の枝が分かれるように、島ごとにdivergeしたんですね！",
+   "太いくちばし、細いくちばし… traitがみんな違う。"
+  ],
+  "10": [
+   "硬い種に合わせて、太いくちばしにadaptしたの。",
+   "今はもう交配もしません。speciationですね。"
+  ],
+  "11": "適応できなかったドードーは、extinctionで消えたんですね。",
+  "12": "歯車のようにかみ合って回るmechanismですね！"
+ }
+}
