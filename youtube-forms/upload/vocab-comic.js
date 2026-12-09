@@ -379,13 +379,13 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only')) (async () => 
       await sp.goto(`file://${f}`); await sp.evaluate(() => document.fonts.ready); await sp.screenshot({ path: o }); return o; };
     const sentence = arr(p.step1).map((l) => hi(l, [w.word])).join('<br>');
     const frame = (top, mid = '', dim = false) => `<div style="position:absolute;left:60px;top:90px;background:${col};color:${INK};font-size:44px;padding:8px 30px;border-radius:16px;border:5px solid ${INK}">${esc(S.series[U.series] || T('badge'))} · ${esc(U.level)}</div>
-      <div style="position:absolute;left:0;right:0;top:230px;height:400px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 50px">${top}</div>
-      <img src="file://${pic(p.image)}" style="position:absolute;left:0;top:660px;width:${SW}px;height:${Math.round(SW * 9 / 16)}px;object-fit:cover;${dim ? 'filter:brightness(.45)' : ''}">
-      <div style="position:absolute;left:50px;right:50px;top:1320px;background:#fff;color:${INK};border:7px solid ${INK};border-radius:36px;padding:26px 36px;font-size:54px;line-height:1.35;text-align:center">${sentence}</div>${mid}`;
+      <div style="position:absolute;left:0;right:0;top:170px;height:350px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 50px">${top}</div>
+      <img src="file://${pic(p.image)}" style="position:absolute;left:0;top:540px;width:${SW}px;height:${Math.round(SW * 9 / 16)}px;object-fit:cover;${dim ? 'filter:brightness(.45)' : ''}">
+      <div style="position:absolute;left:50px;right:50px;top:1180px;background:#fff;color:${INK};border:7px solid ${INK};border-radius:36px;padding:26px 36px;font-size:54px;line-height:1.35;text-align:center">${sentence}</div>${mid}`;
     const ask = `<div style="font-size:92px;line-height:1.2">🤔 ${T('hookAsk', { word: `<span style="color:${YEL}">${esc(w.word)}</span>` })}</div>`;
-    const count = (n) => `<div style="position:absolute;left:50%;top:1640px;transform:translateX(-50%);width:200px;height:200px;border-radius:50%;background:${YEL};border:9px solid ${INK};color:${INK};display:flex;align-items:center;justify-content:center;font-size:130px">${n}</div>`;
+    const count = (n) => `<div style="position:absolute;left:50%;top:1400px;transform:translateX(-50%);width:170px;height:170px;border-radius:50%;background:${YEL};border:9px solid ${INK};color:${INK};display:flex;align-items:center;justify-content:center;font-size:110px">${n}</div>`;
     const reveal = `<div style="background:#fff;color:${INK};border:8px solid ${INK};border-radius:40px;padding:24px 50px"><div style="font-size:${w.word.length > 10 ? 96 : 120}px;line-height:1.1">${esc(w.word)}</div><div style="font-size:${w.meaning.length > 14 ? 54 : 70}px;margin-top:12px"><span style="background:${YEL};border-radius:14px;padding:0 18px">${esc(w.meaning)}</span></div></div>`;
-    const more = `<div style="position:absolute;left:0;right:0;top:1660px;text-align:center"><span style="background:#ff2d2d;color:#fff;font-size:56px;padding:16px 40px;border-radius:20px">${esc(T('shortMore', { n: U.words.length }))}</span></div>`;
+    const more = `<div style="position:absolute;left:0;right:0;top:1420px;text-align:center"><span style="background:#ff2d2d;color:#fff;font-size:56px;padding:16px 40px;border-radius:20px">${esc(T('shortMore', { n: U.words.length }))}</span></div>`;
     const sv = await sentenceVoice(p), wa1 = wa(w.word), dA = Math.max(2.4, (sv ? sv.d : wa1.d) + 1.0);
     const parts = [{ f: await shot(frame(ask)), d: dA }];
     for (const n of [3, 2, 1]) parts.push({ f: await shot(frame(ask, count(n))), d: 0.8 });
