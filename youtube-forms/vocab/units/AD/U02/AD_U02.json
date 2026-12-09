@@ -1,0 +1,313 @@
+{
+  "series": "AD",
+  "unit": 2,
+  "title_ko": "기내 서비스와 입국 심사",
+  "title_en": "In-Flight Service and Immigration",
+  "level": "A2~B1",
+  "characters": [
+    {
+      "id": "A1",
+      "name": "Jiwoo",
+      "voice": "en-US adult female, warm"
+    },
+    {
+      "id": "A2",
+      "name": "Minjae",
+      "voice": "en-US adult male, calm"
+    },
+    {
+      "id": "female",
+      "name": "Flight attendant",
+      "voice": "en-US adult female, polite"
+    },
+    {
+      "id": "male",
+      "name": "Immigration officer",
+      "voice": "en-US adult male, firm"
+    }
+  ],
+  "words": [
+    {
+      "word": "overhead compartment",
+      "pos": "n.",
+      "meaning_ko": "(기내 좌석 위) 짐칸, 선반",
+      "collocation": "put bags in the overhead compartment",
+      "panel": 1,
+      "audio_sec": 1.96,
+      "audio": "audio/W_overhead_compartment.mp3"
+    },
+    {
+      "word": "fasten",
+      "pos": "v.",
+      "meaning_ko": "(벨트 등을) 매다, 채우다",
+      "collocation": "fasten your seatbelt",
+      "panel": 2,
+      "audio_sec": 0.91,
+      "audio": "audio/W_fasten.mp3"
+    },
+    {
+      "word": "refreshments",
+      "pos": "n.",
+      "meaning_ko": "다과, 간단한 음료와 간식",
+      "collocation": "light refreshments",
+      "panel": 3,
+      "audio_sec": 1.02,
+      "audio": "audio/W_refreshments.mp3"
+    },
+    {
+      "word": "blanket",
+      "pos": "n.",
+      "meaning_ko": "담요",
+      "collocation": "get a blanket",
+      "panel": 4,
+      "audio_sec": 0.89,
+      "audio": "audio/W_blanket.mp3"
+    },
+    {
+      "word": "purpose",
+      "pos": "n.",
+      "meaning_ko": "목적",
+      "collocation": "the purpose of your visit",
+      "panel": 5,
+      "audio_sec": 0.89,
+      "audio": "audio/W_purpose.mp3"
+    },
+    {
+      "word": "duration",
+      "pos": "n.",
+      "meaning_ko": "(지속) 기간",
+      "collocation": "the duration of your visit",
+      "panel": 5,
+      "audio_sec": 1.23,
+      "audio": "audio/W_duration.mp3"
+    },
+    {
+      "word": "accommodation",
+      "pos": "n.",
+      "meaning_ko": "숙소, 숙박 시설",
+      "collocation": "my accommodation is",
+      "panel": 6,
+      "audio_sec": 0.99,
+      "audio": "audio/W_accommodation.mp3"
+    },
+    {
+      "word": "immigration",
+      "pos": "n.",
+      "meaning_ko": "입국 심사(대)",
+      "collocation": "get through immigration",
+      "panel": 7,
+      "audio_sec": 1.02,
+      "audio": "audio/W_immigration.mp3"
+    },
+    {
+      "word": "stamp",
+      "pos": "n.",
+      "meaning_ko": "(여권에 찍는) 도장",
+      "collocation": "get a passport stamp",
+      "panel": 7,
+      "audio_sec": 1.49,
+      "audio": "audio/W_stamp.mp3"
+    },
+    {
+      "word": "customs",
+      "pos": "n.",
+      "meaning_ko": "세관",
+      "collocation": "declare at customs",
+      "panel": 8,
+      "audio_sec": 1.23,
+      "audio": "audio/W_customs.mp3"
+    },
+    {
+      "word": "declare",
+      "pos": "v.",
+      "meaning_ko": "(세관에) 신고하다",
+      "collocation": "declare food",
+      "panel": 8,
+      "audio_sec": 1.02,
+      "audio": "audio/W_declare.mp3"
+    },
+    {
+      "word": "transfer",
+      "pos": "n.",
+      "meaning_ko": "(공항에서 숙소까지의) 이동, 픽업",
+      "collocation": "a transfer to the hotel",
+      "panel": 9,
+      "audio_sec": 1.46,
+      "audio": "audio/W_transfer.mp3"
+    },
+    {
+      "word": "shuttle",
+      "pos": "n.",
+      "meaning_ko": "셔틀(정해진 곳을 오가는 차)",
+      "collocation": "a free shuttle",
+      "panel": 9,
+      "audio_sec": 0.99,
+      "audio": "audio/W_shuttle.mp3"
+    },
+    {
+      "word": "jet lag",
+      "pos": "n.",
+      "meaning_ko": "시차증, 시차로 인한 피로",
+      "collocation": "have terrible jet lag",
+      "panel": 10,
+      "audio_sec": 0.97,
+      "audio": "audio/W_jet_lag.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "AD_U02_P01.png",
+      "speaker": "A2",
+      "speaker_position": "left",
+      "target_words": [
+        "overhead compartment"
+      ],
+      "step1": "가방은 overhead compartment에 넣자.",
+      "step2": "가방은 ( o_______ c__________ )에 넣자.",
+      "step3": "Let's put our bags in the overhead compartment.",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 2.66
+    },
+    {
+      "panel": 2,
+      "image": "AD_U02_P02.png",
+      "speaker": "female",
+      "speaker_position": "right",
+      "target_words": [
+        "fasten"
+      ],
+      "step1": "곧 이륙해요. 좌석 벨트를 fasten해 주세요.",
+      "step2": "곧 이륙해요. 좌석 벨트를 ( f_____ )해 주세요.",
+      "step3": "We're taking off soon. Please fasten your seatbelt.",
+      "audio": "audio/P02.mp3",
+      "audio_slow": "audio/P02_slow.mp3",
+      "audio_sec": 3.21
+    },
+    {
+      "panel": 3,
+      "image": "AD_U02_P03.png",
+      "speaker": "female",
+      "speaker_position": "right",
+      "target_words": [
+        "refreshments"
+      ],
+      "step1": "간단한 refreshments 드릴까요?",
+      "step2": "간단한 ( r___________ ) 드릴까요?",
+      "step3": "Would you like some light refreshments?",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 1.83
+    },
+    {
+      "panel": 4,
+      "image": "AD_U02_P04.png",
+      "speaker": "A1",
+      "speaker_position": "center",
+      "target_words": [
+        "blanket"
+      ],
+      "step1": "친구가 추워해요. blanket 하나 주세요.",
+      "step2": "친구가 추워해요. ( b______ ) 하나 주세요.",
+      "step3": "My friend is cold. Could I get a blanket, please?",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 3.29
+    },
+    {
+      "panel": 5,
+      "image": "AD_U02_P05.png",
+      "speaker": "male",
+      "speaker_position": "right",
+      "target_words": [
+        "purpose",
+        "duration"
+      ],
+      "step1": "방문 purpose와 체류 duration은요?",
+      "step2": "방문 ( p______ )와 체류 ( d_______ )은요?",
+      "step3": "What's the purpose and duration of your visit?",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 1.96
+    },
+    {
+      "panel": 6,
+      "image": "AD_U02_P06.png",
+      "speaker": "A2",
+      "speaker_position": "left",
+      "target_words": [
+        "accommodation"
+      ],
+      "step1": "accommodation은 시내 호텔이에요. 여기요!",
+      "step2": "( a____________ )은 시내 호텔이에요. 여기요!",
+      "step3": "My accommodation is a downtown hotel. Here's the booking.",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 3.74
+    },
+    {
+      "panel": 7,
+      "image": "AD_U02_P07.png",
+      "speaker": "A2",
+      "speaker_position": "center",
+      "target_words": [
+        "immigration",
+        "stamp"
+      ],
+      "step1": "immigration 통과! stamp 받았어!",
+      "step2": "( i__________ ) 통과! ( s____ ) 받았어!",
+      "step3": "We got through immigration! I got my stamp!",
+      "audio": "audio/P07.mp3",
+      "audio_slow": "audio/P07_slow.mp3",
+      "audio_sec": 3.08
+    },
+    {
+      "panel": 8,
+      "image": "AD_U02_P08.png",
+      "speaker": "A1",
+      "speaker_position": "right",
+      "target_words": [
+        "customs",
+        "declare"
+      ],
+      "step1": "customs에서 이 음식은 declare하자.",
+      "step2": "( c______ )에서 이 음식은 ( d______ )하자.",
+      "step3": "We need to declare this food at customs.",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 2.46
+    },
+    {
+      "panel": 9,
+      "image": "AD_U02_P09.png",
+      "speaker": "A2",
+      "speaker_position": "left",
+      "target_words": [
+        "transfer",
+        "shuttle"
+      ],
+      "step1": "호텔 가는 transfer는 무료 shuttle!",
+      "step2": "호텔 가는 ( t_______ )는 무료 ( s______ )!",
+      "step3": "Our transfer to the hotel is a free shuttle!",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 2.46
+    },
+    {
+      "panel": 10,
+      "image": "AD_U02_P10.png",
+      "speaker": "A2",
+      "speaker_position": "center",
+      "target_words": [
+        "jet lag"
+      ],
+      "step1": "jet lag 때문에 눈이 자꾸 감겨…",
+      "step2": "( j__ l__ ) 때문에 눈이 자꾸 감겨…",
+      "step3": "This jet lag is killing me. I can't keep my eyes open…",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 3.66
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+ "title": "機内サービスと入国審査",
+ "next": "ホテルのチェックインとお願い",
+ "words": {
+  "overhead compartment": "頭上の荷物棚",
+  "fasten": "（ベルトを）締める",
+  "refreshments": "軽食と飲み物",
+  "blanket": "毛布",
+  "purpose": "目的",
+  "duration": "（滞在）期間",
+  "accommodation": "宿泊先",
+  "immigration": "入国審査",
+  "stamp": "（パスポートの）スタンプ",
+  "customs": "税関",
+  "declare": "（税関で）申告する",
+  "transfer": "（空港からの）送迎",
+  "shuttle": "シャトルバス",
+  "jet lag": "時差ぼけ"
+ },
+ "panels": {
+  "1": "バッグはoverhead compartmentに入れよう。",
+  "2": "まもなく離陸します。シートベルトをfastenしてください。",
+  "3": "軽いrefreshmentsはいかがですか？",
+  "4": "友達が寒がってるんです。blanketを1枚ください。",
+  "5": "訪問のpurposeと滞在のdurationは？",
+  "6": "accommodationは市内のホテルです。こちらです！",
+  "7": "immigration通過！stampももらったよ！",
+  "8": "customsで、この食べ物はdeclareしよう。",
+  "9": "ホテルまでのtransferは無料のshuttle！",
+  "10": "jet lagのせいで、目が勝手に閉じちゃう…"
+ }
+}
