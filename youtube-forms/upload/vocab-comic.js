@@ -137,6 +137,14 @@ async function nativeTts(text) {   // one native-voice clip, edge silence trimme
   return f;
 }
 const mixedCache = {};
+// owner 2026-12-10: Round 1 lines made outside (ElevenLabs Yoori v4, English word in caps = stressed) live in <unit>/audio/<lang>/P<nn>.mp3;
+// r1ask.mp3 / guess.mp3 there are the spoken "guess the meaning" prompts. When a file exists it replaces the Google voice.
+const premade = (name) => { const src = path.join(UNIT, 'audio', VOICE_LANG, `${name}.mp3`); if (!fs.existsSync(src)) return null;
+  const out = path.join(TTSDIR, `pre-${ID}-${VOICE_LANG}-${name}.wav`); if (!fs.existsSync(out)) level(src, out, -38); return out; };
+// a spoken prompt: pre-made clip, else the native Google voice (null when neither is available = screen text only)
+async function promptVoice(name, key) { const pre = premade(name); if (pre) return { f: pre, d: dur(pre) };
+  if (!process.env.GOOGLE_TTS_API_KEY && !process.env.GOOGLE_TTS_KEY_VIA_PROXY) return null; if (VOICE_LANG === 'en' || !NATIVE_VOICE[VOICE_LANG]) return null;
+  const f = await nativeTts(T(key)); return { f, d: dur(f) }; }
 // the panel's English line(s) as one clip: a panel with two speakers has audio [a, b] (TF_U01 P03), joined with a short pause
 const panelVoiceCache = {};
 function panelVoice(p) {
@@ -149,6 +157,8 @@ function panelVoice(p) {
 async function sentenceVoice(p) {   // → { f, d } for the panel's Round 1 line(s), or null = old way (English word clips only)
   if (VOICE_LANG === 'en') return panelVoice(p);
   if (cfg.vocabSentenceVoice === false || !NATIVE_VOICE[VOICE_LANG]) return null;
+  if (mixedCache[p.panel]) return mixedCache[p.panel];
+  const pre = premade(`P${String(p.panel).padStart(2, '0')}`); if (pre) return (mixedCache[p.panel] = { f: pre, d: dur(pre) });
   if (!process.env.GOOGLE_TTS_API_KEY && !process.env.GOOGLE_TTS_KEY_VIA_PROXY) { if (process.env.CI) throw new Error('GOOGLE_TTS_API_KEY is not set: Round 1 reads the whole sentence in the native voice'); console.log('⚠ no GOOGLE_TTS_API_KEY: Round 1 plays only the English words (local test)'); return null; }
   if (mixedCache[p.panel]) return mixedCache[p.panel];
   const ws = [...p.target_words].sort((a, b) => b.length - a.length), re = new RegExp(`(${ws.map(reEsc).join('|')})`, 'i'), files = [];
@@ -182,6 +192,8 @@ function bubble(html, pos, { en = false, note = '', count = '' } = {}) {
       <div style="position:absolute;left:calc(${x}% - 24px);bottom:-36px;width:0;height:0;border-left:24px solid transparent;border-right:24px solid transparent;border-top:38px solid #fff"></div>
     </div></div>${count ? `<div style="position:absolute;right:60px;bottom:50px;width:170px;height:170px;border-radius:50%;background:${YEL};border:8px solid ${INK};display:flex;align-items:center;justify-content:center;font-size:110px">${count}</div>` : ''}`;
 }
+// owner 2026-12-10: while the sentence is up, a small line names the word and asks the viewer to guess it (the big tag comes after)
+const guessLine = (ws) => `<div style="position:absolute;left:0;right:0;bottom:150px;text-align:center"><span style="background:rgba(29,36,51,.88);color:#fff;font-size:40px;font-weight:700;padding:10px 34px;border-radius:999px">${T('guessWord', { word: `<span style="color:${YEL};font-weight:900">${esc(ws.join(', '))}</span>` })}</span></div>`;
 const guessTag = () => `<div style="position:absolute;left:0;right:0;bottom:150px;text-align:center"><span style="background:${INK};color:#fff;font-size:58px;padding:14px 46px;border-radius:999px">🤔 ${esc(T('guess'))}</span></div>`;
 const revealCard = (ws) => `<div style="position:absolute;left:0;right:0;bottom:120px;display:flex;justify-content:center"><div style="background:#fff;border:7px solid ${INK};border-radius:36px;padding:20px 54px;box-shadow:0 10px 0 rgba(29,36,51,.22);max-width:1500px">${ws.map((w) => `<div style="font-size:${ws.length > 1 ? 54 : 64}px;line-height:1.3;text-align:center"><span style="background:${YEL};border-radius:12px;padding:0 14px">${esc(w.word)}</span> 👉 ${esc(w.meaning)}${w.nuance ? `<div style="font-size:${ws.length > 1 ? 34 : 40}px;color:#3b4560;font-weight:700;margin-bottom:6px">${esc(w.nuance)}</div>` : ''}</div>`).join('')}</div></div>`;
 const howTag = (txt) => `<div style="position:absolute;left:0;right:0;bottom:150px;text-align:center"><span style="background:${YEL};color:${INK};font-size:56px;padding:14px 46px;border-radius:999px;border:6px solid ${INK}">${esc(txt)}</span></div>`;
@@ -284,7 +296,9 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only')) (async () => 
       { ov: await render(page0(b + revealCard([w]) )), d: 2.2, cc: `${w.word} = ${w.meaning}` }, { ov: await render(page0(b + revealCard([w]) + howTag(T('how2')))), d: 2.6, cc: T('how2') }], [{ f: wa(w.word).f, at: 0.6 }, { f: wa(w.word).f, at: 4.2 }]);
   }
   chapters.push({ t: chapters.length ? now() : 0, label: T('r1') });   // no review: Round 1 is the first chapter (00:00, hook included)
-  scene(OPEN, [{ ov: await render(roundCard('ROUND 1', T(FLOW === 'nuance' ? 'r1HeadN' : 'r1Head'), T(FLOW === 'nuance' ? 'r1SubN' : 'r1Sub'))), d: 2.6, cc: FLOW === 'nuance' ? `${T('r1HeadN')} ${T('r1SubN')}` : `${T('r1Head')} ${T('r1Sub')}` }]);
+  const r1ask = FLOW === 'nuance' ? null : await promptVoice('r1ask', 'r1Ask'), gv = FLOW === 'nuance' ? null : await promptVoice('guess', 'guess');
+  const guessVoiceOn = (k) => gv && (cfg.vocabGuessVoice === 'all' || k < 2);   // spoken "what could it mean?" on the first two panels (all = every panel, for kids)
+  scene(OPEN, [{ ov: await render(roundCard('ROUND 1', T(FLOW === 'nuance' ? 'r1HeadN' : 'r1Head'), T(FLOW === 'nuance' ? 'r1SubN' : 'r1Sub'))), d: r1ask ? Math.max(2.6, 0.5 + r1ask.d + 0.7) : 2.6, cc: FLOW === 'nuance' ? `${T('r1HeadN')} ${T('r1SubN')}` : `${T('r1Head')} ${r1ask ? T('r1Ask') : T('r1Sub')}` }], r1ask ? [{ f: r1ask.f, at: 0.5 }] : []);
   for (const [k, p] of U.panels.entries()) {
     const lines = arr(p.step1), pos = arr(p.speaker_position), sounds = []; let t = 1.3;
     const sv = await sentenceVoice(p);   // whole sentence: native language with the English word (owner 2026-12-08)
@@ -302,10 +316,12 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only')) (async () => 
     if (!cfg.vocabGloss) { scene(pic(p.image), [{ ov: await render(page0(b1)), d: Math.max(5.5, t + 2.2), cc: lines.join(' ') }], sounds); continue; }
     // with the sentence voice, the English word is heard once more while its meaning box is up
     // owner 2026-12-09 (#2): a 1-second "what could it mean?" beat before the meaning box, so Round 1 really is a guess
-    let dB = Math.max(2.6, 5.5 - (t + 0.4)); const dA = t + 0.4, dQ = 1.0;
+    // owner 2026-12-10: the guess line is up with the sentence; the beat is 1.5 s, spoken on the first panels
+    let dB = Math.max(2.6, 5.5 - (t + 0.4)); const dA = t + 0.4, dQ = guessVoiceOn(k) ? Math.max(1.5, gv.d + 0.6) : 1.5;
+    if (guessVoiceOn(k)) sounds.push({ f: gv.f, at: dA + 0.15 });
     if (sv) { let tw = dA + dQ + 0.3; p.target_words.forEach((x) => { sounds.push({ f: wa(x).f, at: tw }); tw += wa(x).d + 0.5; }); dB = Math.max(2.2, tw - dA - dQ + 0.6); }
     const G = await renderGloss(page0(b1 + glossBox(p.target_words.map((x) => wordOf[x]))));
-    scene(pic(p.image), [{ ov: await render(page0(b1)), d: dA, cc: lines.join(' ') }, { ov: await render(page0(b1 + guessTag())), d: dQ, cc: T('guess') }, { ov: G.ov, blur: G.blur, d: dB, cc: lines.join(' ') }], sounds);
+    scene(pic(p.image), [{ ov: await render(page0(b1 + guessLine(p.target_words))), d: dA, cc: lines.join(' ') }, { ov: await render(page0(b1 + guessTag())), d: dQ, cc: T('guess') }, { ov: G.ov, blur: G.blur, d: dB, cc: lines.join(' ') }], sounds);
   }
 
   if (FLOW !== 'nuance') chapters.push({ t: now(), label: T('check') });

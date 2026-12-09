@@ -61,7 +61,9 @@
   "allEp": "시리즈 전체 보기",
   "reviewHead": "지난 편 복습",
   "reviewSub": "지난 시간 단어 3개, 그림 보고 3초 안에 떠올려 보세요",
-  "shortMore": "단어 {n}개 전체는 본편에서 ▶"
+  "shortMore": "단어 {n}개 전체는 본편에서 ▶",
+  "guessWord": "🤔 {word} — 무슨 뜻일까? 그림과 앞뒤 말로 맞혀 보세요",
+  "r1Ask": "우리말 문장 속 영어 단어, 무슨 뜻인지 맞혀 보세요!"
  },
  "ja": {
   "badge": "マンガで覚える英単語",
@@ -125,7 +127,9 @@
   "allEp": "シリーズをまとめて見る",
   "reviewHead": "前回の復習",
   "reviewSub": "前回の単語を3つ、絵を見て3秒で思い出そう",
-  "shortMore": "全{n}語は本編で ▶"
+  "shortMore": "全{n}語は本編で ▶",
+  "guessWord": "🤔 {word} — どんな意味？絵と前後の言葉で予想してみよう",
+  "r1Ask": "日本語の文の中の英単語、どんな意味か当ててみよう！"
  },
  "zh": {
   "badge": "看漫畫記英文單字",
@@ -189,7 +193,9 @@
   "allEp": "看整個系列",
   "reviewHead": "上一集複習",
   "reviewSub": "上一集的3個單字，看圖3秒內想起來",
-  "shortMore": "全部{n}個單字看正片 ▶"
+  "shortMore": "全部{n}個單字看正片 ▶",
+  "guessWord": "🤔 {word} — 是什麼意思？看圖和前後文猜猜看",
+  "r1Ask": "中文句子裡的英文單字，猜猜是什麼意思！"
  },
  "en": {
   "badge": "Learn English Words with Comics",
@@ -255,6 +261,8 @@
   "allEp": "Watch the whole series",
   "reviewHead": "Review from last time",
   "reviewSub": "3 words from the last lesson — recall each one in 3 seconds",
-  "shortMore": "All {n} words in the full video ▶"
+  "shortMore": "All {n} words in the full video ▶",
+  "guessWord": "🤔 {word} — what could it mean? Use the picture and the words around it",
+  "r1Ask": "Guess what each word means from the picture and the sentence!"
  }
 }
