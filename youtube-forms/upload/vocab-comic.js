@@ -350,6 +350,6 @@ if (!opt('retitle') && !opt('series-link')) (async () => {
     try { await addCaption(CHANNEL, up.id, 'en', srt); console.log('✔ subtitles uploaded (English)'); } catch (e) { console.log(`⚠ subtitles NOT uploaded (${String(e.message).split('\n')[0]}) — the .srt file is in the run's artifact`); }
     nativeCc(up.id, CHANNEL);
   }
-  if (pub && up.id) { try { await seriesLink(up.id); } catch (e) { console.log(`⚠ series playlist/links NOT done (${String(e.message).split('\n')[0]}) — run again with --series-link ${up.id}`); } }
+  if (pub && up.id && cfg.vocabSeriesLink !== false) { try { await seriesLink(up.id); } catch (e) { console.log(`⚠ series playlist/links NOT done (${String(e.message).split('\n')[0]}) — run again with --series-link ${up.id}`); } }
   fs.writeFileSync(path.join(OUT, `${ID}.upload.json`), JSON.stringify({ unit: ID, lang: LANG, channel: CHANNEL, public: pub, ...up }, null, 1));
 })().catch((e) => { console.error(e.stderr?.toString() || e); process.exit(1); });
