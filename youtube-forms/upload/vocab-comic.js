@@ -371,6 +371,7 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only')) (async () => 
   // uploaded only together with a public main video.
   let shortFile = null;
   if ((cfg.vocabShorts || []).includes(CHANNEL)) {
+    fs.mkdirSync(TMP, { recursive: true });   // the main build already removed its scratch folder
     const SW = 1080, SH = 1920, w = HOOKW, p = HOOKP, col = { JR: '#FFD400', AD: '#3DDC84', TC: '#4FA3FF', IE: '#B98CFF', TF: '#FF9F43' }[U.series] || YEL;
     const sb = await chromium.launch(); const sp = await sb.newPage({ viewport: { width: SW, height: SH } });
     const shot = async (inner) => { const o = tmp('png'), f = o.replace(/\.png$/, '.html');
@@ -399,6 +400,7 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only')) (async () => 
     const smix = sbgm ? `-stream_loop -1 -i "${sbgm}" -filter_complex "[1:a]asplit=2[v1][sc];[2:a]volume=${vol},afade=t=in:d=1,afade=t=out:st=${Math.max(0, sl - 1.5).toFixed(2)}:d=1.5[bg];[bg][sc]sidechaincompress=threshold=0.015:ratio=6:attack=30:release=600[bgd];[v1][bgd]amix=inputs=2:duration=first:normalize=0[a]" -map 0:v -map "[a]"` : '-map 0:v -map 1:a';
     sh(`ffmpeg -y -loglevel error -i "${sil}" -i "${svoice}" ${smix} -c:v copy -c:a aac -b:a 160k -ar 44100 -ac 2 -t ${sl.toFixed(3)} -movflags +faststart "${shortFile}"`);
     console.log(`✔ short ${shortFile} (${sl.toFixed(1)} s, word "${w.word}")`);
+    fs.rmSync(TMP, { recursive: true, force: true });
   }
 
   // ---------- QA + metadata ----------
