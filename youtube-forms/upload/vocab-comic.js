@@ -235,8 +235,8 @@ if (!opt('retitle') && !opt('series-link')) (async () => {
     chapters.push({ t: 0, label: T('reviewHead') });
     scene(OPEN, [{ ov: await render(roundCard('REVIEW', T('reviewHead'), T('reviewSub'))), d: 2.4, cc: `${T('reviewHead')} — ${T('reviewSub')}` }]);
     for (const [i, w] of PREV.entries()) {
-      const d = w.d || dur(w.f), c = chip(T('reviewHead'), i + 1, 3), ask = (n) => page0(`<div style="position:absolute;left:0;right:0;top:40px;text-align:center"><span style="background:${INK};color:#fff;font-size:60px;padding:14px 44px;border-radius:999px">${esc(T('recallAsk'))}</span></div><div style="position:absolute;right:60px;bottom:50px;width:150px;height:150px;border-radius:50%;background:${YEL};border:8px solid ${INK};display:flex;align-items:center;justify-content:center;font-size:96px;color:${INK}">${n}</div>${c}`);
-      const parts = []; for (const n of [3, 2, 1]) parts.push({ ov: await render(ask(n)), d: 0.8, cc: T('recallAsk') });
+      const d = w.d || dur(w.f), c = chip(T('reviewHead'), i + 1, 3), ask = (n) => page0(`<div style="position:absolute;left:0;right:0;top:40px;text-align:center"><span style="background:${INK};color:#fff;font-size:60px;padding:14px 44px;border-radius:999px">${esc(T('recallAsk'))} <span style="color:${YEL};letter-spacing:4px">${esc(gap(w.word))}</span></span></div><div style="position:absolute;right:60px;bottom:50px;width:150px;height:150px;border-radius:50%;background:${YEL};border:8px solid ${INK};display:flex;align-items:center;justify-content:center;font-size:96px;color:${INK}">${n}</div>${c}`);
+      const parts = []; for (const n of [3, 2, 1]) parts.push({ ov: await render(ask(n)), d: 0.8, cc: `${T('recallAsk')} ${gap(w.word)}` });   // first letter as a hint, like Round 2
       parts.push({ ov: await render(recallShow(w, i, c)), d: Math.max(1.8, d + 1.0), cc: `${w.word} = ${w.meaning}` });
       scene(w.img, parts, [{ f: w.f, at: 2.5 }]);
     }
