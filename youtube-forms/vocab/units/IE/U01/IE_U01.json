@@ -176,8 +176,8 @@
       "target_words": [
         "syllabus"
       ],
-      "step1": "이 syllabus, 20년째 그대로예요!",
-      "step2": "이 ( s_______ ), 20년째 그대로예요!",
+      "step1": "이 syllabus, 20년째 그대로예요! 배우는 내용이 똑같아요.",
+      "step2": "이 ( s_______ ), 20년째 그대로예요! 배우는 내용이 똑같아요.",
       "step3": "This course syllabus hasn't changed in twenty years!",
       "audio": "audio/P01.mp3",
       "audio_slow": "audio/P01_slow.mp3",
@@ -192,8 +192,8 @@
         "outdated",
         "rigid"
       ],
-      "step1": "교재는 outdated하고 규칙은 rigid해.",
-      "step2": "교재는 ( o_______ )하고 규칙은 ( r____ )해.",
+      "step1": "outdated한 교재에, 규칙도 진짜 rigid해요.",
+      "step2": "( o_______ )한 교재에, 규칙도 진짜 ( r____ )해요.",
       "step3": "The textbooks are outdated, and the rules are so rigid.",
       "audio": "audio/P02.mp3",
       "audio_slow": "audio/P02_slow.mp3",
@@ -207,8 +207,8 @@
       "target_words": [
         "disparity"
       ],
-      "step1": "옆 동네 학교와 disparity가 엄청나죠.",
-      "step2": "옆 동네 학교와 ( d________ )가 엄청나죠.",
+      "step1": "옆 동네 학교와 비교하면 disparity가 엄청나죠.",
+      "step2": "옆 동네 학교와 비교하면 ( d________ )가 엄청나죠.",
       "step3": "There's a huge disparity between the two schools.",
       "audio": "audio/P03.mp3",
       "audio_slow": "audio/P03_slow.mp3",
@@ -238,8 +238,8 @@
         "literacy",
         "dropout"
       ],
-      "step1": "literacy가 낮으면 dropout이 돼요.",
-      "step2": "( l_______ )가 낮으면 ( d______ )이 돼요.",
+      "step1": "literacy가 낮은 아이들은 결국 dropout이 되기 쉬워요.",
+      "step2": "( l_______ )가 낮은 아이들은 결국 ( d______ )이 되기 쉬워요.",
       "step3": "Kids with low literacy often end up as dropouts.",
       "audio": "audio/P05.mp3",
       "audio_slow": "audio/P05_slow.mp3",
@@ -253,8 +253,8 @@
       "target_words": [
         "reform"
       ],
-      "step1": "답은 하나예요. 교육 reform이요!",
-      "step2": "답은 하나예요. 교육 ( r_____ )이요!",
+      "step1": "답은 하나예요. 교육을 확 바꾸는 reform이요!",
+      "step2": "답은 하나예요. 교육을 확 바꾸는 ( r_____ )이요!",
       "step3": "There's only one answer: education reform!",
       "audio": "audio/P06.mp3",
       "audio_slow": "audio/P06_slow.mp3",
@@ -283,8 +283,8 @@
       "target_words": [
         "vocational"
       ],
-      "step1": "대학만 답은 아니죠. vocational 교육도 해요!",
-      "step2": "대학만 답은 아니죠. ( v_________ ) 교육도 해요!",
+      "step1": "대학만 답은 아니죠. vocational 교육도 같이 해야 해요.",
+      "step2": "대학만 답은 아니죠. ( v_________ ) 교육도 같이 해야 해요.",
       "step3": "Uni isn't for everyone. Let's offer vocational training!",
       "audio": "audio/P08.mp3",
       "audio_slow": "audio/P08_slow.mp3",
@@ -299,8 +299,8 @@
         "tailor",
         "proficiency"
       ],
-      "step1": "proficiency에 맞춰 tailor해요.",
-      "step2": "( p__________ )에 맞춰 ( t_____ )해요.",
+      "step1": "아이마다 proficiency가 다르니까, 수업을 거기 맞춰 tailor해요.",
+      "step2": "아이마다 ( p__________ )가 다르니까, 수업을 거기 맞춰 ( t_____ )해요.",
       "step3": "Let's tailor lessons to each student's proficiency level.",
       "audio": "audio/P09.mp3",
       "audio_slow": "audio/P09_slow.mp3",
@@ -315,8 +315,8 @@
         "allocate",
         "faculty"
       ],
-      "step1": "faculty 채용에 먼저 allocate해요.",
-      "step2": "( f______ ) 채용에 먼저 ( a_______ )해요.",
+      "step1": "예산은 좋은 faculty를 뽑는 데 먼저 allocate해요.",
+      "step2": "예산은 좋은 ( f______ )를 뽑는 데 먼저 ( a_______ )해요.",
       "step3": "Let's allocate funds to hiring more faculty first.",
       "audio": "audio/P10.mp3",
       "audio_slow": "audio/P10_slow.mp3",
@@ -330,8 +330,8 @@
       "target_words": [
         "inclusive"
       ],
-      "step1": "아무도 소외되지 않는 inclusive한 학교로!",
-      "step2": "아무도 소외되지 않는 ( i________ )한 학교로!",
+      "step1": "아무도 소외되지 않는 inclusive한 학교로 만들어요!",
+      "step2": "아무도 소외되지 않는 ( i________ )한 학교로 만들어요!",
       "step3": "An inclusive school where nobody gets left out!",
       "audio": "audio/P11.mp3",
       "audio_slow": "audio/P11_slow.mp3",
