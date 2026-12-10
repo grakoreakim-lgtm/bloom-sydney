@@ -25,7 +25,10 @@ const REPO = 'grakoreakim-lgtm/bloom-sydney', OPS_REPO = 'grakoreakim-lgtm/follo
 const GH = `${HOME}/.local/bin/gh`, CLAUDE = opt('claude', `${HOME}/.local/node/bin/claude`);
 const ORDER = ['JR', 'AD', 'TC', 'IE', 'TF'];
 const LANGS = [['ko', 'mdko'], ['ja', 'mdja'], ['zh', 'mdzh'], ['en', 'testhub']];
-const VOCAB_SHORTS = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'upload', 'config.ci.json'), 'utf8')).vocabShorts || []; } catch { return []; } })();
+const PCFG = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'upload', 'config.ci.json'), 'utf8')); } catch { return {}; } })();
+const VOCAB_SHORTS = PCFG.vocabShorts || [];
+// owner 2026-12-10 (#6, OWNER-RULES §34): with flow v2, these languages get Shorts only (no main video) until their mains come back
+const SHORTS_ONLY = PCFG.vocabFlow === 'v2' ? (PCFG.vocabShortsOnly || []) : [];
 const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);   // MYT date
 // English editions go to testhub, whose daily upload limit is low (unverified channel) and shared with its daily mains and promos.
 // k-83 2026-12-06: no vocab en uploads 12-07..12-10 (promo batch days); from 12-11 at most EN_PER_RUN per run so a backlog does not burst.
@@ -119,8 +122,9 @@ for (const id of picks) {
 const SHORTS_FILE = path.join(PUB, 'youtube-forms', 'plan', 'shorts.json');
 const pendingShorts = [];
 for (const [uid, u] of Object.entries(ledger.units)) for (const [l, url] of Object.entries(u.shorts || {})) {
-  if (uid.startsWith('JR_') || (u.shortsListed || {})[l] || !u.videos?.[l]) continue;
-  pendingShorts.push({ uid, l, sid: url.split('/').pop(), main: u.videos[l].split('/').pop(), channel: Object.fromEntries(LANGS)[l], date: u.date || today });
+  if (uid.startsWith('JR_') || (u.shortsListed || {})[l] || !u.videos?.[l] || String(u.videos[l]).startsWith('shorts:')) continue;   // shorts-only: no main to link
+  for (const one of (u.shortsAll || {})[l] || [url])   // v2: several Shorts per unit, all pointing at the same main video
+    pendingShorts.push({ uid, l, sid: one.split('/').pop(), main: u.videos[l].split('/').pop(), channel: Object.fromEntries(LANGS)[l], date: u.date || today });
 }
 if (pendingShorts.length) {
   const map = JSON.parse(fs.readFileSync(SHORTS_FILE, 'utf8'));
@@ -155,19 +159,21 @@ for (const id of picks.filter((x) => prepared.includes(x) && onMain(x))) {
     if (l === 'en' && (enPaused || enDone >= EN_PER_RUN)) { limitHit = true; log(`${id} en: testhub ${enPaused ? `paused until ${EN_PAUSE_UNTIL}` : `cap ${EN_PER_RUN}/run`} — later`); continue; }
     if (l === 'en') enDone++;
     try {
-      const run = runIdOf(gh(['workflow', 'run', 'vocab-comic.yml', '-R', REPO, '--ref', 'main', '-f', `unit=${rel}`, '-f', `lang=${l}`, '-f', 'upload=true', '-f', 'public=true']));
+      const so = SHORTS_ONLY.includes(l);
+      const run = runIdOf(gh(['workflow', 'run', 'vocab-comic.yml', '-R', REPO, '--ref', 'main', '-f', `unit=${rel}`, '-f', `lang=${l}`, '-f', 'upload=true', '-f', 'public=true', ...(so ? ['-f', 'shorts_only=true'] : [])]));
       if (!run) throw new Error('no run id');
       try { gh(['run', 'watch', run, '-R', REPO, '--exit-status'], { timeout: 3600e3 }); } catch { /* read the log either way */ }
       // gh run watch can return early (seen 2026-12-06: run not visible yet) → wait until the run really completed
       for (let w = 0; w < 120 && gh(['run', 'view', run, '-R', REPO, '--json', 'status', '-q', '.status']).trim() !== 'completed'; w++) sh('sleep', ['30']);
       const lg = gh(['run', 'view', run, '-R', REPO, '--log']);
-      const m = new RegExp(`uploaded to "${ch}" \\(PUBLIC\\) (https://youtu\\.be/[\\w-]+)`).exec(lg);
-      if (!m && /uploadLimitExceeded/.test(lg)) { limitHit = true; throw new Error(`${ch} 채널 하루 업로드 한도(uploadLimitExceeded) — 다음 실행에 다시 (run ${run})`); }
-      if (!m) throw new Error(`run ${run}: no public upload line`);
-      rec.videos[l] = m[1]; log(`${id} ${l} → ${m[1]}`);
-      // one-word Short (owner 2026-12-09 #7, cfg.vocabShorts): remember it; it is listed in plan/shorts.json on the next PR
-      const sm = new RegExp(`short uploaded to "${ch}" \\(PUBLIC\\) (https://youtu\\.be/[\\w-]+)`).exec(lg);
-      if (sm) { rec.shorts = { ...(rec.shorts || {}), [l]: sm[1] }; log(`${id} ${l} short → ${sm[1]}`); }
+      const m = new RegExp(`✔ uploaded to "${ch}" \\(PUBLIC\\) (https://youtu\\.be/[\\w-]+)`).exec(lg);
+      // Shorts (owner 2026-12-09 #7; v2 2026-12-10: several per unit): remember all; they are listed in plan/shorts.json on the next PR
+      const sms = [...lg.matchAll(new RegExp(`short uploaded to "${ch}" \\(PUBLIC\\) (https://youtu\\.be/[\\w-]+)`, 'g'))].map((x) => x[1]);
+      if (!(so ? sms.length : m) && /uploadLimitExceeded/.test(lg)) { limitHit = true; throw new Error(`${ch} 채널 하루 업로드 한도(uploadLimitExceeded) — 다음 실행에 다시 (run ${run})`); }
+      if (so) { if (!sms.length) throw new Error(`run ${run}: no public Short (shorts-only)`); rec.videos[l] = `shorts:${sms[0]}`; }
+      else { if (!m) throw new Error(`run ${run}: no public upload line`); rec.videos[l] = m[1]; }
+      log(`${id} ${l} → ${rec.videos[l]}`);
+      if (sms.length) { rec.shorts = { ...(rec.shorts || {}), [l]: sms[0] }; rec.shortsAll = { ...(rec.shortsAll || {}), [l]: sms }; log(`${id} ${l} shorts → ${sms.join(' ')}`); }
       else if (VOCAB_SHORTS.includes(ch)) problems.push(`${id} ${l} 쇼츠가 올라가지 않음 (run ${run}, 본편은 정상)`);
       if (l === 'en' && /subtitles NOT uploaded|subtitles failed/.test(lg)) problems.push(`${id} 영어판 자막 일부 실패 (run ${run})`);
     } catch (e) { problems.push(`${id} ${l} 업로드 실패: ${String(e.stderr || e.message).split('\n').slice(-2).join(' ')}`); log(problems.at(-1)); }

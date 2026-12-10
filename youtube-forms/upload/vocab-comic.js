@@ -65,6 +65,13 @@ if (['TC', 'IE', 'TF'].includes(U.series)) { try { const E = JSON.parse(fs.readF
 // --flow nuance (owner 2026-12-06): a "how it works" demo up front, and each word's meaning revealed right in its scene
 // (sentence → "what could it mean?" → meaning + feeling), instead of a separate meaning round later. classic = MASTER §5 as before.
 const FLOW = opt('flow') || cfg.vocabFlow || 'classic';
+// --flow v2 (owner 2026-12-10, OWNER-RULES §34, after the viewer analysis: average view 80 s of ~6 min, Shorts 1,171 vs mains 20):
+// the hook word is answered within ~8 s, Round 1 runs straight after (1.5 s guess beat), the separate CHECK lap is gone (5 laps → 4),
+// Rounds 2/3 and FINAL take the pictures in a shuffled order, a thin progress bar shows how far the viewer is, the review moves to the
+// end as a spaced "bonus review" (1, 3 and 7 units back), and a "how many did you get?" score card comes before the end card.
+// Shorts in v2: several per unit (cfg.vocabShortsPerUnit) in a full-height vertical layout. classic stays exactly as before.
+const V2 = FLOW === 'v2';
+const SHORTS_ONLY = flag('shorts-only');   // owner 2026-12-10 (#6): ja/zh get Shorts only for now — build + upload the Shorts, no main video
 
 // previous unit of the same series, for the review quiz at the start (owner 2026-12-09 #5: spaced recall across episodes).
 // Read from the sibling folder in this repo (published units stay there). Used only when that unit has ja/zh/en files too, so
@@ -84,6 +91,33 @@ const PREV = (() => {
   }
   return out.length === 3 ? out : null;
 })();
+
+// owner 2026-12-10 (#4, v2): spaced review — one word each from the units 1, 3 and 7 back (else the nearest earlier ones),
+// same rule as PREV: only units whose ja/zh/en files exist, so every edition has the same scenes.
+const SPACED = (() => {
+  if (!V2) return null;
+  const me = Number(U.unit), out = [];
+  for (const o of [1, 3, 7, 2, 4, 5, 6, 8]) {
+    if (out.length === 3) break;
+    const n = me - o; if (n < 1) continue;
+    const pn = String(n).padStart(2, '0'), dir = path.join(UNIT, '..', `U${pn}`), pid = `${U.series}_U${pn}`;
+    if (!['', '.ja', '.zh', '.en'].every((x) => fs.existsSync(path.join(dir, `${pid}${x}.json`)))) continue;
+    const P = JSON.parse(fs.readFileSync(path.join(dir, `${pid}.json`), 'utf8')), PT = LANG === 'ko' ? null : JSON.parse(fs.readFileSync(path.join(dir, `${pid}.${LANG}.json`), 'utf8'));
+    const img = (name) => ['png', 'jpg'].map((e) => path.join(dir, 'panels', name.replace(/\.(png|jpg)$/, '') + '.' + e)).find((f) => fs.existsSync(f));
+    const k0 = (me * 7 + o * 3) % P.words.length;   // a different word each episode
+    for (let j = 0; j < P.words.length; j++) {
+      const w = P.words[(k0 + j) % P.words.length], pan = P.panels.find((x) => x.panel === w.panel), meaning = PT ? PT.words?.[w.word] : w.meaning_ko;
+      if (!pan || !img(pan.image) || !w.audio || !fs.existsSync(path.join(dir, w.audio)) || !meaning || out.some((x) => x.word === w.word)) continue;
+      out.push({ word: w.word, meaning, img: img(pan.image), f: path.join(dir, w.audio), d: w.audio_sec || 0, from: n }); break;
+    }
+  }
+  return out.length ? out : null;
+})();
+// deterministic shuffle (same order in every language edition, so the en-timeline subtitles still match)
+const shuffled = (xs, salt) => { let h = 2166136261; for (const c of `${ID}:${salt}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+  const a = [...xs]; for (let i = a.length - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822519) >>> 0; const j = h % (i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+  if (a.length > 1 && a[0] === xs[0]) a.push(a.shift());   // never start where the story starts
+  return a; };
 
 // ---------- inputs ----------
 const pic = (name) => { for (const e of ['png', 'jpg']) { const f = path.join(UNIT, 'panels', name.replace(/\.(png|jpg)$/, '') + '.' + e); if (fs.existsSync(f)) return f; } return null; };
@@ -177,7 +211,9 @@ async function sentenceVoice(p) {   // → { f, d } for the panel's Round 1 line
 const hi = (text, words, en) => { let h = esc(text); [...words].sort((a, b) => b.length - a.length).forEach((w) => { h = h.replace(en || LANG === 'en' ? reOf(w) : new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), (m) => `<b style="background:${YEL};border-radius:12px;padding:0 12px">${m}</b>`); }); return h; };
 const blank = (text) => esc(text).replace(/\(\s*([^)]*_[^)]*)\)/g, (m, a) => `<b style="background:${YEL};border-radius:12px;padding:0 14px;letter-spacing:5px">${a.trim()}</b>`);
 const POS = { left: 30, center: 50, right: 70 };
-const page0 = (inner) => `<body style="margin:0;width:${W}px;height:${H}px;background:transparent;color:${INK};font-family:${FONT};font-weight:900;position:relative;overflow:hidden;word-break:keep-all">${inner}</body>`;
+let PRG = null;   // v2: 0..1 progress of the four laps, drawn as a thin bar at the bottom of every lap screen (null = none)
+const progBar = (x) => `<div style="position:absolute;left:0;right:0;bottom:0;height:14px;background:rgba(29,36,51,.35)"><div style="height:100%;width:${(Math.max(0, Math.min(1, x)) * 100).toFixed(1)}%;background:${YEL}"></div></div>`;
+const page0 = (inner) => `<body style="margin:0;width:${W}px;height:${H}px;background:transparent;color:${INK};font-family:${FONT};font-weight:900;position:relative;overflow:hidden;word-break:keep-all">${inner}${V2 && PRG != null ? progBar(PRG) : ''}</body>`;
 const chip = (label, n, total) => `<div style="position:absolute;left:40px;bottom:36px;background:${INK};color:#fff;font-size:32px;padding:10px 26px;border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.25)">${esc(label)}${n ? ` <span style="color:${YEL}">${n}/${total}</span>` : ''}</div>`;
 function bubble(html, pos, { en = false, note = '', count = '' } = {}) {
   const x = POS[pos] ?? 50, len = html.replace(/<[^>]+>/g, '').length, fs_ = en ? (len > 44 ? 58 : 66) : (len > 26 ? 60 : 70);
@@ -193,7 +229,7 @@ const revealCard = (ws) => `<div style="position:absolute;left:0;right:0;bottom:
 const howTag = (txt) => `<div style="position:absolute;left:0;right:0;bottom:150px;text-align:center"><span style="background:${YEL};color:${INK};font-size:56px;padding:14px 46px;border-radius:999px;border:6px solid ${INK}">${esc(txt)}</span></div>`;
 // small meaning box, bottom right (owner 2026-12-06: natural sentence stays the focus; the meaning sits small in a light box,
 // the picture behind it slightly blurred — the blur is done in ffmpeg from the box position, see renderGloss / scene video)
-const glossBox = (ws) => `<div id="gloss" style="position:absolute;right:40px;bottom:40px;background:rgba(255,255,255,0.72);border:2px solid rgba(255,255,255,0.95);border-radius:22px;padding:12px 28px;box-shadow:0 6px 20px rgba(16,22,38,.16)">${ws.map((w) => `<div style="font-size:38px;line-height:1.3;white-space:nowrap"><span style="color:${INK}">${esc(w.word)}</span> <span style="font-size:33px;font-weight:700;color:#3b4560">${esc(w.meaning)}</span></div>`).join('')}</div>`;
+const glossBox = (ws) => `<div id="gloss" style="position:absolute;right:40px;bottom:40px;background:rgba(255,255,255,0.72);border:2px solid rgba(255,255,255,0.95);border-radius:22px;padding:12px 28px;box-shadow:0 6px 20px rgba(16,22,38,.16)">${ws.map((w) => `<div style="font-size:38px;line-height:1.3;white-space:nowrap"><span style="color:${INK}">${esc(w.word)}</span> <span style="font-size:33px;font-weight:700;color:#3b4560">${esc(w.meaning)}</span>${V2 && w.synonym ? ` <span style="font-size:30px;font-weight:700;color:#0b7a3b">≈ ${esc(w.synonym)}</span>` : ''}</div>`).join('')}</div>`;
 const shade = (a) => `<div style="position:absolute;inset:0;background:rgba(16,22,38,${a})"></div>`;
 const ccCard = () => page0(`${shade(0.7)}<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center">
   <div style="font-size:120px;border:10px solid #fff;border-radius:28px;padding:0 44px;line-height:1.25">CC</div>
@@ -249,7 +285,87 @@ async function renderThumb() {
 }
 // --thumb-only: just the thumbnail (no video), for checking the look
 if (flag('thumb-only')) renderThumb().then((f) => console.log(`✔ ${f}`)).catch((e) => { console.error(e); process.exit(1); });
-if (!opt('retitle') && !opt('series-link') && !flag('thumb-only')) (async () => {
+// ---------- Shorts ----------
+// classic (owner 2026-12-09 #7): the opening quiz word as one ~15 s vertical video (16:9 picture in the middle).
+// v2 (owner 2026-12-10 #2): cfg.vocabShortsPerUnit per series (JR stays 1: made for kids, Shorts hardly travel), each a different
+// word from across the story, the picture cropped to fill the height (no empty bottom third), text kept clear of the Shorts UI.
+const BGVOL = ((cfg.bgmVolume || 0.14) * 0.8).toFixed(3);
+const waG = (w) => ({ f: aud(wordOf[w].audio), d: wordOf[w].audio_sec || dur(aud(wordOf[w].audio)) });
+function shortPicks() {
+  const want = V2 ? Number(cfg.vocabShortsPerUnit?.[U.series] ?? cfg.vocabShortsPerUnit?.default ?? 1) : 1;
+  const out = [{ p: HOOKP, w: HOOKW }];
+  const n = U.panels.length, cand = U.panels.filter((p) => p !== HOOKP && p.target_words.length === 1 && wordOf[p.target_words[0]]);
+  for (const at of [0.5, 0.85, 0.3, 0.7, 1]) {
+    if (out.length >= want) break;
+    const best = cand.filter((p) => !out.some((o) => o.p === p)).sort((x, y) => Math.abs(U.panels.indexOf(x) / (n - 1) - at) - Math.abs(U.panels.indexOf(y) / (n - 1) - at))[0];
+    if (best) out.push({ p: best, w: wordOf[best.target_words[0]] });
+  }
+  return out.slice(0, Math.max(1, want));
+}
+async function buildShorts() {
+  fs.mkdirSync(TMP, { recursive: true });   // the main build already removed its scratch folder
+  const SW = 1080, SH = 1920, col = { JR: '#FFD400', AD: '#3DDC84', TC: '#4FA3FF', IE: '#B98CFF', TF: '#FF9F43' }[U.series] || YEL;
+  const sb = await chromium.launch(); const sp = await sb.newPage({ viewport: { width: SW, height: SH } });
+  const shot = async (inner) => { const o = tmp('png'), f = o.replace(/\.png$/, '.html');
+    fs.writeFileSync(f, `<!doctype html><meta charset="utf-8"><style>html,body{margin:0;width:${SW}px;height:${SH}px;overflow:hidden}</style><body style="background:linear-gradient(#141b2e,#0b1220);color:#fff;font-family:${FONT};font-weight:900;position:relative;word-break:keep-all">${inner}</body>`);
+    await sp.goto(`file://${f}`); await sp.evaluate(() => document.fonts.ready); await sp.screenshot({ path: o }); return o; };
+  const files = [];
+  for (const [si, { p, w }] of shortPicks().entries()) {
+    const sentence = arr(p.step1).map((l) => hi(l, [w.word])).join('<br>');
+    const badge = `<div style="position:absolute;left:60px;top:${V2 ? 70 : 90}px;background:${col};color:${INK};font-size:44px;padding:8px 30px;border-radius:16px;border:5px solid ${INK}">${esc(S.series[U.series] || T('badge'))} · ${esc(U.level)}</div>`;
+    const xPos = { left: 30, center: 50, right: 70 }[arr(p.speaker_position)[0]] ?? 50;
+    const frame = V2
+      ? (top, mid = '', dim = false) => `${badge}
+      <div style="position:absolute;left:0;right:0;top:150px;height:270px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 50px">${top}</div>
+      <div style="position:absolute;left:0;top:430px;width:${SW}px;height:900px;overflow:hidden"><img src="file://${pic(p.image)}" style="width:100%;height:100%;object-fit:cover;object-position:${xPos}% 40%;${dim ? 'filter:brightness(.45)' : ''}"></div>
+      <div style="position:absolute;left:40px;right:130px;top:1270px;background:#fff;color:${INK};border:7px solid ${INK};border-radius:36px;padding:24px 34px;font-size:52px;line-height:1.35;text-align:center">${sentence}</div>${mid}`
+      : (top, mid = '', dim = false) => `${badge}
+      <div style="position:absolute;left:0;right:0;top:170px;height:350px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 50px">${top}</div>
+      <img src="file://${pic(p.image)}" style="position:absolute;left:0;top:540px;width:${SW}px;height:${Math.round(SW * 9 / 16)}px;object-fit:cover;${dim ? 'filter:brightness(.45)' : ''}">
+      <div style="position:absolute;left:50px;right:50px;top:1180px;background:#fff;color:${INK};border:7px solid ${INK};border-radius:36px;padding:26px 36px;font-size:54px;line-height:1.35;text-align:center">${sentence}</div>${mid}`;
+    const ask = `<div style="font-size:${V2 ? 86 : 92}px;line-height:1.2">🤔 ${T('hookAsk', { word: `<span style="color:${YEL}">${esc(w.word)}</span>` })}</div>`;
+    const count = (n) => V2 ? `<div style="position:absolute;left:50%;top:1110px;transform:translateX(-50%);width:170px;height:170px;border-radius:50%;background:${YEL};border:9px solid ${INK};color:${INK};display:flex;align-items:center;justify-content:center;font-size:110px">${n}</div>`
+      : `<div style="position:absolute;left:50%;top:1400px;transform:translateX(-50%);width:170px;height:170px;border-radius:50%;background:${YEL};border:9px solid ${INK};color:${INK};display:flex;align-items:center;justify-content:center;font-size:110px">${n}</div>`;
+    const reveal = `<div style="background:#fff;color:${INK};border:8px solid ${INK};border-radius:40px;padding:${V2 ? '18px 44px' : '24px 50px'}"><div style="font-size:${w.word.length > 10 ? 90 : 116}px;line-height:1.1">${esc(w.word)}</div><div style="font-size:${w.meaning.length > 14 ? 52 : 66}px;margin-top:10px"><span style="background:${YEL};border-radius:14px;padding:0 18px">${esc(w.meaning)}</span></div></div>`;
+    const more = `<div style="position:absolute;left:0;right:0;top:${V2 ? 1150 : 1420}px;text-align:center"><span style="background:#ff2d2d;color:#fff;font-size:${V2 ? 52 : 56}px;padding:16px 40px;border-radius:20px">${esc(T('shortMore', { n: U.words.length }))}</span></div>`;
+    const sv = await sentenceVoice(p), wa1 = waG(w.word), dA = Math.max(2.4, (sv ? sv.d : wa1.d) + 1.0);
+    const parts = [{ f: await shot(frame(ask)), d: dA }];
+    for (const n of [3, 2, 1]) parts.push({ f: await shot(frame(ask, count(n))), d: 0.8 });
+    const dR = Math.max(3.0, 0.3 + wa1.d * 2 + 1.4); parts.push({ f: await shot(frame(reveal)), d: dR });
+    parts.push({ f: await shot(frame(reveal, more, true)), d: 3.2 });
+    const sl = parts.reduce((a, x) => a + x.d, 0), sil = tmp('mp4');
+    sh(`ffmpeg -y -loglevel error ${parts.map((x) => `-loop 1 -t ${x.d.toFixed(3)} -framerate ${FPS} -i "${x.f}"`).join(' ')} -filter_complex "${parts.map((_, k) => `[${k}:v]fps=${FPS},format=yuv420p,setsar=1[v${k}]`).join(';')};${parts.map((_, k) => `[v${k}]`).join('')}concat=n=${parts.length}:v=1:a=0[v]" -map "[v]" -c:v libx264 -preset veryfast -crf 21 -r ${FPS} "${sil}"`);
+    const tR = dA + 2.4, sev = [{ f: sv ? sv.f : wa1.f, at: 0.4 }, { f: wa1.f, at: tR + 0.3 }, { f: wa1.f, at: tR + 0.3 + wa1.d + 0.6 }];
+    const svoice = tmp('wav'); sh(`ffmpeg -y -loglevel error ${sev.map((e) => `-i "${e.f}"`).join(' ')} -filter_complex "${sev.map((e, k) => `[${k}:a]aresample=44100,aformat=channel_layouts=mono,adelay=${Math.round(e.at * 1000)}[a${k}]`).join(';')};${sev.map((_, k) => `[a${k}]`).join('')}amix=inputs=${sev.length}:normalize=0:duration=longest,apad=whole_dur=${sl.toFixed(3)}[a]" -map "[a]" -t ${sl.toFixed(3)} -c:a pcm_s16le "${svoice}"`);
+    const file = path.join(OUT, `${ID}.short${si ? si + 1 : ''}.mp4`), sbgm = pickBgm(cfg.bgm, `${ID}-short${si}`, ROOT);
+    const smix = sbgm ? `-stream_loop -1 -i "${sbgm}" -filter_complex "[1:a]asplit=2[v1][sc];[2:a]volume=${BGVOL},afade=t=in:d=1,afade=t=out:st=${Math.max(0, sl - 1.5).toFixed(2)}:d=1.5[bg];[bg][sc]sidechaincompress=threshold=0.015:ratio=6:attack=30:release=600[bgd];[v1][bgd]amix=inputs=2:duration=first:normalize=0[a]" -map 0:v -map "[a]"` : '-map 0:v -map 1:a';
+    sh(`ffmpeg -y -loglevel error -i "${sil}" -i "${svoice}" ${smix} -c:v copy -c:a aac -b:a 160k -ar 44100 -ac 2 -t ${sl.toFixed(3)} -movflags +faststart "${file}"`);
+    console.log(`✔ short ${file} (${sl.toFixed(1)} s, word "${w.word}")`);
+    files.push({ file, w });
+  }
+  await sb.close();
+  fs.rmSync(TMP, { recursive: true, force: true });
+  return files;
+}
+// public Shorts; each description's first line links the main video when there is one. The publisher reads every
+// "short uploaded …" line (plan/shorts.json → the PC helper sets "Related video", no API for that).
+async function uploadShorts(files, mainId) {
+  const { upload } = require('./upload');
+  const sub = cfg.channelIds?.[CHANNEL] ? `🔔 ${T('subWord')}: https://www.youtube.com/channel/${cfg.channelIds[CHANNEL]}?sub_confirmation=1` : null;
+  for (const { file, w } of files) { try {
+    const sTitle = `${T('hookAsk', { word: w.word })} | ${S.series[U.series] || T('badge')} #shorts`.slice(0, 100);
+    const sDesc = [mainId ? `▶ ${T('shortMore', { n: U.words.length })}: https://youtu.be/${mainId}` : sub, '', `${w.word} — ${w.meaning}`, '', T('aiNote'), '', [...S.hashtags, 'shorts'].map((h) => `#${h}`).join(' ')].filter((x) => x !== null).join('\n');
+    const su = await upload(CHANNEL, { title: sTitle, description: sDesc, tags: [...S.tags, w.word, 'shorts'].slice(0, 20), categoryId: '27', defaultLanguage: { zh: 'zh-TW' }[LANG] || LANG }, file, null, { review: false, publishNow: true, expectChannel: cfg.channelIds?.[CHANNEL] || null, madeForKids: KIDS });
+    console.log(`✔ short uploaded to "${CHANNEL}" (PUBLIC) ${su.url}${mainId ? ` for https://youtu.be/${mainId}` : ' (shorts only)'}${su.duplicate ? ' (already there)' : ''}`);
+  } catch (e) { console.log(`⚠ short NOT uploaded (${String(e.message).split('\n')[0]})`); } }
+}
+// --shorts-only (owner 2026-12-10 #6: ja/zh mains paused): build the Shorts; with --upload --public put them up without a main video
+if (SHORTS_ONLY && !opt('retitle') && !opt('series-link')) (async () => {
+  const files = await buildShorts();
+  if (flag('upload') && flag('public')) await uploadShorts(files, null);
+})().catch((e) => { console.error(e.stderr?.toString() || e); process.exit(1); });
+
+if (!opt('retitle') && !opt('series-link') && !flag('thumb-only') && !SHORTS_ONLY) (async () => {
   const browser = SRTFOR ? { close() {} } : await chromium.launch();
   const page = SRTFOR ? null : await browser.newPage({ viewport: { width: W, height: H } });
   const render = async (html, out, opaque) => { if (SRTFOR) return null; const o = out || tmp('png'), f = o.replace(/\.png$/, '.html'); fs.writeFileSync(f, `<!doctype html><meta charset="utf-8">${html}`);
@@ -270,19 +386,31 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only')) (async () => 
   const wa = (w) => ({ f: aud(wordOf[w].audio), d: wordOf[w].audio_sec || dur(aud(wordOf[w].audio)) });
   const total = U.panels.length;
 
-  { const hp = HOOKP, hw = HOOKW, ha = wa(hw.word);   // panel 2's word: the answer comes ~15 s later in Round 1
+  if (V2) {   // v2: ask, 3-2-1, answer — the hook is paid off within ~8 s, then straight into the story
+    const hp = HOOKP, hw = HOOKW, ha = wa(hw.word), b = bubble(arr(hp.step1).map((l) => hi(l, [hw.word])).join('<br>'), arr(hp.speaker_position)[0]);
+    const askP = (n) => page0(b + `<div style="position:absolute;left:0;right:0;bottom:120px;text-align:center"><div style="display:inline-block;background:${INK};color:#fff;font-size:66px;padding:16px 50px;border-radius:999px">🤔 ${T('hookAsk', { word: `<span style="color:${YEL}">${esc(hw.word)}</span>` })}</div></div>` +
+      (n ? `<div style="position:absolute;right:60px;bottom:50px;width:170px;height:170px;border-radius:50%;background:${YEL};border:8px solid ${INK};display:flex;align-items:center;justify-content:center;font-size:110px">${n}</div>` : ''));
+    const parts = [{ ov: await render(askP(0)), d: Math.max(1.6, 0.5 + ha.d + 0.6), cc: T('hookAsk', { word: hw.word }) }];
+    for (const n of [3, 2, 1]) parts.push({ ov: await render(askP(n)), d: 0.8, cc: T('hookAsk', { word: hw.word }) });
+    const tR = parts.reduce((a, x) => a + x.d, 0);
+    parts.push({ ov: await render(page0(b + revealCard([hw]) + howTag(T('hookMore', { n: U.words.length })))), d: Math.max(2.8, 0.3 + ha.d + 1.8), cc: `${hw.word} = ${hw.meaning} — ${T('hookMore', { n: U.words.length })}` });
+    scene(pic(hp.image), parts, [{ f: ha.f, at: 0.5 }, { f: ha.f, at: tR + 0.3 }]);
+  } else { const hp = HOOKP, hw = HOOKW, ha = wa(hw.word);   // panel 2's word: the answer comes ~15 s later in Round 1
     scene(pic(hp.image), [{ ov: await render(hookCard(hp, hw)), d: Math.max(4.2, 2.0 + ha.d + 1.0), cc: `${T('hookAsk', { word: hw.word })} ${T('hookSub')}` }], [{ f: ha.f, at: 0.5 }, { f: ha.f, at: 2.0 }]); }
   if (S.ccHead || SRTFOR) scene(OPEN, [{ ov: await render(ccCard()), d: 5, cc: S.ccHead ? `${S.ccHead} ${S.ccSteps}` : T('ccNote') }]);   // English edition: meanings in the viewer's own language come from auto-translated subtitles
 
-  if (PREV) {   // owner 2026-12-09 (#5): three words from the previous unit, picture → 3-2-1 → word + meaning
-    chapters.push({ t: 0, label: T('reviewHead') });
-    scene(OPEN, [{ ov: await render(roundCard('REVIEW', T('reviewHead'), T('reviewSub'))), d: 2.4, cc: `${T('reviewHead')} — ${T('reviewSub')}` }]);
-    for (const [i, w] of PREV.entries()) {
-      const d = w.d || dur(w.f), c = chip(T('reviewHead'), i + 1, 3), ask = (n) => page0(`<div style="position:absolute;left:0;right:0;top:40px;text-align:center"><span style="background:${INK};color:#fff;font-size:60px;padding:14px 44px;border-radius:999px">${esc(T('recallAsk'))} <span style="color:${YEL};letter-spacing:4px">${esc(gap(w.word))}</span></span></div><div style="position:absolute;right:60px;bottom:50px;width:150px;height:150px;border-radius:50%;background:${YEL};border:8px solid ${INK};display:flex;align-items:center;justify-content:center;font-size:96px;color:${INK}">${n}</div>${c}`);
-      const parts = []; for (const n of [3, 2, 1]) parts.push({ ov: await render(ask(n)), d: 0.8, cc: `${T('recallAsk')} ${gap(w.word)}` });   // first letter as a hint, like Round 2
+  const reviewScenes = async (list, head, sub) => {   // picture → 3-2-1 → word + meaning (classic: previous unit at the start; v2: spaced, at the end)
+    scene(OPEN, [{ ov: await render(roundCard('REVIEW', head, sub)), d: 2.4, cc: `${head} — ${sub}` }]);
+    for (const [i, w] of list.entries()) {
+      const d = w.d || dur(w.f), c = chip(head, i + 1, list.length), ask = (n) => page0(`<div style="position:absolute;left:0;right:0;top:40px;text-align:center"><span style="background:${INK};color:#fff;font-size:60px;padding:14px 44px;border-radius:999px">${esc(T('recallAsk'))} <span style="color:${YEL};letter-spacing:4px">${esc(gap(w.word))}</span></span></div><div style="position:absolute;right:60px;bottom:50px;width:150px;height:150px;border-radius:50%;background:${YEL};border:8px solid ${INK};display:flex;align-items:center;justify-content:center;font-size:96px;color:${INK}">${n}</div>${c}`);
+      const parts = []; for (const n of [3, 2, 1]) parts.push({ ov: await render(ask(n)), d: 0.8, cc: `${T('recallAsk')} ${gap(w.word)}` });
       parts.push({ ov: await render(recallShow(w, i, c)), d: Math.max(1.8, d + 1.0), cc: `${w.word} = ${w.meaning}` });
       scene(w.img, parts, [{ f: w.f, at: 2.5 }]);
     }
+  };
+  if (PREV && !V2) {   // owner 2026-12-09 (#5): three words from the previous unit, picture → 3-2-1 → word + meaning
+    chapters.push({ t: 0, label: T('reviewHead') });
+    await reviewScenes(PREV, T('reviewHead'), T('reviewSub'));
   }
   if (FLOW === 'nuance') {   // 7-second demo of the method on the first word, so the viewer gets the idea before the story starts
     const p = U.panels[0], w = wordOf[p.target_words[0]], pos = arr(p.speaker_position)[0], b = bubble(arr(p.step1).map((l) => hi(l, [w.word])).join('<br>'), pos);
@@ -292,6 +420,7 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only')) (async () => 
   chapters.push({ t: chapters.length ? now() : 0, label: T('r1') });   // no review: Round 1 is the first chapter (00:00, hook included)
   scene(OPEN, [{ ov: await render(roundCard('ROUND 1', T(FLOW === 'nuance' ? 'r1HeadN' : 'r1Head'), T(FLOW === 'nuance' ? 'r1SubN' : 'r1Sub'))), d: 2.6, cc: FLOW === 'nuance' ? `${T('r1HeadN')} ${T('r1SubN')}` : `${T('r1Head')} ${T('r1Sub')}` }]);
   for (const [k, p] of U.panels.entries()) {
+    PRG = k / total * 0.25;
     const lines = arr(p.step1), pos = arr(p.speaker_position), sounds = []; let t = 1.3;
     const sv = await sentenceVoice(p);   // whole sentence: native language with the English word (owner 2026-12-08)
     if (sv) { sounds.push({ f: sv.f, at: 0.6 }); t = 0.6 + sv.d + 0.5; }
@@ -308,42 +437,60 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only')) (async () => 
     if (!cfg.vocabGloss) { scene(pic(p.image), [{ ov: await render(page0(b1)), d: Math.max(5.5, t + 2.2), cc: lines.join(' ') }], sounds); continue; }
     // with the sentence voice, the English word is heard once more while its meaning box is up
     // owner 2026-12-09 (#2): a 1-second "what could it mean?" beat before the meaning box, so Round 1 really is a guess
-    let dB = Math.max(2.6, 5.5 - (t + 0.4)); const dA = t + 0.4, dQ = 1.0;
+    let dB = Math.max(2.6, 5.5 - (t + 0.4)); const dA = t + 0.4, dQ = V2 ? 1.5 : 1.0;   // v2 (owner 2026-12-10): 1.5 s to guess
     if (sv) { let tw = dA + dQ + 0.3; p.target_words.forEach((x) => { sounds.push({ f: wa(x).f, at: tw }); tw += wa(x).d + 0.5; }); dB = Math.max(2.2, tw - dA - dQ + 0.6); }
     const G = await renderGloss(page0(b1 + glossBox(p.target_words.map((x) => wordOf[x]))));
     scene(pic(p.image), [{ ov: await render(page0(b1)), d: dA, cc: lines.join(' ') }, { ov: await render(page0(b1 + guessTag())), d: dQ, cc: T('guess') }, { ov: G.ov, blur: G.blur, d: dB, cc: lines.join(' ') }], sounds);
   }
 
-  if (FLOW !== 'nuance') chapters.push({ t: now(), label: T('check') });
-  if (FLOW !== 'nuance') scene(OPEN, [{ ov: await render(roundCard('CHECK', T('check'), T('checkSub'), subStrip())), d: 3.2, cc: `${T('check')} — ${T('checkSub')}` }]);
-  for (const [i, w] of (FLOW === 'nuance' ? [] : U.words).entries()) { const a = wa(w.word);
+  PRG = null;
+  if (FLOW !== 'nuance' && !V2) chapters.push({ t: now(), label: T('check') });
+  if (FLOW !== 'nuance' && !V2) scene(OPEN, [{ ov: await render(roundCard('CHECK', T('check'), T('checkSub'), subStrip())), d: 3.2, cc: `${T('check')} — ${T('checkSub')}` }]);
+  for (const [i, w] of (FLOW === 'nuance' || V2 ? [] : U.words).entries()) { const a = wa(w.word);
     scene(pic(panelOf(w.panel).image), [{ ov: await render(wordCard(w, i)), d: Math.max(2.4, 0.4 + a.d + 1.2), cc: `${w.word} (${w.pos}) = ${w.meaning}${w.synonym ? ` (≈ ${w.synonym})` : ''}${w.collocation ? `. ${w.collocation}` : ''}` }], [{ f: a.f, at: 0.4 }]); }   // owner 2026-12-09 (#2): shorter check
 
   chapters.push({ t: now(), label: T('r2') });
-  scene(OPEN, [{ ov: await render(roundCard('ROUND 2', T('r2Head'), T('r2Sub'), FLOW === 'nuance' ? subStrip() : '')), d: FLOW === 'nuance' ? 3.2 : 2.6, cc: `${T('r2Head')} — ${T('r2Sub')}` }]);
-  for (const [k, p] of U.panels.entries()) {
+  const tipLine = V2 ? `<div style="position:absolute;left:0;right:0;top:110px;text-align:center"><span style="background:${YEL};color:${INK};font-size:44px;padding:10px 34px;border-radius:999px;border:5px solid ${INK}">✋ ${esc(T('scoreTip'))}</span></div>` : '';
+  scene(OPEN, [{ ov: await render(roundCard('ROUND 2', T('r2Head'), T('r2Sub'), (FLOW === 'nuance' || V2 ? subStrip() : '') + tipLine)), d: FLOW === 'nuance' || V2 ? 3.4 : 2.6, cc: `${T('r2Head')} — ${T('r2Sub')}${V2 ? ` ${T('scoreTip')}` : ''}` }]);
+  for (const [k, p] of (V2 ? shuffled(U.panels, 'r2') : U.panels).entries()) {
+    PRG = V2 ? 0.25 + k / total * 0.25 : null;
     const pos = arr(p.speaker_position)[0], q = arr(p.step2).map(blank).join('<br>'), a = arr(p.step1).map((l) => hi(l, p.target_words)).join('<br>'), c = chip(T('r2'), k + 1, total);
     const qc = arr(p.step2).join(' ').replace(/[()]/g, '').replace(/_+/g, '…').replace(/\s+/g, ' ');
-    const parts = [{ ov: await render(page0(bubble(q, pos) + c)), d: 1.6, cc: qc }];
+    const parts = [{ ov: await render(page0(bubble(q, pos) + c)), d: V2 ? 1.0 : 1.6, cc: qc }];
     for (const n of [3, 2, 1]) parts.push({ ov: await render(page0(bubble(q, pos, { count: n }) + c)), d: 1, cc: qc });
-    const sounds = []; let t = 4.6 + 0.25; p.target_words.forEach((w) => { sounds.push({ f: wa(w).f, at: t }); t += wa(w).d + 0.6; });
-    parts.push({ ov: await render(page0(bubble(a, pos) + c)), d: Math.max(2.8, t - 4.6 + 1.2), cc: arr(p.step1).join(' ') });
+    const t0 = V2 ? 4.0 : 4.6, sounds = []; let t = t0 + 0.25; p.target_words.forEach((w) => { sounds.push({ f: wa(w).f, at: t }); t += wa(w).d + 0.6; });
+    parts.push({ ov: await render(page0(bubble(a, pos) + c)), d: Math.max(V2 ? 2.4 : 2.8, t - t0 + 1.2), cc: arr(p.step1).join(' ') });
     scene(pic(p.image), parts, sounds);
   }
 
   chapters.push({ t: now(), label: T('r3') });
-  scene(OPEN, [{ ov: await render(roundCard('ROUND 3', T('r3Head'), T('r3Sub'))), d: 2.6, cc: `${T('r3Head')} — ${T('r3Sub')}` }]);
-  for (const [k, p] of U.panels.entries()) {
+  PRG = null;
+  scene(OPEN, [{ ov: await render(roundCard('ROUND 3', T('r3Head'), T('r3Sub'))), d: V2 ? 2.2 : 2.6, cc: `${T('r3Head')} — ${T('r3Sub')}` }]);
+  for (const [k, p] of (V2 ? shuffled(U.panels, 'r3') : U.panels).entries()) {
+    PRG = V2 ? 0.5 + k / total * 0.25 : null;
     const pos = arr(p.speaker_position)[0], en = arr(p.step3).map((l) => hi(l, p.target_words, true)).join('<br>');
     const pv = panelVoice(p), c = chip(T('r3'), k + 1, total), d = pv.d, r3cc = SRTFOR ? arr(p.step1).join(' ') : arr(p.step3).join(' ');
     scene(pic(p.image), [{ ov: await render(page0(bubble(en, pos, { en: true, note: `🔊 ${T('listen')}` }) + c)), d: 0.5 + d + 0.4, cc: r3cc }, { ov: await render(page0(bubble(en, pos, { en: true, note: `🎤 ${T('repeat')}` }) + c)), d: d + 1.1, cc: r3cc }], [{ f: pv.f, at: 0.5 }]);
   }
 
   chapters.push({ t: now(), label: T('chRecall') });
-  scene(OPEN, [{ ov: await render(roundCard('FINAL', T('recall'), T('recallSub'))), d: 2.6, cc: `${T('recall')} — ${T('recallSub')}` }]);
-  for (const [i, w] of U.words.entries()) scene(pic(panelOf(w.panel).image), [{ ov: await render(recallAsk(i)), d: 2, cc: T('recallAsk') }, { ov: await render(recallShow(w, i)), d: Math.max(1.6, wa(w.word).d + 0.9), cc: `${w.word} = ${w.meaning}` }], [{ f: wa(w.word).f, at: 2.15 }]);
+  PRG = null;
+  scene(OPEN, [{ ov: await render(roundCard('FINAL', T('recall'), T('recallSub'))), d: V2 ? 2.2 : 2.6, cc: `${T('recall')} — ${T('recallSub')}` }]);
+  const finalWords = V2 ? shuffled(U.words, 'final') : U.words;
+  for (const [i, w] of finalWords.entries()) {
+    PRG = V2 ? 0.75 + i / finalWords.length * 0.25 : null;
+    scene(pic(panelOf(w.panel).image), [{ ov: await render(recallAsk(i)), d: 2, cc: T('recallAsk') }, { ov: await render(recallShow(w, i)), d: Math.max(1.6, wa(w.word).d + 0.9), cc: `${w.word} = ${w.meaning}` }], [{ f: wa(w.word).f, at: 2.15 }]);
+  }
 
-  scene(END, [{ ov: await render(endCard()), d: 9, cc: `${T('endLine', { n: U.words.length })} ${U.words.map((w) => w.word).join(', ')}` }]);
+  PRG = null;
+  if (V2 && SPACED) { chapters.push({ t: now(), label: T('bonusHead') }); await reviewScenes(SPACED, T('bonusHead'), T('bonusSub')); }
+  if (V2) {   // how many did you get? (self-score; asks for a comment only where comments exist — not on made-for-kids videos)
+    const n = U.words.length, a = Math.ceil(n * 0.83), b = Math.ceil(n * 0.58);
+    const lines = T('scoreLines', { a, b, c: a - 1 }), ask = KIDS ? '' : `<div style="font-size:44px;margin-top:26px;background:#fff;color:${INK};padding:8px 30px;border-radius:999px">💬 ${esc(T('scoreAsk'))}</div>`;
+    scene(END, [{ ov: await render(page0(`${shade(0.7)}<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center">
+      <div style="font-size:50px;color:${YEL}">SCORE</div><div style="font-size:110px;margin-top:6px">${esc(T('scoreHead'))}</div><div style="font-size:46px;margin-top:22px;font-weight:700;max-width:1600px">${esc(lines)}</div>${ask}</div>`)), d: 4.5, cc: `${T('scoreHead')} ${lines}${KIDS ? '' : ` ${T('scoreAsk')}`}` }]);
+  }
+  scene(END, [{ ov: await render(endCard()), d: V2 ? 8 : 9, cc: `${T('endLine', { n: U.words.length })} ${U.words.map((w) => w.word).join(', ')}` }]);
 
   // ---------- subtitles (.srt): what each screen says, so YouTube can auto-translate it into the viewer's language ----------
   const cues = []; { let t = 0; for (const s of scenes) for (const p of s.parts) { if (p.cc) { const last = cues.at(-1); if (last && last.text === p.cc && Math.abs(last.b - t) < 0.01) last.b = t + p.d; else cues.push({ a: t, b: t + p.d, text: p.cc }); } t += p.d; } }
@@ -386,42 +533,9 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only')) (async () => 
   const thumb = await renderThumb();
   fs.rmSync(TMP, { recursive: true, force: true });
 
-  // ---------- one-word Short (owner 2026-12-09 #7): the opening quiz as a ~15 s vertical video that sends viewers to this one ----------
-  // only for the native-language channels in cfg.vocabShorts (en/testhub has a low upload limit). Built on every run (artifact),
-  // uploaded only together with a public main video.
-  let shortFile = null;
-  if ((cfg.vocabShorts || []).includes(CHANNEL)) {
-    fs.mkdirSync(TMP, { recursive: true });   // the main build already removed its scratch folder
-    const SW = 1080, SH = 1920, w = HOOKW, p = HOOKP, col = { JR: '#FFD400', AD: '#3DDC84', TC: '#4FA3FF', IE: '#B98CFF', TF: '#FF9F43' }[U.series] || YEL;
-    const sb = await chromium.launch(); const sp = await sb.newPage({ viewport: { width: SW, height: SH } });
-    const shot = async (inner) => { const o = tmp('png'), f = o.replace(/\.png$/, '.html');
-      fs.writeFileSync(f, `<!doctype html><meta charset="utf-8"><style>html,body{margin:0;width:${SW}px;height:${SH}px;overflow:hidden}</style><body style="background:linear-gradient(#141b2e,#0b1220);color:#fff;font-family:${FONT};font-weight:900;position:relative;word-break:keep-all">${inner}</body>`);
-      await sp.goto(`file://${f}`); await sp.evaluate(() => document.fonts.ready); await sp.screenshot({ path: o }); return o; };
-    const sentence = arr(p.step1).map((l) => hi(l, [w.word])).join('<br>');
-    const frame = (top, mid = '', dim = false) => `<div style="position:absolute;left:60px;top:90px;background:${col};color:${INK};font-size:44px;padding:8px 30px;border-radius:16px;border:5px solid ${INK}">${esc(S.series[U.series] || T('badge'))} · ${esc(U.level)}</div>
-      <div style="position:absolute;left:0;right:0;top:170px;height:350px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 50px">${top}</div>
-      <img src="file://${pic(p.image)}" style="position:absolute;left:0;top:540px;width:${SW}px;height:${Math.round(SW * 9 / 16)}px;object-fit:cover;${dim ? 'filter:brightness(.45)' : ''}">
-      <div style="position:absolute;left:50px;right:50px;top:1180px;background:#fff;color:${INK};border:7px solid ${INK};border-radius:36px;padding:26px 36px;font-size:54px;line-height:1.35;text-align:center">${sentence}</div>${mid}`;
-    const ask = `<div style="font-size:92px;line-height:1.2">🤔 ${T('hookAsk', { word: `<span style="color:${YEL}">${esc(w.word)}</span>` })}</div>`;
-    const count = (n) => `<div style="position:absolute;left:50%;top:1400px;transform:translateX(-50%);width:170px;height:170px;border-radius:50%;background:${YEL};border:9px solid ${INK};color:${INK};display:flex;align-items:center;justify-content:center;font-size:110px">${n}</div>`;
-    const reveal = `<div style="background:#fff;color:${INK};border:8px solid ${INK};border-radius:40px;padding:24px 50px"><div style="font-size:${w.word.length > 10 ? 96 : 120}px;line-height:1.1">${esc(w.word)}</div><div style="font-size:${w.meaning.length > 14 ? 54 : 70}px;margin-top:12px"><span style="background:${YEL};border-radius:14px;padding:0 18px">${esc(w.meaning)}</span></div></div>`;
-    const more = `<div style="position:absolute;left:0;right:0;top:1420px;text-align:center"><span style="background:#ff2d2d;color:#fff;font-size:56px;padding:16px 40px;border-radius:20px">${esc(T('shortMore', { n: U.words.length }))}</span></div>`;
-    const sv = await sentenceVoice(p), wa1 = wa(w.word), dA = Math.max(2.4, (sv ? sv.d : wa1.d) + 1.0);
-    const parts = [{ f: await shot(frame(ask)), d: dA }];
-    for (const n of [3, 2, 1]) parts.push({ f: await shot(frame(ask, count(n))), d: 0.8 });
-    const dR = Math.max(3.0, 0.3 + wa1.d * 2 + 1.4); parts.push({ f: await shot(frame(reveal)), d: dR });
-    parts.push({ f: await shot(frame(reveal, more, true)), d: 3.2 });
-    await sb.close();
-    const sl = parts.reduce((a, x) => a + x.d, 0), sil = tmp('mp4');
-    sh(`ffmpeg -y -loglevel error ${parts.map((x) => `-loop 1 -t ${x.d.toFixed(3)} -framerate ${FPS} -i "${x.f}"`).join(' ')} -filter_complex "${parts.map((_, k) => `[${k}:v]fps=${FPS},format=yuv420p,setsar=1[v${k}]`).join(';')};${parts.map((_, k) => `[v${k}]`).join('')}concat=n=${parts.length}:v=1:a=0[v]" -map "[v]" -c:v libx264 -preset veryfast -crf 21 -r ${FPS} "${sil}"`);
-    const tR = dA + 2.4, sev = [{ f: sv ? sv.f : wa1.f, at: 0.4 }, { f: wa1.f, at: tR + 0.3 }, { f: wa1.f, at: tR + 0.3 + wa1.d + 0.6 }];
-    const svoice = tmp('wav'); sh(`ffmpeg -y -loglevel error ${sev.map((e) => `-i "${e.f}"`).join(' ')} -filter_complex "${sev.map((e, k) => `[${k}:a]aresample=44100,aformat=channel_layouts=mono,adelay=${Math.round(e.at * 1000)}[a${k}]`).join(';')};${sev.map((_, k) => `[a${k}]`).join('')}amix=inputs=${sev.length}:normalize=0:duration=longest,apad=whole_dur=${sl.toFixed(3)}[a]" -map "[a]" -t ${sl.toFixed(3)} -c:a pcm_s16le "${svoice}"`);
-    shortFile = path.join(OUT, `${ID}.short.mp4`); const sbgm = pickBgm(cfg.bgm, ID + '-short', ROOT);
-    const smix = sbgm ? `-stream_loop -1 -i "${sbgm}" -filter_complex "[1:a]asplit=2[v1][sc];[2:a]volume=${vol},afade=t=in:d=1,afade=t=out:st=${Math.max(0, sl - 1.5).toFixed(2)}:d=1.5[bg];[bg][sc]sidechaincompress=threshold=0.015:ratio=6:attack=30:release=600[bgd];[v1][bgd]amix=inputs=2:duration=first:normalize=0[a]" -map 0:v -map "[a]"` : '-map 0:v -map 1:a';
-    sh(`ffmpeg -y -loglevel error -i "${sil}" -i "${svoice}" ${smix} -c:v copy -c:a aac -b:a 160k -ar 44100 -ac 2 -t ${sl.toFixed(3)} -movflags +faststart "${shortFile}"`);
-    console.log(`✔ short ${shortFile} (${sl.toFixed(1)} s, word "${w.word}")`);
-    fs.rmSync(TMP, { recursive: true, force: true });
-  }
+  // ---------- Shorts (owner 2026-12-09 #7; v2 2026-12-10 #2: several per unit, full-height layout) — see buildShorts() ----------
+  const shortFiles = (cfg.vocabShorts || []).includes(CHANNEL) ? await buildShorts() : [];
+  const shortFile = shortFiles[0]?.file || null;
 
   // ---------- QA + metadata ----------
   const warnings = []; if (length > 8 * 60) warnings.push(`video is ${mmss(length)} (longer than 8 minutes)`);
@@ -453,12 +567,15 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only')) (async () => 
   }
   // the Short goes up only with a public main video; its first description line points to it. The publisher records
   // "short uploaded … for <main>" and lists the pair in plan/shorts.json, so the PC helper sets the Shorts "Related video" (no API for that).
-  if (shortFile && pub && up.id) { try {
-    const sTitle = `${T('hookAsk', { word: HOOKW.word })} | ${S.series[U.series] || T('badge')} #shorts`.slice(0, 100);
-    const sDesc = [`▶ ${T('shortMore', { n: U.words.length })}: https://youtu.be/${up.id}`, '', `${HOOKW.word} — ${HOOKW.meaning}`, '', T('aiNote'), '', [...S.hashtags, 'shorts'].map((h) => `#${h}`).join(' ')].join('\n');
-    const su = await upload(CHANNEL, { title: sTitle, description: sDesc, tags: [...S.tags, HOOKW.word, 'shorts'].slice(0, 20), categoryId: '27', defaultLanguage: { zh: 'zh-TW' }[LANG] || LANG }, shortFile, null, { review: false, publishNow: true, expectChannel: cfg.channelIds?.[CHANNEL] || null, madeForKids: KIDS });
-    console.log(`✔ short uploaded to "${CHANNEL}" (PUBLIC) ${su.url} for ${up.url}${su.duplicate ? ' (already there)' : ''}`);
-  } catch (e) { console.log(`⚠ short NOT uploaded (${String(e.message).split('\n')[0]})`); } }
+  if (shortFile && pub && up.id) await uploadShorts(shortFiles, up.id);
+  // owner 2026-12-10 (#5): adult/exam series — a comment with the word list and the score question (no comments on made-for-kids
+  // videos). The API cannot pin a comment or add end screens; those stay manual / PC helper.
+  if (V2 && pub && up.id && !up.duplicate && !KIDS && cfg.vocabWordComment !== false) { try {
+    const { google } = require('googleapis'); const { authorize } = require('./auth'); const yt = google.youtube({ version: 'v3', auth: await authorize(CHANNEL) });
+    const text = [`📖 ${T('wordsHead')}`, ...U.words.map((w, i) => `${i + 1}. ${w.word} — ${w.meaning}${w.synonym ? ` (≈ ${w.synonym})` : ''}`), '', `💬 ${T('scoreHead')} ${T('scoreAsk')}`].join('\n').slice(0, 9000);
+    await yt.commentThreads.insert({ part: ['snippet'], requestBody: { snippet: { channelId: cfg.channelIds[CHANNEL], videoId: up.id, topLevelComment: { snippet: { textOriginal: text } } } } });
+    console.log('✔ word-list comment posted (pin it in Studio)');
+  } catch (e) { console.log(`⚠ word-list comment NOT posted (${String(e.message).split('\n')[0]})`); } }
   if (pub && up.id && cfg.vocabSeriesLink !== false) { try { await seriesLink(up.id); } catch (e) { console.log(`⚠ series playlist/links NOT done (${String(e.message).split('\n')[0]}) — run again with --series-link ${up.id}`); } }
   fs.writeFileSync(path.join(OUT, `${ID}.upload.json`), JSON.stringify({ unit: ID, lang: LANG, channel: CHANNEL, public: pub, ...up }, null, 1));
 })().catch((e) => { console.error(e.stderr?.toString() || e); process.exit(1); });
