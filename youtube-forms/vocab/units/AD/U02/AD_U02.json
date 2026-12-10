@@ -163,8 +163,8 @@
       "target_words": [
         "overhead compartment"
       ],
-      "step1": "가방은 overhead compartment에 넣자.",
-      "step2": "가방은 ( o_______ c__________ )에 넣자.",
+      "step1": "가방은 머리 위 overhead compartment에 올려 두자.",
+      "step2": "가방은 머리 위 ( o_______ c__________ )에 올려 두자.",
       "step3": "Let's put our bags in the overhead compartment.",
       "audio": "audio/P01.mp3",
       "audio_slow": "audio/P01_slow.mp3",
@@ -178,8 +178,8 @@
       "target_words": [
         "fasten"
       ],
-      "step1": "곧 이륙해요. 좌석 벨트를 fasten해 주세요.",
-      "step2": "곧 이륙해요. 좌석 벨트를 ( f_____ )해 주세요.",
+      "step1": "곧 이륙합니다. 좌석 벨트를 꼭 fasten해 주세요.",
+      "step2": "곧 이륙합니다. 좌석 벨트를 꼭 ( f_____ )해 주세요.",
       "step3": "We're taking off soon. Please fasten your seatbelt.",
       "audio": "audio/P02.mp3",
       "audio_slow": "audio/P02_slow.mp3",
@@ -193,8 +193,8 @@
       "target_words": [
         "refreshments"
       ],
-      "step1": "간단한 refreshments 드릴까요?",
-      "step2": "간단한 ( r___________ ) 드릴까요?",
+      "step1": "음료랑 과자 같은 refreshments 좀 드릴까요?",
+      "step2": "음료랑 과자 같은 ( r___________ ) 좀 드릴까요?",
       "step3": "Would you like some light refreshments?",
       "audio": "audio/P03.mp3",
       "audio_slow": "audio/P03_slow.mp3",
@@ -208,8 +208,8 @@
       "target_words": [
         "blanket"
       ],
-      "step1": "친구가 추워해요. blanket 하나 주세요.",
-      "step2": "친구가 추워해요. ( b______ ) 하나 주세요.",
+      "step1": "친구가 좀 추워해서요. blanket 하나만 주시겠어요?",
+      "step2": "친구가 좀 추워해서요. ( b______ ) 하나만 주시겠어요?",
       "step3": "My friend is cold. Could I get a blanket, please?",
       "audio": "audio/P04.mp3",
       "audio_slow": "audio/P04_slow.mp3",
@@ -224,8 +224,8 @@
         "purpose",
         "duration"
       ],
-      "step1": "방문 purpose와 체류 duration은요?",
-      "step2": "방문 ( p______ )와 체류 ( d_______ )은요?",
+      "step1": "방문 purpose가 뭐예요? 며칠 계세요, duration은요?",
+      "step2": "방문 ( p______ )가 뭐예요? 며칠 계세요, ( d_______ )은요?",
       "step3": "What's the purpose and duration of your visit?",
       "audio": "audio/P05.mp3",
       "audio_slow": "audio/P05_slow.mp3",
@@ -239,8 +239,8 @@
       "target_words": [
         "accommodation"
       ],
-      "step1": "accommodation은 시내 호텔이에요. 여기요!",
-      "step2": "( a____________ )은 시내 호텔이에요. 여기요!",
+      "step1": "accommodation은 시내 호텔로 예약했어요. 여기 확인서요!",
+      "step2": "( a____________ )은 시내 호텔로 예약했어요. 여기 확인서요!",
       "step3": "My accommodation is a downtown hotel. Here's the booking.",
       "audio": "audio/P06.mp3",
       "audio_slow": "audio/P06_slow.mp3",
@@ -255,8 +255,8 @@
         "immigration",
         "stamp"
       ],
-      "step1": "immigration 통과! stamp 받았어!",
-      "step2": "( i__________ ) 통과! ( s____ ) 받았어!",
+      "step1": "드디어 immigration 통과했다! 여권에 stamp도 쾅 찍혔어.",
+      "step2": "드디어 ( i__________ ) 통과했다! 여권에 ( s____ )도 쾅 찍혔어.",
       "step3": "We got through immigration! I got my stamp!",
       "audio": "audio/P07.mp3",
       "audio_slow": "audio/P07_slow.mp3",
@@ -271,8 +271,8 @@
         "customs",
         "declare"
       ],
-      "step1": "customs에서 이 음식은 declare하자.",
-      "step2": "( c______ )에서 이 음식은 ( d______ )하자.",
+      "step1": "이 음식은 customs에서 declare해야 돼. 그냥 나가면 안 돼.",
+      "step2": "이 음식은 ( c______ )에서 ( d______ )해야 돼. 그냥 나가면 안 돼.",
       "step3": "We need to declare this food at customs.",
       "audio": "audio/P08.mp3",
       "audio_slow": "audio/P08_slow.mp3",
@@ -287,8 +287,8 @@
         "transfer",
         "shuttle"
       ],
-      "step1": "호텔 가는 transfer는 무료 shuttle!",
-      "step2": "호텔 가는 ( t_______ )는 무료 ( s______ )!",
+      "step1": "호텔까지 transfer는 걱정 마. 무료 shuttle이 계속 다니거든.",
+      "step2": "호텔까지 ( t_______ )는 걱정 마. 무료 ( s______ )이 계속 다니거든.",
       "step3": "Our transfer to the hotel is a free shuttle!",
       "audio": "audio/P09.mp3",
       "audio_slow": "audio/P09_slow.mp3",
@@ -302,8 +302,8 @@
       "target_words": [
         "jet lag"
       ],
-      "step1": "jet lag 때문에 눈이 자꾸 감겨…",
-      "step2": "( j__ l__ ) 때문에 눈이 자꾸 감겨…",
+      "step1": "jet lag 때문에 낮인데도 눈이 자꾸 감겨…",
+      "step2": "( j__ l__ ) 때문에 낮인데도 눈이 자꾸 감겨…",
       "step3": "This jet lag is killing me. I can't keep my eyes open…",
       "audio": "audio/P10.mp3",
       "audio_slow": "audio/P10_slow.mp3",
