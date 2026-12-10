@@ -146,9 +146,15 @@ function panelVoice(p) {
   sh(`ffmpeg -y -loglevel error ${p.audio.map((a) => `-i "${aud(a)}"`).join(' ')} -f lavfi -t 0.45 -i anullsrc=r=44100:cl=mono -filter_complex "${p.audio.map((_, i) => `[${i}:a]aresample=44100,aformat=channel_layouts=mono[s${i}]`).join(';')};[${n}:a]asplit=${Math.max(1, n - 1)}${Array.from({ length: Math.max(1, n - 1) }, (_, i) => `[g${i}]`).join('')};${p.audio.map((_, i) => `[s${i}]${i < n - 1 ? `[g${i}]` : ''}`).join('')}concat=n=${2 * n - 1}:v=0:a=1[a]" -map "[a]" "${out}"`);
   return (panelVoiceCache[p.panel] = { f: out, d: dur(out) });
 }
+// owner 2026-12-10 '1번 방식': Round 1 lines made on the Mac (vocab-comics ./vc kovoice: ElevenLabs v4, English words as quoted IPA
+// so they sound English, one voice per character) live in <unit>/audio/<lang>/P<nn>.mp3. When the file exists it replaces the Google voice.
+const premade = (name) => { const src = path.join(UNIT, 'audio', VOICE_LANG, `${name}.mp3`); if (!fs.existsSync(src)) return null;
+  const out = path.join(TTSDIR, `pre-${ID}-${VOICE_LANG}-${name}.wav`); if (!fs.existsSync(out)) level(src, out, -38); return out; };
 async function sentenceVoice(p) {   // → { f, d } for the panel's Round 1 line(s), or null = old way (English word clips only)
   if (VOICE_LANG === 'en') return panelVoice(p);
   if (cfg.vocabSentenceVoice === false || !NATIVE_VOICE[VOICE_LANG]) return null;
+  if (mixedCache[p.panel]) return mixedCache[p.panel];
+  const pre = premade(`P${String(p.panel).padStart(2, '0')}`); if (pre) return (mixedCache[p.panel] = { f: pre, d: dur(pre) });
   if (!process.env.GOOGLE_TTS_API_KEY && !process.env.GOOGLE_TTS_KEY_VIA_PROXY) { if (process.env.CI) throw new Error('GOOGLE_TTS_API_KEY is not set: Round 1 reads the whole sentence in the native voice'); console.log('⚠ no GOOGLE_TTS_API_KEY: Round 1 plays only the English words (local test)'); return null; }
   if (mixedCache[p.panel]) return mixedCache[p.panel];
   const ws = [...p.target_words].sort((a, b) => b.length - a.length), re = new RegExp(`(${ws.map(reEsc).join('|')})`, 'i'), files = [];

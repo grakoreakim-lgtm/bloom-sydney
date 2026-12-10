@@ -3,7 +3,8 @@
 //   node vocab/import-unit.js ~/code/mec/vocab-comics/output/JR/U02
 // Gate (producer contract, 2026-12-05): use a unit only if READY.json exists, NOT_READY.md does not, and every path in
 // READY.json "files" exists with exactly that size in bytes. Otherwise the unit is still syncing or being redone: stop.
-// Copies the unit JSON, audio (Pnn / Pnn_a / Pnn_b / W_*; *_slow left out — the renderer does not use them) and panels as
+// Copies the unit JSON, audio (Pnn / Pnn_a / Pnn_b / W_*; *_slow left out — the renderer does not use them; audio/ko/Pnn = Round 1
+// Korean sentence clips from ./vc kovoice, owner 2026-12-10) and panels as
 // JPEG q85 (macOS sips). The <ID>.ja/.zh/.en.json text files are written separately (same format as JR/U01).
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const src = path.resolve(process.argv[2] || '');
@@ -21,7 +22,7 @@ let n = 0;
 for (const p of Object.keys(ready.files)) {
   const from = path.join(src, p);
   if (p === `${ready.unit}.json`) fs.copyFileSync(from, path.join(dst, p));
-  else if (/^audio\/[^/]+\.mp3$/.test(p) && !/_slow\.mp3$/.test(p)) fs.copyFileSync(from, path.join(dst, p));
+  else if (/^audio\/(?:[a-z]{2}\/)?[^/]+\.mp3$/.test(p) && !/_slow\.mp3$/.test(p)) { fs.mkdirSync(path.dirname(path.join(dst, p)), { recursive: true }); fs.copyFileSync(from, path.join(dst, p)); }
   else if (/^panels\/[^/]+\.png$/.test(p)) execFileSync('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '85', from, '--out', path.join(dst, p.replace(/\.png$/, '.jpg'))], { stdio: 'ignore' });
   else continue;
   n++;
