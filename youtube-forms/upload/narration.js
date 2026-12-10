@@ -63,6 +63,15 @@ const setBudget = (minutes) => { budget.minutes = minutes || 0; budget.until = m
 
 async function synthChunk(voice, t, speakingRate) {
   const provider = voice.provider || 'google';
+  if (provider === 'elevenlabs') {         // owner 2026-12-10 (OWNER-RULES §36): ElevenLabs Eleven v4, the natural voice of the vocab comics (Yoori)
+    const key = process.env.ELEVENLABS_API_KEY; if (!key) throw new Error('ELEVENLABS_API_KEY is not set');
+    const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voice.voiceId}?output_format=mp3_44100_128`, {
+      method: 'POST', headers: { 'content-type': 'application/json', 'xi-api-key': key },
+      body: JSON.stringify({ text: t, model_id: voice.model || 'eleven_v4', voice_settings: { stability: 0.5, similarity_boost: 0.75, ...(speakingRate && speakingRate !== 1 ? { speed: Math.min(1.2, Math.max(0.7, speakingRate)) } : {}) } }),
+    });
+    if (!res.ok) throw new Error(`ElevenLabs TTS ${res.status}: ${(await res.text()).slice(0, 300)}`);
+    return Buffer.from(await res.arrayBuffer());
+  }
   if (provider === 'openai') {             // OpenAI gpt-4o-mini-tts: steerable with "instructions"
     const key = process.env.OPENAI_API_KEY; if (!key) throw new Error('OPENAI_API_KEY is not set');
     const res = await fetch('https://api.openai.com/v1/audio/speech', {
@@ -164,6 +173,10 @@ function splitSentences(text) {
   return out.reduce((a, x) => { if (a.length && x.length < 6) a[a.length - 1] += ' ' + x; else a.push(x); return a; }, []);
 }
 
+// owner 2026-12-10 (§36): lines already made in the natural voice (ElevenLabs web editor, before the paid API plan) live in
+// narration/premade/<lang>/<sha1(text) 16 hex>.mp3 and are used as they are, whatever voice the config names.
+const premadeFile = (lang, text) => path.join(__dirname, '..', 'narration', 'premade', lang, `${crypto.createHash('sha1').update(String(text)).digest('hex').slice(0, 16)}.mp3`);
+
 function durationMs(file) {
   const out = execSync(`ffprobe -v error -show_entries format=duration -of csv=p=0 "${file}"`).toString().trim();
   return Math.round(Number(out) * 1000);
@@ -230,7 +243,9 @@ async function narrate(form, lang, cacheDir, opts = {}) {
   for (const line of script) {
     const h = crypto.createHash('sha1').update(`${lang}|${(opts.voices || VOICES)[lang]?.name}|p3|${JSON.stringify((opts.voices || VOICES)[lang] || {})}|${line.text}`).digest('hex').slice(0, 12);
     const file = path.join(cacheDir, `${opts.dryRun ? 'fake-' : ''}${lang}-${h}.mp3`);   // silent test clips never pose as real ones in the cache
-    if (!fs.existsSync(file)) {
+    const pre = premadeFile(lang, line.text);
+    if (!opts.dryRun && opts.premade !== false && fs.existsSync(pre)) fs.copyFileSync(pre, file);
+    else if (!fs.existsSync(file)) {
       if (opts.dryRun) {
         const sec = Math.max(1.2, Math.min(12, line.text.length / (lang === 'ko' ? 5.5 : 14)));   // rough speaking time
         execSync(`ffmpeg -y -loglevel error -f lavfi -i anullsrc=r=24000:cl=mono -t ${sec.toFixed(2)} -c:a libmp3lame -q:a 9 "${file}"`);
@@ -249,4 +264,4 @@ async function narrate(form, lang, cacheDir, opts = {}) {
   return clips;
 }
 
-module.exports = { geminiExhausted, setBudget, buildScript, narrate, synthesize, splitSentences, fillerClip, withFiller, fillersAtPauses, VOICES };
+module.exports = { premadeFile, geminiExhausted, setBudget, buildScript, narrate, synthesize, splitSentences, fillerClip, withFiller, fillersAtPauses, VOICES };
