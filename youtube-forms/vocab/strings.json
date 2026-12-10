@@ -61,7 +61,14 @@
   "allEp": "시리즈 전체 보기",
   "reviewHead": "지난 편 복습",
   "reviewSub": "지난 시간 단어 3개, 그림 보고 3초 안에 떠올려 보세요",
-  "shortMore": "단어 {n}개 전체는 본편에서 ▶"
+  "shortMore": "단어 {n}개 전체는 본편에서 ▶",
+  "hookMore": "오늘 이야기 속 단어 {n}개, 같이 맞혀 봐요!",
+  "bonusHead": "보너스 복습",
+  "bonusSub": "지난 편들의 단어, 3초 안에 떠올려 보세요",
+  "scoreTip": "맞힐 때마다 손가락 하나씩 세어 보세요!",
+  "scoreHead": "몇 개 맞혔나요?",
+  "scoreLines": "{a}개 이상: 완벽해요 · {b}~{c}개: 좋아요 · 그보다 적으면 한 번 더 보면 확 늘어요",
+  "scoreAsk": "댓글로 점수를 남겨 주세요"
  },
  "ja": {
   "badge": "マンガで覚える英単語",
@@ -125,7 +132,14 @@
   "allEp": "シリーズをまとめて見る",
   "reviewHead": "前回の復習",
   "reviewSub": "前回の単語を3つ、絵を見て3秒で思い出そう",
-  "shortMore": "全{n}語は本編で ▶"
+  "shortMore": "全{n}語は本編で ▶",
+  "hookMore": "今日のお話の単語{n}個、一緒に当ててみよう！",
+  "bonusHead": "おまけの復習",
+  "bonusSub": "前の回の単語、3秒で思い出そう",
+  "scoreTip": "当たるたびに指を一本ずつ数えてみよう！",
+  "scoreHead": "いくつ当たりましたか？",
+  "scoreLines": "{a}個以上：完璧！・{b}〜{c}個：いいね・それより少なければ、もう一度見るとぐっと伸びます",
+  "scoreAsk": "コメントでスコアを教えてね"
  },
  "zh": {
   "badge": "看漫畫記英文單字",
@@ -189,7 +203,14 @@
   "allEp": "看整個系列",
   "reviewHead": "上一集複習",
   "reviewSub": "上一集的3個單字，看圖3秒內想起來",
-  "shortMore": "全部{n}個單字看正片 ▶"
+  "shortMore": "全部{n}個單字看正片 ▶",
+  "hookMore": "今天故事裡的{n}個單字，一起猜猜看！",
+  "bonusHead": "加碼複習",
+  "bonusSub": "前幾集的單字，3秒內想起來",
+  "scoreTip": "每猜對一個就扳一根手指！",
+  "scoreHead": "你答對幾個？",
+  "scoreLines": "{a}個以上：太棒了・{b}～{c}個：很好・更少的話，再看一次會進步很多",
+  "scoreAsk": "在留言告訴我們你的分數"
  },
  "en": {
   "badge": "Learn English Words with Comics",
@@ -255,6 +276,13 @@
   "allEp": "Watch the whole series",
   "reviewHead": "Review from last time",
   "reviewSub": "3 words from the last lesson — recall each one in 3 seconds",
-  "shortMore": "All {n} words in the full video ▶"
+  "shortMore": "All {n} words in the full video ▶",
+  "hookMore": "{n} words in today's story — guess them with me!",
+  "bonusHead": "Bonus review",
+  "bonusSub": "Words from earlier lessons — recall each in 3 seconds",
+  "scoreTip": "Count one finger for every word you get right!",
+  "scoreHead": "How many did you get?",
+  "scoreLines": "{a}+: perfect · {b}–{c}: good · fewer: watch once more and it sticks",
+  "scoreAsk": "Tell us your score in the comments"
  }
 }
