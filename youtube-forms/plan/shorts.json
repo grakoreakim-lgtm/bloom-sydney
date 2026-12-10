@@ -594,5 +594,67 @@
   "form": "phrases:wren-vocab-01",
   "idx": 8,
   "date": "2026-12-10"
+ },
+ "nVsT4kmLcOo": {
+  "main": "hdrrJdiMf-Q",
+  "phraseMain": "UIm8_ie1HHg",
+  "funnel": "vjw",
+  "channel": "en",
+  "lang": "en",
+  "form": "phrases:jp-convenience-comic-en",
+  "idx": 1,
+  "date": "2026-12-11"
+ },
+ "f1wzQdKi1-Q": {
+  "main": "hdrrJdiMf-Q",
+  "phraseMain": "UIm8_ie1HHg",
+  "funnel": "vjw",
+  "channel": "en",
+  "lang": "en",
+  "form": "phrases:jp-convenience-comic-en",
+  "idx": 2,
+  "date": "2026-12-11"
+ },
+ "6WswexLn-pE": {
+  "main": "2aXCdezlmgg",
+  "phraseMain": "3K-wKeOSbqg",
+  "funnel": "vjw",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:jp-convenience-comic",
+  "idx": 2,
+  "date": "2026-12-11"
+ },
+ "dSDyc7nz4gM": {
+  "main": "6GbJw46rh18",
+  "channel": "testhub",
+  "lang": "en",
+  "form": "phrases:th-sample",
+  "idx": 0,
+  "date": "2026-12-11"
+ },
+ "ZKHINxmTN0w": {
+  "main": "6GbJw46rh18",
+  "channel": "testhub",
+  "lang": "en",
+  "form": "phrases:th-sample",
+  "idx": 3,
+  "date": "2026-12-11"
+ },
+ "iPlga1Xqc-Q": {
+  "main": "0AAmhvobQqk",
+  "channel": "wren",
+  "lang": "en",
+  "form": "phrases:wren-ts-02",
+  "idx": 2,
+  "date": "2026-12-11"
+ },
+ "R44DeQ4MO1E": {
+  "main": "0AAmhvobQqk",
+  "channel": "wren",
+  "lang": "en",
+  "form": "phrases:wren-ts-02",
+  "idx": 5,
+  "date": "2026-12-11"
  }
 }
