@@ -57,7 +57,7 @@ jobs:
         run: node upload/secrets-from-env.js
 
       - name: Numbers (written to the private repo only; this public log shows one line)
-        run: node upload/weekly-analytics.js --config upload/config.ci.json
+        run: node upload/vocab-analytics.js   # one-off probe branch (owner 2026-12-10 vocab analysis); main runs weekly-analytics.js
 
       - name: Save to private ops repo
         if: always() && env.HAS_OPS_KEY == 'true'
@@ -66,4 +66,4 @@ jobs:
           git config user.name "weekly analytics bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git diff --cached --quiet || { git commit -q -m "weekly analytics: $(date +%F)"; git pull --rebase -q origin main && git push -q origin HEAD:main; }
+          git diff --cached --quiet || { git commit -q -m "vocab analytics probe: $(date +%F)"; git pull --rebase -q origin main && git push -q origin HEAD:main; }
