@@ -168,8 +168,8 @@
         "vacancy",
         "recruit"
       ],
-      "step1": "vacancy가 났어요. 바로 recruit해요!",
-      "step2": "( v______ )가 났어요. 바로 ( r______ )해요!",
+      "step1": "마케팅팀에 vacancy가 생겼어요. 바로 사람을 recruit해야 해요.",
+      "step2": "마케팅팀에 ( v______ )가 생겼어요. 바로 사람을 ( r______ )해야 해요.",
       "step3": "We have a vacancy. Let's recruit someone right away!",
       "audio": "audio/P01.mp3",
       "audio_slow": "audio/P01_slow.mp3",
@@ -184,8 +184,8 @@
         "applicant",
         "résumé"
       ],
-      "step1": "applicant 200명! résumé 산더미!",
-      "step2": "( a________ ) 200명! ( r_____ ) 산더미!",
+      "step1": "applicant가 200명이 넘어요. résumé가 산더미처럼 쌓였어요!",
+      "step2": "( a________ )가 200명이 넘어요. ( r_____ )가 산더미처럼 쌓였어요!",
       "step3": "Two hundred applicants! A mountain of résumés!",
       "audio": "audio/P02.mp3",
       "audio_slow": "audio/P02_slow.mp3",
@@ -199,8 +199,8 @@
       "target_words": [
         "qualification"
       ],
-      "step1": "경력 3년, 이게 필수 qualification이에요.",
-      "step2": "경력 3년, 이게 필수 ( q____________ )이에요.",
+      "step1": "경력 3년 이상, 이게 필수 qualification이에요.",
+      "step2": "경력 3년 이상, 이게 필수 ( q____________ )이에요.",
       "step3": "Three years' experience is a required qualification.",
       "audio": "audio/P03.mp3",
       "audio_slow": "audio/P03_slow.mp3",
@@ -215,8 +215,8 @@
         "screen",
         "eligible"
       ],
-      "step1": "screen해 보니 eligible한 건 12명!",
-      "step2": "( s_____ )해 보니 ( e_______ )한 건 12명!",
+      "step1": "서류를 screen해 보니까, eligible한 사람은 12명이에요.",
+      "step2": "서류를 ( s_____ )해 보니까, ( e_______ )한 사람은 12명이에요.",
       "step3": "We screened them all. Only twelve are eligible.",
       "audio": "audio/P04.mp3",
       "audio_slow": "audio/P04_slow.mp3",
@@ -245,8 +245,8 @@
       "target_words": [
         "credential"
       ],
-      "step1": "credential이 대단해요. 자격증만 다섯 개예요!",
-      "step2": "( c_________ )이 대단해요. 자격증만 다섯 개예요!",
+      "step1": "이분 credential이 대단해요. 자격증만 다섯 개예요!",
+      "step2": "이분 ( c_________ )이 대단해요. 자격증만 다섯 개예요!",
       "step3": "Her credentials are impressive. Five certifications!",
       "audio": "audio/P06.mp3",
       "audio_slow": "audio/P06_slow.mp3",
@@ -260,8 +260,8 @@
       "target_words": [
         "reference"
       ],
-      "step1": "밀러 씨가 전 상사래요! reference 받아 볼게요.",
-      "step2": "밀러 씨가 전 상사래요! ( r________ ) 받아 볼게요.",
+      "step1": "밀러 씨가 이분 전 상사래요! reference를 받아 볼게요.",
+      "step2": "밀러 씨가 이분 전 상사래요! ( r________ )를 받아 볼게요.",
       "step3": "Mr. Miller was her boss! I'll get a reference from him.",
       "audio": "audio/P07.mp3",
       "audio_slow": "audio/P07_slow.mp3",
@@ -290,8 +290,8 @@
       "target_words": [
         "proficient"
       ],
-      "step1": "스페인어 테스트도 완벽! 정말 proficient해요.",
-      "step2": "스페인어 테스트도 완벽! 정말 ( p_________ )해요.",
+      "step1": "스페인어 테스트도 만점이에요. 정말 proficient하네요.",
+      "step2": "스페인어 테스트도 만점이에요. 정말 ( p_________ )하네요.",
       "step3": "She aced the test. She's proficient in Spanish!",
       "audio": "audio/P09.mp3",
       "audio_slow": "audio/P09_slow.mp3",
@@ -305,8 +305,8 @@
       "target_words": [
         "tentative"
       ],
-      "step1": "면접은 금요일로 잡아 둬요. 아직 tentative예요.",
-      "step2": "면접은 금요일로 잡아 둬요. 아직 ( t________ )예요.",
+      "step1": "면접은 일단 금요일로 잡아 둬요. 아직 tentative한 일정이에요.",
+      "step2": "면접은 일단 금요일로 잡아 둬요. 아직 ( t________ )한 일정이에요.",
       "step3": "Friday is a tentative date. Let's pencil it in.",
       "audio": "audio/P10.mp3",
       "audio_slow": "audio/P10_slow.mp3",
@@ -320,8 +320,8 @@
       "target_words": [
         "notify"
       ],
-      "step1": "다섯 명 모두에게 면접 일정을 notify했어요.",
-      "step2": "다섯 명 모두에게 면접 일정을 ( n_____ )했어요.",
+      "step1": "다섯 명 모두에게 면접 일정을 notify했어요. 문자로 알렸어요.",
+      "step2": "다섯 명 모두에게 면접 일정을 ( n_____ )했어요. 문자로 알렸어요.",
       "step3": "I notified all five candidates of the interview.",
       "audio": "audio/P11.mp3",
       "audio_slow": "audio/P11_slow.mp3",

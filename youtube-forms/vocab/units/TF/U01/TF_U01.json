@@ -205,12 +205,12 @@
         "inherit"
       ],
       "step1": [
-        "DNA 복제 실수로 생긴 mutation이라고요?",
-        "그 검은 색이 부모에서 새끼로 inherit되죠."
+        "DNA 복제 실수로 생긴 게 mutation이라고요?",
+        "네, 그 검은 색이 부모에서 새끼로 inherit되죠."
       ],
       "step2": [
-        "DNA 복제 실수로 생긴 ( m_______ )이라고요?",
-        "그 검은 색이 부모에서 새끼로 ( i______ )되죠."
+        "DNA 복제 실수로 생긴 게 ( m_______ )이라고요?",
+        "네, 그 검은 색이 부모에서 새끼로 ( i______ )되죠."
       ],
       "step3": [
         "So it came from a copying error, a mutation in the DNA?",
@@ -237,8 +237,8 @@
       "target_words": [
         "camouflage"
       ],
-      "step1": "매연에 검어진 나무에선 camouflage로 안 보이죠.",
-      "step2": "매연에 검어진 나무에선 ( c_________ )로 안 보이죠.",
+      "step1": "매연에 검어진 나무에선 camouflage 덕분에 안 보이죠.",
+      "step2": "매연에 검어진 나무에선 ( c_________ ) 덕분에 안 보이죠.",
       "step3": "On sooty trees, perfect camouflage made them invisible.",
       "audio": "audio/P04.mp3",
       "audio_slow": "audio/P04_slow.mp3",
@@ -267,8 +267,8 @@
       "target_words": [
         "natural selection"
       ],
-      "step1": "자연이 알아서 골랐죠. natural selection!",
-      "step2": "자연이 알아서 골랐죠. ( n______ s________ )!",
+      "step1": "자연이 알아서 골라낸 거죠. 이게 natural selection이에요.",
+      "step2": "자연이 알아서 골라낸 거죠. 이게 ( n______ s________ )이에요.",
       "step3": "Nature did the choosing. That's natural selection at work.",
       "audio": "audio/P06.mp3",
       "audio_slow": "audio/P06_slow.mp3",
@@ -290,11 +290,11 @@
       ],
       "step1": [
         "그럼 제일 힘센 놈이 살아남는 거죠?",
-        "맞아야 산다! survival of the fittest"
+        "환경에 맞아야 살아남죠. 그게 survival of the fittest예요."
       ],
       "step2": [
         "그럼 제일 힘센 놈이 살아남는 거죠?",
-        "맞아야 산다! ( s_______ o_ t__ f______ )"
+        "환경에 맞아야 살아남죠. 그게 ( s_______ o_ t__ f______ )예요."
       ],
       "step3": [
         "So the strongest ones survive, right?",
@@ -345,11 +345,11 @@
       ],
       "step1": [
         "한 줄기에서 갈라지듯, 섬마다 diverge했네요!",
-        "굵은 부리, 가는 부리… trait이 다 달라요."
+        "부리가 굵거나 가늘거나, trait이 다 달라요."
       ],
       "step2": [
         "한 줄기에서 갈라지듯, 섬마다 ( d______ )했네요!",
-        "굵은 부리, 가는 부리… ( t____ )이 다 달라요."
+        "부리가 굵거나 가늘거나, ( t____ )이 다 달라요."
       ],
       "step3": [
         "Like one stem splitting, they diverged over time!",
@@ -385,11 +385,11 @@
       ],
       "step1": [
         "딱딱한 씨앗에 맞게 굵은 부리로 adapt했죠.",
-        "이젠 서로 짝짓기도 안 해요, speciation이죠."
+        "이젠 서로 짝짓기도 안 해요. 그게 speciation이죠."
       ],
       "step2": [
         "딱딱한 씨앗에 맞게 굵은 부리로 ( a____ )했죠.",
-        "이젠 서로 짝짓기도 안 해요, ( s_________ )이죠."
+        "이젠 서로 짝짓기도 안 해요. 그게 ( s_________ )이죠."
       ],
       "step3": [
         "They adapted to the hard seeds with thick, strong beaks.",
