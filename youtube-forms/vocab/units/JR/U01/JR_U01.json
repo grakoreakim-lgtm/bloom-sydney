@@ -142,8 +142,8 @@
         "alarm",
         "sleepy"
       ],
-      "step1": "alarm이 울리는데… 너무 sleepy해…",
-      "step2": "( a____ )이 울리는데… 너무 ( s_____ )해…",
+      "step1": "alarm이 계속 울리는데… 아, 진짜 sleepy해…",
+      "step2": "( a____ )이 계속 울리는데… 아, 진짜 ( s_____ )해…",
       "step3": "My alarm is ringing, but I feel so sleepy…",
       "audio": "audio/P01.mp3",
       "audio_slow": "audio/P01_slow.mp3",
@@ -173,8 +173,8 @@
         "forecast",
         "chilly"
       ],
-      "step1": "forecast에선 비 온대. 좀 chilly해!",
-      "step2": "( f_______ )에선 비 온대. 좀 ( c_____ )해!",
+      "step1": "forecast에서 오늘 비 온대. 바람도 진짜 chilly해!",
+      "step2": "( f_______ )에서 오늘 비 온대. 바람도 진짜 ( c_____ )해!",
       "step3": "The weather forecast says rain. It's a chilly morning!",
       "audio": "audio/P03.mp3",
       "audio_slow": "audio/P03_slow.mp3",
@@ -188,8 +188,8 @@
       "target_words": [
         "umbrella"
       ],
-      "step1": "하준아, umbrella 꼭 챙겨 가!",
-      "step2": "하준아, ( u_______ ) 꼭 챙겨 가!",
+      "step1": "하준아, 비 온다니까 umbrella 꼭 챙겨 가!",
+      "step2": "하준아, 비 온다니까 ( u_______ ) 꼭 챙겨 가!",
       "step3": "Hajun, don't forget to take an umbrella!",
       "audio": "audio/P04.mp3",
       "audio_slow": "audio/P04_slow.mp3",
@@ -203,8 +203,8 @@
       "target_words": [
         "pack"
       ],
-      "step1": "가방 pack 끝! 콩이야, 다녀올게!",
-      "step2": "가방 ( p___ ) 끝! 콩이야, 다녀올게!",
+      "step1": "가방 다 pack했어! 콩이야, 다녀올게!",
+      "step2": "가방 다 ( p___ )했어! 콩이야, 다녀올게!",
       "step3": "I packed my bag! See you later, Kongi!",
       "audio": "audio/P05.mp3",
       "audio_slow": "audio/P05_slow.mp3",
@@ -233,8 +233,8 @@
       "target_words": [
         "crosswalk"
       ],
-      "step1": "crosswalk에서는 초록불까지 기다려!",
-      "step2": "( c________ )에서는 초록불까지 기다려!",
+      "step1": "crosswalk에서는 초록불 켜질 때까지 기다려!",
+      "step2": "( c________ )에서는 초록불 켜질 때까지 기다려!",
       "step3": "Wait at the crosswalk until the light turns green!",
       "audio": "audio/P07.mp3",
       "audio_slow": "audio/P07_slow.mp3",
@@ -263,8 +263,8 @@
       "target_words": [
         "on time"
       ],
-      "step1": "휴! 오늘은 나도 on time이야!",
-      "step2": "휴! 오늘은 나도 ( o_ t___ )이야!",
+      "step1": "휴! 오늘은 나도 늦지 않고 on time에 왔어!",
+      "step2": "휴! 오늘은 나도 늦지 않고 ( o_ t___ )에 왔어!",
       "step3": "Phew! I'm actually on time today!",
       "audio": "audio/P09.mp3",
       "audio_slow": "audio/P09_slow.mp3",

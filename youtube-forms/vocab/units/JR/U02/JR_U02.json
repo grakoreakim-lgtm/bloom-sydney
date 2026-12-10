@@ -162,8 +162,8 @@
       "target_words": [
         "relative"
       ],
-      "step1": "오늘 저녁에 relative들이 다 우리 집에 와!",
-      "step2": "오늘 저녁에 ( r_______ )들이 다 우리 집에 와!",
+      "step1": "오늘 저녁에 relative들이 다 와! 할머니, 삼촌, 사촌까지!",
+      "step2": "오늘 저녁에 ( r_______ )들이 다 와! 할머니, 삼촌, 사촌까지!",
       "step3": "All our relatives are coming over for dinner tonight!",
       "audio": "audio/P01.mp3",
       "audio_slow": "audio/P01_slow.mp3",
@@ -177,8 +177,8 @@
       "target_words": [
         "chore"
       ],
-      "step1": "손님 오시기 전에 chore를 나눠서 하자!",
-      "step2": "손님 오시기 전에 ( c____ )를 나눠서 하자!",
+      "step1": "손님 오시기 전에 chore를 나눠서 하자! 청소, 빨래, 설거지!",
+      "step2": "손님 오시기 전에 ( c____ )를 나눠서 하자! 청소, 빨래, 설거지!",
       "step3": "Let's share the chores before our guests arrive!",
       "audio": "audio/P02.mp3",
       "audio_slow": "audio/P02_slow.mp3",
@@ -192,8 +192,8 @@
       "target_words": [
         "tidy"
       ],
-      "step1": "방 tidy 끝! 장난감도 전부 제자리!",
-      "step2": "방 ( t___ ) 끝! 장난감도 전부 제자리!",
+      "step1": "방을 깨끗하게 tidy했어! 장난감도 전부 제자리!",
+      "step2": "방을 깨끗하게 ( t___ )했어! 장난감도 전부 제자리!",
       "step3": "I tidied up my room! Every toy is back in place!",
       "audio": "audio/P03.mp3",
       "audio_slow": "audio/P03_slow.mp3",
@@ -268,8 +268,8 @@
         "grocery",
         "prepare"
       ],
-      "step1": "grocery 도착! 저녁 prepare 시작!",
-      "step2": "( g______ ) 도착! 저녁 ( p______ ) 시작!",
+      "step1": "장 본 grocery 왔다! 이제 저녁 prepare해 볼까?",
+      "step2": "장 본 ( g______ ) 왔다! 이제 저녁 ( p______ )해 볼까?",
       "step3": "The groceries are here! Let's prepare dinner!",
       "audio": "audio/P08.mp3",
       "audio_slow": "audio/P08_slow.mp3",
@@ -284,8 +284,8 @@
         "cozy",
         "delicious"
       ],
-      "step1": "집은 cozy하고 음식은 delicious하구나!",
-      "step2": "집은 ( c___ )하고 음식은 ( d________ )하구나!",
+      "step1": "이렇게 cozy한 집에서 delicious한 저녁이라니!",
+      "step2": "이렇게 ( c___ )한 집에서 ( d________ )한 저녁이라니!",
       "step3": "Your home is so cozy, and the food is delicious!",
       "audio": "audio/P09.mp3",
       "audio_slow": "audio/P09_slow.mp3",

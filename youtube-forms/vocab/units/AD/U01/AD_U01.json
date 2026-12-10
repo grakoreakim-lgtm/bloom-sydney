@@ -168,8 +168,8 @@
       "target_words": [
         "itinerary"
       ],
-      "step1": "내가 itinerary를 시간별로 다 짰어!",
-      "step2": "내가 ( i________ )를 시간별로 다 짰어!",
+      "step1": "내가 itinerary를 시간별로 다 짜 놨어!",
+      "step2": "내가 ( i________ )를 시간별로 다 짜 놨어!",
       "step3": "I planned our itinerary hour by hour!",
       "audio": "audio/P01.mp3",
       "audio_slow": "audio/P01_slow.mp3",
@@ -184,8 +184,8 @@
         "check-in",
         "baggage"
       ],
-      "step1": "check-in이죠? baggage 올려 주세요.",
-      "step2": "( c_______ )이죠? ( b______ ) 올려 주세요.",
+      "step1": "check-in하시죠? baggage는 여기 저울에 올려 주세요.",
+      "step2": "( c_______ )하시죠? ( b______ )는 여기 저울에 올려 주세요.",
       "step3": "Here for check-in? Please put your baggage on the scale.",
       "audio": "audio/P02.mp3",
       "audio_slow": "audio/P02_slow.mp3",
@@ -199,8 +199,8 @@
       "target_words": [
         "overweight"
       ],
-      "step1": "3킬로 overweight래! 추가 요금 내야 돼!",
-      "step2": "3킬로 ( o_________ )래! 추가 요금 내야 돼!",
+      "step1": "3킬로나 overweight래! 추가 요금 내야 된대.",
+      "step2": "3킬로나 ( o_________ )래! 추가 요금 내야 된대.",
       "step3": "It's three kilos overweight! We have to pay extra!",
       "audio": "audio/P03.mp3",
       "audio_slow": "audio/P03_slow.mp3",
@@ -230,8 +230,8 @@
         "security",
         "liquids"
       ],
-      "step1": "security에선 큰 liquids는 안 돼요.",
-      "step2": "( s_______ )에선 큰 ( l______ )는 안 돼요.",
+      "step1": "security 검색대에서는 큰 liquids는 안 돼요.",
+      "step2": "( s_______ ) 검색대에서는 큰 ( l______ )는 안 돼요.",
       "step3": "Sorry, large liquids can't go through security.",
       "audio": "audio/P05.mp3",
       "audio_slow": "audio/P05_slow.mp3",
@@ -246,8 +246,8 @@
         "gate",
         "delay"
       ],
-      "step1": "gate에 왔는데 두 시간 delay래…",
-      "step2": "( g___ )에 왔는데 두 시간 ( d____ )래…",
+      "step1": "gate까지 왔는데 비행기가 두 시간 delay래…",
+      "step2": "( g___ )까지 왔는데 비행기가 두 시간 ( d____ )래…",
       "step3": "We're at the gate, but there's a two-hour delay…",
       "audio": "audio/P06.mp3",
       "audio_slow": "audio/P06_slow.mp3",
@@ -277,8 +277,8 @@
         "boarding pass",
         "aisle"
       ],
-      "step1": "내 boarding pass엔 aisle 자리래.",
-      "step2": "내 ( b_______ p___ )엔 ( a____ ) 자리래.",
+      "step1": "내 boarding pass 보니까 aisle 자리네. 통로 쪽!",
+      "step2": "내 ( b_______ p___ ) 보니까 ( a____ ) 자리네. 통로 쪽!",
       "step3": "My boarding pass says I have an aisle seat.",
       "audio": "audio/P08.mp3",
       "audio_slow": "audio/P08_slow.mp3",
@@ -292,8 +292,8 @@
       "target_words": [
         "turbulence"
       ],
-      "step1": "걱정 마, 잠깐 turbulence일 뿐이야.",
-      "step2": "걱정 마, 잠깐 ( t_________ )일 뿐이야.",
+      "step1": "걱정 마, 잠깐 흔들리는 turbulence일 뿐이야.",
+      "step2": "걱정 마, 잠깐 흔들리는 ( t_________ )일 뿐이야.",
       "step3": "Don't worry, we just hit some turbulence.",
       "audio": "audio/P09.mp3",
       "audio_slow": "audio/P09_slow.mp3",
@@ -307,8 +307,8 @@
       "target_words": [
         "destination"
       ],
-      "step1": "최종 destination 시드니 도착! 환영해!",
-      "step2": "최종 ( d__________ ) 시드니 도착! 환영해!",
+      "step1": "드디어 최종 destination인 시드니 도착! 환영해!",
+      "step2": "드디어 최종 ( d__________ )인 시드니 도착! 환영해!",
       "step3": "You've reached your destination! Welcome to Sydney!",
       "audio": "audio/P10.mp3",
       "audio_slow": "audio/P10_slow.mp3",
