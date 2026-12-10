@@ -1,1 +1,29 @@
-{ "_comment": "Links for vocab-comic videos (HANDOFF §7). Empty until the owner fixes the product address. Fields: id, label, url ({series},{unit} filled in), series[], slots[], priority.", "channel": {}, "endLine": "", "links": [] }
+{
+ "_comment": "Links for vocab-comic videos (HANDOFF §7). Fields: id, label (per language), url ({series},{unit}=2 digits,{lang},{exam}=toeic|ielts|toefl,{n}=unit,{mdlang}=Mockday path prefix), series[], langs[], slots[] (description, comment), priority. Owner 2026-12-11: free word-list PDF (Mockday unit page, D-1680~1682); exam series only, never JR (made for kids).",
+ "channel": {},
+ "endLine": "",
+ "links": [
+  {
+   "id": "mockday-wordlist",
+   "priority": 1,
+   "series": [
+    "TC",
+    "IE",
+    "TF"
+   ],
+   "langs": [
+    "ko",
+    "en"
+   ],
+   "slots": [
+    "description",
+    "comment"
+   ],
+   "label": {
+    "ko": "📄 이번 편 단어장·빈칸 퀴즈 PDF (무료, 가입 없이)",
+    "en": "📄 Free word list + gap-fill quiz (PDF, no sign-up)"
+   },
+   "url": "https://mockdayprep.com/{mdlang}vocab/{exam}/{n}?src=yt-manga-{lang}-{exam}-u{n}"
+  }
+ ]
+}
