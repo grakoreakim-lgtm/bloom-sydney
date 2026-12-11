@@ -1,0 +1,47 @@
+# Upload the explainer videos the Mac put on release "explainer-queue" (owner 2026-12-11: Wren and Mockday move to the
+# worked-question format, follow-done-ops explainer/FORMAT.md). Uploaded assets are deleted from the release afterwards.
+name: explainer-upload
+
+on:
+  workflow_dispatch:
+    inputs:
+      only: { description: 'slugs to upload (comma-separated); empty = everything queued', required: false, default: '' }
+
+permissions:
+  contents: write
+
+concurrency: { group: explainer-upload, cancel-in-progress: false }
+
+jobs:
+  upload:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults: { run: { working-directory: youtube-forms } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Install
+        run: npm install --no-audit --no-fund
+      - name: Write secrets
+        env:
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
+          YT_REFRESH_TOKEN_WREN: ${{ secrets.YT_REFRESH_TOKEN_WREN }}
+          YT_REFRESH_TOKEN_TESTHUB: ${{ secrets.YT_REFRESH_TOKEN_TESTHUB }}
+        run: node upload/secrets-from-env.js
+      - name: Download queue
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: mkdir -p ../queue && gh release download explainer-queue -R "$GITHUB_REPOSITORY" -D ../queue --clobber && ls -la ../queue
+      - name: Upload
+        env: { ONLY: '${{ github.event.inputs.only }}' }
+        run: |
+          set -o pipefail
+          node upload/explainer-upload.js ../queue $([ -n "$ONLY" ] && echo --only "$ONLY") --config upload/config.ci.json | tee ../upload.log | tee -a $GITHUB_STEP_SUMMARY
+      - name: Remove uploaded assets
+        if: always()
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          for s in $(grep -oE '^✔ [^ ]+' ../upload.log 2>/dev/null | cut -c5-); do
+            for f in ../queue/$s.*; do gh release delete-asset explainer-queue "$(basename "$f")" -R "$GITHUB_REPOSITORY" -y || true; done
+          done
