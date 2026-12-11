@@ -3,7 +3,7 @@
 Same method as the explainer teachers (follow-done-ops explainer/FORMAT.md §4): one front-facing base image, every other
 layer is an EDIT of that same base so the layers line up; then the eye / mouth parts are cut out as patches.
 
-  GEMINI_API_KEY=... python3 kit.py concept OUTDIR [n]        # n candidate base images (base_1.png ...)
+  GEMINI_API_KEY=... python3 kit.py concept OUTDIR [n]        # the expression sheet + n candidate base images
   GEMINI_API_KEY=... python3 kit.py layers BASE.png OUTDIR    # raw edits → OUTDIR/raw, patches → OUTDIR (kit)
 """
 import base64, json, os, sys, time, urllib.request, urllib.error
@@ -13,16 +13,24 @@ from PIL import Image, ImageDraw, ImageFilter
 MODELS = ['gemini-3-pro-image-preview', 'gemini-2.5-flash-image']
 KEY = os.environ.get('GEMINI_API_KEY')
 
-CHARACTER = (
-    "a friendly cartoon sea otter travel guide: soft warm-brown fur, cream face and belly, small round dark eyes with a "
-    "white shine, small black nose, a small navy-blue guide cap with a yellow (#facc15) paper-plane badge, a yellow "
-    "neckerchief. Kind, calm, trustworthy, a little playful; for viewers of every country and age")
-STYLE = ("Bold clean dark outlines, flat colours, soft simple shading, like a modern YouTube explainer mascot. "
-         "Plain flat background colour #eef2ff, nothing else. No text, no labels, no letters.")
-BASE = ("Draw {c}. Draw it ONCE, alone, head and upper body, perfectly front-facing and centred, head upright, calm "
-        "friendly neutral expression, eyes open looking straight at the viewer, normal eyebrows, mouth CLOSED in a small "
-        "relaxed smile, both arms (paws) resting down at the sides close to the body, not touching the face. The head "
-        "fills the upper 55% of the square; the body is cut off at the bottom edge. ") + STYLE
+# owner 2026-12-12: the adult woman from the Wren concept round (option 2 "Ms Wren", 2026-12-11), not a mascot.
+# SHEET is that round's prompt, verbatim (option B + the common sheet text), so the same person comes back.
+SHEET = ("The character: 'Ms Wren', a young Australian woman teacher in her twenties drawn as a 2D cartoon, warm brown skin "
+         "or light tan, freckles, a big friendly smile, wavy shoulder-length auburn hair with a small blue bird hair clip, a "
+         "mustard cardigan over a white t-shirt. Lively and funny, like a favourite young teacher. "
+         "Character expression sheet: the SAME character drawn 6 times in a neat 3 x 2 grid, head and shoulders, facing the "
+         "viewer, each panel a different expression: 1 cheerful talking with mouth open, 2 big surprise 'oh no!' with wide eyes "
+         "and round open mouth, 3 thinking with eyes looking up and one finger or wing on the chin, 4 laughing with eyes "
+         "squeezed happily, 5 proud wink with a thumbs-up, 6 playful worried grimace showing teeth. Very expressive cartoon "
+         "acting like a modern animated kids' TV show, bold clean outlines, flat colours with soft shading, warm and funny, "
+         "appealing to 8-11 year olds. Plain pale background in every panel. No text, no letters, no numbers, no labels.")
+BASE = ("Use the character from this expression sheet (the young woman teacher with wavy shoulder-length auburn hair, a "
+        "small blue bird hair clip, freckles, mustard cardigan over a white t-shirt). Draw her ONCE, alone, head and upper "
+        "body, perfectly front-facing and centred, head upright (not tilted), calm friendly neutral expression, eyes open "
+        "looking straight at the viewer, normal eyebrows, mouth CLOSED in a small relaxed smile, both arms resting down at "
+        "her sides close to the body, hands not visible, not touching the face. The head fills the upper 55% of the square; "
+        "the body is cut off at the bottom edge. Same art style: bold clean outlines, flat colours, soft shading. "
+        "Plain flat background colour #eef2ff, nothing else. No text, no labels, no letters.")
 KEEP = ("Edit this exact image. Keep EVERYTHING else pixel-identical: same character, same head position and size, same "
         "pose, same colours, same outlines, same background. Change ONLY this: ")
 MOUTH = {
@@ -40,13 +48,13 @@ EYES = {
     'e_blink': 'ONLY the eyes: both eyes gently closed as curved lines in a blink, eyebrows relaxed.',
 }
 POSES = {
-    'w_explain': "ONLY the arm on the viewer's left: raise it out to the side at shoulder height with an open paw, gesturing while explaining.",
+    'w_explain': "ONLY the arm on the viewer's left: raise the hand beside the shoulder with an open palm, a small friendly wave while explaining.",
     'w_thumbs': "ONLY the arm on the viewer's right: raise it beside the body giving a big thumbs-up.",
 }
 
 
-def generate(parts):
-    body = {'contents': [{'parts': parts}], 'generationConfig': {'responseModalities': ['TEXT', 'IMAGE'], 'imageConfig': {'aspectRatio': '1:1', 'imageSize': '1K'}}}
+def generate(parts, aspect='1:1', size='1K'):
+    body = {'contents': [{'parts': parts}], 'generationConfig': {'responseModalities': ['TEXT', 'IMAGE'], 'imageConfig': {'aspectRatio': aspect, 'imageSize': size}}}
     last = ''
     for model in MODELS:
         for attempt in range(5):
@@ -73,10 +81,10 @@ def img_part(path):
     return {'inline_data': {'mime_type': 'image/png', 'data': base64.b64encode(open(path, 'rb').read()).decode()}}
 
 
-def gen(parts, out):
+def gen(parts, out, **kw):
     if os.path.exists(out):
         return
-    data, model = generate(parts)
+    data, model = generate(parts, **kw)
     raw = out + '.tmp'
     open(raw, 'wb').write(data)
     Image.open(raw).convert('RGB').save(out)
@@ -151,8 +159,9 @@ if __name__ == '__main__':
     if mode == 'concept':
         out = sys.argv[2]; n = int(sys.argv[3]) if len(sys.argv) > 3 else 3
         os.makedirs(out, exist_ok=True)
+        gen([{'text': SHEET}], f'{out}/sheet.png', aspect='3:2', size='2K')
         for i in range(1, n + 1):
-            gen([{'text': BASE.format(c=CHARACTER)}], f'{out}/base_{i}.png')
+            gen([img_part(f'{out}/sheet.png'), {'text': BASE}], f'{out}/base_{i}.png')
     elif mode == 'layers':
         src, out = sys.argv[2], sys.argv[3]
         raw = f'{out}/raw'; os.makedirs(raw, exist_ok=True)

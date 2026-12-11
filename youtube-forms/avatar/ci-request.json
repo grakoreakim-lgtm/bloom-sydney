@@ -1,1 +1,1 @@
-{ "steps": ["concept", "voices"], "concepts": 3, "forms": "vjw:ko", "voiceSet": "gemini" }
+{ "steps": ["concept"], "concepts": 3, "forms": "vjw:ko", "voiceSet": "gemini" }
