@@ -1,6 +1,9 @@
 {
   "_comment": "Committed CI config (no secrets). Secrets come from GitHub Actions secrets via upload/secrets-from-env.js.",
   "calendar": "upload-calendar-2027.csv",
+  "titleYear": "2027",
+  "titleYearChannels": ["ko", "en"],
+  "_titleYear": "Owner 2026-12-12: tutorial titles and thumbnails say 2027. titleYear = the year in new titles/thumbnails (empty = the upload date's year). titleYearChannels = channels whose PUBLIC videos get the previous year in the title changed to titleYear by `maintain.js --only year` (same video, same URL).",
   "target": "mock",
   "_target": "Set to \"live\" once forms/<id>.js live selectors are verified; CI runners can reach government sites, but CAPTCHA fields are only shown, never filled.",
   "channels": {

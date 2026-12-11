@@ -100,7 +100,7 @@ async function channelReport(chKey, seo, out) {
     if (locked) actions.push('제목 고정 (A/B 테스트 중 — 자동 교체 안 함)');
     if (!locked && kw?.titles?.length > 1 && rc && rc.impressions >= R.minImpressions && ctr < R.minCtr && ageDays >= R.minAgeDays && sinceChange >= R.cooldownDays) {
       const next = (vs.variant + 1) % kw.titles.length;
-      const newTitle = fillTitle(kw.titles[next], kw, v.snippet.publishedAt.slice(0, 4)).slice(0, 100);
+      const newTitle = fillTitle(kw.titles[next], kw, String(cfg.titleYear || v.snippet.publishedAt.slice(0, 4))).slice(0, 100);
       actions.push(`제목 교체 → "${newTitle}" (CTR ${pct(ctr)} < ${pct(R.minCtr)})`);
       if (APPLY) {
         await updateSnippet(yt, v, { title: newTitle });
