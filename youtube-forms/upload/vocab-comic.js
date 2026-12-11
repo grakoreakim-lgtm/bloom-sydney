@@ -562,7 +562,9 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only') && !SHORTS_ONL
   if (!cfg.channelIds?.[CHANNEL]) { console.log(`not uploading: channel "${CHANNEL}" has no channelIds entry yet (never upload without the channel guard)`); process.exit(1); }
   const { upload } = require('./upload');
   const pub = flag('public');
-  const up = await upload(CHANNEL, { title, description, tags: [...S.tags, U.title_local, ...U.words.map((w) => w.word)].slice(0, 25), categoryId: '27', defaultLanguage: { zh: 'zh-TW' }[LANG] || LANG }, main, thumb, { review: !pub, publishNow: pub, expectChannel: cfg.channelIds?.[CHANNEL] || null, madeForKids: KIDS });
+  // --replace (2026-12-11): a new version of a unit already on the channel (ledger.replaced) — upload even though the title is
+  // the same; without it upload.js returns the OLD video as "already there" and the publisher would set that one private.
+  const up = await upload(CHANNEL, { title, description, tags: [...S.tags, U.title_local, ...U.words.map((w) => w.word)].slice(0, 25), categoryId: '27', defaultLanguage: { zh: 'zh-TW' }[LANG] || LANG }, main, thumb, { review: !pub, publishNow: pub, expectChannel: cfg.channelIds?.[CHANNEL] || null, madeForKids: KIDS, allowDuplicate: flag('replace') });
   console.log(`✔ uploaded to "${CHANNEL}" (${pub ? 'PUBLIC' : 'private'}) ${up.url}${up.duplicate ? ' (already there)' : ''}`);
   if (S.ccHead && up.id && !up.duplicate) {   // the "turn on subtitles" notice only makes sense with a real subtitle track
     try { await addCaption(CHANNEL, up.id, 'en', srt); console.log('✔ subtitles uploaded (English)'); } catch (e) { console.log(`⚠ subtitles NOT uploaded (${String(e.message).split('\n')[0]}) — the .srt file is in the run's artifact`); }
