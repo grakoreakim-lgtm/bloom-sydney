@@ -114,6 +114,7 @@ jobs:
           CLOVA_CLIENT_SECRET: ${{ secrets.CLOVA_CLIENT_SECRET }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}   # tts.natural remakes only (owner 2026-12-11)
           TZ: Asia/Seoul
         run: |
           set -o pipefail   # a crash in run-day.js must fail this step, not hide behind tee
