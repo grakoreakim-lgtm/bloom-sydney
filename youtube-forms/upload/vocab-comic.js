@@ -542,7 +542,10 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only') && !SHORTS_ONL
   const real = dur(main); if (Math.abs(real - length) > 0.5) warnings.push(`file is ${real.toFixed(1)} s, timeline is ${length.toFixed(1)} s`);
   const title = titleOf();
   const { subLine } = require('./metadata');
-  const fill = (u) => u.replace(/\{series\}/g, U.series).replace(/\{unit\}/g, String(U.unit).padStart(2, '0')).replace(/\{lang\}/g, LANG);
+  // {exam} = Mockday vocab slug of the series, {n} = unit without padding, {mdlang} = Mockday path prefix for this edition ('' for en)
+  const MD_EXAM = { TC: 'toeic', IE: 'ielts', TF: 'toefl' }, MD_LANG = { en: '', ko: 'ko/', ja: 'ja/', zh: 'zh-TW/' };
+  const fill = (u) => u.replace(/\{series\}/g, U.series).replace(/\{unit\}/g, String(U.unit).padStart(2, '0')).replace(/\{lang\}/g, LANG)
+    .replace(/\{exam\}/g, MD_EXAM[U.series] || '').replace(/\{n\}/g, String(U.unit)).replace(/\{mdlang\}/g, MD_LANG[LANG] ?? '');
   const links = (LINKS.links || []).filter((l) => l.url && (!l.series || l.series.includes(U.series)) && (!l.langs || l.langs.includes(LANG)) && (l.slots || ['description']).includes('description')).sort((a, b) => (a.priority || 9) - (b.priority || 9));
   const sub = cfg.channelIds?.[CHANNEL] ? `🔔 ${T('subWord')}: https://www.youtube.com/channel/${cfg.channelIds[CHANNEL]}?sub_confirmation=1` : null;
   const description = [
@@ -572,7 +575,9 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only') && !SHORTS_ONL
   // videos). The API cannot pin a comment or add end screens; those stay manual / PC helper.
   if (V2 && pub && up.id && !up.duplicate && !KIDS && cfg.vocabWordComment !== false) { try {
     const { google } = require('googleapis'); const { authorize } = require('./auth'); const yt = google.youtube({ version: 'v3', auth: await authorize(CHANNEL) });
-    const text = [`📖 ${T('wordsHead')}`, ...U.words.map((w, i) => `${i + 1}. ${w.word} — ${w.meaning}${w.synonym ? ` (≈ ${w.synonym})` : ''}`), '', `💬 ${T('scoreHead')} ${T('scoreAsk')}`].join('\n').slice(0, 9000);
+    const cLinks = (LINKS.links || []).filter((l) => l.url && (!l.series || l.series.includes(U.series)) && (!l.langs || l.langs.includes(LANG)) && (l.slots || ['description']).includes('comment')).sort((a, b) => (a.priority || 9) - (b.priority || 9));
+    const text = [`📖 ${T('wordsHead')}`, ...U.words.map((w, i) => `${i + 1}. ${w.word} — ${w.meaning}${w.synonym ? ` (≈ ${w.synonym})` : ''}`), '',
+      ...cLinks.map((l) => `${l.label?.[LANG] || l.label}: ${fill(l.url)}`), ...(cLinks.length ? [''] : []), `💬 ${T('scoreHead')} ${T('scoreAsk')}`].join('\n').slice(0, 9000);
     await yt.commentThreads.insert({ part: ['snippet'], requestBody: { snippet: { channelId: cfg.channelIds[CHANNEL], videoId: up.id, topLevelComment: { snippet: { textOriginal: text } } } } });
     console.log('✔ word-list comment posted (pin it in Studio)');
   } catch (e) { console.log(`⚠ word-list comment NOT posted (${String(e.message).split('\n')[0]})`); } }
