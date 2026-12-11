@@ -355,7 +355,7 @@ async function uploadShorts(files, mainId) {
   for (const { file, w } of files) { try {
     const sTitle = `${T('hookAsk', { word: w.word })} | ${S.series[U.series] || T('badge')} #shorts`.slice(0, 100);
     const sDesc = [mainId ? `▶ ${T('shortMore', { n: U.words.length })}: https://youtu.be/${mainId}` : sub, '', `${w.word} — ${w.meaning}`, '', T('aiNote'), '', [...S.hashtags, 'shorts'].map((h) => `#${h}`).join(' ')].filter((x) => x !== null).join('\n');
-    const su = await upload(CHANNEL, { title: sTitle, description: sDesc, tags: [...S.tags, w.word, 'shorts'].slice(0, 20), categoryId: '27', defaultLanguage: { zh: 'zh-TW' }[LANG] || LANG }, file, null, { review: false, publishNow: true, expectChannel: cfg.channelIds?.[CHANNEL] || null, madeForKids: KIDS });
+    const su = await upload(CHANNEL, { title: sTitle, description: sDesc, tags: [...S.tags, w.word, 'shorts'].slice(0, 20), categoryId: '27', defaultLanguage: { zh: 'zh-TW' }[LANG] || LANG }, file, null, { review: false, publishNow: true, expectChannel: cfg.channelIds?.[CHANNEL] || null, madeForKids: KIDS, allowDuplicate: flag('replace') });
     console.log(`✔ short uploaded to "${CHANNEL}" (PUBLIC) ${su.url}${mainId ? ` for https://youtu.be/${mainId}` : ' (shorts only)'}${su.duplicate ? ' (already there)' : ''}`);
   } catch (e) { console.log(`⚠ short NOT uploaded (${String(e.message).split('\n')[0]})`); } }
 }

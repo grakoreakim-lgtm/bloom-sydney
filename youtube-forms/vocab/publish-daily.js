@@ -174,7 +174,9 @@ for (const id of picks.filter((x) => prepared.includes(x) && onMain(x))) {
       if (!run) throw new Error('no run id');
       try { gh(['run', 'watch', run, '-R', REPO, '--exit-status'], { timeout: 3600e3 }); } catch { /* read the log either way */ }
       // gh run watch can return early (seen 2026-12-06: run not visible yet) → wait until the run really completed
-      for (let w = 0; w < 120 && gh(['run', 'view', run, '-R', REPO, '--json', 'status', '-q', '.status']).trim() !== 'completed'; w++) sh('sleep', ['30']);
+      // (12-11: the run was not visible yet → HTTP 404 right after the dispatch; keep asking instead of failing the language)
+      const stOf = () => { try { return gh(['run', 'view', run, '-R', REPO, '--json', 'status', '-q', '.status']).trim(); } catch { return 'unknown'; } };
+      for (let w = 0; w < 120 && stOf() !== 'completed'; w++) sh('sleep', ['30']);
       const lg = gh(['run', 'view', run, '-R', REPO, '--log']);
       const m = new RegExp(`✔ uploaded to "${ch}" \\(PUBLIC\\) (https://youtu\\.be/[\\w-]+)`).exec(lg);
       // Shorts (owner 2026-12-09 #7; v2 2026-12-10: several per unit): remember all; they are listed in plan/shorts.json on the next PR
@@ -186,7 +188,7 @@ for (const id of picks.filter((x) => prepared.includes(x) && onMain(x))) {
         // 2026-12-11: a replaced unit must get a NEW video; the old one coming back ("already there") must never be recorded
         // (it would then be set private below with nothing in its place — JR_U01/U02 ko+en on 12-11)
         const oldUrl = ledger.replaced[id]?.old?.videos?.[l];
-        if (ledger.replaced[id] && (m[1] === oldUrl || new RegExp(`${m[1].split('/').pop()} \\(already there\\)`).test(lg))) throw new Error(`run ${run}: got the old video back (${m[1]}), not a new one`);
+        if (ledger.replaced[id] && (m[1] === oldUrl || new RegExp(`✔ uploaded to "${ch}" \\(PUBLIC\\) ${m[1]} \\(already there\\)`).test(lg))) throw new Error(`run ${run}: got the old video back (${m[1]}), not a new one`);
         rec.videos[l] = m[1];
       }
       log(`${id} ${l} → ${rec.videos[l]}`);
