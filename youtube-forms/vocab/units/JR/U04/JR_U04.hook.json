@@ -1,0 +1,14 @@
+{
+  "ko": {
+    "panel": 1,
+    "line": "울타리 안에 꼬물꼬물 아기 강아지들! 영어로는?",
+    "ask": "dog일까요? puppy일까요?",
+    "answer": "puppy",
+    "cards": [
+      { "word": "puppy", "meaning": "새끼 강아지", "nuance": "태어난 지 얼마 안 된 아기 개" },
+      { "word": "dog", "meaning": "개", "nuance": "나이와 상관없이 모든 개" }
+    ],
+    "audio": { "dog": "audio/W_dog.mp3" },
+    "more": "오늘 단어 12개도 이렇게 상황으로 익혀요!"
+  }
+}

@@ -18,15 +18,27 @@
   "jet lag": "時差反應"
  },
  "panels": {
-  "1": "包包放進 overhead compartment 吧。",
-  "2": "即將起飛，請 fasten 好安全帶。",
-  "3": "需要來點簡單的 refreshments 嗎？",
-  "4": "我朋友覺得冷，請給我一條 blanket。",
-  "5": "來訪的 purpose 和停留的 duration 是？",
-  "6": "accommodation 是市區的飯店。在這裡！",
-  "7": "immigration 通過了！拿到 stamp 了！",
-  "8": "在 customs 要把這些食物 declare 喔。",
-  "9": "去飯店的 transfer 是免費 shuttle！",
-  "10": "因為 jet lag，眼睛一直快閉上了…"
+  "1": "來，你的包包也給我，我一起放進 overhead compartment。",
+  "2": "您好，我們即將起飛，請把安全帶 fasten 好喔。",
+  "3": "哇，refreshments 來了！果汁跟點心都免費耶。",
+  "4": "不好意思，我朋友冷到發抖，可以給我一條 blanket 嗎？",
+  "5": [
+   "您好，請問這次來訪的 purpose 是什麼？",
+   "來觀光！停留的 duration 剛好一個禮拜。"
+  ],
+  "6": "在這裡！我的 accommodation 是市區的飯店，訂了一個禮拜。",
+  "7": [
+   "哇，immigration 比想像中快很多耶！",
+   "你看！護照上蓋了 stamp 了！"
+  ],
+  "8": [
+   "欸，拿著那罐泡菜，可以直接走過 customs 嗎？",
+   "不行啦，食物要先 declare，來紅色通道！"
+  ],
+  "9": [
+   "去飯店的 transfer 我訂好了，你看車來了！",
+   "哇，搭那台 shuttle 就能直接到飯店門口嗎？"
+  ],
+  "10": "你喝了咖啡還這麼睏？jet lag 真的很嚴重耶！"
  }
 }

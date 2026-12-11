@@ -1,0 +1,14 @@
+{
+  "ko": {
+    "panel": 10,
+    "line": "면접 날짜를 펜 대신 포스트잇으로 붙여요! 영어로는?",
+    "ask": "temporary일까요? tentative일까요?",
+    "answer": "tentative",
+    "cards": [
+      { "word": "tentative", "meaning": "아직 확정 안 된", "nuance": "바뀔 수 있는 일정·계획" },
+      { "word": "temporary", "meaning": "잠깐 동안만인", "nuance": "기간이 짧은 일·자리" }
+    ],
+    "audio": { "temporary": "audio/W_temporary.mp3" },
+    "more": "오늘 단어 15개도 이렇게 상황으로 익혀요!"
+  }
+}

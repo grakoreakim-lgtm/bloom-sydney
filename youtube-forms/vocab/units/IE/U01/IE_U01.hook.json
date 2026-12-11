@@ -1,0 +1,14 @@
+{
+  "ko": {
+    "panel": 3,
+    "line": "한쪽은 노트북, 한쪽은 낡은 책 한 권뿐! 영어로는?",
+    "ask": "difference일까요? disparity일까요?",
+    "answer": "disparity",
+    "cards": [
+      { "word": "disparity", "meaning": "불공평한 격차", "nuance": "한쪽이 손해 보는 큰 차이" },
+      { "word": "difference", "meaning": "다른 점, 차이", "nuance": "좋고 나쁨 없이 다를 때" }
+    ],
+    "audio": { "difference": "audio/W_difference.mp3" },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

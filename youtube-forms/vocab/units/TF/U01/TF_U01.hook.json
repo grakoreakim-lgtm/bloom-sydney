@@ -1,0 +1,14 @@
+{
+  "ko": {
+    "panel": 10,
+    "line": "딱딱한 씨앗을 깨려고 부리가 굵어졌어요! 영어로는?",
+    "ask": "adopt일까요? adapt일까요?",
+    "answer": "adapt",
+    "cards": [
+      { "word": "adapt", "meaning": "환경에 맞게 바뀌다", "nuance": "내가 변해서 맞춰 갈 때" },
+      { "word": "adopt", "meaning": "받아들이다, 채택하다", "nuance": "남의 것을 내 것으로 할 때" }
+    ],
+    "audio": { "adopt": "audio/W_adopt.mp3" },
+    "more": "오늘 단어 15개도 이렇게 상황으로 익혀요!"
+  }
+}

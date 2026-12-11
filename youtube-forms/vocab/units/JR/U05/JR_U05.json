@@ -140,14 +140,30 @@
     {
       "panel": 1,
       "image": "JR_U05_P01.png",
-      "speaker": "J2",
-      "speaker_position": "center",
+      "speaker": [
+        "J2",
+        "J1"
+      ],
+      "speaker_position": [
+        "center",
+        "right"
+      ],
       "target_words": [
         "picnic",
         "blanket"
       ],
-      "step1": "여기서 picnic하자! 내가 blanket을 쫙 펼게.",
-      "step2": "여기서 ( p_____ )하자! 내가 ( b______ )을 쫙 펼게.",
+      "step1": [
+        "얘들아, 날씨 진짜 좋다! 오늘 여기서 picnic하자!",
+        "서아야, blanket 저쪽 끝 잡아! 하나, 둘, 쫙!"
+      ],
+      "step2": [
+        "얘들아, 날씨 진짜 좋다! 오늘 여기서 ( p_____ )하자!",
+        "서아야, ( b______ ) 저쪽 끝 잡아! 하나, 둘, 쫙!"
+      ],
+      "tone": [
+        "초등학생 여자아이가 친구들에게 들떠서 말하듯.",
+        "초등학생 남자아이가 친구에게 신나게 말하듯."
+      ],
       "step3": "Let's have a picnic here! Spread out the blanket!",
       "audio": "audio/P01.mp3",
       "audio_slow": "audio/P01_slow.mp3",
@@ -161,8 +177,9 @@
       "target_words": [
         "breeze"
       ],
-      "step1": "와, 시원한 breeze가 솔솔 불어오네. 기분 좋다!",
-      "step2": "와, 시원한 ( b_____ )가 솔솔 불어오네. 기분 좋다!",
+      "step1": "와, 시원한 breeze가 솔솔 분다. 진짜 기분 좋다!",
+      "step2": "와, 시원한 ( b_____ )가 솔솔 분다. 진짜 기분 좋다!",
+      "tone": "초등학생 남자아이가 눈을 감고 편안하게 말하듯.",
       "step3": "Ah, a cool breeze! It feels so nice!",
       "audio": "audio/P02.mp3",
       "audio_slow": "audio/P02_slow.mp3",
@@ -176,8 +193,9 @@
       "target_words": [
         "playground"
       ],
-      "step1": "저기 봐, 엄청 큰 playground가 있어! 놀러 가자!",
-      "step2": "저기 봐, 엄청 큰 ( p_________ )가 있어! 놀러 가자!",
+      "step1": "얘들아, 저기 봐! 엄청 큰 playground가 있어! 가 보자!",
+      "step2": "얘들아, 저기 봐! 엄청 큰 ( p_________ )가 있어! 가 보자!",
+      "tone": "초등학생 남자아이가 친구들에게 신나서 말하듯.",
       "step3": "Look, a big playground! Let's go play there!",
       "audio": "audio/P03.mp3",
       "audio_slow": "audio/P03_slow.mp3",
@@ -186,14 +204,30 @@
     {
       "panel": 4,
       "image": "JR_U05_P04.png",
-      "speaker": "J2",
-      "speaker_position": "left",
+      "speaker": [
+        "J2",
+        "J1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
       "target_words": [
         "swing",
         "slide"
       ],
-      "step1": "난 swing 탈래! 하준이는 slide 타고 내려와!",
-      "step2": "난 ( s____ ) 탈래! 하준이는 ( s____ ) 타고 내려와!",
+      "step1": [
+        "하준아, 봐 봐! 나 swing 엄청 높이 탄다!",
+        "서아야, 나는 slide로 슝 내려간다!"
+      ],
+      "step2": [
+        "하준아, 봐 봐! 나 ( s____ ) 엄청 높이 탄다!",
+        "서아야, 나는 ( s____ )로 슝 내려간다!"
+      ],
+      "tone": [
+        "초등학생 여자아이가 친구에게 신나서 자랑하듯.",
+        "초등학생 남자아이가 친구에게 즐겁게 말하듯."
+      ],
       "step3": "I'll go on the swing! Hajun, go down the slide!",
       "audio": "audio/P04.mp3",
       "audio_slow": "audio/P04_slow.mp3",
@@ -207,8 +241,9 @@
       "target_words": [
         "skateboard"
       ],
-      "step1": "짠! 내 새 skateboard야. 멋지지?",
-      "step2": "짠! 내 새 ( s_________ )야. 멋지지?",
+      "step1": "짠! 얘들아, 내 새 skateboard야. 헬멧도 샀어!",
+      "step2": "짠! 얘들아, 내 새 ( s_________ )야. 헬멧도 샀어!",
+      "tone": "초등학생 남자아이가 친구들에게 뿌듯하게 자랑하듯.",
       "step3": "Ta-da! Check out my new skateboard!",
       "audio": "audio/P05.mp3",
       "audio_slow": "audio/P05_slow.mp3",
@@ -222,8 +257,9 @@
       "target_words": [
         "ride"
       ],
-      "step1": "나도 한번 ride해 볼래! 헬멧도 썼어!",
-      "step2": "나도 한번 ( r___ )해 볼래! 헬멧도 썼어!",
+      "step1": "레오야, 봐 봐! 나 혼자서도 ride할 수 있어!",
+      "step2": "레오야, 봐 봐! 나 혼자서도 ( r___ )할 수 있어!",
+      "tone": "초등학생 남자아이가 친구에게 신나서 말하듯.",
       "step3": "Can I ride it too? I've got my helmet on!",
       "audio": "audio/P06.mp3",
       "audio_slow": "audio/P06_slow.mp3",
@@ -237,8 +273,9 @@
       "target_words": [
         "careful"
       ],
-      "step1": "하준아, 너무 빨라! 좀 더 careful하게 타!",
-      "step2": "하준아, 너무 빨라! 좀 더 ( c______ )하게 타!",
+      "step1": "하준아, 너무 빨라! 앞에 돌 있어, careful하게 타!",
+      "step2": "하준아, 너무 빨라! 앞에 돌 있어, ( c______ )하게 타!",
+      "tone": "초등학생 여자아이가 친구에게 걱정스럽게 외치듯.",
       "step3": "Hajun, you're going too fast! Be careful!",
       "audio": "audio/P07.mp3",
       "audio_slow": "audio/P07_slow.mp3",
@@ -252,8 +289,9 @@
       "target_words": [
         "hurt"
       ],
-      "step1": "아야! 넘어져서 무릎을 hurt했어… 너무 아파!",
-      "step2": "아야! 넘어져서 무릎을 ( h___ )했어… 너무 아파!",
+      "step1": "아야! 넘어져서 무릎 까졌어. 너무 hurt해!",
+      "step2": "아야! 넘어져서 무릎 까졌어. 너무 ( h___ )해!",
+      "tone": "초등학생 남자아이가 울먹이며 말하듯.",
       "step3": "Ouch! I fell down, and my knee really hurts…",
       "audio": "audio/P08.mp3",
       "audio_slow": "audio/P08_slow.mp3",
@@ -267,8 +305,9 @@
       "target_words": [
         "bandage"
       ],
-      "step1": "괜찮아? 무릎에 이 bandage 붙이자. 금방 나을 거야.",
-      "step2": "괜찮아? 무릎에 이 ( b______ ) 붙이자. 금방 나을 거야.",
+      "step1": "하준아, 서아가 가져온 bandage야. 이거 붙이면 금방 나아!",
+      "step2": "하준아, 서아가 가져온 ( b______ )야. 이거 붙이면 금방 나아!",
+      "tone": "초등학생 남자아이가 친구를 다정하게 달래 주듯.",
       "step3": "Are you okay? Put this bandage on your knee.",
       "audio": "audio/P09.mp3",
       "audio_slow": "audio/P09_slow.mp3",
@@ -282,8 +321,9 @@
       "target_words": [
         "cheerful"
       ],
-      "step1": "하준이가 다시 cheerful하게 웃네! 이제 먹자!",
-      "step2": "하준이가 다시 ( c_______ )하게 웃네! 이제 먹자!",
+      "step1": "하준아, 다시 cheerful한 얼굴이네! 자, 이제 샌드위치 먹자!",
+      "step2": "하준아, 다시 ( c_______ )한 얼굴이네! 자, 이제 샌드위치 먹자!",
+      "tone": "초등학생 여자아이가 친구에게 반갑고 기쁘게 말하듯.",
       "step3": "Hajun has a cheerful smile again! Let's eat!",
       "audio": "audio/P10.mp3",
       "audio_slow": "audio/P10_slow.mp3",

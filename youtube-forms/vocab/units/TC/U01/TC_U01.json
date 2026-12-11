@@ -162,14 +162,30 @@
     {
       "panel": 1,
       "image": "TC_U01_P01.png",
-      "speaker": "T2",
-      "speaker_position": "right",
+      "speaker": [
+        "T2",
+        "T1"
+      ],
+      "speaker_position": [
+        "right",
+        "left"
+      ],
+      "tone": [
+        "팀장이 후배 직원에게 담담하게 알리듯.",
+        "30대 직장인 남자가 팀장님께 씩씩하게 대답하듯."
+      ],
       "target_words": [
         "vacancy",
         "recruit"
       ],
-      "step1": "마케팅팀에 vacancy가 생겼어요. 바로 사람을 recruit해야 해요.",
-      "step2": "마케팅팀에 ( v______ )가 생겼어요. 바로 사람을 ( r______ )해야 해요.",
+      "step1": [
+        "서준 씨, 김 대리 그만둔 거 알죠? 저 자리, 이제 vacancy예요.",
+        "네, 팀장님! 바로 공고 올리고 recruit 시작할게요."
+      ],
+      "step2": [
+        "서준 씨, 김 대리 그만둔 거 알죠? 저 자리, 이제 ( v______ )예요.",
+        "네, 팀장님! 바로 공고 올리고 ( r______ ) 시작할게요."
+      ],
       "step3": "We have a vacancy. Let's recruit someone right away!",
       "audio": "audio/P01.mp3",
       "audio_slow": "audio/P01_slow.mp3",
@@ -178,14 +194,30 @@
     {
       "panel": 2,
       "image": "TC_U01_P02.png",
-      "speaker": "T1",
-      "speaker_position": "center",
+      "speaker": [
+        "T1",
+        "T2"
+      ],
+      "speaker_position": [
+        "center",
+        "right"
+      ],
+      "tone": [
+        "30대 직장인 남자가 팀장님께 당황해서 말하듯.",
+        "팀장이 후배 직원에게 놀라서 말하듯."
+      ],
       "target_words": [
         "applicant",
         "résumé"
       ],
-      "step1": "applicant가 200명이 넘어요. résumé가 산더미처럼 쌓였어요!",
-      "step2": "( a________ )가 200명이 넘어요. ( r_____ )가 산더미처럼 쌓였어요!",
+      "step1": [
+        "팀장님! 공고 올린 지 하루 만에 applicant가 200명이에요!",
+        "세상에, 책상에 résumé가 산더미네요. 오늘 다 볼 수 있겠어요?"
+      ],
+      "step2": [
+        "팀장님! 공고 올린 지 하루 만에 ( a________ )가 200명이에요!",
+        "세상에, 책상에 ( r_____ )가 산더미네요. 오늘 다 볼 수 있겠어요?"
+      ],
       "step3": "Two hundred applicants! A mountain of résumés!",
       "audio": "audio/P02.mp3",
       "audio_slow": "audio/P02_slow.mp3",
@@ -196,11 +228,12 @@
       "image": "TC_U01_P03.png",
       "speaker": "T2",
       "speaker_position": "left",
+      "tone": "팀장이 후배 직원에게 단호하지만 차분하게 말하듯.",
       "target_words": [
         "qualification"
       ],
-      "step1": "경력 3년 이상, 이게 필수 qualification이에요.",
-      "step2": "경력 3년 이상, 이게 필수 ( q____________ )이에요.",
+      "step1": "서준 씨, 경력 3년 미만은 안 돼요. 그게 기본 qualification이에요.",
+      "step2": "서준 씨, 경력 3년 미만은 안 돼요. 그게 기본 ( q____________ )이에요.",
       "step3": "Three years' experience is a required qualification.",
       "audio": "audio/P03.mp3",
       "audio_slow": "audio/P03_slow.mp3",
@@ -209,14 +242,30 @@
     {
       "panel": 4,
       "image": "TC_U01_P04.png",
-      "speaker": "T1",
-      "speaker_position": "center",
+      "speaker": [
+        "T1",
+        "T2"
+      ],
+      "speaker_position": [
+        "center",
+        "right"
+      ],
+      "tone": [
+        "30대 직장인 남자가 팀장님께 뿌듯하게 보고하듯.",
+        "팀장이 후배 직원에게 흐뭇하게 확인하듯."
+      ],
       "target_words": [
         "screen",
         "eligible"
       ],
-      "step1": "서류를 screen해 보니까, eligible한 사람은 12명이에요.",
-      "step2": "서류를 ( s_____ )해 보니까, ( e_______ )한 사람은 12명이에요.",
+      "step1": [
+        "팀장님, 200장 하나하나 다 봤어요. 서류 screen 끝났어요!",
+        "수고했어요. 그럼 남은 열두 명은 다 eligible한 거죠?"
+      ],
+      "step2": [
+        "팀장님, 200장 하나하나 다 봤어요. 서류 ( s_____ ) 끝났어요!",
+        "수고했어요. 그럼 남은 열두 명은 다 ( e_______ )한 거죠?"
+      ],
       "step3": "We screened them all. Only twelve are eligible.",
       "audio": "audio/P04.mp3",
       "audio_slow": "audio/P04_slow.mp3",
@@ -227,11 +276,12 @@
       "image": "TC_U01_P05.png",
       "speaker": "T2",
       "speaker_position": "right",
+      "tone": "팀장이 후배 직원에게 기분 좋게 말하듯.",
       "target_words": [
         "shortlist"
       ],
-      "step1": "좋아요. 그중 다섯 명만 shortlist에 올려요.",
-      "step2": "좋아요. 그중 다섯 명만 ( s________ )에 올려요.",
+      "step1": "좋아요, 이 사람들로 가요. 면접 shortlist는 이걸로 확정이에요.",
+      "step2": "좋아요, 이 사람들로 가요. 면접 ( s________ )는 이걸로 확정이에요.",
       "step3": "Good. Let's put the top five on the shortlist.",
       "audio": "audio/P05.mp3",
       "audio_slow": "audio/P05_slow.mp3",
@@ -242,11 +292,12 @@
       "image": "TC_U01_P06.png",
       "speaker": "T1",
       "speaker_position": "center",
+      "tone": "30대 직장인 남자가 팀장님께 감탄하며 말하듯.",
       "target_words": [
         "credential"
       ],
-      "step1": "이분 credential이 대단해요. 자격증만 다섯 개예요!",
-      "step2": "이분 ( c_________ )이 대단해요. 자격증만 다섯 개예요!",
+      "step1": "팀장님, 이것 좀 보세요! 이분 credential이 다섯 장이나 돼요.",
+      "step2": "팀장님, 이것 좀 보세요! 이분 ( c_________ )이 다섯 장이나 돼요.",
       "step3": "Her credentials are impressive. Five certifications!",
       "audio": "audio/P06.mp3",
       "audio_slow": "audio/P06_slow.mp3",
@@ -257,11 +308,12 @@
       "image": "TC_U01_P07.png",
       "speaker": "T1",
       "speaker_position": "left",
+      "tone": "30대 직장인 남자가 팀장님께 반가워하며 말하듯.",
       "target_words": [
         "reference"
       ],
-      "step1": "밀러 씨가 이분 전 상사래요! reference를 받아 볼게요.",
-      "step2": "밀러 씨가 이분 전 상사래요! ( r________ )를 받아 볼게요.",
+      "step1": "팀장님, 밀러 씨가 이분 전 직장 상사래요! reference 부탁해 볼게요.",
+      "step2": "팀장님, 밀러 씨가 이분 전 직장 상사래요! ( r________ ) 부탁해 볼게요.",
       "step3": "Mr. Miller was her boss! I'll get a reference from him.",
       "audio": "audio/P07.mp3",
       "audio_slow": "audio/P07_slow.mp3",
@@ -272,11 +324,12 @@
       "image": "TC_U01_P08.png",
       "speaker": "T3",
       "speaker_position": "right",
+      "tone": "중년 미국인 동료가 후배에게 믿음직하게 말하듯.",
       "target_words": [
         "competent"
       ],
-      "step1": "제가 보증해요. 정말 competent한 사람이에요.",
-      "step2": "제가 보증해요. 정말 ( c________ )한 사람이에요.",
+      "step1": "서준 씨, 큰 계약도 혼자 따냈어요. 정말 competent한 사람이에요.",
+      "step2": "서준 씨, 큰 계약도 혼자 따냈어요. 정말 ( c________ )한 사람이에요.",
       "step3": "I can vouch for her. She's highly competent.",
       "audio": "audio/P08.mp3",
       "audio_slow": "audio/P08_slow.mp3",
@@ -287,11 +340,12 @@
       "image": "TC_U01_P09.png",
       "speaker": "T1",
       "speaker_position": "left",
+      "tone": "30대 직장인 남자가 팀장님께 신기해하며 말하듯.",
       "target_words": [
         "proficient"
       ],
-      "step1": "스페인어 테스트도 만점이에요. 정말 proficient하네요.",
-      "step2": "스페인어 테스트도 만점이에요. 정말 ( p_________ )하네요.",
+      "step1": "팀장님, 들리세요? 스페인어가 술술 나와요. 진짜 proficient하네요!",
+      "step2": "팀장님, 들리세요? 스페인어가 술술 나와요. 진짜 ( p_________ )하네요!",
       "step3": "She aced the test. She's proficient in Spanish!",
       "audio": "audio/P09.mp3",
       "audio_slow": "audio/P09_slow.mp3",
@@ -302,11 +356,12 @@
       "image": "TC_U01_P10.png",
       "speaker": "T2",
       "speaker_position": "right",
+      "tone": "팀장이 후배 직원에게 차분하게 설명하듯.",
       "target_words": [
         "tentative"
       ],
-      "step1": "면접은 일단 금요일로 잡아 둬요. 아직 tentative한 일정이에요.",
-      "step2": "면접은 일단 금요일로 잡아 둬요. 아직 ( t________ )한 일정이에요.",
+      "step1": "서준 씨, 금요일은 아직 tentative한 일정이에요. 그래서 포스트잇이에요.",
+      "step2": "서준 씨, 금요일은 아직 ( t________ )한 일정이에요. 그래서 포스트잇이에요.",
       "step3": "Friday is a tentative date. Let's pencil it in.",
       "audio": "audio/P10.mp3",
       "audio_slow": "audio/P10_slow.mp3",
@@ -317,11 +372,12 @@
       "image": "TC_U01_P11.png",
       "speaker": "T1",
       "speaker_position": "center",
+      "tone": "30대 직장인 남자가 팀장님께 조심스럽게 보고하듯.",
       "target_words": [
         "notify"
       ],
-      "step1": "다섯 명 모두에게 면접 일정을 notify했어요. 문자로 알렸어요.",
-      "step2": "다섯 명 모두에게 면접 일정을 ( n_____ )했어요. 문자로 알렸어요.",
+      "step1": "팀장님, 후보들한테 면접 일정 notify 다 했어요. 메일 방금 나갔어요!",
+      "step2": "팀장님, 후보들한테 면접 일정 ( n_____ ) 다 했어요. 메일 방금 나갔어요!",
       "step3": "I notified all five candidates of the interview.",
       "audio": "audio/P11.mp3",
       "audio_slow": "audio/P11_slow.mp3",
@@ -332,11 +388,12 @@
       "image": "TC_U01_P12.png",
       "speaker": "T2",
       "speaker_position": "right",
+      "tone": "팀장이 후배 직원에게 작게 속삭이며 흐뭇하게.",
       "target_words": [
         "promising"
       ],
-      "step1": "정말 promising한 지원자네요. 기대돼요!",
-      "step2": "정말 ( p________ )한 지원자네요. 기대돼요!",
+      "step1": "서준 씨, 대답이 하나하나 남달라요. 정말 promising한 지원자예요.",
+      "step2": "서준 씨, 대답이 하나하나 남달라요. 정말 ( p________ )한 지원자예요.",
       "step3": "She's a very promising candidate. I have high hopes!",
       "audio": "audio/P12.mp3",
       "audio_slow": "audio/P12_slow.mp3",
