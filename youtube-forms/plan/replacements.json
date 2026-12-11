@@ -17,11 +17,10 @@
  },
  "mdac:ko": {
   "channel": "ko",
-  "old": "https://youtu.be/z3QmJ8RzpgM",
-  "new": "https://youtu.be/6REe9A48WZk",
-  "uploaded": "2026-11-26T19:42:46.258Z",
-  "sync": "PASS — 22 steps, 36 cues, 22 on-screen checks, sync 36/36 (max shift 43.4 s)",
-  "swapped": "2026-11-26T19:45:04.333Z"
+  "old": "https://youtu.be/6REe9A48WZk",
+  "new": "https://youtu.be/YHFipTesQuw",
+  "uploaded": "2026-12-11T07:05:28.090Z",
+  "sync": "PASS — 22 steps, 36 cues, 22 on-screen checks, sync 36/36 (max shift 40.9 s)"
  },
  "mdac:en": {
   "channel": "en",
@@ -33,11 +32,10 @@
  },
  "sgac:ko": {
   "channel": "ko",
-  "old": "https://youtu.be/1d-PCLKMzy4",
-  "new": "https://youtu.be/6oSjR51WWBY",
-  "uploaded": "2026-11-27T10:16:20.842Z",
-  "sync": "PASS — 28 steps, 42 cues, 28 on-screen checks, sync 42/42 (max shift 55.0 s)",
-  "swapped": "2026-11-27T10:19:03.717Z"
+  "old": "https://youtu.be/6oSjR51WWBY",
+  "new": "https://youtu.be/gVjgIq_Im5o",
+  "uploaded": "2026-12-11T07:05:20.953Z",
+  "sync": "PASS — 28 steps, 42 cues, 28 on-screen checks, sync 42/42 (max shift 53.9 s)"
  },
  "sgac:en": {
   "channel": "en",
@@ -153,11 +151,10 @@
  },
  "vjw:ko": {
   "channel": "ko",
-  "old": "https://youtu.be/71N5LTb34TQ",
-  "new": "https://youtu.be/2aXCdezlmgg",
-  "uploaded": "2026-12-02T08:50:32.195Z",
-  "sync": "PASS — 24 steps, 36 cues, 24 on-screen checks, sync 36/36 (max shift 47.1 s)",
-  "swapped": "2026-12-02T08:51:22.219Z"
+  "old": "https://youtu.be/2aXCdezlmgg",
+  "new": "https://youtu.be/SQlQ8Ev1IFo",
+  "uploaded": "2026-12-11T07:05:16.159Z",
+  "sync": "PASS — 24 steps, 36 cues, 24 on-screen checks, sync 36/36 (max shift 47.5 s)"
  },
  "vjw:en": {
   "channel": "en",
