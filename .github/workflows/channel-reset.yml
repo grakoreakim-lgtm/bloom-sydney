@@ -1,0 +1,40 @@
+# Owner 2026-12-11 (1A): old Wren / Mockday videos go PRIVATE before the new explainer format starts. Nothing is deleted.
+# Run with apply=false first (counts only), then apply=true. Logs ids only.
+name: channel-reset
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel: { description: 'wren or testhub', required: true }
+      keep: { description: 'video ids to leave as they are (comma-separated) — the vocab-comic English editions on testhub', required: false, default: '' }
+      apply: { description: 'true = set private; false = dry run', required: true, default: 'false' }
+
+permissions:
+  contents: read
+
+jobs:
+  reset:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults: { run: { working-directory: youtube-forms } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Install
+        run: npm install --no-audit --no-fund
+      - name: Write secrets
+        env:
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
+          YT_REFRESH_TOKEN_WREN: ${{ secrets.YT_REFRESH_TOKEN_WREN }}
+          YT_REFRESH_TOKEN_TESTHUB: ${{ secrets.YT_REFRESH_TOKEN_TESTHUB }}
+        run: node upload/secrets-from-env.js
+      - name: Reset
+        env:
+          CH: ${{ github.event.inputs.channel }}
+          KEEP: ${{ github.event.inputs.keep }}
+          APPLY: ${{ github.event.inputs.apply }}
+        run: |
+          set -o pipefail
+          node upload/channel-reset.js --channel "$CH" --keep "$KEEP" $([ "$APPLY" = "true" ] && echo --apply) --config upload/config.ci.json | tee -a $GITHUB_STEP_SUMMARY
