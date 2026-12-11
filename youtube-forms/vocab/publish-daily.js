@@ -170,7 +170,7 @@ for (const id of picks.filter((x) => prepared.includes(x) && onMain(x))) {
     if (l === 'en') enDone++;
     try {
       const so = SHORTS_ONLY.includes(l);
-      const run = runIdOf(gh(['workflow', 'run', 'vocab-comic.yml', '-R', REPO, '--ref', 'main', '-f', `unit=${rel}`, '-f', `lang=${l}`, '-f', 'upload=true', '-f', 'public=true', ...(so ? ['-f', 'shorts_only=true'] : [])]));
+      const run = runIdOf(gh(['workflow', 'run', 'vocab-comic.yml', '-R', REPO, '--ref', 'main', '-f', `unit=${rel}`, '-f', `lang=${l}`, '-f', 'upload=true', '-f', 'public=true', ...(so ? ['-f', 'shorts_only=true'] : []), ...(ledger.replaced[id] ? ['-f', 'replace=true'] : [])]));
       if (!run) throw new Error('no run id');
       try { gh(['run', 'watch', run, '-R', REPO, '--exit-status'], { timeout: 3600e3 }); } catch { /* read the log either way */ }
       // gh run watch can return early (seen 2026-12-06: run not visible yet) → wait until the run really completed
@@ -181,7 +181,14 @@ for (const id of picks.filter((x) => prepared.includes(x) && onMain(x))) {
       const sms = [...lg.matchAll(new RegExp(`short uploaded to "${ch}" \\(PUBLIC\\) (https://youtu\\.be/[\\w-]+)`, 'g'))].map((x) => x[1]);
       if (!(so ? sms.length : m) && /uploadLimitExceeded/.test(lg)) { limitHit = true; throw new Error(`${ch} 채널 하루 업로드 한도(uploadLimitExceeded) — 다음 실행에 다시 (run ${run})`); }
       if (so) { if (!sms.length) throw new Error(`run ${run}: no public Short (shorts-only)`); rec.videos[l] = `shorts:${sms[0]}`; }
-      else { if (!m) throw new Error(`run ${run}: no public upload line`); rec.videos[l] = m[1]; }
+      else {
+        if (!m) throw new Error(`run ${run}: no public upload line`);
+        // 2026-12-11: a replaced unit must get a NEW video; the old one coming back ("already there") must never be recorded
+        // (it would then be set private below with nothing in its place — JR_U01/U02 ko+en on 12-11)
+        const oldUrl = ledger.replaced[id]?.old?.videos?.[l];
+        if (ledger.replaced[id] && (m[1] === oldUrl || new RegExp(`${m[1].split('/').pop()} \\(already there\\)`).test(lg))) throw new Error(`run ${run}: got the old video back (${m[1]}), not a new one`);
+        rec.videos[l] = m[1];
+      }
       log(`${id} ${l} → ${rec.videos[l]}`);
       if (sms.length) { rec.shorts = { ...(rec.shorts || {}), [l]: sms[0] }; rec.shortsAll = { ...(rec.shortsAll || {}), [l]: sms }; log(`${id} ${l} shorts → ${sms.join(' ')}`); }
       else if (VOCAB_SHORTS.includes(ch)) problems.push(`${id} ${l} 쇼츠가 올라가지 않음 (run ${run}, 본편은 정상)`);
