@@ -315,6 +315,8 @@
   "vocabShortsOnly": ["ja", "zh"],
   "_vocabShortsOnly": "2026-12-10 owner (#6): ja/zh mains paused (19 mains, 8 views in 5 days) — once vocabFlow is v2 the publisher uploads only their Shorts (vocab-comic.js --shorts-only). Remove a language here to bring its mains back.",
   "vocabFlow": "v2",
+  "vocabNewUnits": false,
+  "_vocabNewUnits": "2026-12-11: false = vocab/publish-daily.js publishes only retries + replacements (ledger.replaced). Set true once the backlog units have the natural Korean lines (RUNBOOK §31).",
   "_vocabFlow": "classic (default) | nuance | v2 (owner 2026-12-10 §34: answered hook, 4 laps, shuffled recall, progress bar, spaced bonus review, score card). Switch to v2 after the owner OKs the sample units.",
   "_vocabSeriesLink": "2026-12-09: off until the videos already up are put into the series playlists in unit order (workflow input series_link); then true, and every public vocab upload joins its playlist with ⬅/➡ links (upload/vocab-series.js).",
   "_vocabGloss": "2026-12-06: owner wants the first version of the story round plus only a small word + meaning box at the bottom right (light, blurred backdrop). false = sentence only.",
