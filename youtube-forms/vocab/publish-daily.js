@@ -10,6 +10,9 @@
 //   3. input check for ko/ja/zh/en (upload/vocab-comic.js --check)
 //   4. PR → squash merge into bloom-sydney main
 //   5. workflow vocab-comic ×4 (ko→mdko, ja→mdja, zh→mdzh, en→testhub), public, then read back each video URL
+// Replacements (2026-12-11): ledger.replaced[id] = { old: { videos: {l: url}, shorts: {l: [url]} } } → the unit is published again
+// first (before new units) and each language's old videos go private once its new version is up (workflow vocab-privatize).
+// config vocabNewUnits: false → only retries + replacements are published.
 // Ledger (private): follow-done-ops youtube-forms/ops/vocab/published.json. A unit with a failed language is retried
 // (missing languages only) on the next run. Any failure opens or comments on a follow-done-ops issue.
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
@@ -65,11 +68,18 @@ let retry = Object.entries(ledger.units).filter(([, u]) => u.status === 'partial
 // units waiting only for their en edition: at most EN_PER_RUN of them per run (oldest first)
 retry = [...retry.filter(([, u]) => !enOnly(u)), ...retry.filter(([, u]) => enOnly(u)).slice(0, EN_PER_RUN)].map(([id]) => id);
 const picks = [...retry];
+// Replacements first (owner 2026-12-10/11): units in ledger.replaced whose new version is not up yet. Their old videos stay in
+// ledger.replaced[id].old and go private once the new version of that language is up (vocab-privatize workflow, below).
+ledger.replaced = ledger.replaced || {};
+for (const id of Object.keys(ledger.replaced)) if (picks.length < LIMIT && !ledger.units[id] && !picks.includes(id)) picks.push(id);
+// New units only when config vocabNewUnits is not false (off while the older backlog still has the pre-§31 Korean lines).
+const NEW_UNITS = PCFG.vocabNewUnits !== false;
 const lastSeries = ledger.lastSeries || 'TF';
 let i = (ORDER.indexOf(lastSeries) + 1) % ORDER.length, guard = 0;
-while (picks.length < LIMIT && guard++ < 200) {
+while (NEW_UNITS && picks.length < LIMIT && guard++ < 200) {
   const code = ORDER[i]; i = (i + 1) % ORDER.length;
   const n = (avail[code] || []).shift(); if (n === undefined) { if (ORDER.every((c) => !(avail[c] || []).length)) break; continue; }
+  if (picks.includes(idOf(code, n)) || ledger.replaced[idOf(code, n)]) continue;
   picks.push(idOf(code, n)); ledger.lastSeries = code;
 }
 log(`picked: ${picks.join(', ') || 'none'} (limit ${LIMIT}; retries ${retry.length})`);
@@ -180,6 +190,27 @@ for (const id of picks.filter((x) => prepared.includes(x) && onMain(x))) {
   }
   rec.status = LANGS.every(([l]) => rec.videos[l]) ? 'done' : 'partial'; rec.date = rec.date || today;
   if (limitHit && rec.status === 'partial') rec.tries = Math.max(0, (rec.tries || 1) - 1);   // a channel's daily limit is not the unit's fault
+}
+
+// ---- old versions of replaced units → private, per language, once the new version of that language is up ----
+for (const [id, r] of Object.entries(ledger.replaced)) {
+  const rec = ledger.units[id]; if (!rec) continue;
+  r.privatized = r.privatized || {};
+  for (const [l, ch] of LANGS) {
+    if (r.privatized[l] || !rec.videos?.[l]) continue;
+    const ids = [r.old?.videos?.[l], ...((r.old?.shorts || {})[l] || [])].filter(Boolean).map((u) => String(u).split('/').pop());
+    if (!ids.length) { r.privatized[l] = 'nothing'; continue; }
+    try {
+      const run = runIdOf(gh(['workflow', 'run', 'vocab-privatize.yml', '-R', REPO, '--ref', 'main', '-f', `videos=${ids.map((v) => `${ch}:${v}`).join(',')}`]));
+      if (!run) throw new Error('no run id');
+      try { gh(['run', 'watch', run, '-R', REPO, '--exit-status'], { timeout: 900e3 }); } catch { /* read the log either way */ }
+      for (let w = 0; w < 40 && gh(['run', 'view', run, '-R', REPO, '--json', 'status', '-q', '.status']).trim() !== 'completed'; w++) sh('sleep', ['15']);
+      const lg = gh(['run', 'view', run, '-R', REPO, '--log']);
+      const ok = ids.filter((v) => new RegExp(`(✔ private|= already private) ${v}`).test(lg));
+      if (ok.length !== ids.length) throw new Error(`run ${run}: ${ids.length - ok.length} of ${ids.length} not set private`);
+      r.privatized[l] = today; log(`${id} ${l}: old → private (${ids.join(' ')})`);
+    } catch (e) { problems.push(`${id} ${l} 옛 영상 비공개 실패: ${String(e.stderr || e.message).split('\n').slice(-2).join(' ')}`); log(problems.at(-1)); }
+  }
 }
 
 // ---- ledger + alert (private repo) ----
