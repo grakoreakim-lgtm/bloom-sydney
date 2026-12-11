@@ -316,6 +316,8 @@
   "_vocabShorts": "2026-12-09 owner (#7): with each public vocab main video on these channels, a ~15 s one-word Short (the opening quiz word) whose description first line links the main video; the publisher lists Short → main in plan/shorts.json for the PC helper (Related video). en/testhub left out (low upload limit). JR Shorts are made for kids like their mains.",
   "vocabSeriesLink": true,
   "vocabShortsPerUnit": { "JR": 1, "default": 3 },
+  "vocabSpokenPrompts": false,
+  "_vocabSpokenPrompts": "2026-12-10 owner (§35): with flow v2, the round guide lines (r1, r2, r3, rep = \"따라 해 보세요!\", final, bonus, score) are read aloud by the Round 1 voice (ElevenLabs Yoori) from vocab/voice/<lang>/<name>.mp3. Off until the owner OKs the sample.",
   "_vocabShortsPerUnit": "2026-12-10 owner (#2, OWNER-RULES §34): flow v2 makes this many Shorts per unit (different words across the story, full-height layout); JR stays 1 (made for kids, Shorts hardly travel). classic flow always makes 1.",
   "vocabShortsOnly": ["ja", "zh"],
   "_vocabShortsOnly": "2026-12-10 owner (#6): ja/zh mains paused (19 mains, 8 views in 5 days) — once vocabFlow is v2 the publisher uploads only their Shorts (vocab-comic.js --shorts-only). Remove a language here to bring its mains back.",

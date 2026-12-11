@@ -184,6 +184,11 @@ function panelVoice(p) {
 // so they sound English, one voice per character) live in <unit>/audio/<lang>/P<nn>.mp3. When the file exists it replaces the Google voice.
 const premade = (name) => { const src = path.join(UNIT, 'audio', VOICE_LANG, `${name}.mp3`); if (!fs.existsSync(src)) return null;
   const out = path.join(TTSDIR, `pre-${ID}-${VOICE_LANG}-${name}.wav`); if (!fs.existsSync(out)) level(src, out, -38); return out; };
+// owner 2026-12-10 (§35): the guide lines ("따라 말해 보세요" …) read aloud by the same natural voice as the Round 1 lines
+// (ElevenLabs Yoori), from vocab/voice/<lang>/<name>.mp3 — r1, r2, r3, rep, final, bonus, score. v2 + cfg.vocabSpokenPrompts only.
+const SPOKEN = V2 && cfg.vocabSpokenPrompts === true;
+const promptClip = (name) => { if (!SPOKEN) return null; const src = path.join(ROOT, 'vocab', 'voice', VOICE_LANG, `${name}.mp3`); if (!fs.existsSync(src)) return null;
+  const out = path.join(TTSDIR, `prompt-${VOICE_LANG}-${name}.wav`); if (!fs.existsSync(out)) level(src, out, -38); return { f: out, d: dur(out) }; };
 async function sentenceVoice(p) {   // → { f, d } for the panel's Round 1 line(s), or null = old way (English word clips only)
   if (VOICE_LANG === 'en') return panelVoice(p);
   if (cfg.vocabSentenceVoice === false || !NATIVE_VOICE[VOICE_LANG]) return null;
@@ -383,6 +388,8 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only') && !SHORTS_ONL
   const scenes = [], chapters = [];
   const scene = (img, parts, sounds = []) => scenes.push({ img, parts, sounds, d: parts.reduce((a, p) => a + p.d, 0) });
   const now = () => scenes.reduce((a, s) => a + s.d, 0);
+  // a title card, with its spoken guide line when there is one (the card stays up until the line is done)
+  const card = (img, ov, d, cc, name) => { const pc = name ? promptClip(name) : null; scene(img, [{ ov, d: pc ? Math.max(d, 0.3 + pc.d + 0.5) : d, cc }], pc ? [{ f: pc.f, at: 0.3 }] : []); };
   const wa = (w) => ({ f: aud(wordOf[w].audio), d: wordOf[w].audio_sec || dur(aud(wordOf[w].audio)) });
   const total = U.panels.length;
 
@@ -400,7 +407,7 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only') && !SHORTS_ONL
   if (S.ccHead || SRTFOR) scene(OPEN, [{ ov: await render(ccCard()), d: 5, cc: S.ccHead ? `${S.ccHead} ${S.ccSteps}` : T('ccNote') }]);   // English edition: meanings in the viewer's own language come from auto-translated subtitles
 
   const reviewScenes = async (list, head, sub) => {   // picture → 3-2-1 → word + meaning (classic: previous unit at the start; v2: spaced, at the end)
-    scene(OPEN, [{ ov: await render(roundCard('REVIEW', head, sub)), d: 2.4, cc: `${head} — ${sub}` }]);
+    card(OPEN, await render(roundCard('REVIEW', head, sub)), 2.4, `${head} — ${sub}`, V2 ? 'bonus' : null);
     for (const [i, w] of list.entries()) {
       const d = w.d || dur(w.f), c = chip(head, i + 1, list.length), ask = (n) => page0(`<div style="position:absolute;left:0;right:0;top:40px;text-align:center"><span style="background:${INK};color:#fff;font-size:60px;padding:14px 44px;border-radius:999px">${esc(T('recallAsk'))} <span style="color:${YEL};letter-spacing:4px">${esc(gap(w.word))}</span></span></div><div style="position:absolute;right:60px;bottom:50px;width:150px;height:150px;border-radius:50%;background:${YEL};border:8px solid ${INK};display:flex;align-items:center;justify-content:center;font-size:96px;color:${INK}">${n}</div>${c}`);
       const parts = []; for (const n of [3, 2, 1]) parts.push({ ov: await render(ask(n)), d: 0.8, cc: `${T('recallAsk')} ${gap(w.word)}` });
@@ -418,7 +425,7 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only') && !SHORTS_ONL
       { ov: await render(page0(b + revealCard([w]) )), d: 2.2, cc: `${w.word} = ${w.meaning}` }, { ov: await render(page0(b + revealCard([w]) + howTag(T('how2')))), d: 2.6, cc: T('how2') }], [{ f: wa(w.word).f, at: 0.6 }, { f: wa(w.word).f, at: 4.2 }]);
   }
   chapters.push({ t: chapters.length ? now() : 0, label: T('r1') });   // no review: Round 1 is the first chapter (00:00, hook included)
-  scene(OPEN, [{ ov: await render(roundCard('ROUND 1', T(FLOW === 'nuance' ? 'r1HeadN' : 'r1Head'), T(FLOW === 'nuance' ? 'r1SubN' : 'r1Sub'))), d: 2.6, cc: FLOW === 'nuance' ? `${T('r1HeadN')} ${T('r1SubN')}` : `${T('r1Head')} ${T('r1Sub')}` }]);
+  card(OPEN, await render(roundCard('ROUND 1', T(FLOW === 'nuance' ? 'r1HeadN' : 'r1Head'), T(FLOW === 'nuance' ? 'r1SubN' : 'r1Sub'))), 2.6, FLOW === 'nuance' ? `${T('r1HeadN')} ${T('r1SubN')}` : `${T('r1Head')} ${T('r1Sub')}`, 'r1');
   for (const [k, p] of U.panels.entries()) {
     PRG = k / total * 0.25;
     const lines = arr(p.step1), pos = arr(p.speaker_position), sounds = []; let t = 1.3;
@@ -451,7 +458,7 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only') && !SHORTS_ONL
 
   chapters.push({ t: now(), label: T('r2') });
   const tipLine = V2 ? `<div style="position:absolute;left:0;right:0;top:110px;text-align:center"><span style="background:${YEL};color:${INK};font-size:44px;padding:10px 34px;border-radius:999px;border:5px solid ${INK}">✋ ${esc(T('scoreTip'))}</span></div>` : '';
-  scene(OPEN, [{ ov: await render(roundCard('ROUND 2', T('r2Head'), T('r2Sub'), (FLOW === 'nuance' || V2 ? subStrip() : '') + tipLine)), d: FLOW === 'nuance' || V2 ? 3.4 : 2.6, cc: `${T('r2Head')} — ${T('r2Sub')}${V2 ? ` ${T('scoreTip')}` : ''}` }]);
+  card(OPEN, await render(roundCard('ROUND 2', T('r2Head'), T('r2Sub'), (FLOW === 'nuance' || V2 ? subStrip() : '') + tipLine)), FLOW === 'nuance' || V2 ? 3.4 : 2.6, `${T('r2Head')} — ${T('r2Sub')}${V2 ? ` ${T('scoreTip')}` : ''}`, 'r2');
   for (const [k, p] of (V2 ? shuffled(U.panels, 'r2') : U.panels).entries()) {
     PRG = V2 ? 0.25 + k / total * 0.25 : null;
     const pos = arr(p.speaker_position)[0], q = arr(p.step2).map(blank).join('<br>'), a = arr(p.step1).map((l) => hi(l, p.target_words)).join('<br>'), c = chip(T('r2'), k + 1, total);
@@ -465,17 +472,19 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only') && !SHORTS_ONL
 
   chapters.push({ t: now(), label: T('r3') });
   PRG = null;
-  scene(OPEN, [{ ov: await render(roundCard('ROUND 3', T('r3Head'), T('r3Sub'))), d: V2 ? 2.2 : 2.6, cc: `${T('r3Head')} — ${T('r3Sub')}` }]);
+  card(OPEN, await render(roundCard('ROUND 3', T('r3Head'), T('r3Sub'))), V2 ? 2.2 : 2.6, `${T('r3Head')} — ${T('r3Sub')}`, 'r3');
+  const repC = promptClip('rep');   // "따라 해 보세요!" spoken before each repeat pause
   for (const [k, p] of (V2 ? shuffled(U.panels, 'r3') : U.panels).entries()) {
     PRG = V2 ? 0.5 + k / total * 0.25 : null;
     const pos = arr(p.speaker_position)[0], en = arr(p.step3).map((l) => hi(l, p.target_words, true)).join('<br>');
     const pv = panelVoice(p), c = chip(T('r3'), k + 1, total), d = pv.d, r3cc = SRTFOR ? arr(p.step1).join(' ') : arr(p.step3).join(' ');
-    scene(pic(p.image), [{ ov: await render(page0(bubble(en, pos, { en: true, note: `🔊 ${T('listen')}` }) + c)), d: 0.5 + d + 0.4, cc: r3cc }, { ov: await render(page0(bubble(en, pos, { en: true, note: `🎤 ${T('repeat')}` }) + c)), d: d + 1.1, cc: r3cc }], [{ f: pv.f, at: 0.5 }]);
+    const dL = 0.5 + d + 0.4, rs = repC ? [{ f: repC.f, at: dL + 0.1 }] : [];
+    scene(pic(p.image), [{ ov: await render(page0(bubble(en, pos, { en: true, note: `🔊 ${T('listen')}` }) + c)), d: dL, cc: r3cc }, { ov: await render(page0(bubble(en, pos, { en: true, note: `🎤 ${T('repeat')}` }) + c)), d: (repC ? repC.d + 0.3 : 0) + d + 1.1, cc: r3cc }], [{ f: pv.f, at: 0.5 }, ...rs]);
   }
 
   chapters.push({ t: now(), label: T('chRecall') });
   PRG = null;
-  scene(OPEN, [{ ov: await render(roundCard('FINAL', T('recall'), T('recallSub'))), d: V2 ? 2.2 : 2.6, cc: `${T('recall')} — ${T('recallSub')}` }]);
+  card(OPEN, await render(roundCard('FINAL', T('recall'), T('recallSub'))), V2 ? 2.2 : 2.6, `${T('recall')} — ${T('recallSub')}`, 'final');
   const finalWords = V2 ? shuffled(U.words, 'final') : U.words;
   for (const [i, w] of finalWords.entries()) {
     PRG = V2 ? 0.75 + i / finalWords.length * 0.25 : null;
@@ -488,7 +497,7 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only') && !SHORTS_ONL
     const n = U.words.length, a = Math.ceil(n * 0.83), b = Math.ceil(n * 0.58);
     const lines = T('scoreLines', { a, b, c: a - 1 }), ask = KIDS ? '' : `<div style="font-size:44px;margin-top:26px;background:#fff;color:${INK};padding:8px 30px;border-radius:999px">💬 ${esc(T('scoreAsk'))}</div>`;
     scene(END, [{ ov: await render(page0(`${shade(0.7)}<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center">
-      <div style="font-size:50px;color:${YEL}">SCORE</div><div style="font-size:110px;margin-top:6px">${esc(T('scoreHead'))}</div><div style="font-size:46px;margin-top:22px;font-weight:700;max-width:1600px">${esc(lines)}</div>${ask}</div>`)), d: 4.5, cc: `${T('scoreHead')} ${lines}${KIDS ? '' : ` ${T('scoreAsk')}`}` }]);
+      <div style="font-size:50px;color:${YEL}">SCORE</div><div style="font-size:110px;margin-top:6px">${esc(T('scoreHead'))}</div><div style="font-size:46px;margin-top:22px;font-weight:700;max-width:1600px">${esc(lines)}</div>${ask}</div>`)), d: Math.max(4.5, (promptClip('score')?.d || 0) + 1.0), cc: `${T('scoreHead')} ${lines}${KIDS ? '' : ` ${T('scoreAsk')}`}` }], promptClip('score') ? [{ f: promptClip('score').f, at: 0.3 }] : []);
   }
   scene(END, [{ ov: await render(endCard()), d: V2 ? 8 : 9, cc: `${T('endLine', { n: U.words.length })} ${U.words.map((w) => w.word).join(', ')}` }]);
 
