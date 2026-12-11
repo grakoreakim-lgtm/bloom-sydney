@@ -1,6 +1,6 @@
-# Pinned comment — Mockday — IELTS · TOEFL · TOEIC · PTE Practice (channel `testhub`)
+# Pinned comment — Mockday — IELTS · TOEFL · TOEIC · English Level Test (channel `testhub`)
 
-Internal channel key stays `testhub`; the public name is **Mockday — IELTS · TOEFL · TOEIC · PTE Practice**, handle **@mockdayprep**.
+Internal channel key stays `testhub`; the public name is **Mockday — IELTS · TOEFL · TOEIC · English Level Test**, handle **@mockdayprep**.
 English since 2026-12-05 (owner decision, OWNER-RULES §11): SEA adult and university test-takers first; Japan and Taiwan follow, Korea later.
 
 Post this as the channel's own comment on every new video and pin it (YouTube Studio → video → Comments → ⋮ → Pin).
