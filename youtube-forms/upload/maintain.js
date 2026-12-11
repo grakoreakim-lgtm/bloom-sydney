@@ -12,6 +12,7 @@
 //   subscribe   add the one-tap subscribe link to descriptions that lack it
 //   watermark   (only with --only watermark) set the channel's subscribe watermark from assets/watermark/<channel>.png
 //   links       print where each affiliate short link redirects (to check the mapping)
+//   year        (only with --only year) public titles on cfg.titleYearChannels: previous year → cfg.titleYear (YEAR_DRY=1 lists only, YEAR_MAX updates per run)
 const fs = require('fs');
 const path = require('path');
 const { google } = require('googleapis');
@@ -202,6 +203,29 @@ async function subscribeLink(yt, videos, ch, lang) {
   }
   console.log(`  subscribe: ${n} video(s) updated`);
 }
+// year (only with --only year; owner 2026-12-12 "2027 version"): the same video keeps its URL — only the year in the title changes
+// (previous year → cfg.titleYear), also in localized titles. Channels: cfg.titleYearChannels. Most-watched first, at most YEAR_MAX
+// updates per run (default 20, 50 quota units each); YEAR_DRY=1 only lists. Run it after the day's uploads or right after the quota reset.
+async function titleYear(yt, videos, ch) {
+  const to = String(cfg.titleYear || '');
+  if (!/^\d{4}$/.test(to) || !(cfg.titleYearChannels || []).includes(ch)) return;
+  const from = String(Number(to) - 1), has = (s) => new RegExp(`(?<![\\d.])${from}(?![\\d.])`).test(s || ''), swap = (s) => s.replace(new RegExp(`(?<![\\d.])${from}(?![\\d.])`, 'g'), to);
+  const dry = process.env.YEAR_DRY === '1', max = Number(process.env.YEAR_MAX || 20);
+  const hit = videos.filter((v) => v.status.privacyStatus === 'public' && has(v.snippet.title)).sort((a, b) => Number(b.statistics?.viewCount || 0) - Number(a.statistics?.viewCount || 0));
+  console.log(`  YEAR ${ch}: ${hit.length} public title(s) with ${from}${dry ? ' (dry run — nothing changed)' : `, updating up to ${max}`}`);
+  let n = 0;
+  for (const v of hit) {
+    const sn = v.snippet, title = swap(sn.title).slice(0, 100);
+    if (dry || n >= max) { console.log(`  YEAR ${ch} ${dry ? 'would' : 'left '} ${v.id}  ${sn.title}  →  ${title}`); continue; }
+    const loc = (await yt.videos.list({ part: ['localizations'], id: [v.id] })).data.items?.[0]?.localizations || {};
+    const locHit = Object.values(loc).some((l) => has(l.title));
+    for (const l of Object.values(loc)) if (has(l.title)) l.title = swap(l.title).slice(0, 100);
+    await yt.videos.update({ part: locHit ? ['snippet', 'localizations'] : ['snippet'], requestBody: { id: v.id, snippet: { title, description: sn.description, tags: sn.tags, categoryId: sn.categoryId, defaultLanguage: sn.defaultLanguage }, ...(locHit ? { localizations: loc } : {}) } });
+    n++; console.log(`  YEAR ${ch} ✔ ${v.id}  ${sn.title}  →  ${title}${locHit ? '  (+ localized titles)' : ''}`);
+  }
+  if (!dry) console.log(`  YEAR ${ch}: ${n} updated, ${Math.max(0, hit.length - n)} left`);
+}
+
 // watermark: the small channel button shown on every video (viewers tap it to subscribe). Only with --only watermark.
 async function watermark(yt, ch) {
   const id = cfg.channelIds?.[ch]; const file = path.join(__dirname, '..', 'assets', 'watermark', `${ch}.png`);
@@ -252,6 +276,7 @@ async function checkLinks() {
       if (only && want('relink')) await relink(yt, videos);
       if (only && want('linkcheck')) await linkCheck(videos, ch);
       if (only && want('watermark')) await watermark(yt, ch);
+      if (only && want('year')) await titleYear(yt, videos, ch);
     } catch (e) { console.error(`  ✖ ${ch}: ${e?.response?.data?.error?.message || e.message}`); process.exitCode = 1; }
   }
 })();
