@@ -1,0 +1,70 @@
+# Tutorial voice + guide character sample (owner 2026-12-12, OWNER-RULES §40 in follow-done-ops).
+# Only the steps that need GEMINI_API_KEY run here; each pushes its files to its own orphan branch (tutor-out-<step>):
+#   concept  → candidate base images of the guide character
+#   kit      → the layer kit (mouths, eyes, two gestures) edited from the chosen base (request.base)
+#   voices   → the narration clips of request.forms in tts.sets.gemini (cache files + transcription-check log)
+# Recording, the character overlay and the mux run elsewhere from those files; nothing is uploaded to YouTube.
+# Started by a push of youtube-forms/avatar/ci-request.json on the work branch, or by hand.
+name: tutor-sample
+
+on:
+  push:
+    branches: [claude/zealous-lovelace-so5st4]
+    paths: [youtube-forms/avatar/ci-request.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs: { steps: '${{ steps.p.outputs.steps }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "steps=$(jq -c '.steps' youtube-forms/avatar/ci-request.json)" >> "$GITHUB_OUTPUT"
+
+  run:
+    needs: plan
+    strategy: { fail-fast: false, matrix: { step: '${{ fromJson(needs.plan.outputs.steps) }}' } }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults: { run: { working-directory: youtube-forms } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Install
+        run: |
+          pip install -q numpy pillow
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          [ "${{ matrix.step }}" = "voices" ] && npm install --no-audit --no-fund || true
+      - name: Make
+        env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', STEP: '${{ matrix.step }}' }
+        run: |
+          set -o pipefail
+          mkdir -p /tmp/out
+          R=avatar/ci-request.json
+          case "$STEP" in
+            concept) python3 avatar/kit.py concept /tmp/out "$(jq -r '.concepts // 3' $R)" 2>&1 | tee /tmp/out/log.txt ;;
+            kit) python3 avatar/kit.py layers "$(jq -r '.base' $R)" /tmp/out 2>&1 | tee /tmp/out/log.txt ;;
+            voices) node -e '
+              const path=require("path"),fs=require("fs");const {narrate,checkLog}=require("./upload/narration");
+              const cfg=require("./upload/config.ci.json");const req=require("./avatar/ci-request.json");
+              (async()=>{for(const fl of req.forms.split(",")){const [f,lang]=fl.split(":");const form=require(`./forms/${f}.js`);
+                const target=(cfg.liveForms||[]).includes(f)?"live":(cfg.target||"mock");
+                const voices={...cfg.tts.voices,[lang]:cfg.tts.sets[req.voiceSet||"gemini"][lang]};
+                const clips=await narrate(form,lang,"/tmp/out/tts-cache",{voices,speakingRate:cfg.tts.speakingRate,target});
+                console.log(fl,Object.keys(clips).length,"clips");}
+                fs.writeFileSync("/tmp/out/check.json",JSON.stringify(checkLog,null,1));
+                const bad=checkLog.filter(x=>x.score!=null&&x.score<0.85);console.log(`voice check: ${checkLog.length-bad.length}/${checkLog.length} passed`);bad.forEach(x=>console.log("  ✖",x.score.toFixed(2),x.text,"| heard:",x.heard));
+              })().catch(e=>{console.error(e);process.exit(1)})' 2>&1 | tee /tmp/out/log.txt ;;
+          esac
+      - name: Push to tutor-out-${{ matrix.step }}
+        if: always()
+        working-directory: /tmp/out
+        run: |
+          git init -q -b tutor-out-${{ matrix.step }} && git config user.name "tutor-sample bot" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "tutor-sample ${{ matrix.step }} $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:tutor-out-${{ matrix.step }}

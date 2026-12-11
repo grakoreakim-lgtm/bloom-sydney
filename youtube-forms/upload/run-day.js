@@ -15,7 +15,8 @@ const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
 const { Recorder } = require('../lib/recorder');
-const { narrate, setBudget } = require('./narration');
+const { narrate, setBudget, checkLog } = require('./narration');
+const { addAvatar } = require('./avatar');
 let voiceFellBack = false;   // once the main voice fails tonight, the rest of the night uses the fallback voice
 const { mux, pickBgm } = require('./mux');
 const { thumbnail } = require('./thumbnail');
@@ -239,11 +240,14 @@ function planChannels(date, startSlot) {
       // within the monthly ElevenLabs quota. No fallback there: a remake in the old voice would be pointless.
       const nat = cfg.tts?.natural;
       const natural = !!(flag('redo') && nat?.voices?.[lang] && (nat.forms || []).includes(formId));
-      if (natural) { voices[lang] = nat.voices[lang]; console.log(`    natural voice (${nat.voices[lang].provider} ${nat.voices[lang].voiceId})`); }
+      // owner 2026-12-12 (§40): --voice-set gemini picks tts.sets.gemini (Gemini 3.1 Flash TTS, tempo 1.1, transcription check)
+      const set = opt('voice-set') && cfg.tts?.sets?.[opt('voice-set')]?.[lang];
+      if (set) { voices[lang] = set; console.log(`    voice set ${opt('voice-set')} (${set.provider} ${set.name})`); }
+      else if (natural) { voices[lang] = nat.voices[lang]; console.log(`    natural voice (${nat.voices[lang].provider} ${nat.voices[lang].voiceId})`); }
       setBudget(cfg.tts?.maxMinutesPerVideo || 0);
       try { if (voiceFellBack) throw new Error('main voice already failed earlier tonight'); clips = await narrate(form, lang, path.join(ROOT, 'out', 'tts-cache'), { dryRun: fakeTts, voices, speakingRate: cfg.tts?.speakingRate, target }); }
       catch (e) {   // e.g. no GEMINI_API_KEY yet → fall back to the Google voice so the day still ships
-        if (!fallback[lang] || natural) throw e;
+        if (!fallback[lang] || natural || set) throw e;   // a sample in a chosen voice must not quietly use another one
         console.warn(`    voice fallback (${e.message.slice(0, 120)})`);
         console.log(`VOICE_FALLBACK ${formId}:${lang} — ${e.message.replace(/\s+/g, ' ').slice(0, 160)}`);   // picked up by the workflow → notification
         setBudget(0); voiceFellBack = true;
@@ -255,6 +259,9 @@ function planChannels(date, startSlot) {
       const r = await rec.run();
       // 3) mux
       const final = mux(r.mp4, r.timeline.cues, clips, `${base}.mp4`, { bgm: pickBgm(cfg.bgm, `${formId}-${lang}`, ROOT), bgmVolume: cfg.bgmVolume || 0.14 });
+      // 3a) guide character in the corner (owner 2026-12-12, §40): config avatar.enabled, or --avatar for a sample
+      if (cfg.avatar?.enabled || flag('avatar')) addAvatar(final, r.timeline.cues, clips, { character: cfg.avatar?.character || 'guide', root: ROOT });
+      const vc = checkLog.splice(0); if (vc.length) { const bad = vc.filter((x) => x.score != null && x.score < 0.85); console.log(`    voice check: ${vc.length - bad.length}/${vc.length} lines passed${bad.length ? ' — ' + bad.map((x) => `"${x.text.slice(0, 30)}" ${x.score.toFixed(2)}`).join('; ') : ''}`); }
       // 3b) QA (검수): narration ↔ screen sync and on-screen values. A failing video is uploaded PRIVATE for review.
       const check = qa(r.timeline, clips, final);
       fs.writeFileSync(`${base}.qa.json`, JSON.stringify(check, null, 1));
