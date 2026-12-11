@@ -46,6 +46,10 @@ jobs:
           set -o pipefail
           mkdir -p /tmp/out
           R=avatar/ci-request.json
+          # voices: start from the clips made last time (a daily quota stop must not pay for them twice)
+          if [ "$STEP" = voices ] && git ls-remote --exit-code origin tutor-out-voices >/dev/null; then
+            git fetch -q --depth 1 origin tutor-out-voices && git archive FETCH_HEAD tts-cache | tar -x -C /tmp/out && echo "reusing $(ls /tmp/out/tts-cache | wc -l) clips"
+          fi
           case "$STEP" in
             concept) python3 avatar/kit.py concept /tmp/out "$(jq -r '.concepts // 3' $R)" 2>&1 | tee /tmp/out/log.txt ;;
             kit) python3 avatar/kit.py layers "$(jq -r '.base' $R)" /tmp/out 2>&1 | tee /tmp/out/log.txt ;;
