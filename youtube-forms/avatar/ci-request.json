@@ -1,1 +1,1 @@
-{ "steps": ["concept"], "concepts": 3, "forms": "vjw:ko", "voiceSet": "gemini" }
+{ "steps": ["kit"], "base": "avatar/characters/guide/concept/base.png", "forms": "vjw:ko", "voiceSet": "gemini" }
