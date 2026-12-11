@@ -470,7 +470,7 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only') && !SHORTS_ONL
     if (!cfg.vocabGloss) { scene(pic(p.image), [{ ov: await render(page0(b1)), d: Math.max(5.5, t + 2.2), cc: lines.join(' ') }], sounds); continue; }
     // with the sentence voice, the English word is heard once more while its meaning box is up
     // owner 2026-12-09 (#2): a 1-second "what could it mean?" beat before the meaning box, so Round 1 really is a guess
-    let dB = Math.max(2.6, 5.5 - (t + 0.4)); const dA = t + 0.4, dQ = V2 ? 1.5 : 1.0;   // v2 (owner 2026-12-10): 1.5 s to guess
+    let dB = Math.max(2.6, 5.5 - (t + 0.4)); const dA = t + 0.4, dQ = Number(opt('guess-sec')) || (V2 ? 1.5 : 1.0);   // sample 2026-12-11: --guess-sec 2.5   // v2 (owner 2026-12-10): 1.5 s to guess
     if (sv) { let tw = dA + dQ + 0.3; p.target_words.forEach((x) => { sounds.push({ f: wa(x).f, at: tw }); tw += wa(x).d + 0.5; }); dB = Math.max(2.2, tw - dA - dQ + 0.6); }
     const G = await renderGloss(page0(b1 + glossBox(p.target_words.map((x) => wordOf[x]))));
     scene(pic(p.image), [{ ov: await render(page0(b1)), d: dA, cc: lines.join(' ') }, { ov: await render(page0(b1 + guessTag())), d: dQ, cc: T('guess') }, { ov: G.ov, blur: G.blur, d: dB, cc: lines.join(' ') }], sounds);

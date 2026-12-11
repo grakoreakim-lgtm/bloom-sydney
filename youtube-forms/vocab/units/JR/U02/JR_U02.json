@@ -162,8 +162,8 @@
       "target_words": [
         "relative"
       ],
-      "step1": "오늘 저녁에 relative들이 다 와! 할머니, 삼촌, 사촌까지!",
-      "step2": "오늘 저녁에 ( r_______ )들이 다 와! 할머니, 삼촌, 사촌까지!",
+      "step1": "할머니, 삼촌, 사촌까지! 오늘 저녁엔 relative들이 다 와!",
+      "step2": "할머니, 삼촌, 사촌까지! 오늘 저녁엔 ( r_______ )들이 다 와!",
       "step3": "All our relatives are coming over for dinner tonight!",
       "audio": "audio/P01.mp3",
       "audio_slow": "audio/P01_slow.mp3",
@@ -192,8 +192,8 @@
       "target_words": [
         "tidy"
       ],
-      "step1": "방을 깨끗하게 tidy했어! 장난감도 전부 제자리!",
-      "step2": "방을 깨끗하게 ( t___ )했어! 장난감도 전부 제자리!",
+      "step1": "엄마! 내 방, tidy 다 했어! 장난감도 전부 제자리야.",
+      "step2": "엄마! 내 방, ( t___ ) 다 했어! 장난감도 전부 제자리야.",
       "step3": "I tidied up my room! Every toy is back in place!",
       "audio": "audio/P03.mp3",
       "audio_slow": "audio/P03_slow.mp3",
@@ -207,8 +207,8 @@
       "target_words": [
         "laundry"
       ],
-      "step1": "laundry 좀 개 줘. 아빠는 저녁 장 보러 갈게!",
-      "step2": "( l______ ) 좀 개 줘. 아빠는 저녁 장 보러 갈게!",
+      "step1": "하준아, 다 마른 laundry를 좀 개 줄래? 아빠는 장 보러 갈게!",
+      "step2": "하준아, 다 마른 ( l______ )를 좀 개 줄래? 아빠는 장 보러 갈게!",
       "step3": "Please fold the laundry. I'll go buy food for dinner!",
       "audio": "audio/P04.mp3",
       "audio_slow": "audio/P04_slow.mp3",
@@ -222,8 +222,8 @@
       "target_words": [
         "sibling"
       ],
-      "step1": "sibling이 있으면 반씩 나눠서 할 텐데…",
-      "step2": "( s______ )이 있으면 반씩 나눠서 할 텐데…",
+      "step1": "나도 sibling이 있으면 좋겠다. 형이든 동생이든, 반씩 하게!",
+      "step2": "나도 ( s______ )이 있으면 좋겠다. 형이든 동생이든, 반씩 하게!",
       "step3": "If I had a sibling, we could split the work…",
       "audio": "audio/P05.mp3",
       "audio_slow": "audio/P05_slow.mp3",
@@ -237,8 +237,8 @@
       "target_words": [
         "vacuum"
       ],
-      "step1": "이제 거실 vacuum할 차례! 콩이야, 괜찮아!",
-      "step2": "이제 거실 ( v_____ )할 차례! 콩이야, 괜찮아!",
+      "step1": "이제 거실 차례야. vacuum을 켜자! 콩아, 시끄러워도 괜찮아.",
+      "step2": "이제 거실 차례야. ( v_____ )을 켜자! 콩아, 시끄러워도 괜찮아.",
       "step3": "Time to vacuum the living room! It's okay, Kongi!",
       "audio": "audio/P06.mp3",
       "audio_slow": "audio/P06_slow.mp3",
@@ -252,8 +252,8 @@
       "target_words": [
         "trash"
       ],
-      "step1": "콩이야! 쏟아진 trash를 또 주워야 하잖아!",
-      "step2": "콩이야! 쏟아진 ( t____ )를 또 주워야 하잖아!",
+      "step1": "콩아! 쏟아진 trash를 또 주워야 하잖아!",
+      "step2": "콩아! 쏟아진 ( t____ )를 또 주워야 하잖아!",
       "step3": "Kongi! Now I have to pick up all this trash!",
       "audio": "audio/P07.mp3",
       "audio_slow": "audio/P07_slow.mp3",
@@ -263,13 +263,22 @@
       "panel": 8,
       "image": "JR_U02_P08.png",
       "speaker": "DAD",
-      "speaker_position": "left",
+      "speaker_position": [
+        "left",
+        "right"
+      ],
       "target_words": [
         "grocery",
         "prepare"
       ],
-      "step1": "장 본 grocery 왔다! 이제 저녁 prepare해 볼까?",
-      "step2": "장 본 ( g______ ) 왔다! 이제 저녁 ( p______ )해 볼까?",
+      "step1": [
+        "아빠 왔다! 양손 가득 grocery야! 고기, 채소, 과일까지!",
+        "자, 이제 저녁 prepare 시작하자! 하준이는 채소 씻어 줘!"
+      ],
+      "step2": [
+        "아빠 왔다! 양손 가득 ( g______ )야! 고기, 채소, 과일까지!",
+        "자, 이제 저녁 ( p______ ) 시작하자! 하준이는 채소 씻어 줘!"
+      ],
       "step3": "The groceries are here! Let's prepare dinner!",
       "audio": "audio/P08.mp3",
       "audio_slow": "audio/P08_slow.mp3",
@@ -279,13 +288,22 @@
       "panel": 9,
       "image": "JR_U02_P09.png",
       "speaker": "female",
-      "speaker_position": "center",
+      "speaker_position": [
+        "right",
+        "center"
+      ],
       "target_words": [
         "cozy",
         "delicious"
       ],
-      "step1": "이렇게 cozy한 집에서 delicious한 저녁이라니!",
-      "step2": "이렇게 ( c___ )한 집에서 ( d________ )한 저녁이라니!",
+      "step1": [
+        "할머니, 우리 집 진짜 cozy하죠? 따뜻한 담요도 있어요!",
+        "음, 이 국 정말 delicious하구나! 한 그릇 더 먹어야겠다."
+      ],
+      "step2": [
+        "할머니, 우리 집 진짜 ( c___ )하죠? 따뜻한 담요도 있어요!",
+        "음, 이 국 정말 ( d________ )하구나! 한 그릇 더 먹어야겠다."
+      ],
       "step3": "Your home is so cozy, and the food is delicious!",
       "audio": "audio/P09.mp3",
       "audio_slow": "audio/P09_slow.mp3",
@@ -299,8 +317,8 @@
       "target_words": [
         "grateful"
       ],
-      "step1": "하준아, 오늘 도와줘서 정말 grateful해!",
-      "step2": "하준아, 오늘 도와줘서 정말 ( g_______ )해!",
+      "step1": "하준아, 엄마 정말 grateful해! 네 덕분에 손님맞이 끝!",
+      "step2": "하준아, 엄마 정말 ( g_______ )해! 네 덕분에 손님맞이 끝!",
       "step3": "Hajun, I'm so grateful for your help today!",
       "audio": "audio/P10.mp3",
       "audio_slow": "audio/P10_slow.mp3",
