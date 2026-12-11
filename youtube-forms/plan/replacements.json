@@ -4,7 +4,8 @@
   "old": "https://youtu.be/V2NznO17sXg",
   "new": "https://youtu.be/G869vVbbK1A",
   "uploaded": "2026-12-11T07:47:15.856Z",
-  "sync": "PASS — 22 steps, 33 cues, 22 on-screen checks, sync 33/33 (max shift 51.4 s)"
+  "sync": "PASS — 22 steps, 33 cues, 22 on-screen checks, sync 33/33 (max shift 51.4 s)",
+  "swapped": "2026-12-11T07:48:43.185Z"
  },
  "esta:en": {
   "channel": "en",
@@ -19,7 +20,8 @@
   "old": "https://youtu.be/6REe9A48WZk",
   "new": "https://youtu.be/YHFipTesQuw",
   "uploaded": "2026-12-11T07:05:28.090Z",
-  "sync": "PASS — 22 steps, 36 cues, 22 on-screen checks, sync 36/36 (max shift 40.9 s)"
+  "sync": "PASS — 22 steps, 36 cues, 22 on-screen checks, sync 36/36 (max shift 40.9 s)",
+  "swapped": "2026-12-11T07:48:45.875Z"
  },
  "mdac:en": {
   "channel": "en",
@@ -34,7 +36,8 @@
   "old": "https://youtu.be/6oSjR51WWBY",
   "new": "https://youtu.be/gVjgIq_Im5o",
   "uploaded": "2026-12-11T07:05:20.953Z",
-  "sync": "PASS — 28 steps, 42 cues, 28 on-screen checks, sync 42/42 (max shift 53.9 s)"
+  "sync": "PASS — 28 steps, 42 cues, 28 on-screen checks, sync 42/42 (max shift 53.9 s)",
+  "swapped": "2026-12-11T07:48:48.417Z"
  },
  "sgac:en": {
   "channel": "en",
@@ -49,7 +52,8 @@
   "old": "https://youtu.be/UVLGSUosRic",
   "new": "https://youtu.be/hp6n3P-2lsM",
   "uploaded": "2026-12-11T07:47:11.527Z",
-  "sync": "PASS — 24 steps, 35 cues, 24 on-screen checks, sync 35/35 (max shift 53.8 s)"
+  "sync": "PASS — 24 steps, 35 cues, 24 on-screen checks, sync 35/35 (max shift 53.8 s)",
+  "swapped": "2026-12-11T07:48:51.031Z"
  },
  "esta:ko:short": {
   "channel": "ko",
@@ -152,7 +156,8 @@
   "old": "https://youtu.be/2aXCdezlmgg",
   "new": "https://youtu.be/SQlQ8Ev1IFo",
   "uploaded": "2026-12-11T07:05:16.159Z",
-  "sync": "PASS — 24 steps, 36 cues, 24 on-screen checks, sync 36/36 (max shift 47.5 s)"
+  "sync": "PASS — 24 steps, 36 cues, 24 on-screen checks, sync 36/36 (max shift 47.5 s)",
+  "swapped": "2026-12-11T07:48:52.804Z"
  },
  "vjw:en": {
   "channel": "en",
@@ -175,13 +180,15 @@
   "old": "https://youtu.be/SIBRgs59HMY",
   "new": "https://youtu.be/wUQj0sj8F14",
   "uploaded": "2026-12-11T07:47:19.676Z",
-  "sync": "PASS — 17 steps, 31 cues, 17 on-screen checks, sync 31/31 (max shift 41.4 s)"
+  "sync": "PASS — 17 steps, 31 cues, 17 on-screen checks, sync 31/31 (max shift 41.4 s)",
+  "swapped": "2026-12-11T07:48:55.155Z"
  },
  "vn-evisa:ko": {
   "channel": "ko",
   "old": "https://youtu.be/LYr2HpnG5zQ",
   "new": "https://youtu.be/qeDREYaXoro",
   "uploaded": "2026-12-11T07:47:22.868Z",
-  "sync": "PASS — 28 steps, 42 cues, 40 on-screen checks, sync 42/42 (max shift 46.6 s)"
+  "sync": "PASS — 28 steps, 42 cues, 40 on-screen checks, sync 42/42 (max shift 46.6 s)",
+  "swapped": "2026-12-11T07:48:57.296Z"
  }
 }

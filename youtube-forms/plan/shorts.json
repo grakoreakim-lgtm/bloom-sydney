@@ -1,6 +1,6 @@
 {
  "WsFYnd_4Tvc": {
-  "main": "6REe9A48WZk",
+  "main": "YHFipTesQuw",
   "channel": "ko",
   "lang": "ko",
   "form": "mdac",
@@ -8,7 +8,7 @@
   "relink": true
  },
  "Y7kcxAPRHQw": {
-  "main": "2aXCdezlmgg",
+  "main": "SQlQ8Ev1IFo",
   "channel": "ko",
   "lang": "ko",
   "form": "vjw",
@@ -16,7 +16,7 @@
   "relink": true
  },
  "B6LL0qpzFH4": {
-  "main": "2aXCdezlmgg",
+  "main": "SQlQ8Ev1IFo",
   "channel": "ko",
   "lang": "ko",
   "form": "phrases:jp-convenience",
@@ -26,7 +26,7 @@
   "relink": true
  },
  "_Uyvms6tx-M": {
-  "main": "2aXCdezlmgg",
+  "main": "SQlQ8Ev1IFo",
   "channel": "ko",
   "lang": "ko",
   "form": "phrases:jp-convenience",
@@ -36,7 +36,7 @@
   "relink": true
  },
  "-gtmmExJkOQ": {
-  "main": "2aXCdezlmgg",
+  "main": "SQlQ8Ev1IFo",
   "channel": "ko",
   "lang": "ko",
   "form": "phrases:jp-convenience",
@@ -46,7 +46,7 @@
   "relink": true
  },
  "CD480lH3Sic": {
-  "main": "2aXCdezlmgg",
+  "main": "SQlQ8Ev1IFo",
   "channel": "ko",
   "lang": "ko",
   "form": "phrases:jp-transport",
@@ -56,7 +56,7 @@
   "relink": true
  },
  "O3ZmxOaDoB8": {
-  "main": "2aXCdezlmgg",
+  "main": "SQlQ8Ev1IFo",
   "channel": "ko",
   "lang": "ko",
   "form": "phrases:jp-hotel",
@@ -110,7 +110,7 @@
   "relink": true
  },
  "1d4Efxav_DE": {
-  "main": "V2NznO17sXg",
+  "main": "G869vVbbK1A",
   "channel": "ko",
   "lang": "ko",
   "form": "esta",
@@ -128,7 +128,7 @@
   "replaced": "arT6ZQAwqCU"
  },
  "qHM1Xh1He_U": {
-  "main": "UVLGSUosRic",
+  "main": "hp6n3P-2lsM",
   "channel": "ko",
   "lang": "ko",
   "form": "tdac",
@@ -164,7 +164,7 @@
   "replaced": "eshlosJeQF0"
  },
  "xIsQTfVv4oM": {
-  "main": "2aXCdezlmgg",
+  "main": "SQlQ8Ev1IFo",
   "channel": "ko",
   "lang": "ko",
   "form": "phrases:jp-restaurant",
@@ -175,7 +175,7 @@
   "relink": true
  },
  "ALVp2GESeiM": {
-  "main": "2aXCdezlmgg",
+  "main": "SQlQ8Ev1IFo",
   "channel": "ko",
   "lang": "ko",
   "form": "phrases:jp-restaurant",
@@ -186,7 +186,7 @@
   "relink": true
  },
  "yl5iXK0JcF8": {
-  "main": "2aXCdezlmgg",
+  "main": "SQlQ8Ev1IFo",
   "channel": "ko",
   "lang": "ko",
   "form": "phrases:jp-restaurant",
@@ -197,7 +197,7 @@
   "relink": true
  },
  "GLfQvSMqgEI": {
-  "main": "2aXCdezlmgg",
+  "main": "SQlQ8Ev1IFo",
   "channel": "ko",
   "lang": "ko",
   "form": "phrases:jp-restaurant",
@@ -217,7 +217,7 @@
   "replaced": "w7GyGPs8py0"
  },
  "gv7cg0MXpSM": {
-  "main": "2aXCdezlmgg",
+  "main": "SQlQ8Ev1IFo",
   "channel": "ko",
   "lang": "ko",
   "form": "phrases:jp-convenience-comic",
@@ -259,14 +259,15 @@
   "relink": true
  },
  "E3JEWH38spM": {
-  "main": "SIBRgs59HMY",
+  "main": "wUQj0sj8F14",
   "channel": "ko",
   "lang": "ko",
   "form": "china-arrival",
-  "date": "2026-12-04"
+  "date": "2026-12-04",
+  "relink": true
  },
  "1GtViCTEwXc": {
-  "main": "2aXCdezlmgg",
+  "main": "SQlQ8Ev1IFo",
   "channel": "ko",
   "lang": "ko",
   "form": "phrases:jp-airport",
@@ -277,7 +278,7 @@
   "relink": true
  },
  "PboFwJy7UIs": {
-  "main": "2aXCdezlmgg",
+  "main": "SQlQ8Ev1IFo",
   "channel": "ko",
   "lang": "ko",
   "form": "phrases:jp-airport",
@@ -288,7 +289,7 @@
   "relink": true
  },
  "iGZoyKcXGmc": {
-  "main": "2aXCdezlmgg",
+  "main": "SQlQ8Ev1IFo",
   "channel": "ko",
   "lang": "ko",
   "form": "phrases:jp-airport",
@@ -412,14 +413,15 @@
   "date": "2026-12-08"
  },
  "bfLlmYlNKSw": {
-  "main": "2aXCdezlmgg",
+  "main": "SQlQ8Ev1IFo",
   "phraseMain": "hl0UktSTmHk",
   "funnel": "vjw",
   "channel": "ko",
   "lang": "ko",
   "form": "phrases:jp-restaurant",
   "idx": 7,
-  "date": "2026-12-08"
+  "date": "2026-12-08",
+  "relink": true
  },
  "L7vL2-QO6oU": {
   "main": "BJSq1ioGOgY",
@@ -454,11 +456,12 @@
   "date": "2026-12-08"
  },
  "xfCJH61wu6g": {
-  "main": "LYr2HpnG5zQ",
+  "main": "qeDREYaXoro",
   "channel": "ko",
   "lang": "ko",
   "form": "vn-evisa",
-  "date": "2026-12-09"
+  "date": "2026-12-09",
+  "relink": true
  },
  "xlC6MPK5hEY": {
   "main": "hdrrJdiMf-Q",
@@ -534,24 +537,26 @@
   "date": "2026-12-09"
  },
  "NWutdjUcqQg": {
-  "main": "2aXCdezlmgg",
+  "main": "SQlQ8Ev1IFo",
   "phraseMain": "3K-wKeOSbqg",
   "funnel": "vjw",
   "channel": "ko",
   "lang": "ko",
   "form": "phrases:jp-convenience-comic",
   "idx": 0,
-  "date": "2026-12-10"
+  "date": "2026-12-10",
+  "relink": true
  },
  "hZxOw2YJ4Vw": {
-  "main": "2aXCdezlmgg",
+  "main": "SQlQ8Ev1IFo",
   "phraseMain": "3K-wKeOSbqg",
   "funnel": "vjw",
   "channel": "ko",
   "lang": "ko",
   "form": "phrases:jp-convenience-comic",
   "idx": 1,
-  "date": "2026-12-10"
+  "date": "2026-12-10",
+  "relink": true
  },
  "bmdKNKCaFKA": {
   "main": "hdrrJdiMf-Q",
@@ -616,14 +621,15 @@
   "date": "2026-12-11"
  },
  "6WswexLn-pE": {
-  "main": "2aXCdezlmgg",
+  "main": "SQlQ8Ev1IFo",
   "phraseMain": "3K-wKeOSbqg",
   "funnel": "vjw",
   "channel": "ko",
   "lang": "ko",
   "form": "phrases:jp-convenience-comic",
   "idx": 2,
-  "date": "2026-12-11"
+  "date": "2026-12-11",
+  "relink": true
  },
  "dSDyc7nz4gM": {
   "main": "6GbJw46rh18",
