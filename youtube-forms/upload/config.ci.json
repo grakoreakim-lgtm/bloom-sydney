@@ -592,27 +592,11 @@
   },
   "channelSchedule": {
     "wren": {
-      "days": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ],
+      "days": [],
       "perDay": 1
     },
     "testhub": {
-      "days": [
-        0,
-        1,
-        2,
-        3,
-        4,
-        5,
-        6
-      ],
+      "days": [],
       "perDay": 1
     },
     "gov": {
@@ -632,6 +616,7 @@
       "perDay": 1
     }
   },
+  "_channelScheduleExplainer": "2026-12-11 owner (1A/3A): Wren and Mockday (testhub) move to the new explainer format (follow-done-ops explainer/FORMAT.md, made on the Mac). Their old card episodes stop here (days []); the old videos go private via workflow channel-reset.",
   "_channelSchedule": "Extra channels: weekdays (0=Sun) and videos per day. gov = \"Copy My Screen: Gov Edition\" (secret YT_REFRESH_TOKEN_GOV), apps = \"Copy My Screen: Apps & AI\" (secret YT_REFRESH_TOKEN_APPS). 2026-12-04: wren (YT_REFRESH_TOKEN_WREN) and testhub (YT_REFRESH_TOKEN_TESTHUB) every day, 1 main (+1 Short) each; a channel without its token file is skipped with a log line.",
   "phraseQueue": [
     "jp-restaurant",
