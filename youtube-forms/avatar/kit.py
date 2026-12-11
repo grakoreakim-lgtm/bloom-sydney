@@ -64,6 +64,8 @@ def generate(parts, aspect='1:1', size='1K'):
                 j = json.load(urllib.request.urlopen(req, timeout=240))
             except urllib.error.HTTPError as e:
                 last = f'{model} {e.code}: {e.read()[:200]!r}'
+                if 'spending cap' in last or 'spend cap' in last:
+                    raise RuntimeError('MONTHLY SPEND CAP reached — stop and ask the owner: ' + last)
                 if e.code == 429 or e.code >= 500:
                     time.sleep(15 * (attempt + 1)); continue
                 break
@@ -141,6 +143,8 @@ def parts(raw, out):
               ('base', 'e_worried', 'm_C'), ('w_explain', 'e_happy', 'm_S'), ('w_thumbs', 'e_happy', None)]
     W = Image.new('RGB', (300 * len(combos), 300))
     for i, (p, e, m) in enumerate(combos):
+        if not os.path.exists(f'{out}/{p}.png'):
+            p = 'base'
         b = Image.open(f'{out}/{p}.png').convert('RGBA')
         for n in (e, m):
             if n and os.path.exists(f'{out}/{n}.png'):

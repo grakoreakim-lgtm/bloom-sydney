@@ -102,7 +102,7 @@ async function synthChunk(voice, t, speakingRate) {
           const body = await res.text().catch(() => '');
           if (/per ?day|PerDay|daily|spend(ing)? cap/i.test(body)) {   // daily quota or the monthly spend cap: waiting will not help today
             fs.mkdirSync(path.dirname(EXHAUSTED()), { recursive: true }); fs.writeFileSync(EXHAUSTED(), body.slice(0, 500));
-            throw new Error(`Gemini TTS daily quota used up (${model}): ${body.replace(/\s+/g, ' ').slice(0, 300)}`);
+            throw new Error(`Gemini TTS ${/spend(ing)? cap/i.test(body) ? 'MONTHLY SPEND CAP reached (owner decides; raise it in AI Studio)' : 'daily quota used up'} (${model}): ${body.replace(/\s+/g, ' ').slice(0, 300)}`);
           }
           lastErr = `${model} 429`; await new Promise((r) => setTimeout(r, 8000 * (attempt + 1))); continue;
         }
