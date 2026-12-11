@@ -1,11 +1,10 @@
 {
  "esta:ko": {
   "channel": "ko",
-  "old": "https://youtu.be/OLowVqk_iM0",
-  "new": "https://youtu.be/V2NznO17sXg",
-  "uploaded": "2026-11-26T14:26:26.212Z",
-  "sync": "PASS — 22 steps, 33 cues, 22 on-screen checks, sync 33/33 (max shift 52.7 s)",
-  "swapped": "2026-11-26T17:37:10.110Z"
+  "old": "https://youtu.be/V2NznO17sXg",
+  "new": "https://youtu.be/G869vVbbK1A",
+  "uploaded": "2026-12-11T07:47:15.856Z",
+  "sync": "PASS — 22 steps, 33 cues, 22 on-screen checks, sync 33/33 (max shift 51.4 s)"
  },
  "esta:en": {
   "channel": "en",
@@ -47,11 +46,10 @@
  },
  "tdac:ko": {
   "channel": "ko",
-  "old": "https://youtu.be/lYUi6QIrcT8",
-  "new": "https://youtu.be/UVLGSUosRic",
-  "uploaded": "2026-11-27T10:16:30.190Z",
-  "sync": "PASS — 24 steps, 35 cues, 24 on-screen checks, sync 35/35 (max shift 23.5 s)",
-  "swapped": "2026-11-27T10:19:08.194Z"
+  "old": "https://youtu.be/UVLGSUosRic",
+  "new": "https://youtu.be/hp6n3P-2lsM",
+  "uploaded": "2026-12-11T07:47:11.527Z",
+  "sync": "PASS — 24 steps, 35 cues, 24 on-screen checks, sync 35/35 (max shift 53.8 s)"
  },
  "esta:ko:short": {
   "channel": "ko",
@@ -171,5 +169,19 @@
   "main": "https://youtu.be/hdrrJdiMf-Q",
   "uploaded": "2026-12-02T08:53:04.246Z",
   "swapped": "2026-12-02T08:53:51.387Z"
+ },
+ "china-arrival:ko": {
+  "channel": "ko",
+  "old": "https://youtu.be/SIBRgs59HMY",
+  "new": "https://youtu.be/wUQj0sj8F14",
+  "uploaded": "2026-12-11T07:47:19.676Z",
+  "sync": "PASS — 17 steps, 31 cues, 17 on-screen checks, sync 31/31 (max shift 41.4 s)"
+ },
+ "vn-evisa:ko": {
+  "channel": "ko",
+  "old": "https://youtu.be/LYr2HpnG5zQ",
+  "new": "https://youtu.be/qeDREYaXoro",
+  "uploaded": "2026-12-11T07:47:22.868Z",
+  "sync": "PASS — 28 steps, 42 cues, 40 on-screen checks, sync 42/42 (max shift 46.6 s)"
  }
 }
