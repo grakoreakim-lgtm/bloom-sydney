@@ -41,7 +41,7 @@ num, den = info['streams'][0]['r_frame_rate'].split('/')
 FPS = float(num) / float(den)
 DUR = float(info['format']['duration'])
 N = int(DUR * FPS)
-BOX = a.size or int(VH * 0.24) // 2 * 2
+BOX = a.size or int(VH * 0.22) // 2 * 2
 MARGIN = int(VW * 0.018)
 
 # ---------------------------------------------------------------- kit
@@ -57,17 +57,65 @@ def load_kit(d):
 
 
 KIT = load_kit(a.kit)
-# crop every layer to the character's own box (the base alpha), so the head sits at the box top and the body is
-# cut by the bottom edge of the video like a presenter in a corner
-bb = KIT['base'].getbbox()
-poses = [n for n in KIT if n.startswith('w_')]
-for n in poses:
-    pb = KIT[n].getbbox()
-    if pb:
-        bb = (min(bb[0], pb[0]), bb[1], max(bb[2], pb[2]), bb[3])
-side = max(bb[2] - bb[0], bb[3] - bb[1])
-cx = (bb[0] + bb[2]) // 2
-crop = (cx - side // 2, bb[1], cx - side // 2 + side, bb[1] + side)
+# owner 2026-12-12: the character sits inside a round badge; only a gesture (arm / paw) may reach out of the circle.
+# BOX = circle diameter; the canvas around it leaves room for a raised arm on both sides and above.
+from PIL import ImageDraw, ImageFilter
+D = BOX
+CAN = int(D * 1.5) // 2 * 2
+CCX, CCY = CAN / 2, CAN - D / 2 - 6                       # circle centre (bottom of the canvas)
+bx = KIT['base'].getbbox()
+SCALE = D * 0.74 / (bx[2] - bx[0])                        # head and shoulders inside the circle
+KW = int(KIT['base'].width * SCALE)
+OX = int(CCX - (bx[0] + bx[2]) / 2 * SCALE)              # kit → canvas offset: head centred, top of head near the rim
+OY = int(CCY - D / 2 + D * 0.10 - bx[1] * SCALE)
+yy, xx = np.mgrid[0:CAN, 0:CAN]
+SS = 4                                                    # draw circles 4x larger, then shrink: smooth edges
+
+
+def disc(r, fill=255):
+    m = Image.new('L', (CAN * SS, CAN * SS), 0)
+    ImageDraw.Draw(m).ellipse([(CCX - r) * SS, (CCY - r) * SS, (CCX + r) * SS, (CCY + r) * SS], fill=fill)
+    return m.resize((CAN, CAN), Image.LANCZOS)
+
+
+INSIDE = np.asarray(disc(D / 2 - 5)).astype(np.float32) / 255
+OUT_OK = (INSIDE < 0.5) & (yy < CCY + D * 0.15)          # a gesture may leave the circle, the lower body may not
+
+
+def badge():
+    """circle backdrop: soft shadow, thin yellow ring, white rim, pale fill"""
+    big = Image.new('RGBA', (CAN, CAN), (0, 0, 0, 0))
+    sh = Image.new('L', (CAN, CAN), 0)
+    ImageDraw.Draw(sh).ellipse([CCX - D / 2 + 2, CCY - D / 2 + 6, CCX + D / 2 + 2, CCY + D / 2 + 6], fill=90)
+    big.paste((0, 0, 0, 255), (0, 0), sh.filter(ImageFilter.GaussianBlur(6)))
+    for r, col in ((D / 2, (250, 204, 21, 255)), (D / 2 - 3, (255, 255, 255, 255)), (D / 2 - 6, (238, 242, 255, 255))):
+        big.paste(col, (0, 0), disc(r))
+    return np.asarray(big).astype(np.float32)
+
+
+BADGE = badge()
+BASE_A = None
+
+
+def place(im):
+    """kit-space RGBA (640x640) → canvas-space float array"""
+    c = Image.new('RGBA', (CAN, CAN), (0, 0, 0, 0))
+    r = im.resize((KW, KW), Image.LANCZOS)
+    c.paste(r, (OX, OY), r)
+    return np.asarray(c).astype(np.float32)
+
+
+def over(dst, src, mask=None):
+    a = src[..., 3:4] / 255.0
+    if mask is not None:
+        a = a * mask[..., None]
+    out = dst.copy()
+    out[..., :3] = src[..., :3] * a + dst[..., :3] * (1 - a)
+    out[..., 3:4] = np.maximum(dst[..., 3:4], a * 255)
+    return out
+
+
+BASE_C = place(KIT['base'])
 CACHE = {}
 
 
@@ -80,10 +128,15 @@ def compose(pose, eye, mouth, mirror):
         im.alpha_composite(KIT[eye])
     if mouth and mouth in KIT:
         im.alpha_composite(KIT[mouth])
-    im = im.crop(crop).resize((BOX, BOX), Image.LANCZOS)
+    ch = place(im)
+    fr = over(BADGE, ch, INSIDE)
+    if pose and pose in KIT:                              # the arm of a gesture may reach out of the badge
+        moved = (np.abs(ch[..., :3] - BASE_C[..., :3]).sum(2) > 60) | ((ch[..., 3] > 128) & (BASE_C[..., 3] < 30))
+        m = Image.fromarray((moved & OUT_OK).astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1))
+        fr = over(fr, ch, np.asarray(m).astype(np.float32) / 255 * OUT_OK)
+    arr = np.clip(fr, 0, 255).astype(np.uint8)
     if mirror:
-        im = im.transpose(Image.FLIP_LEFT_RIGHT)
-    arr = np.asarray(im).copy()
+        arr = arr[:, ::-1].copy()
     CACHE[key] = arr
     return arr
 
@@ -198,9 +251,9 @@ if 'm_S' in KIT:
 # ---------------------------------------------------------------- corner: stay off busy screen parts
 AW, AH = 320, int(320 * VH / VW)
 sx, sy = AW / VW, AH / VH
-bx0 = int((VW - MARGIN - BOX - 30) * sx)                 # right box (with a margin around it)
-lx1 = int((MARGIN + BOX + 30) * sx)
-by0 = int((VH - BOX - 30) * sy)
+bx0 = int((VW - MARGIN - (CAN + D) / 2 - 24) * sx)        # the badge area of the right corner (with a margin)
+lx1 = int((MARGIN + (CAN + D) / 2 + 24) * sx)
+by0 = int((VH - MARGIN - D - 24) * sy)
 AFPS = 5
 proc = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', a.video, '-vf', f'fps={AFPS},scale={AW}:{AH}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
 busyR, busyL, yelR, yelL = [], [], [], []
@@ -275,7 +328,7 @@ for k in range(FADE):                 # fade in at the start, out at the end
     alpha[N - 1 - k] = min(alpha[N - 1 - k], k / FADE)
 
 out_mov = a.out + '.mov'
-enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', f'{BOX}x{BOX}', '-r', f'{FPS}', '-i', '-',
+enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', f'{CAN}x{CAN}', '-r', f'{FPS}', '-i', '-',
                         '-c:v', 'qtrle', out_mov], stdin=subprocess.PIPE)
 for i in range(N):
     fr = compose(pose[i], eye[i], mouth[i], corner[i] == 'left')
@@ -297,9 +350,9 @@ for i in range(N):
         spans.append((start / FPS, i / FPS)); start = None
 if start is not None:
     spans.append((start / FPS, N / FPS))
-xR, xL = VW - MARGIN - BOX, MARGIN
+xR, xL = VW - MARGIN - CAN, MARGIN
 hidden_s = sum(1 for c in corner if c == 'hidden') / FPS
-json.dump({'hiddenSeconds': round(hidden_s, 1), 'box': BOX, 'xRight': xR, 'xLeft': xL, 'y': VH - BOX, 'leftSpans': spans, 'frames': N, 'fps': FPS,
+json.dump({'hiddenSeconds': round(hidden_s, 1), 'box': BOX, 'xRight': xR, 'xLeft': xL, 'y': VH - MARGIN - CAN, 'leftSpans': spans, 'frames': N, 'fps': FPS,
            'mouthOpenShare': round(sum(1 for m in mouth if m) / max(1, N), 3), 'switches': len(switches)},
           open(a.out + '.json', 'w'), indent=1)
 print(f'avatar track: {N} frames, {len(switches)} corner moves, box {BOX}px -> {out_mov}')
