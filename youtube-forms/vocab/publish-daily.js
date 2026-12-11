@@ -26,6 +26,8 @@ const WORK = opt('work', `${HOME}/.follow-done-studio/vocab-publish`);
 const PUB = path.join(WORK, 'bloom-sydney'), OPS = path.join(WORK, 'follow-done-ops');
 const REPO = 'grakoreakim-lgtm/bloom-sydney', OPS_REPO = 'grakoreakim-lgtm/follow-done-ops';
 const GH = `${HOME}/.local/bin/gh`, CLAUDE = opt('claude', `${HOME}/.local/node/bin/claude`);
+// Gemini mixed-speech voice (owner 2026-12-12 §38): vocab-comics scripts/voice.py, run with its own venv (service-account key stays there)
+const VC = opt('vocab-comics', `${HOME}/code/mec/vocab-comics`), VPY = path.join(VC, '.venv/bin/python'), VOICE = path.join(VC, 'scripts/voice.py');
 const ORDER = ['JR', 'AD', 'TC', 'IE', 'TF'];
 const LANGS = [['ko', 'mdko'], ['ja', 'mdja'], ['zh', 'mdzh'], ['en', 'testhub']];
 const PCFG = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'upload', 'config.ci.json'), 'utf8')); } catch { return {}; } })();
@@ -90,8 +92,14 @@ const TR_PROMPT = (id, rel, code) => `You write the translation files for one vo
 Read ${rel}/${id}.json (Korean script; words[], panels[] with step1 Korean + English target words, step3 English line).
 Read the finished examples first and copy their exact format: vocab/units/JR/U01/JR_U01.ja.json, .zh.json, .en.json and vocab/units/JR/U04/JR_U04.*.json.
 Write exactly three files:
-- ${rel}/${id}.ja.json — Japanese: {"title": natural Japanese title, "words": {<every word in words[], exact spelling>: short Japanese meaning}, "panels": {"1": ..., one per panel}}. Each panel line = the Korean step1 rewritten in natural Japanese, keeping every English target word of that panel verbatim (same spelling, Latin letters).
+- ${rel}/${id}.ja.json — Japanese: {"title": natural Japanese title, "words": {<every word in words[], exact spelling>: short Japanese meaning}, "panels": {"1": ..., one per panel}}. Each panel line = the Korean step1 rewritten in natural Japanese, keeping every English target word of that panel verbatim (same spelling, Latin letters). When step1 is a two-item array (two lines, often two speakers), the panel value is a two-item array in the same order.
 - ${rel}/${id}.zh.json — the same in Traditional Chinese for Taiwan (繁體中文), target words verbatim in English with a space on each side.
+Mixed-speech rules (owner 2026-12-12, OWNER-RULES §38 — these lines are spoken aloud by a TTS voice and must sound like a real bilingual person):
+- exactly ONE English word per line, said where the feeling peaks, never as the first word of the line (put a name, call or interjection first);
+- the English word sits in the normal grammar: Japanese attaches する/な/の/を (めっちゃcozyな部屋! / laundryをたたんで), Chinese drops it into the sentence (好 cozy 喔! / 房間 tidy 好了!) — never a translation or gloss right after it;
+- casual spoken register between friends/family, polite to staff/teachers/bosses, one register per speaker; no stiff written style, no business jargon;
+- punctuation only 。、！？ (or , . ! ?) — no ～ ~ … ー-as-a-wave, no quotes, no emoji (a ~ was read aloud as a word);
+- replace the English word by its meaning and the line must still be a natural spoken sentence.
 - ${rel}/${id}.en.json — {"title": the unit's title_en, "words": {word: very simple English definition a learner at this level understands, no use of the word itself}, "panels": {}}.${['TC', 'IE', 'TF'].includes(code) ? `
   Exam series: also add "synonyms": {<every word>: one or two common English synonyms or short paraphrases, comma-separated, in the same sense and part of speech as the word is used in its panel's step3 line, the kind a TOEIC/IELTS/TOEFL question would use (e.g. "notify": "inform", "outdated": "obsolete, old-fashioned"); never the word itself or its own word family; if nothing fits well, a short plain paraphrase}.` : ''}
 Names: Hajun = ハジュン / 河俊, Kongi = コンイ / Kongi, Seoa = ソア / 瑞雅, Leo = レオ / Leo; other names: katakana in Japanese, keep Latin letters in Chinese.
@@ -117,6 +125,15 @@ for (const id of picks) {
         { cwd: path.join(PUB, 'youtube-forms'), timeout: 1800e3 });
       log(out.trim().split('\n').slice(-2).join(' | '));
     }
+    // owner 2026-12-12 (§38): Round 1 mixed-speech clips by Gemini TTS for every language in cfg.vocabMixedVoice (ko comes from the
+    // production pipeline; ja/zh are made here from the lines just written). Only missing clips are made; a line that never passes
+    // the transcription check gets no clip, so the input check below stops the unit and the next run tries again.
+    for (const l of PCFG.vocabMixedVoice || []) {
+      const qa = path.join(WORK, 'voice-qa', id);
+      try { log(`${id} ${l} voice: ` + sh(VPY, [VOICE, abs, '--lang', l, '--qa', qa], { timeout: 3600e3 }).trim().split('\n').pop()); }
+      catch (e) { log(`${id} ${l} voice: some lines did not pass — ${String(e.stdout || e.message).trim().split('\n').pop().slice(0, 400)}`); }
+    }
+    try { sh(VPY, [VOICE, '--hook', abs]); } catch (e) { log(`${id} hook audio: ${String(e.stderr || e.message).split('\n').slice(-2).join(' ')}`); }
     for (const [l] of LANGS) sh('node', ['upload/vocab-comic.js', rel, '--lang', l, '--check', '--config', 'upload/config.ci.json'], { cwd: path.join(PUB, 'youtube-forms') });
     // -uall: a new series folder (e.g. units/AD/) would otherwise show as one untracked directory outside the unit.
     // Folders of today's other picks are fine (they are committed or skipped on their own).
