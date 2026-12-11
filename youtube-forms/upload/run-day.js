@@ -165,10 +165,13 @@ function planChannels(date, startSlot) {
 (async () => {
   const all = readCsv(path.join(ROOT, 'plan', cfg.calendar || 'upload-calendar-2027.csv'));
   // --forms sgac,mdac : produce just these forms' pending videos (e.g. a re-recording), ignoring the calendar
-  const onlyForms = opt('forms') ? opt('forms').split(',') : null;
+  // an entry may name one language: --forms vjw:ko,sgac:ko (2026-12-11, natural-voice remakes of the Korean videos only)
+  const formSpecs = opt('forms') ? opt('forms').split(',') : null;
+  const onlyForms = formSpecs ? [...new Set(formSpecs.map((s) => s.split(':')[0]))] : null;
   if (onlyForms) {
     const pend = [];
     for (const f of onlyForms) for (const l of ['ko', 'en']) {
+      if (!formSpecs.some((s) => s === f || s === `${f}:${l}`)) continue;
       if (produced[`${f}:${l}`] && !flag('redo')) continue;   // --redo: rebuild topics already on YouTube (e.g. to fix them)
       let r = all.find((x) => FORM_MAP[x['서식/주제']] === f && x['언어'].toLowerCase() === l && x['유형'].startsWith('본편'));
       // forms that only exist as config.extraTopics (esim, grab, own-channel topics like wren-tour …) have no calendar row → make one the same way planDay does
@@ -232,10 +235,15 @@ function planChannels(date, startSlot) {
       const ch = chOf(form, lang);
       const voices = { ...(cfg.tts?.voices || {}), ...(cfg.tts?.voicesByChannel?.[ch] || {}) };
       const fallback = { ...(cfg.tts?.fallback || {}), ...(cfg.tts?.fallbackByChannel?.[ch] || {}) };
+      // owner 2026-12-11: the most-watched Korean tutorials are remade (--redo) in the natural voice (tts.natural, ElevenLabs Yoori),
+      // within the monthly ElevenLabs quota. No fallback there: a remake in the old voice would be pointless.
+      const nat = cfg.tts?.natural;
+      const natural = !!(flag('redo') && nat?.voices?.[lang] && (nat.forms || []).includes(formId));
+      if (natural) { voices[lang] = nat.voices[lang]; console.log(`    natural voice (${nat.voices[lang].provider} ${nat.voices[lang].voiceId})`); }
       setBudget(cfg.tts?.maxMinutesPerVideo || 0);
       try { if (voiceFellBack) throw new Error('main voice already failed earlier tonight'); clips = await narrate(form, lang, path.join(ROOT, 'out', 'tts-cache'), { dryRun: fakeTts, voices, speakingRate: cfg.tts?.speakingRate, target }); }
       catch (e) {   // e.g. no GEMINI_API_KEY yet → fall back to the Google voice so the day still ships
-        if (!fallback[lang]) throw e;
+        if (!fallback[lang] || natural) throw e;
         console.warn(`    voice fallback (${e.message.slice(0, 120)})`);
         console.log(`VOICE_FALLBACK ${formId}:${lang} — ${e.message.replace(/\s+/g, ' ').slice(0, 160)}`);   // picked up by the workflow → notification
         setBudget(0); voiceFellBack = true;

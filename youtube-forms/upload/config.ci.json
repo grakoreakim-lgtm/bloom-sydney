@@ -111,6 +111,11 @@
       },
       "_note": "Former tts.voices (Gemini TTS via AI Studio key, paid). Move an entry back into tts.voices to re-enable; the code never reads this key."
     },
+    "natural": {
+      "voices": { "ko": { "provider": "elevenlabs", "voiceId": "Tidwm4B0bzuRBhn59G2P", "model": "eleven_v4" } },
+      "forms": ["vjw", "sgac", "mdac", "tdac", "esta", "china-arrival", "vn-evisa"]
+    },
+    "_natural": "2026-12-11 owner: the most-watched Korean tutorials (views on 12-11: vjw 296, sgac 280, mdac 259, tdac 237, esta 222, china-arrival 136, vn-evisa 123) are remade in the natural voice (ElevenLabs Yoori, Eleven v4) without going over the monthly ElevenLabs quota (Creator 121,200 characters; the vocab comics come first, about 2,000 characters per tutorial). Used only by remakes: run-day.js --redo --forms <form>:ko (daily-videos inputs redo + forms), then the replace workflow (upload, then swap). New tutorials keep tts.voices.",
     "voicesByChannel": {
       "wren": {
         "en": {
