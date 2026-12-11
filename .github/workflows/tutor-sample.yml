@@ -50,6 +50,10 @@ jobs:
           if [ "$STEP" = voices ] && git ls-remote --exit-code origin tutor-out-voices >/dev/null; then
             git fetch -q --depth 1 origin tutor-out-voices && git archive FETCH_HEAD tts-cache | tar -x -C /tmp/out && echo "reusing $(ls /tmp/out/tts-cache | wc -l) clips"
           fi
+          # kit: same for the layer images already made (only the missing ones are generated)
+          if [ "$STEP" = kit ] && git ls-remote --exit-code origin tutor-out-kit >/dev/null; then
+            git fetch -q --depth 1 origin tutor-out-kit && git archive FETCH_HEAD raw | tar -x -C /tmp/out && echo "reusing $(ls /tmp/out/raw | wc -l) layers"
+          fi
           case "$STEP" in
             concept) python3 avatar/kit.py concept /tmp/out "$(jq -r '.concepts // 3' $R)" 2>&1 | tee /tmp/out/log.txt ;;
             kit) python3 avatar/kit.py layers "$(jq -r '.base' $R)" /tmp/out 2>&1 | tee /tmp/out/log.txt ;;
