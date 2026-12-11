@@ -149,6 +149,11 @@ const OPEN = extra('OPEN') || pic(U.panels[0].image), END = extra('END') || pic(
 const panelOf = (n) => U.panels.find((p) => p.panel === n);
 // the opening quiz word (panel 2's first word); the thumbnail asks the same question, so the click and the first frame match
 const HOOKP = U.panels[Math.min(1, U.panels.length - 1)], HOOKW = wordOf[HOOKP.target_words[0]];
+// research 2026-12-11 sample: optional <ID>.hook.json { <lang>: { panel, line, ask, answer, cards:[{word,meaning,nuance}], audio:{word:file}, more } }
+const HOOKX = (() => { try { return JSON.parse(fs.readFileSync(path.join(UNIT, `${ID}.hook.json`), 'utf8'))[LANG] || null; } catch { return null; } })();
+// research 2026-12-11 sample (proposal 1): Round 1 split voice — the character says the line in plain Korean (<unit>/audio/<lang>_plain/Pnn.mp3),
+// then the native English word on its own, twice (second one slower). Used when --split-voice is given and the file exists.
+const SPLIT = flag('split-voice') || cfg.vocabSplitVoice === true;
 
 // ---------- Round 1 voice (owner 2026-12-08): the whole sentence is read aloud in the viewer's language, only the target word in English ----------
 // ko/ja/zh: a native Chirp 3 HD narrator reads the parts around the word, and the word itself is the unit's own English word clip
@@ -184,6 +189,10 @@ function panelVoice(p) {
 // so they sound English, one voice per character) live in <unit>/audio/<lang>/P<nn>.mp3. When the file exists it replaces the Google voice.
 const premade = (name) => { const src = path.join(UNIT, 'audio', VOICE_LANG, `${name}.mp3`); if (!fs.existsSync(src)) return null;
   const out = path.join(TTSDIR, `pre-${ID}-${VOICE_LANG}-${name}.wav`); if (!fs.existsSync(out)) level(src, out, -38); return out; };
+const plainVoice = (p) => { const src = path.join(UNIT, 'audio', `${VOICE_LANG}_plain`, `P${String(p.panel).padStart(2, '0')}.mp3`); if (!fs.existsSync(src)) return null;
+  const out = path.join(TTSDIR, `plain-${ID}-${VOICE_LANG}-P${p.panel}.wav`); if (!fs.existsSync(out)) level(src, out, -38); return { f: out, d: dur(out) }; };
+const slowWord = (w) => { const out = path.join(TTSDIR, `slow-${ID}-${w.replace(/\W+/g, '_')}.wav`);
+  if (!fs.existsSync(out)) sh(`ffmpeg -y -loglevel error -i "${aud(wordOf[w].audio)}" -af atempo=0.82 -ar 44100 -ac 1 "${out}"`); return { f: out, d: dur(out) }; };
 async function sentenceVoice(p) {   // → { f, d } for the panel's Round 1 line(s), or null = old way (English word clips only)
   if (VOICE_LANG === 'en') return panelVoice(p);
   if (cfg.vocabSentenceVoice === false || !NATIVE_VOICE[VOICE_LANG]) return null;
@@ -386,7 +395,21 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only') && !SHORTS_ONL
   const wa = (w) => ({ f: aud(wordOf[w].audio), d: wordOf[w].audio_sec || dur(aud(wordOf[w].audio)) });
   const total = U.panels.length;
 
-  if (V2) {   // v2: ask, 3-2-1, answer — the hook is paid off within ~8 s, then straight into the story
+  if (V2 && HOOKX) {   // research 2026-12-11 (proposal 3): "which word?" contrast question — two words, 3-2-1, both meanings, answer
+    const hp = U.panels.find((p) => p.panel === HOOKX.panel) || HOOKP, b = bubble(esc(HOOKX.line), arr(hp.speaker_position)[0]);
+    const ws = HOOKX.cards.map((c) => c.word), wf = (w) => (HOOKX.audio?.[w] ? { f: aud(HOOKX.audio[w]), d: dur(aud(HOOKX.audio[w])) } : wa(w));
+    const askHtml = esc(HOOKX.ask).replace(new RegExp(`\\b(${ws.map(reEsc).join('|')})\\b`, 'g'), `<span style="color:${YEL}">$1</span>`);
+    const askP = (n) => page0(b + `<div style="position:absolute;left:0;right:0;bottom:120px;text-align:center"><div style="display:inline-block;background:${INK};color:#fff;font-size:72px;padding:18px 56px;border-radius:999px">🤔 ${askHtml}</div></div>` +
+      (n ? `<div style="position:absolute;right:60px;bottom:50px;width:170px;height:170px;border-radius:50%;background:${YEL};border:8px solid ${INK};display:flex;align-items:center;justify-content:center;font-size:110px">${n}</div>` : ''));
+    const sounds = []; let t = 0.6; for (const w of ws) { const a = wf(w); sounds.push({ f: a.f, at: t }); t += a.d + 0.5; }
+    const parts = [{ ov: await render(askP(0)), d: Math.max(2.0, t + 0.2), cc: HOOKX.ask }];
+    for (const n of [3, 2, 1]) parts.push({ ov: await render(askP(n)), d: 0.8, cc: HOOKX.ask });
+    const tR = parts.reduce((a, x) => a + x.d, 0), ans = wf(HOOKX.answer);
+    sounds.push({ f: ans.f, at: tR + 0.3 }, { f: ans.f, at: tR + 0.3 + ans.d + 0.5 });
+    const topTag = `<div style="position:absolute;left:0;right:0;top:60px;text-align:center"><span style="background:${YEL};color:${INK};font-size:56px;padding:14px 46px;border-radius:999px;border:6px solid ${INK}">${esc(HOOKX.more)}</span></div>`;
+    parts.push({ ov: await render(page0(revealCard(HOOKX.cards) + topTag)), d: Math.max(4.6, 0.3 + 2 * ans.d + 2.6), cc: `${HOOKX.cards.map((c) => `${c.word} = ${c.meaning}`).join(' / ')} — ${HOOKX.more}` });
+    scene(pic(hp.image), parts, sounds);
+  } else if (V2) {   // v2: ask, 3-2-1, answer — the hook is paid off within ~8 s, then straight into the story
     const hp = HOOKP, hw = HOOKW, ha = wa(hw.word), b = bubble(arr(hp.step1).map((l) => hi(l, [hw.word])).join('<br>'), arr(hp.speaker_position)[0]);
     const askP = (n) => page0(b + `<div style="position:absolute;left:0;right:0;bottom:120px;text-align:center"><div style="display:inline-block;background:${INK};color:#fff;font-size:66px;padding:16px 50px;border-radius:999px">🤔 ${T('hookAsk', { word: `<span style="color:${YEL}">${esc(hw.word)}</span>` })}</div></div>` +
       (n ? `<div style="position:absolute;right:60px;bottom:50px;width:170px;height:170px;border-radius:50%;background:${YEL};border:8px solid ${INK};display:flex;align-items:center;justify-content:center;font-size:110px">${n}</div>` : ''));
@@ -422,6 +445,16 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only') && !SHORTS_ONL
   for (const [k, p] of U.panels.entries()) {
     PRG = k / total * 0.25;
     const lines = arr(p.step1), pos = arr(p.speaker_position), sounds = []; let t = 1.3;
+    const pl = SPLIT && FLOW !== 'nuance' ? plainVoice(p) : null;
+    if (pl) {   // plain-Korean line → 0.4 s → word → 0.4 s → word (slower), then the meaning box with the word once more
+      sounds.push({ f: pl.f, at: 0.6 }); let tt = 0.6 + pl.d + 0.4;
+      for (const x of p.target_words) { const a = wa(x), s = slowWord(x); sounds.push({ f: a.f, at: tt }); tt += a.d + 0.4; sounds.push({ f: s.f, at: tt }); tt += s.d + 0.5; }
+      const b1 = bubble(lines.map((l) => hi(l, p.target_words)).join('<br>'), pos[0]) + chip(T('r1'), k + 1, total), dA = tt + 0.1;
+      let tw = dA + 0.3; p.target_words.forEach((x) => { sounds.push({ f: wa(x).f, at: tw }); tw += wa(x).d + 0.5; });
+      const G = await renderGloss(page0(b1 + glossBox(p.target_words.map((x) => wordOf[x]))));
+      scene(pic(p.image), [{ ov: await render(page0(b1)), d: dA, cc: lines.join(' ') }, { ov: G.ov, blur: G.blur, d: Math.max(2.4, tw - dA + 0.7), cc: lines.join(' ') }], sounds);
+      continue;
+    }
     const sv = await sentenceVoice(p);   // whole sentence: native language with the English word (owner 2026-12-08)
     if (sv) { sounds.push({ f: sv.f, at: 0.6 }); t = 0.6 + sv.d + 0.5; }
     else p.target_words.forEach((w) => { sounds.push({ f: wa(w).f, at: t }); t += wa(w).d + 0.7; });
