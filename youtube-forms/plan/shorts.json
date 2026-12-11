@@ -662,5 +662,59 @@
   "form": "phrases:wren-ts-02",
   "idx": 5,
   "date": "2026-12-11"
+ },
+ "Yx5fQP3Zf0Y": {
+  "main": "SQlQ8Ev1IFo",
+  "phraseMain": "3K-wKeOSbqg",
+  "funnel": "vjw",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:jp-convenience-comic",
+  "idx": 4,
+  "date": "2026-12-12"
+ },
+ "NEta_-jBRo8": {
+  "main": "SQlQ8Ev1IFo",
+  "phraseMain": "3K-wKeOSbqg",
+  "funnel": "vjw",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:jp-convenience-comic",
+  "idx": 5,
+  "date": "2026-12-12"
+ },
+ "5KnEqoMbcOc": {
+  "main": "hdrrJdiMf-Q",
+  "phraseMain": "UIm8_ie1HHg",
+  "funnel": "vjw",
+  "channel": "en",
+  "lang": "en",
+  "form": "phrases:jp-convenience-comic-en",
+  "idx": 5,
+  "date": "2026-12-12"
+ },
+ "kum-2aobY3w": {
+  "main": "MsMoZjTxBdo",
+  "channel": "testhub",
+  "lang": "en",
+  "form": "phrases:th-writing-tips",
+  "idx": 0,
+  "date": "2026-12-12"
+ },
+ "AleBs29bNbI": {
+  "main": "MsMoZjTxBdo",
+  "channel": "testhub",
+  "lang": "en",
+  "form": "phrases:th-writing-tips",
+  "idx": 2,
+  "date": "2026-12-12"
+ },
+ "hFY0_5-N-BM": {
+  "main": "xLsoFCM6OEI",
+  "channel": "wren",
+  "lang": "en",
+  "form": "phrases:wren-holiday-plan",
+  "idx": 1,
+  "date": "2026-12-12"
  }
 }
