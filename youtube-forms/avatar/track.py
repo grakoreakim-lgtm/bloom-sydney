@@ -64,10 +64,10 @@ D = BOX
 CAN = int(D * 1.5) // 2 * 2
 CCX, CCY = CAN / 2, CAN - D / 2 - 6                       # circle centre (bottom of the canvas)
 bx = KIT['base'].getbbox()
-SCALE = D * 0.74 / (bx[2] - bx[0])                        # head and shoulders inside the circle
+SCALE = D * 0.82 / (bx[2] - bx[0])                         # head and shoulders fill the circle
 KW = int(KIT['base'].width * SCALE)
 OX = int(CCX - (bx[0] + bx[2]) / 2 * SCALE)              # kit → canvas offset: head centred, top of head near the rim
-OY = int(CCY - D / 2 + D * 0.10 - bx[1] * SCALE)
+OY = int(CCY - D / 2 + D * 0.06 - bx[1] * SCALE)
 yy, xx = np.mgrid[0:CAN, 0:CAN]
 SS = 4                                                    # draw circles 4x larger, then shrink: smooth edges
 

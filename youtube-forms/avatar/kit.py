@@ -101,12 +101,17 @@ def load(p):
 def key_out(a, out, size=640):
     bg = np.median(np.concatenate([a[:8].reshape(-1, 3), a[:, :8].reshape(-1, 3), a[:, -8:].reshape(-1, 3)]), axis=0)
     near = (np.abs(a - bg).sum(2) < 38)
-    m = Image.fromarray((near * 255).astype('uint8'))
-    for x in range(0, 1024, 16):
-        for (px, py) in [(x, 0), (x, 1023), (0, x), (1023, x)]:
-            if m.getpixel((px, py)) == 255:
-                ImageDraw.floodfill(m, (px, py), 128, thresh=0)
-    bgm = np.asarray(m) == 128
+    # background = the near-background pixels connected to the image edge (grown from the border; no floodfill,
+    # which does nothing on this Pillow version)
+    bgm = np.zeros_like(near)
+    bgm[0, :], bgm[-1, :], bgm[:, 0], bgm[:, -1] = near[0, :], near[-1, :], near[:, 0], near[:, -1]
+    while True:
+        g = bgm.copy()
+        g[1:] |= bgm[:-1]; g[:-1] |= bgm[1:]; g[:, 1:] |= bgm[:, :-1]; g[:, :-1] |= bgm[:, 1:]
+        g &= near
+        if (g == bgm).all():
+            break
+        bgm = g
     alpha = Image.fromarray(((~bgm) * 255).astype('uint8')).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.2))
     Image.fromarray(np.dstack([a.astype('uint8'), np.asarray(alpha)])).resize((size, size), Image.LANCZOS).save(out)
 
