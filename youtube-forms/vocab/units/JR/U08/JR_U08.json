@@ -2,83 +2,337 @@
   "series": "JR",
   "unit": 8,
   "title_ko": "내 방과 물건 정리",
-  "title_en": "My Room and Tidying Up",
+  "title_en": "Cleaning Up My Room",
   "level": "A1",
   "characters": [
-    { "id": "J1", "name": "Hajun", "voice": "en-US child male, bright" },
-    { "id": "J2", "name": "Seoa", "voice": "en-US child female, clear" },
-    { "id": "J3", "name": "Leo", "voice": "en-AU child male, friendly" }
+    {
+      "id": "J1",
+      "name": "Hajun",
+      "voice": "en-US child male, bright"
+    },
+    {
+      "id": "J2",
+      "name": "Seoa",
+      "voice": "en-US child female, clear"
+    },
+    {
+      "id": "J3",
+      "name": "Leo",
+      "voice": "en-AU child male, friendly"
+    },
+    {
+      "id": "J4",
+      "name": "Kongi",
+      "voice": "none (dog)"
+    },
+    {
+      "id": "MOM",
+      "name": "Mom",
+      "voice": "en-US adult female, warm"
+    }
   ],
   "words": [
-    { "word": "messy", "pos": "adj.", "meaning_ko": "지저분한, 어질러진", "collocation": "a messy room", "panel": 1 },
-    { "word": "lose", "pos": "v.", "meaning_ko": "잃어버리다", "collocation": "lose my notebook", "panel": 2 },
-    { "word": "closet", "pos": "n.", "meaning_ko": "옷장", "collocation": "look in the closet", "panel": 3 },
-    { "word": "drawer", "pos": "n.", "meaning_ko": "서랍", "collocation": "open a drawer", "panel": 3 },
-    { "word": "pillow", "pos": "n.", "meaning_ko": "베개", "collocation": "under the pillow", "panel": 4 },
-    { "word": "lamp", "pos": "n.", "meaning_ko": "스탠드, 등", "collocation": "next to the lamp", "panel": 4 },
-    { "word": "curtain", "pos": "n.", "meaning_ko": "커튼", "collocation": "behind the curtain", "panel": 5 },
-    { "word": "poster", "pos": "n.", "meaning_ko": "포스터, 벽에 붙이는 그림", "collocation": "put up a poster", "panel": 5 },
-    { "word": "organize", "pos": "v.", "meaning_ko": "정리하다", "collocation": "organize your room", "panel": 6 },
-    { "word": "neat", "pos": "adj.", "meaning_ko": "깔끔한, 정돈된", "collocation": "neat and tidy", "panel": 7 },
-    { "word": "mirror", "pos": "n.", "meaning_ko": "거울", "collocation": "look in the mirror", "panel": 7 },
-    { "word": "find", "pos": "v.", "meaning_ko": "찾다, 발견하다", "collocation": "find it", "panel": 8 }
+    {
+      "word": "messy",
+      "pos": "adj.",
+      "meaning_ko": "지저분한, 어질러진",
+      "collocation": "a messy room",
+      "panel": 1,
+      "audio_sec": 0.97,
+      "audio": "audio/W_messy.mp3"
+    },
+    {
+      "word": "lose",
+      "pos": "v.",
+      "meaning_ko": "잃어버리다",
+      "collocation": "lose a book",
+      "panel": 2,
+      "audio_sec": 0.99,
+      "audio": "audio/W_lose.mp3"
+    },
+    {
+      "word": "organize",
+      "pos": "v.",
+      "meaning_ko": "정리하다",
+      "collocation": "organize your room",
+      "panel": 3,
+      "audio_sec": 1.07,
+      "audio": "audio/W_organize.mp3"
+    },
+    {
+      "word": "closet",
+      "pos": "n.",
+      "meaning_ko": "옷장, 벽장",
+      "collocation": "hang clothes in the closet",
+      "panel": 4,
+      "audio_sec": 0.86,
+      "audio": "audio/W_closet.mp3"
+    },
+    {
+      "word": "drawer",
+      "pos": "n.",
+      "meaning_ko": "서랍",
+      "collocation": "put socks in the drawer",
+      "panel": 5,
+      "audio_sec": 0.91,
+      "audio": "audio/W_drawer.mp3"
+    },
+    {
+      "word": "curtain",
+      "pos": "n.",
+      "meaning_ko": "커튼",
+      "collocation": "open the curtains",
+      "panel": 6,
+      "audio_sec": 0.97,
+      "audio": "audio/W_curtain.mp3"
+    },
+    {
+      "word": "lamp",
+      "pos": "n.",
+      "meaning_ko": "램프, 스탠드 (전등)",
+      "collocation": "turn off the lamp",
+      "panel": 6,
+      "audio_sec": 0.84,
+      "audio": "audio/W_lamp.mp3"
+    },
+    {
+      "word": "mirror",
+      "pos": "n.",
+      "meaning_ko": "거울",
+      "collocation": "look in the mirror",
+      "panel": 7,
+      "audio_sec": 0.78,
+      "audio": "audio/W_mirror.mp3"
+    },
+    {
+      "word": "poster",
+      "pos": "n.",
+      "meaning_ko": "포스터, 벽 그림",
+      "collocation": "put up a poster",
+      "panel": 8,
+      "audio_sec": 0.94,
+      "audio": "audio/W_poster.mp3"
+    },
+    {
+      "word": "pillow",
+      "pos": "n.",
+      "meaning_ko": "베개",
+      "collocation": "under the pillow",
+      "panel": 9,
+      "audio_sec": 0.94,
+      "audio": "audio/W_pillow.mp3"
+    },
+    {
+      "word": "find",
+      "pos": "v.",
+      "meaning_ko": "찾다, 찾아내다",
+      "collocation": "find it",
+      "panel": 9,
+      "audio_sec": 0.84,
+      "audio": "audio/W_find.mp3"
+    },
+    {
+      "word": "neat",
+      "pos": "adj.",
+      "meaning_ko": "깔끔한, 정돈된",
+      "collocation": "neat and clean",
+      "panel": 10,
+      "audio_sec": 0.73,
+      "audio": "audio/W_neat.mp3"
+    }
   ],
   "panels": [
     {
-      "panel": 1, "image": "JR_U08_P01.png", "speaker": "J1", "speaker_position": "center",
-      "target_words": ["messy"],
-      "step1": "으악, 내 방이 너무 messy해!",
-      "step2": "으악, 내 방이 너무 ( m____ )해!",
-      "step3": "Ugh, my room is so messy!"
+      "panel": 1,
+      "image": "JR_U08_P01.png",
+      "speaker": "MOM",
+      "speaker_position": "right",
+      "target_words": [
+        "messy"
+      ],
+      "step1": "하준아, 이게 뭐니! 옷이 바닥에 다 굴러다니고, 방이 왜 이렇게 messy해!",
+      "step2": "하준아, 이게 뭐니! 옷이 바닥에 다 굴러다니고, 방이 왜 이렇게 ( m____ )해!",
+      "step3": "Hajun, why is your room so messy?",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 2.35,
+      "tone": "엄마가 아들에게 한숨 쉬듯 나무라며."
     },
     {
-      "panel": 2, "image": "JR_U08_P02.png", "speaker": "J1", "speaker_position": "left",
-      "target_words": ["lose"],
-      "step1": "숙제 공책을 또 lose한 걸까?",
-      "step2": "숙제 공책을 또 ( l___ )한 걸까?",
-      "step3": "Oh no, did I lose my homework notebook again?"
+      "panel": 2,
+      "image": "JR_U08_P02.png",
+      "speaker": "J1",
+      "speaker_position": "center",
+      "target_words": [
+        "lose"
+      ],
+      "step1": "어떡해, 레오한테 빌린 만화책이 안 보여! 내가 lose했나 봐!",
+      "step2": "어떡해, 레오한테 빌린 만화책이 안 보여! 내가 ( l___ )했나 봐!",
+      "step3": "Oh no! I lost Leo's comic book!",
+      "audio": "audio/P02.mp3",
+      "audio_slow": "audio/P02_slow.mp3",
+      "audio_sec": 2.22,
+      "tone": "초등학생 남자아이가 혼자 당황해서 중얼거리듯."
     },
     {
-      "panel": 3, "image": "JR_U08_P03.png", "speaker": "J2", "speaker_position": "right",
-      "target_words": ["closet", "drawer"],
-      "step1": "closet이랑 drawer부터 열어 보자!",
-      "step2": "( c_____ )이랑 ( d_____ )부터 열어 보자!",
-      "step3": "Let's look in the closet and open every drawer!"
+      "panel": 3,
+      "image": "JR_U08_P03.png",
+      "speaker": "J2",
+      "speaker_position": "right",
+      "target_words": [
+        "organize"
+      ],
+      "step1": "하준아, 걱정 마! 셋이서 방을 싹 organize하면 금방 나올 거야!",
+      "step2": "하준아, 걱정 마! 셋이서 방을 싹 ( o_______ )하면 금방 나올 거야!",
+      "step3": "Don't worry! Let's organize your room together!",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 2.95,
+      "tone": "초등학생 여자아이가 친구를 밝게 다독이듯."
     },
     {
-      "panel": 4, "image": "JR_U08_P04.png", "speaker": "J3", "speaker_position": "left",
-      "target_words": ["pillow", "lamp"],
-      "step1": "pillow 밑에도, lamp 옆에도 없어.",
-      "step2": "( p_____ ) 밑에도, ( l___ ) 옆에도 없어.",
-      "step3": "It's not under the pillow or next to the lamp."
+      "panel": 4,
+      "image": "JR_U08_P04.png",
+      "speaker": "J3",
+      "speaker_position": "left",
+      "target_words": [
+        "closet"
+      ],
+      "step1": "하준아, 그 옷들 다 이리 줘! 옷걸이에 걸어서 closet에 쏙 넣자!",
+      "step2": "하준아, 그 옷들 다 이리 줘! 옷걸이에 걸어서 ( c_____ )에 쏙 넣자!",
+      "step3": "Let's hang all your clothes in the closet!",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 1.8,
+      "tone": "초등학생 남자아이가 친구에게 신나게 제안하듯."
     },
     {
-      "panel": 5, "image": "JR_U08_P05.png", "speaker": "J2", "speaker_position": "center",
-      "target_words": ["curtain", "poster"],
-      "step1": "curtain 뒤는? 떨어진 poster 밑은?",
-      "step2": "( c______ ) 뒤는? 떨어진 ( p_____ ) 밑은?",
-      "step3": "Behind the curtain? Under that fallen poster?"
+      "panel": 5,
+      "image": "JR_U08_P05.png",
+      "speaker": "J2",
+      "speaker_position": "center",
+      "target_words": [
+        "drawer"
+      ],
+      "step1": "하준아, 양말은 돌돌 말아서 이 drawer에 쏙! 콩아, 그건 내려놔!",
+      "step2": "하준아, 양말은 돌돌 말아서 이 ( d_____ )에 쏙! 콩아, 그건 내려놔!",
+      "step3": "Just put your socks in this drawer!",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 1.99,
+      "tone": "초등학생 여자아이가 친구에게 차근차근 알려 주듯."
     },
     {
-      "panel": 6, "image": "JR_U08_P06.png", "speaker": "J2", "speaker_position": "center",
-      "target_words": ["organize"],
-      "step1": "안 되겠다. 방부터 organize하자!",
-      "step2": "안 되겠다. 방부터 ( o_______ )하자!",
-      "step3": "This isn't working. Let's organize your room first!"
+      "panel": 6,
+      "image": "JR_U08_P06.png",
+      "speaker": [
+        "J3",
+        "J1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "curtain",
+        "lamp"
+      ],
+      "step1": [
+        "하준아, 방이 너무 어두워. 내가 curtain을 활짝 열게!",
+        "와, 햇빛 들어온다! 그럼 이 lamp는 이제 꺼도 되겠다."
+      ],
+      "step2": [
+        "하준아, 방이 너무 어두워. 내가 ( c______ )을 활짝 열게!",
+        "와, 햇빛 들어온다! 그럼 이 ( l___ )는 이제 꺼도 되겠다."
+      ],
+      "step3": "Let's open the curtains! You can turn off the lamp!",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 2.59,
+      "tone": [
+        "초등학생 남자아이가 친구에게 밝게 말하듯.",
+        "초등학생 남자아이가 햇빛을 보고 기분 좋게."
+      ]
     },
     {
-      "panel": 7, "image": "JR_U08_P07.png", "speaker": "J1", "speaker_position": "right",
-      "target_words": ["neat", "mirror"],
-      "step1": "와, 방이 neat해! 어, mirror에 저건 누구지?",
-      "step2": "와, 방이 ( n___ )해! 어, ( m_____ )에 저건 누구지?",
-      "step3": "Wow, it's so neat! Wait, who's that in the mirror?"
+      "panel": 7,
+      "image": "JR_U08_P07.png",
+      "speaker": "J2",
+      "speaker_position": "right",
+      "target_words": [
+        "mirror"
+      ],
+      "step1": "하준아, 네 얼굴! 먼지가 잔뜩 묻었어. 저 mirror 한번 봐 봐!",
+      "step2": "하준아, 네 얼굴! 먼지가 잔뜩 묻었어. 저 ( m_____ ) 한번 봐 봐!",
+      "step3": "Hajun, look in the mirror! Your face is all dusty!",
+      "audio": "audio/P07.mp3",
+      "audio_slow": "audio/P07_slow.mp3",
+      "audio_sec": 3.74,
+      "tone": "초등학생 여자아이가 친구를 보고 웃음을 참으며 장난스럽게."
     },
     {
-      "panel": 8, "image": "JR_U08_P08.png", "speaker": "J1", "speaker_position": "center",
-      "target_words": ["find"],
-      "step1": "콩이 너였구나! find할 줄 알았어!",
-      "step2": "콩이 너였구나! ( f___ )할 줄 알았어!",
-      "step3": "It was you, Kongi! I knew we'd find it!"
+      "panel": 8,
+      "image": "JR_U08_P08.png",
+      "speaker": "J1",
+      "speaker_position": "center",
+      "target_words": [
+        "poster"
+      ],
+      "step1": "얘들아, 이것 봐! 벽에서 떨어졌던 로켓 poster도 다시 딱 붙였어!",
+      "step2": "얘들아, 이것 봐! 벽에서 떨어졌던 로켓 ( p_____ )도 다시 딱 붙였어!",
+      "step3": "I put my poster back up on the wall!",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 1.96,
+      "tone": "초등학생 남자아이가 친구들에게 뿌듯하게 자랑하듯."
+    },
+    {
+      "panel": 9,
+      "image": "JR_U08_P09.png",
+      "speaker": [
+        "J3",
+        "J1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "pillow",
+        "find"
+      ],
+      "step1": [
+        "하준아, 저기 봐! 콩이가 침대 pillow 밑에서 뭘 물고 나왔어!",
+        "콩아! 레오 만화책, 네가 find했구나! 진짜 최고야!"
+      ],
+      "step2": [
+        "하준아, 저기 봐! 콩이가 침대 ( p_____ ) 밑에서 뭘 물고 나왔어!",
+        "콩아! 레오 만화책, 네가 ( f___ )했구나! 진짜 최고야!"
+      ],
+      "step3": "Kongi helped us find the book under your pillow!",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 2.22,
+      "tone": [
+        "초등학생 남자아이가 깜짝 놀라 친구를 부르듯.",
+        "초등학생 남자아이가 강아지에게 기뻐서 외치듯."
+      ]
+    },
+    {
+      "panel": 10,
+      "image": "JR_U08_P10.png",
+      "speaker": "MOM",
+      "speaker_position": "right",
+      "target_words": [
+        "neat"
+      ],
+      "step1": "어머, 얘들아! 바닥이 다 보이네. 방이 정말 neat해졌구나!",
+      "step2": "어머, 얘들아! 바닥이 다 보이네. 방이 정말 ( n___ )해졌구나!",
+      "step3": "Wow, your room looks so neat now!",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 2.46,
+      "tone": "엄마가 아이들에게 감탄하며 칭찬하듯."
     }
   ]
 }

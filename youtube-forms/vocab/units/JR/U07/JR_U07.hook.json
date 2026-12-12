@@ -1,0 +1,14 @@
+{
+  "ko": {
+    "panel": 3,
+    "line": "용돈을 몽땅 과자에 쓰겠다는 하준. 영어로는?",
+    "ask": "use일까요? spend일까요?",
+    "answer": "spend",
+    "cards": [
+      { "word": "spend", "meaning": "돈이나 시간을 쓰다", "nuance": "쓰고 나면 돈·시간이 줄어요" },
+      { "word": "use", "meaning": "물건을 쓰다, 사용하다", "nuance": "연필·폰처럼 도구를 쓸 때" }
+    ],
+    "audio": { "use": "audio/W_use.mp3" },
+    "more": "오늘 단어 12개도 이렇게 상황으로 익혀요!"
+  }
+}

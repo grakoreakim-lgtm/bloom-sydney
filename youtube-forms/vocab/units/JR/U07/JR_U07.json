@@ -1,0 +1,343 @@
+{
+  "series": "JR",
+  "unit": 7,
+  "title_ko": "쇼핑과 용돈 관리",
+  "title_en": "Shopping with My Allowance",
+  "level": "A1",
+  "characters": [
+    {
+      "id": "J1",
+      "name": "Hajun",
+      "voice": "en-US child male, bright"
+    },
+    {
+      "id": "J2",
+      "name": "Seoa",
+      "voice": "en-US child female, clear"
+    },
+    {
+      "id": "J3",
+      "name": "Leo",
+      "voice": "en-AU child male, friendly"
+    },
+    {
+      "id": "J4",
+      "name": "Kongi",
+      "voice": "none (dog)"
+    },
+    {
+      "id": "MOM",
+      "name": "Mom",
+      "voice": "en-US adult female, warm"
+    },
+    {
+      "id": "female",
+      "name": "Cashier",
+      "voice": "en-US adult female, kind"
+    }
+  ],
+  "words": [
+    {
+      "word": "allowance",
+      "pos": "n.",
+      "meaning_ko": "용돈",
+      "collocation": "weekly allowance",
+      "panel": 1,
+      "audio_sec": 1.18,
+      "audio": "audio/W_allowance.mp3"
+    },
+    {
+      "word": "wallet",
+      "pos": "n.",
+      "meaning_ko": "지갑",
+      "collocation": "put money in my wallet",
+      "panel": 2,
+      "audio_sec": 0.78,
+      "audio": "audio/W_wallet.mp3"
+    },
+    {
+      "word": "spend",
+      "pos": "v.",
+      "meaning_ko": "(돈을) 쓰다",
+      "collocation": "spend it all on",
+      "panel": 3,
+      "audio_sec": 0.81,
+      "audio": "audio/W_spend.mp3"
+    },
+    {
+      "word": "save",
+      "pos": "v.",
+      "meaning_ko": "(돈을) 모으다, 저축하다",
+      "collocation": "save some money",
+      "panel": 4,
+      "audio_sec": 0.97,
+      "audio": "audio/W_save.mp3"
+    },
+    {
+      "word": "tag",
+      "pos": "n.",
+      "meaning_ko": "꼬리표, 가격표",
+      "collocation": "look at the tag",
+      "panel": 5,
+      "audio_sec": 0.84,
+      "audio": "audio/W_tag.mp3"
+    },
+    {
+      "word": "price",
+      "pos": "n.",
+      "meaning_ko": "가격",
+      "collocation": "check the price",
+      "panel": 5,
+      "audio_sec": 0.81,
+      "audio": "audio/W_price.mp3"
+    },
+    {
+      "word": "expensive",
+      "pos": "adj.",
+      "meaning_ko": "비싼",
+      "collocation": "too expensive",
+      "panel": 6,
+      "audio_sec": 1.15,
+      "audio": "audio/W_expensive.mp3"
+    },
+    {
+      "word": "bargain",
+      "pos": "n.",
+      "meaning_ko": "싸게 산 물건, 특가품",
+      "collocation": "a real bargain",
+      "panel": 7,
+      "audio_sec": 0.94,
+      "audio": "audio/W_bargain.mp3"
+    },
+    {
+      "word": "cashier",
+      "pos": "n.",
+      "meaning_ko": "계산원",
+      "collocation": "pay the cashier",
+      "panel": 8,
+      "audio_sec": 0.97,
+      "audio": "audio/W_cashier.mp3"
+    },
+    {
+      "word": "change",
+      "pos": "n.",
+      "meaning_ko": "거스름돈",
+      "collocation": "here's your change",
+      "panel": 9,
+      "audio_sec": 0.84,
+      "audio": "audio/W_change.mp3"
+    },
+    {
+      "word": "receipt",
+      "pos": "n.",
+      "meaning_ko": "영수증",
+      "collocation": "here's your receipt",
+      "panel": 9,
+      "audio_sec": 0.91,
+      "audio": "audio/W_receipt.mp3"
+    },
+    {
+      "word": "wise",
+      "pos": "adj.",
+      "meaning_ko": "현명한, 지혜로운",
+      "collocation": "a wise choice",
+      "panel": 10,
+      "audio_sec": 0.99,
+      "audio": "audio/W_wise.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "JR_U07_P01.png",
+      "speaker": "MOM",
+      "speaker_position": "right",
+      "target_words": [
+        "allowance"
+      ],
+      "step1": "하준아, 받아. 이번 주 allowance야! 심부름 잘해서 조금 더 넣었어.",
+      "step2": "하준아, 받아. 이번 주 ( a________ )야! 심부름 잘해서 조금 더 넣었어.",
+      "step3": "Hajun, here's your weekly allowance!",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 2.9,
+      "tone": "엄마가 아들에게 용돈을 건네며 기분 좋게."
+    },
+    {
+      "panel": 2,
+      "image": "JR_U07_P02.png",
+      "speaker": "J1",
+      "speaker_position": "center",
+      "target_words": [
+        "wallet"
+      ],
+      "step1": "콩아, 봐 봐. 이 돈 전부 새 wallet에 쏙 넣을 거야. 나 부자다!",
+      "step2": "콩아, 봐 봐. 이 돈 전부 새 ( w_____ )에 쏙 넣을 거야. 나 부자다!",
+      "step3": "I'll put the money in my new wallet. I'm rich!",
+      "audio": "audio/P02.mp3",
+      "audio_slow": "audio/P02_slow.mp3",
+      "audio_sec": 2.56,
+      "tone": "초등학생 남자아이가 강아지에게 신나서 자랑하듯."
+    },
+    {
+      "panel": 3,
+      "image": "JR_U07_P03.png",
+      "speaker": "J1",
+      "speaker_position": "left",
+      "target_words": [
+        "spend"
+      ],
+      "step1": "서아야, 나 이 돈 오늘 과자 사는 데 몽땅 spend할 거야!",
+      "step2": "서아야, 나 이 돈 오늘 과자 사는 데 몽땅 ( s____ )할 거야!",
+      "step3": "I'm going to spend it all on snacks!",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 1.8,
+      "tone": "초등학생 남자아이가 친구에게 들떠서 외치듯."
+    },
+    {
+      "panel": 4,
+      "image": "JR_U07_P04.png",
+      "speaker": "J2",
+      "speaker_position": "right",
+      "target_words": [
+        "save"
+      ],
+      "step1": "하준아, 너희 엄마 생일 곧이잖아. 선물 사게 조금은 save해 둬.",
+      "step2": "하준아, 너희 엄마 생일 곧이잖아. 선물 사게 조금은 ( s___ )해 둬.",
+      "step3": "Your mom's birthday is coming. Save some money!",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 3.21,
+      "tone": "초등학생 여자아이가 친구에게 차분하게 타이르듯."
+    },
+    {
+      "panel": 5,
+      "image": "JR_U07_P05.png",
+      "speaker": [
+        "J3",
+        "J2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "tag",
+        "price"
+      ],
+      "step1": [
+        "하준아, 사기 전에 거기 달린 tag부터 봐 봐!",
+        "어디 보자. 음, 이 price면 하준이 용돈으로 될까?"
+      ],
+      "step2": [
+        "하준아, 사기 전에 거기 달린 ( t__ )부터 봐 봐!",
+        "어디 보자. 음, 이 ( p____ )면 하준이 용돈으로 될까?"
+      ],
+      "step3": "Look at the tag and check the price first!",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 2.01,
+      "tone": [
+        "초등학생 남자아이가 친구에게 가볍게 일러 주듯.",
+        "초등학생 여자아이가 가격표를 읽으며 고개를 갸웃하듯."
+      ]
+    },
+    {
+      "panel": 6,
+      "image": "JR_U07_P06.png",
+      "speaker": "J1",
+      "speaker_position": "center",
+      "target_words": [
+        "expensive"
+      ],
+      "step1": "으악, 이 오르골 너무 expensive해! 내 동전으로는 턱도 없어.",
+      "step2": "으악, 이 오르골 너무 ( e________ )해! 내 동전으로는 턱도 없어.",
+      "step3": "Oh no, it's too expensive! I don't have enough…",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 2.72,
+      "tone": "초등학생 남자아이가 지갑을 보고 풀이 죽어 말하듯."
+    },
+    {
+      "panel": 7,
+      "image": "JR_U07_P07.png",
+      "speaker": "J2",
+      "speaker_position": "right",
+      "target_words": [
+        "bargain"
+      ],
+      "step1": "하준아, 이 꽃 머그컵 봐! 동전 몇 개면 돼. 진짜 bargain이야!",
+      "step2": "하준아, 이 꽃 머그컵 봐! 동전 몇 개면 돼. 진짜 ( b______ )이야!",
+      "step3": "This mug is cute and cheap. It's a real bargain!",
+      "audio": "audio/P07.mp3",
+      "audio_slow": "audio/P07_slow.mp3",
+      "audio_sec": 3.4,
+      "tone": "초등학생 여자아이가 친구에게 반갑게 알려 주듯."
+    },
+    {
+      "panel": 8,
+      "image": "JR_U07_P08.png",
+      "speaker": "J3",
+      "speaker_position": "left",
+      "target_words": [
+        "cashier"
+      ],
+      "step1": "하준아, 그걸로 정했어? 그럼 저기 cashier한테 가서 계산하자!",
+      "step2": "하준아, 그걸로 정했어? 그럼 저기 ( c______ )한테 가서 계산하자!",
+      "step3": "All done? Let's go and pay the cashier!",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 2.27,
+      "tone": "초등학생 남자아이가 친구에게 밝게 이끌듯."
+    },
+    {
+      "panel": 9,
+      "image": "JR_U07_P09.png",
+      "speaker": [
+        "female",
+        "female"
+      ],
+      "speaker_position": [
+        "right",
+        "right"
+      ],
+      "target_words": [
+        "change",
+        "receipt"
+      ],
+      "step1": [
+        "자, 여기 change예요. 동전 세 개, 확인해 보세요.",
+        "그리고 이건 receipt예요. 바꾸러 올 때 꼭 가져오세요."
+      ],
+      "step2": [
+        "자, 여기 ( c_____ )예요. 동전 세 개, 확인해 보세요.",
+        "그리고 이건 ( r______ )예요. 바꾸러 올 때 꼭 가져오세요."
+      ],
+      "step3": "Here's your change and here's your receipt.",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 2.09,
+      "tone": [
+        "계산원이 어린 손님에게 친절한 존댓말로.",
+        "계산원이 어린 손님에게 차분하게 당부하듯."
+      ]
+    },
+    {
+      "panel": 10,
+      "image": "JR_U07_P10.png",
+      "speaker": "MOM",
+      "speaker_position": "right",
+      "target_words": [
+        "wise"
+      ],
+      "step1": "과자 대신 엄마 선물을 샀다고? 하준아, 정말 wise한 선택이야!",
+      "step2": "과자 대신 엄마 선물을 샀다고? 하준아, 정말 ( w___ )한 선택이야!",
+      "step3": "A gift instead of snacks? What a wise choice!",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 4.05,
+      "tone": "엄마가 아들에게 흐뭇하게 칭찬하듯."
+    }
+  ]
+}
