@@ -22,5 +22,6 @@ Variants (rotate so every pin is not identical):
 - Practice-question card videos, batch 2 (`wren-ts-02`, `wren-mr-traps`, `wren-review`, `wren-insertion`, 2026-12-05): add "The questions in this video are Wren's own free practice questions, not official papers."
 - `wren-vocab-02` (2026-12-05): add "The words in this video come from Wren's two free Reading papers (OC and Selective)."
 - Advice / facts videos (`wren-holiday-plan`, `wren-oc-or-selective`, `wren-pacing`, `wren-writing-typed`, `wren-results`, 2026-12-05): add "Facts are per the Department's pages — check them before you rely on dates or rules."
+- Explainer videos (worked-question format, `wren-cnt-301`, `wren-frac-301`, `wren-spat-301` and later, 2026-12-12 owner: "free video explanations" is a Wren selling point): add "More free video walkthroughs of Wren questions are on this channel — subscribe so you don't miss the next one." Say only that the videos are free to watch; do not say the free test on the site has video explanations (the site gives a written reason for every answer).
 - Keep exactly ONE link in the pin (the one above); the video's guide link lives in the description only. No prices or offers in the pin.
 - "What changed" videos: add "Checked on {date}; the Department's page is the source for dates and rules."
