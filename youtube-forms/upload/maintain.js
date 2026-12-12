@@ -292,6 +292,12 @@ async function checkLinks() {
       if (only && want('linkcheck')) await linkCheck(videos, ch);
       if (only && want('watermark')) await watermark(yt, ch);
       if (only && want('year')) await titleYear(yt, videos, ch);
-    } catch (e) { console.error(`  ✖ ${ch}: ${e?.response?.data?.error?.message || e.message}`); process.exitCode = 1; }
+    } catch (e) {
+      const msg = e?.response?.data?.error?.message || e.message;
+      // daily YouTube API quota used up (e.g. a day of extra manual uploads): maintain is idempotent and the next run catches up,
+      // so warn instead of failing the run (and mailing the owner). Other errors still fail.
+      if (/quota/i.test(msg)) console.log(`  ⚠ ${ch}: YouTube API quota used up for today — skipped, next run catches up`);
+      else { console.error(`  ✖ ${ch}: ${msg}`); process.exitCode = 1; }
+    }
   }
 })();
