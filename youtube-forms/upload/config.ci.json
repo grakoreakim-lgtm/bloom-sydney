@@ -854,7 +854,7 @@
   "_channelTitles": "Channel names as shown on youtube.com/channel_switcher (upload/link-shorts-pc.js picks the account item by channelIds, else by @handle in channelHandles, else by this name). Fill channelHandles ({\"wren\": \"@…\"}) from the channel page once the channels exist. 2026-12-05: testhub public name \"Mockday — IELTS · TOEFL · TOEIC · PTE Practice\", planned handle @mockdayprep (add to channelHandles once the channel exists; the key stays testhub).",
   "channelText": {
     "wren": {
-      "outro": "💬 Tell us your child's year and test (OC or Selective) in the comments and we will answer. Subscribe for the next practice walkthrough.",
+      "outro": "💬 Tell us your child's year and test (OC or Selective) in the comments and we will answer. Subscribe for the next free video walkthrough.",
       "sample": "All names and results on screen are fictional sample data (Alex Sample). Nothing was submitted or paid.",
       "disclaimer": "Wren is independent and not affiliated with the NSW Department of Education; all questions are Wren's original questions, not official papers.",
       "hashtags": [

@@ -27,10 +27,10 @@ async function upload(channel, meta, videoFile, thumbFile, opts = {}) {
   let shown = 0;
   const res = await yt.videos.insert({
     part: ['snippet', 'status'],
-    notifySubscribers: true,
+    notifySubscribers: opts.privacy !== 'unlisted',   // unlisted site explainers: no subscriber ping
     requestBody: {
       snippet: { title: meta.title, description: meta.description, tags: meta.tags, categoryId: meta.categoryId, defaultLanguage: meta.defaultLanguage, defaultAudioLanguage: meta.defaultLanguage },
-      status: { privacyStatus: opts.publishNow && !opts.review ? 'public' : 'private', ...(opts.review || opts.publishNow ? {} : { publishAt: meta.publishAt }), selfDeclaredMadeForKids: Boolean(opts.madeForKids), containsSyntheticMedia: true, embeddable: true, license: 'youtube' },   // AI narration → disclose
+      status: { privacyStatus: opts.privacy === 'unlisted' ? 'unlisted' : opts.publishNow && !opts.review ? 'public' : 'private', ...(opts.review || opts.publishNow || opts.privacy === 'unlisted' ? {} : { publishAt: meta.publishAt }), selfDeclaredMadeForKids: Boolean(opts.madeForKids), containsSyntheticMedia: true, embeddable: true, license: 'youtube' },   // AI narration → disclose
     },
     media: { body: fs.createReadStream(videoFile) },
   }, { onUploadProgress: (e) => { const q = Math.floor((e.bytesRead / size) * 4); if (q > shown) { shown = q; console.log(`  upload ${Math.min(100, q * 25)}%`); } } });   // 25% steps keep the log readable
