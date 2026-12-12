@@ -1,1 +1,1 @@
-{ "steps": ["voices"], "base": "avatar/characters/guide/concept/base.png", "forms": "vjw:ko", "voiceSet": "gemini" }
+{ "steps": ["voices"], "base": "avatar/characters/guide/concept/base.png", "forms": "vjw:ko", "voiceSet": "gemini", "run": "2026-12-12 cap raised" }
