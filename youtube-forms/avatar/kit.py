@@ -104,7 +104,8 @@ def key_out(a, out, size=640):
     # background = the near-background pixels connected to the image edge (grown from the border; no floodfill,
     # which does nothing on this Pillow version)
     bgm = np.zeros_like(near)
-    bgm[0, :], bgm[-1, :], bgm[:, 0], bgm[:, -1] = near[0, :], near[-1, :], near[:, 0], near[:, -1]
+    # not from the bottom edge: the white shirt touches it and would be cut out
+    bgm[0, :], bgm[:, 0], bgm[:, -1] = near[0, :], near[:, 0], near[:, -1]
     while True:
         g = bgm.copy()
         g[1:] |= bgm[:-1]; g[:-1] |= bgm[1:]; g[:, 1:] |= bgm[:, :-1]; g[:, :-1] |= bgm[:, 1:]
