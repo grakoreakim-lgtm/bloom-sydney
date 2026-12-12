@@ -53,8 +53,8 @@
       21
     ]
   },
-  "avatar": { "enabled": false, "character": "guide" },
-  "_avatar": "Owner 2026-12-12 (§40): one shared guide character in a bottom corner of every tutorial (upload/avatar.js, avatar/track.py, kit in avatar/characters/<character>/). Off until the owner OKs the sample; run-day.js --avatar turns it on for one run.",
+  "avatar": { "enabled": true, "character": "guide", "channels": ["ko", "en", "gov", "apps"] },
+  "_avatar": "Owner 2026-12-12 (§40): one shared guide character in a bottom corner of every tutorial (upload/avatar.js, avatar/track.py, kit in avatar/characters/<character>/). Owner OK on the sample 2026-12-12 (§47 addendum, private ops repo): on for NEW videos of the 따라하기 channels (channels); always in the corner badge, moves or hides when it would cover something. Public videos are not re-uploaded. run-day.js --avatar turns it on for one run anywhere.",
   "tts": {
     "maxMinutesPerVideo": 15,
     "speakingRate": 1,
@@ -125,6 +125,8 @@
       }
     },
     "_sets": "Owner 2026-12-12 (OWNER-RULES §40, follow-done-ops): Gemini 3.1 Flash TTS for the tutorials, like the vocab comics (§38): tempo 1.1, every clip transcribed and compared (5 tries). Used with run-day.js --voice-set gemini (sample first); tts.voices switches only after the owner OKs the sample.",
+    "setByChannel": { "ko": "gemini", "en": "gemini" },
+    "_setByChannel": "Owner OK 2026-12-12 (§40/§47): the daily NEW videos of the 따라하기 channels use tts.sets.gemini (other languages of a channel keep tts.voices). If Gemini fails, the usual fallback voice keeps the day going. gov/apps follow later (Gemini spend is shared with the vocab comics; see the private ops notes).",
     "voicesByChannel": {
       "wren": {
         "en": {
