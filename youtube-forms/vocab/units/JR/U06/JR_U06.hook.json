@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 4,
+    "line": "연필로 콩이 밑그림을 슥슥! 영어로는?",
+    "ask": "draw일까요? sketch일까요?",
+    "answer": "sketch",
+    "cards": [
+      {
+        "word": "sketch",
+        "meaning": "연필로 밑그림을 그리다",
+        "nuance": "색 입히기 전, 빠르게 대충"
+      },
+      {
+        "word": "draw",
+        "meaning": "그림을 그리다",
+        "nuance": "연필이든 물감이든 그리기 전부"
+      }
+    ],
+    "audio": {
+      "draw": "audio/W_draw.mp3"
+    },
+    "more": "오늘 단어 12개도 이렇게 상황으로 익혀요!"
+  }
+}

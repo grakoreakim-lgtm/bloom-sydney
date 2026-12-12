@@ -1,0 +1,15 @@
+{
+  "note": "which-word contrast question in the first seconds, answered right away (research proposal 3)",
+  "ko": {
+    "panel": 1,
+    "line": "옷이 바닥에 잔뜩, 방이 온통 엉망진창! 영어로는?",
+    "ask": "dirty일까요? messy일까요?",
+    "answer": "messy",
+    "cards": [
+      { "word": "messy", "meaning": "어질러져 지저분한", "nuance": "물건이 여기저기 흩어진 상태" },
+      { "word": "dirty", "meaning": "때가 묻어 더러운", "nuance": "얼룩, 먼지, 때가 묻었을 때" }
+    ],
+    "audio": { "dirty": "audio/W_dirty.mp3" },
+    "more": "오늘 단어 12개도 이렇게 상황으로 익혀요!"
+  }
+}

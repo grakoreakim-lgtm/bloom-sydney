@@ -1,0 +1,333 @@
+{
+  "series": "JR",
+  "unit": 6,
+  "title_ko": "취미와 방과 후 활동",
+  "title_en": "Finding My Hobby",
+  "level": "A1",
+  "characters": [
+    {
+      "id": "J1",
+      "name": "Hajun",
+      "voice": "en-US child male, bright"
+    },
+    {
+      "id": "J2",
+      "name": "Seoa",
+      "voice": "en-US child female, clear"
+    },
+    {
+      "id": "J3",
+      "name": "Leo",
+      "voice": "en-AU child male, friendly"
+    },
+    {
+      "id": "J4",
+      "name": "Kongi",
+      "voice": "none (dog)"
+    }
+  ],
+  "words": [
+    {
+      "word": "hobby",
+      "pos": "n.",
+      "meaning_ko": "취미",
+      "collocation": "have a hobby",
+      "panel": 1,
+      "audio_sec": 0.94,
+      "audio": "audio/W_hobby.mp3"
+    },
+    {
+      "word": "practice",
+      "pos": "v.",
+      "meaning_ko": "연습하다",
+      "collocation": "practice every day",
+      "panel": 2,
+      "audio_sec": 1.1,
+      "audio": "audio/W_practice.mp3"
+    },
+    {
+      "word": "instrument",
+      "pos": "n.",
+      "meaning_ko": "악기",
+      "collocation": "practice an instrument",
+      "panel": 2,
+      "audio_sec": 0.91,
+      "audio": "audio/W_instrument.mp3"
+    },
+    {
+      "word": "melody",
+      "pos": "n.",
+      "meaning_ko": "멜로디, 선율",
+      "collocation": "a beautiful melody",
+      "panel": 3,
+      "audio_sec": 0.97,
+      "audio": "audio/W_melody.mp3"
+    },
+    {
+      "word": "sketch",
+      "pos": "v.",
+      "meaning_ko": "스케치하다, 밑그림을 그리다",
+      "collocation": "sketch with a pencil",
+      "panel": 4,
+      "audio_sec": 0.89,
+      "audio": "audio/W_sketch.mp3"
+    },
+    {
+      "word": "colorful",
+      "pos": "adj.",
+      "meaning_ko": "색깔이 다채로운, 알록달록한",
+      "collocation": "make it colorful",
+      "panel": 4,
+      "audio_sec": 1.1,
+      "audio": "audio/W_colorful.mp3"
+    },
+    {
+      "word": "collect",
+      "pos": "v.",
+      "meaning_ko": "모으다, 수집하다",
+      "collocation": "collect comics",
+      "panel": 5,
+      "audio_sec": 0.73,
+      "audio": "audio/W_collect.mp3"
+    },
+    {
+      "word": "comic",
+      "pos": "n.",
+      "meaning_ko": "만화책, 만화",
+      "collocation": "read comics",
+      "panel": 5,
+      "audio_sec": 0.78,
+      "audio": "audio/W_comic.mp3"
+    },
+    {
+      "word": "creative",
+      "pos": "adj.",
+      "meaning_ko": "창의적인",
+      "collocation": "so creative",
+      "panel": 6,
+      "audio_sec": 0.97,
+      "audio": "audio/W_creative.mp3"
+    },
+    {
+      "word": "active",
+      "pos": "adj.",
+      "meaning_ko": "활발한, 활동적인",
+      "collocation": "a very active dog",
+      "panel": 7,
+      "audio_sec": 0.86,
+      "audio": "audio/W_active.mp3"
+    },
+    {
+      "word": "enjoy",
+      "pos": "v.",
+      "meaning_ko": "즐기다, 재미있게 보다",
+      "collocation": "really enjoy",
+      "panel": 8,
+      "audio_sec": 1.02,
+      "audio": "audio/W_enjoy.mp3"
+    },
+    {
+      "word": "proud",
+      "pos": "adj.",
+      "meaning_ko": "자랑스러운, 뿌듯한",
+      "collocation": "be proud of",
+      "panel": 9,
+      "audio_sec": 0.89,
+      "audio": "audio/W_proud.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "JR_U06_P01.png",
+      "speaker": "J1",
+      "speaker_position": "center",
+      "target_words": [
+        "hobby"
+      ],
+      "step1": "레오는 기타, 서아는 그림. 다들 hobby가 있는데, 나만 없어.",
+      "step2": "레오는 기타, 서아는 그림. 다들 ( h____ )가 있는데, 나만 없어.",
+      "step3": "Everyone has a hobby… except me.",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 1.96,
+      "tone": "하준이가 친구들을 보며 살짝 풀 죽어 혼잣말하듯."
+    },
+    {
+      "panel": 2,
+      "image": "JR_U06_P02.png",
+      "speaker": [
+        "J1",
+        "J3"
+      ],
+      "speaker_position": [
+        "right",
+        "left"
+      ],
+      "target_words": [
+        "instrument",
+        "practice"
+      ],
+      "step1": [
+        "우와, 레오! 이 작은 instrument는 뭐야? 기타보다 훨씬 작네!",
+        "우쿨렐레야! 저 별표 보이지? 나 매일 practice하거든."
+      ],
+      "step2": [
+        "우와, 레오! 이 작은 ( i_________ )는 뭐야? 기타보다 훨씬 작네!",
+        "우쿨렐레야! 저 별표 보이지? 나 매일 ( p_______ )하거든."
+      ],
+      "step3": "I practice this instrument every day!",
+      "audio": "audio/P02.mp3",
+      "audio_slow": "audio/P02_slow.mp3",
+      "audio_sec": 1.96,
+      "tone": [
+        "하준이가 레오에게 신기해하며 묻듯.",
+        "레오가 하준이에게 살짝 뿌듯하게 알려 주듯."
+      ]
+    },
+    {
+      "panel": 3,
+      "image": "JR_U06_P03.png",
+      "speaker": "J2",
+      "speaker_position": "right",
+      "target_words": [
+        "melody"
+      ],
+      "step1": "와, 레오야! 지금 그 melody 진짜 예쁘다. 한 번 더 들려줘!",
+      "step2": "와, 레오야! 지금 그 ( m_____ ) 진짜 예쁘다. 한 번 더 들려줘!",
+      "step3": "Wow, what a beautiful melody!",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 2.12,
+      "tone": "서아가 레오의 연주에 감탄하며 다정하게."
+    },
+    {
+      "panel": 4,
+      "image": "JR_U06_P04.png",
+      "speaker": [
+        "J2",
+        "J1"
+      ],
+      "speaker_position": [
+        "center",
+        "left"
+      ],
+      "target_words": [
+        "sketch",
+        "colorful"
+      ],
+      "step1": [
+        "봐, 콩이야! 먼저 연필로 이렇게 sketch하고 나서 색을 입혀.",
+        "우와, 오른쪽 콩이는 무지개처럼 colorful하다! 진짜 예뻐."
+      ],
+      "step2": [
+        "봐, 콩이야! 먼저 연필로 이렇게 ( s_____ )하고 나서 색을 입혀.",
+        "우와, 오른쪽 콩이는 무지개처럼 ( c_______ )하다! 진짜 예뻐."
+      ],
+      "step3": "I sketch with a pencil, then make it colorful!",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 2.98,
+      "tone": [
+        "서아가 친구들에게 그리는 순서를 차분히 보여 주듯.",
+        "하준이가 서아의 그림을 보고 감탄하듯."
+      ]
+    },
+    {
+      "panel": 5,
+      "image": "JR_U06_P05.png",
+      "speaker": [
+        "J3",
+        "J1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "comic",
+        "collect"
+      ],
+      "step1": [
+        "하준아, 저 책장 좀 봐! 저거 전부 comic이야? 엄청 많다!",
+        "응, 벌써 삼 년째야. 용돈 생길 때마다 한 권씩 collect하거든."
+      ],
+      "step2": [
+        "하준아, 저 책장 좀 봐! 저거 전부 ( c____ )이야? 엄청 많다!",
+        "응, 벌써 삼 년째야. 용돈 생길 때마다 한 권씩 ( c______ )하거든."
+      ],
+      "step3": "Wow, you collect comics? You have so many!",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 2.72,
+      "tone": [
+        "레오가 책장을 가리키며 놀라서 묻듯.",
+        "하준이가 머리를 긁적이며 쑥스럽게 대답하듯."
+      ]
+    },
+    {
+      "panel": 6,
+      "image": "JR_U06_P06.png",
+      "speaker": "J2",
+      "speaker_position": "right",
+      "target_words": [
+        "creative"
+      ],
+      "step1": "하준아, 공룡이 보드를 타다니! 너 진짜 creative하다. 만화도 그려 봐!",
+      "step2": "하준아, 공룡이 보드를 타다니! 너 진짜 ( c_______ )하다. 만화도 그려 봐!",
+      "step3": "You're so creative! Draw your own comic!",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 2.72,
+      "tone": "서아가 하준이의 낙서를 보고 밝게 부추기듯."
+    },
+    {
+      "panel": 7,
+      "image": "JR_U06_P07.png",
+      "speaker": "J1",
+      "speaker_position": "left",
+      "target_words": [
+        "active"
+      ],
+      "step1": "콩아, 잠깐만 가만히 있어 봐! 넌 왜 이렇게 active해? 그릴 틈이 없잖아!",
+      "step2": "콩아, 잠깐만 가만히 있어 봐! 넌 왜 이렇게 ( a_____ )해? 그릴 틈이 없잖아!",
+      "step3": "My hero is Kongi. He's a very active dog!",
+      "audio": "audio/P07.mp3",
+      "audio_slow": "audio/P07_slow.mp3",
+      "audio_sec": 2.85,
+      "tone": "하준이가 뛰어다니는 강아지에게 웃으며 말하듯."
+    },
+    {
+      "panel": 8,
+      "image": "JR_U06_P08.png",
+      "speaker": "J3",
+      "speaker_position": "center",
+      "target_words": [
+        "enjoy"
+      ],
+      "step1": "하하, 하준아! 콩이 만화 완전 enjoy했어! 다음 편은 언제 나와?",
+      "step2": "하하, 하준아! 콩이 만화 완전 ( e____ )했어! 다음 편은 언제 나와?",
+      "step3": "Ha-ha! I really enjoyed your comic!",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 2.19,
+      "tone": "레오가 만화를 읽고 나서 하준이에게 신나게."
+    },
+    {
+      "panel": 9,
+      "image": "JR_U06_P09.png",
+      "speaker": "J1",
+      "speaker_position": "center",
+      "target_words": [
+        "proud"
+      ],
+      "step1": "이거 내가 처음부터 끝까지 직접 그린 만화야! 나, 진짜 proud해!",
+      "step2": "이거 내가 처음부터 끝까지 직접 그린 만화야! 나, 진짜 ( p____ )해!",
+      "step3": "I made this comic myself. I'm so proud of it!",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 2.8,
+      "tone": "하준이가 친구들 앞에서 뿌듯하게 자랑하듯."
+    }
+  ]
+}
