@@ -131,6 +131,17 @@ U.panels.forEach((p) => {
   p.target_words.forEach((w) => { if (!wordOf[w]) problems.push(`panel ${p.panel}: "${w}" is not in words[]`); else if (!(LANG === 'en' ? reOf(w).test(arr(p.step1).join(' ')) : arr(p.step1).join(' ').includes(w))) problems.push(`panel ${p.panel}: step1 does not contain "${w}"`); });
 });
 U.words.forEach((w) => { if (!w.meaning) problems.push(`word ${w.word}: no meaning for "${LANG}"`); if (!w.audio || !fs.existsSync(aud(w.audio))) problems.push(`word ${w.word}: audio is missing`); if (!U.panels.find((p) => p.panel === w.panel)) problems.push(`word ${w.word}: panel ${w.panel} does not exist`); });
+// owner 2026-12-12 (§38): languages in cfg.vocabMixedVoice need the Gemini mixed-line clips (vocab-comics scripts/voice.py) for every panel,
+// and the mixed-speech line rules hold (one English word per line, only . , ! ? — a ~ was read aloud as "물결표").
+if ((cfg.vocabMixedVoice || []).includes(LANG)) U.panels.forEach((p) => {
+  const f = path.join(UNIT, 'audio', LANG, `P${String(p.panel).padStart(2, '0')}.mp3`); if (!fs.existsSync(f)) problems.push(`panel ${p.panel}: Round 1 voice audio/${LANG}/P${String(p.panel).padStart(2, '0')}.mp3 is missing`);
+  arr(p.step1).forEach((l) => { const n = p.target_words.filter((w) => l.toLowerCase().includes(w.toLowerCase())).length;
+    if (n !== 1) problems.push(`panel ${p.panel}: ${n} English words in "${l}" (one per line)`);
+    if (/[~～…]/.test(l)) problems.push(`panel ${p.panel}: ~ or … in "${l}" (only . , ! ?)`); });
+});
+{ let hx = null; try { hx = JSON.parse(fs.readFileSync(path.join(UNIT, `${ID}.hook.json`), 'utf8'))[LANG] || null; } catch (e) { if (fs.existsSync(path.join(UNIT, `${ID}.hook.json`))) problems.push(`${ID}.hook.json: ${e.message}`); }
+  if (hx) { if (!hx.cards?.some((c) => c.word === hx.answer) || !wordOf[hx.answer]) problems.push(`hook: answer "${hx.answer}" must be a unit word and one of the cards`);
+    Object.values(hx.audio || {}).forEach((a) => { if (!fs.existsSync(aud(a))) problems.push(`hook: ${a} is missing`); }); } }
 if (problems.length) { console.log('QA FAIL (before build)\n' + problems.map((x) => '  ✖ ' + x).join('\n')); process.exit(1); }
 if (flag('check')) { console.log(`QA OK ${ID} ${LANG}`); process.exit(0); }   // input check only (vocab/publish-daily.js)
 // owner 2026-12-08: the title says you learn from the situation in the picture ("상황 보고 뉘앙스로 외우는 …", strings.json title/series)
@@ -149,6 +160,9 @@ const OPEN = extra('OPEN') || pic(U.panels[0].image), END = extra('END') || pic(
 const panelOf = (n) => U.panels.find((p) => p.panel === n);
 // the opening quiz word (panel 2's first word); the thumbnail asks the same question, so the click and the first frame match
 const HOOKP = U.panels[Math.min(1, U.panels.length - 1)], HOOKW = wordOf[HOOKP.target_words[0]];
+// owner 2026-12-12 (§38, research proposal 3): optional <ID>.hook.json { <lang>: { panel, line, ask, answer, cards:[{word,meaning,nuance}], audio:{word:file}, more } }
+// = a "which word?" contrast question (clean or tidy?) in the first seconds, answered right away. Without it: the v2 one-word hook.
+const HOOKX = (() => { try { return JSON.parse(fs.readFileSync(path.join(UNIT, `${ID}.hook.json`), 'utf8'))[LANG] || null; } catch { return null; } })();
 
 // ---------- Round 1 voice (owner 2026-12-08): the whole sentence is read aloud in the viewer's language, only the target word in English ----------
 // ko/ja/zh: a native Chirp 3 HD narrator reads the parts around the word, and the word itself is the unit's own English word clip
@@ -215,15 +229,20 @@ let PRG = null;   // v2: 0..1 progress of the four laps, drawn as a thin bar at 
 const progBar = (x) => `<div style="position:absolute;left:0;right:0;bottom:0;height:14px;background:rgba(29,36,51,.35)"><div style="height:100%;width:${(Math.max(0, Math.min(1, x)) * 100).toFixed(1)}%;background:${YEL}"></div></div>`;
 const page0 = (inner) => `<body style="margin:0;width:${W}px;height:${H}px;background:transparent;color:${INK};font-family:${FONT};font-weight:900;position:relative;overflow:hidden;word-break:keep-all">${inner}${V2 && PRG != null ? progBar(PRG) : ''}</body>`;
 const chip = (label, n, total) => `<div style="position:absolute;left:40px;bottom:36px;background:${INK};color:#fff;font-size:32px;padding:10px 26px;border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.25)">${esc(label)}${n ? ` <span style="color:${YEL}">${n}/${total}</span>` : ''}</div>`;
-function bubble(html, pos, { en = false, note = '', count = '' } = {}) {
-  const x = POS[pos] ?? 50, len = html.replace(/<[^>]+>/g, '').length, fs_ = en ? (len > 44 ? 58 : 66) : (len > 26 ? 60 : 70);
-  return `<div style="position:absolute;left:0;right:0;top:34px;display:flex;justify-content:center;padding:0 90px">
-    <div style="position:relative;background:#fff;border:7px solid ${INK};border-radius:46px;padding:26px 52px 30px;font-size:${fs_}px;line-height:1.32;text-align:center;box-shadow:0 10px 0 rgba(29,36,51,.22);max-width:1640px">
+function bubble(html, pos, { en = false, note = '', count = '', half = '' } = {}) {
+  // half 'L' | 'R' (2026-12-12): two speakers in one panel each get their own bubble, side by side in speaking order, the tail toward the speaker
+  const X = POS[pos] ?? 50, x = half ? Math.max(12, Math.min(88, (X - (half === 'R' ? 50 : 0)) * 2)) : X, len = html.replace(/<[^>]+>/g, '').length;
+  const fs_ = half ? (len > 30 ? 44 : len > 20 ? 50 : 56) : en ? (len > 44 ? 58 : 66) : (len > 26 ? 60 : 70);
+  const wrap = half ? `position:absolute;top:34px;${half === 'L' ? 'left:0' : 'left:50%'};width:50%;display:flex;justify-content:center;padding:0 ${half === 'L' ? '14px 0 40px' : '40px 0 14px'}` : 'position:absolute;left:0;right:0;top:34px;display:flex;justify-content:center;padding:0 90px';
+  return `<div style="${wrap}">
+    <div style="position:relative;background:#fff;border:7px solid ${INK};border-radius:46px;padding:${half ? '22px 34px 26px' : '26px 52px 30px'};font-size:${fs_}px;line-height:1.32;text-align:center;box-shadow:0 10px 0 rgba(29,36,51,.22);max-width:1640px">
       ${html}${note ? `<div style="font-size:34px;color:#5b6477;margin-top:8px">${note}</div>` : ''}
       <div style="position:absolute;left:calc(${x}% - 34px);bottom:-52px;width:0;height:0;border-left:34px solid transparent;border-right:34px solid transparent;border-top:52px solid ${INK}"></div>
       <div style="position:absolute;left:calc(${x}% - 24px);bottom:-36px;width:0;height:0;border-left:24px solid transparent;border-right:24px solid transparent;border-top:38px solid #fff"></div>
     </div></div>${count ? `<div style="position:absolute;right:60px;bottom:50px;width:170px;height:170px;border-radius:50%;background:${YEL};border:8px solid ${INK};display:flex;align-items:center;justify-content:center;font-size:110px">${count}</div>` : ''}`;
 }
+// one bubble for one speaker (lines joined), two side-by-side bubbles when the panel's lines belong to two different positions
+const say = (htmls, pos, o = {}) => { const P = arr(pos); if (htmls.length === 2 && P.length === 2 && P[0] !== P[1]) return bubble(htmls[0], P[0], { ...o, half: 'L', count: '' }) + bubble(htmls[1], P[1], { ...o, half: 'R' }); return bubble(htmls.join('<br>'), P[0], o); };
 const guessTag = () => `<div style="position:absolute;left:0;right:0;bottom:150px;text-align:center"><span style="background:${INK};color:#fff;font-size:58px;padding:14px 46px;border-radius:999px">🤔 ${esc(T('guess'))}</span></div>`;
 const revealCard = (ws) => `<div style="position:absolute;left:0;right:0;bottom:120px;display:flex;justify-content:center"><div style="background:#fff;border:7px solid ${INK};border-radius:36px;padding:20px 54px;box-shadow:0 10px 0 rgba(29,36,51,.22);max-width:1500px">${ws.map((w) => `<div style="font-size:${ws.length > 1 ? 54 : 64}px;line-height:1.3;text-align:center"><span style="background:${YEL};border-radius:12px;padding:0 14px">${esc(w.word)}</span> 👉 ${esc(w.meaning)}${w.nuance ? `<div style="font-size:${ws.length > 1 ? 34 : 40}px;color:#3b4560;font-weight:700;margin-bottom:6px">${esc(w.nuance)}</div>` : ''}</div>`).join('')}</div></div>`;
 const howTag = (txt) => `<div style="position:absolute;left:0;right:0;bottom:150px;text-align:center"><span style="background:${YEL};color:${INK};font-size:56px;padding:14px 46px;border-radius:999px;border:6px solid ${INK}">${esc(txt)}</span></div>`;
@@ -356,7 +375,7 @@ async function uploadShorts(files, mainId) {
   for (const { file, w } of files) { try {
     const sTitle = `${T('hookAsk', { word: w.word })} | ${S.series[U.series] || T('badge')} #shorts`.slice(0, 100);
     const sDesc = [mainId ? `▶ ${T('shortMore', { n: U.words.length })}: https://youtu.be/${mainId}` : sub, '', `${w.word} — ${w.meaning}`, '', T('aiNote'), '', [...S.hashtags, 'shorts'].map((h) => `#${h}`).join(' ')].filter((x) => x !== null).join('\n');
-    const su = await upload(CHANNEL, { title: sTitle, description: sDesc, tags: [...S.tags, w.word, 'shorts'].slice(0, 20), categoryId: '27', defaultLanguage: { zh: 'zh-TW' }[LANG] || LANG }, file, null, { review: false, publishNow: true, expectChannel: cfg.channelIds?.[CHANNEL] || null, madeForKids: KIDS });
+    const su = await upload(CHANNEL, { title: sTitle, description: sDesc, tags: [...S.tags, w.word, 'shorts'].slice(0, 20), categoryId: '27', defaultLanguage: { zh: 'zh-TW' }[LANG] || LANG }, file, null, { review: false, publishNow: true, expectChannel: cfg.channelIds?.[CHANNEL] || null, madeForKids: KIDS, allowDuplicate: flag('replace') });
     console.log(`✔ short uploaded to "${CHANNEL}" (PUBLIC) ${su.url}${mainId ? ` for https://youtu.be/${mainId}` : ' (shorts only)'}${su.duplicate ? ' (already there)' : ''}`);
   } catch (e) { console.log(`⚠ short NOT uploaded (${String(e.message).split('\n')[0]})`); } }
 }
@@ -387,7 +406,21 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only') && !SHORTS_ONL
   const wa = (w) => ({ f: aud(wordOf[w].audio), d: wordOf[w].audio_sec || dur(aud(wordOf[w].audio)) });
   const total = U.panels.length;
 
-  if (V2) {   // v2: ask, 3-2-1, answer — the hook is paid off within ~8 s, then straight into the story
+  if (V2 && HOOKX) {   // owner 2026-12-12 (§38): "which word?" contrast question — two words, 3-2-1, both meanings, answer
+    const hp = U.panels.find((p) => p.panel === HOOKX.panel) || HOOKP, b = bubble(esc(HOOKX.line), arr(hp.speaker_position)[0]);
+    const ws = HOOKX.cards.map((c) => c.word), wf = (w) => (HOOKX.audio?.[w] ? { f: aud(HOOKX.audio[w]), d: dur(aud(HOOKX.audio[w])) } : wa(w));
+    const askHtml = esc(HOOKX.ask).replace(new RegExp(`\\b(${ws.map(reEsc).join('|')})\\b`, 'g'), `<span style="color:${YEL}">$1</span>`);
+    const askP = (n) => page0(b + `<div style="position:absolute;left:0;right:0;bottom:120px;text-align:center"><div style="display:inline-block;background:${INK};color:#fff;font-size:72px;padding:18px 56px;border-radius:999px">🤔 ${askHtml}</div></div>` +
+      (n ? `<div style="position:absolute;right:60px;bottom:50px;width:170px;height:170px;border-radius:50%;background:${YEL};border:8px solid ${INK};display:flex;align-items:center;justify-content:center;font-size:110px">${n}</div>` : ''));
+    const sounds = []; let t = 0.6; for (const w of ws) { const a = wf(w); sounds.push({ f: a.f, at: t }); t += a.d + 0.5; }
+    const parts = [{ ov: await render(askP(0)), d: Math.max(2.0, t + 0.2), cc: HOOKX.ask }];
+    for (const n of [3, 2, 1]) parts.push({ ov: await render(askP(n)), d: 0.8, cc: HOOKX.ask });
+    const tR = parts.reduce((a, x) => a + x.d, 0), ans = wf(HOOKX.answer);
+    sounds.push({ f: ans.f, at: tR + 0.3 }, { f: ans.f, at: tR + 0.3 + ans.d + 0.5 });
+    const topTag = `<div style="position:absolute;left:0;right:0;top:60px;text-align:center"><span style="background:${YEL};color:${INK};font-size:56px;padding:14px 46px;border-radius:999px;border:6px solid ${INK}">${esc(HOOKX.more)}</span></div>`;
+    parts.push({ ov: await render(page0(revealCard(HOOKX.cards) + topTag)), d: Math.max(4.6, 0.3 + 2 * ans.d + 2.6), cc: `${HOOKX.cards.map((c) => `${c.word} = ${c.meaning}`).join(' / ')} — ${HOOKX.more}` });
+    scene(pic(hp.image), parts, sounds);
+  } else if (V2) {   // v2: ask, 3-2-1, answer — the hook is paid off within ~8 s, then straight into the story
     const hp = HOOKP, hw = HOOKW, ha = wa(hw.word), b = bubble(arr(hp.step1).map((l) => hi(l, [hw.word])).join('<br>'), arr(hp.speaker_position)[0]);
     const askP = (n) => page0(b + `<div style="position:absolute;left:0;right:0;bottom:120px;text-align:center"><div style="display:inline-block;background:${INK};color:#fff;font-size:66px;padding:16px 50px;border-radius:999px">🤔 ${T('hookAsk', { word: `<span style="color:${YEL}">${esc(hw.word)}</span>` })}</div></div>` +
       (n ? `<div style="position:absolute;right:60px;bottom:50px;width:170px;height:170px;border-radius:50%;background:${YEL};border:8px solid ${INK};display:flex;align-items:center;justify-content:center;font-size:110px">${n}</div>` : ''));
@@ -427,18 +460,18 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only') && !SHORTS_ONL
     if (sv) { sounds.push({ f: sv.f, at: 0.6 }); t = 0.6 + sv.d + 0.5; }
     else p.target_words.forEach((w) => { sounds.push({ f: wa(w).f, at: t }); t += wa(w).d + 0.7; });
     if (FLOW === 'nuance') {   // sentence → guess → meaning + feeling, all on the same picture
-      const b = bubble(lines.map((l) => hi(l, p.target_words)).join('<br>'), pos[0]) + chip(T('r1'), k + 1, total), ws = p.target_words.map((x) => wordOf[x]);
+      const b = say(lines.map((l) => hi(l, p.target_words)), pos) + chip(T('r1'), k + 1, total), ws = p.target_words.map((x) => wordOf[x]);
       const dA = t + 0.3, dB = 1.4; let tc = dA + dB + 0.3; ws.forEach((x) => { sounds.push({ f: wa(x.word).f, at: tc }); tc += wa(x.word).d + 0.5; });
       scene(pic(p.image), [{ ov: await render(page0(b)), d: dA, cc: lines.join(' ') }, { ov: await render(page0(b + guessTag())), d: dB, cc: T('guess') },
         { ov: await render(page0(b + revealCard(ws))), d: Math.max(2.6 + 1.2 * (ws.length - 1), tc - dA - dB + 1.0), cc: ws.map((x) => `${x.word} = ${x.meaning}${x.nuance ? ` (${x.nuance})` : ''}`).join(' / ') }], sounds);
       continue;
     }
     // owner 2026-12-06 (final): first version + small word/meaning box bottom right (cfg.vocabGloss true; false = sentence only)
-    const b1 = bubble(lines.map((l) => hi(l, p.target_words)).join('<br>'), pos[0]) + chip(T('r1'), k + 1, total);
+    const b1 = say(lines.map((l) => hi(l, p.target_words)), pos) + chip(T('r1'), k + 1, total);
     if (!cfg.vocabGloss) { scene(pic(p.image), [{ ov: await render(page0(b1)), d: Math.max(5.5, t + 2.2), cc: lines.join(' ') }], sounds); continue; }
     // with the sentence voice, the English word is heard once more while its meaning box is up
     // owner 2026-12-09 (#2): a 1-second "what could it mean?" beat before the meaning box, so Round 1 really is a guess
-    let dB = Math.max(2.6, 5.5 - (t + 0.4)); const dA = t + 0.4, dQ = V2 ? 1.5 : 1.0;   // v2 (owner 2026-12-10): 1.5 s to guess
+    let dB = Math.max(2.6, 5.5 - (t + 0.4)); const dA = t + 0.4, dQ = Number(opt('guess-sec')) || Number(cfg.vocabGuessSec) || (V2 ? 1.5 : 1.0);   // v2 (owner 2026-12-10): 1.5 s; owner 2026-12-12 (§38): cfg.vocabGuessSec 2.5
     if (sv) { let tw = dA + dQ + 0.3; p.target_words.forEach((x) => { sounds.push({ f: wa(x).f, at: tw }); tw += wa(x).d + 0.5; }); dB = Math.max(2.2, tw - dA - dQ + 0.6); }
     const G = await renderGloss(page0(b1 + glossBox(p.target_words.map((x) => wordOf[x]))));
     scene(pic(p.image), [{ ov: await render(page0(b1)), d: dA, cc: lines.join(' ') }, { ov: await render(page0(b1 + guessTag())), d: dQ, cc: T('guess') }, { ov: G.ov, blur: G.blur, d: dB, cc: lines.join(' ') }], sounds);
@@ -455,12 +488,12 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only') && !SHORTS_ONL
   scene(OPEN, [{ ov: await render(roundCard('ROUND 2', T('r2Head'), T('r2Sub'), (FLOW === 'nuance' || V2 ? subStrip() : '') + tipLine)), d: FLOW === 'nuance' || V2 ? 3.4 : 2.6, cc: `${T('r2Head')} — ${T('r2Sub')}${V2 ? ` ${T('scoreTip')}` : ''}` }]);
   for (const [k, p] of (V2 ? shuffled(U.panels, 'r2') : U.panels).entries()) {
     PRG = V2 ? 0.25 + k / total * 0.25 : null;
-    const pos = arr(p.speaker_position)[0], q = arr(p.step2).map(blank).join('<br>'), a = arr(p.step1).map((l) => hi(l, p.target_words)).join('<br>'), c = chip(T('r2'), k + 1, total);
+    const pos = arr(p.speaker_position), q = arr(p.step2).map(blank), a = arr(p.step1).map((l) => hi(l, p.target_words)), c = chip(T('r2'), k + 1, total);
     const qc = arr(p.step2).join(' ').replace(/[()]/g, '').replace(/_+/g, '…').replace(/\s+/g, ' ');
-    const parts = [{ ov: await render(page0(bubble(q, pos) + c)), d: V2 ? 1.0 : 1.6, cc: qc }];
-    for (const n of [3, 2, 1]) parts.push({ ov: await render(page0(bubble(q, pos, { count: n }) + c)), d: 1, cc: qc });
+    const parts = [{ ov: await render(page0(say(q, pos) + c)), d: V2 ? 1.0 : 1.6, cc: qc }];
+    for (const n of [3, 2, 1]) parts.push({ ov: await render(page0(say(q, pos, { count: n }) + c)), d: 1, cc: qc });
     const t0 = V2 ? 4.0 : 4.6, sounds = []; let t = t0 + 0.25; p.target_words.forEach((w) => { sounds.push({ f: wa(w).f, at: t }); t += wa(w).d + 0.6; });
-    parts.push({ ov: await render(page0(bubble(a, pos) + c)), d: Math.max(V2 ? 2.4 : 2.8, t - t0 + 1.2), cc: arr(p.step1).join(' ') });
+    parts.push({ ov: await render(page0(say(a, pos) + c)), d: Math.max(V2 ? 2.4 : 2.8, t - t0 + 1.2), cc: arr(p.step1).join(' ') });
     scene(pic(p.image), parts, sounds);
   }
 

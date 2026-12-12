@@ -1,0 +1,14 @@
+{
+  "ko": {
+    "panel": 8,
+    "line": "가져온 김치, 세관에서 먼저 밝혀요! 영어로는?",
+    "ask": "report일까요? declare일까요?",
+    "answer": "declare",
+    "cards": [
+      { "word": "declare", "meaning": "세관에 신고하다", "nuance": "가져온 물건을 밝힐 때" },
+      { "word": "report", "meaning": "알리다, 신고하다", "nuance": "사고·분실을 알릴 때" }
+    ],
+    "audio": { "report": "audio/W_report.mp3" },
+    "more": "오늘 단어 14개도 이렇게 상황으로 익혀요!"
+  }
+}

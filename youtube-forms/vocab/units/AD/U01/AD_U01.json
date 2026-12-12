@@ -165,11 +165,12 @@
       "image": "AD_U01_P01.png",
       "speaker": "A2",
       "speaker_position": "left",
+      "tone": "30대 남자가 여자친구에게 뿌듯해서 자랑하듯.",
       "target_words": [
         "itinerary"
       ],
-      "step1": "내가 itinerary를 시간별로 다 짜 놨어!",
-      "step2": "내가 ( i________ )를 시간별로 다 짜 놨어!",
+      "step1": "지우야, 이거 봐! 첫날부터 마지막 날까지 itinerary 다 짜 왔어!",
+      "step2": "지우야, 이거 봐! 첫날부터 마지막 날까지 ( i________ ) 다 짜 왔어!",
       "step3": "I planned our itinerary hour by hour!",
       "audio": "audio/P01.mp3",
       "audio_slow": "audio/P01_slow.mp3",
@@ -178,14 +179,30 @@
     {
       "panel": 2,
       "image": "AD_U01_P02.png",
-      "speaker": "female",
-      "speaker_position": "right",
+      "speaker": [
+        "A2",
+        "female"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "tone": [
+        "30대 남자가 항공사 직원에게 공손하게 말하듯.",
+        "항공사 직원이 손님에게 친절하게 안내하듯."
+      ],
       "target_words": [
         "check-in",
         "baggage"
       ],
-      "step1": "check-in하시죠? baggage는 여기 저울에 올려 주세요.",
-      "step2": "( c_______ )하시죠? ( b______ )는 여기 저울에 올려 주세요.",
+      "step1": [
+        "안녕하세요. 시드니행 check-in 하러 왔어요. 여권 여기요.",
+        "네, 손님. 부치실 baggage는 이쪽 저울에 올려 주세요."
+      ],
+      "step2": [
+        "안녕하세요. 시드니행 ( c_______ ) 하러 왔어요. 여권 여기요.",
+        "네, 손님. 부치실 ( b______ )는 이쪽 저울에 올려 주세요."
+      ],
       "step3": "Here for check-in? Please put your baggage on the scale.",
       "audio": "audio/P02.mp3",
       "audio_slow": "audio/P02_slow.mp3",
@@ -196,11 +213,12 @@
       "image": "AD_U01_P03.png",
       "speaker": "A2",
       "speaker_position": "left",
+      "tone": "30대 남자가 여자친구에게 당황해서 말하듯.",
       "target_words": [
         "overweight"
       ],
-      "step1": "3킬로나 overweight래! 추가 요금 내야 된대.",
-      "step2": "3킬로나 ( o_________ )래! 추가 요금 내야 된대.",
+      "step1": "헐, 지우야! 3킬로나 overweight래. 추가 요금 내야 된대.",
+      "step2": "헐, 지우야! 3킬로나 ( o_________ )래. 추가 요금 내야 된대.",
       "step3": "It's three kilos overweight! We have to pay extra!",
       "audio": "audio/P03.mp3",
       "audio_slow": "audio/P03_slow.mp3",
@@ -211,11 +229,12 @@
       "image": "AD_U01_P04.png",
       "speaker": "A1",
       "speaker_position": "center",
+      "tone": "30대 여자가 남자친구에게 조심스럽게 말하듯.",
       "target_words": [
         "fragile"
       ],
-      "step1": "이 찻잔들은 fragile해서 들고 탈게요.",
-      "step2": "이 찻잔들은 ( f______ )해서 들고 탈게요.",
+      "step1": "민재야, 조심! 이 찻잔은 진짜 fragile해. 내가 안고 탈게.",
+      "step2": "민재야, 조심! 이 찻잔은 진짜 ( f______ )해. 내가 안고 탈게.",
       "step3": "These teacups are fragile, so I'll carry them on.",
       "audio": "audio/P04.mp3",
       "audio_slow": "audio/P04_slow.mp3",
@@ -224,14 +243,30 @@
     {
       "panel": 5,
       "image": "AD_U01_P05.png",
-      "speaker": "male",
-      "speaker_position": "right",
+      "speaker": [
+        "A1",
+        "male"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "tone": [
+        "30대 여자가 남자친구에게 놀라서 말하듯.",
+        "보안 검색 직원이 손님에게 정중하게 안내하듯."
+      ],
       "target_words": [
         "security",
         "liquids"
       ],
-      "step1": "security 검색대에서는 큰 liquids는 안 돼요.",
-      "step2": "( s_______ ) 검색대에서는 큰 ( l______ )는 안 돼요.",
+      "step1": [
+        "민재야, 어떡해! security에서 네 로션 걸렸어.",
+        "죄송하지만, 100밀리 넘는 liquids는 기내에 가지고 타실 수 없어요."
+      ],
+      "step2": [
+        "민재야, 어떡해! ( s_______ )에서 네 로션 걸렸어.",
+        "죄송하지만, 100밀리 넘는 ( l______ )는 기내에 가지고 타실 수 없어요."
+      ],
       "step3": "Sorry, large liquids can't go through security.",
       "audio": "audio/P05.mp3",
       "audio_slow": "audio/P05_slow.mp3",
@@ -240,14 +275,30 @@
     {
       "panel": 6,
       "image": "AD_U01_P06.png",
-      "speaker": "A2",
-      "speaker_position": "left",
+      "speaker": [
+        "A2",
+        "A1"
+      ],
+      "speaker_position": [
+        "left",
+        "center"
+      ],
+      "tone": [
+        "30대 남자가 여자친구에게 지쳐서 말하듯.",
+        "30대 여자가 남자친구에게 한숨 쉬며 말하듯."
+      ],
       "target_words": [
         "gate",
         "delay"
       ],
-      "step1": "gate까지 왔는데 비행기가 두 시간 delay래…",
-      "step2": "( g___ )까지 왔는데 비행기가 두 시간 ( d____ )래…",
+      "step1": [
+        "지우야, 겨우 gate 찾아왔는데, 밖에 비가 엄청 온다.",
+        "하아, 전광판 봐. 두 시간 delay래."
+      ],
+      "step2": [
+        "지우야, 겨우 ( g___ ) 찾아왔는데, 밖에 비가 엄청 온다.",
+        "하아, 전광판 봐. 두 시간 ( d____ )래."
+      ],
       "step3": "We're at the gate, but there's a two-hour delay…",
       "audio": "audio/P06.mp3",
       "audio_slow": "audio/P06_slow.mp3",
@@ -258,11 +309,12 @@
       "image": "AD_U01_P07.png",
       "speaker": "A1",
       "speaker_position": "right",
+      "tone": "30대 여자가 남자친구에게 차분하게 달래듯.",
       "target_words": [
         "layover"
       ],
-      "step1": "괜찮아! 갈아타는 layover가 세 시간이야.",
-      "step2": "괜찮아! 갈아타는 ( l______ )가 세 시간이야.",
+      "step1": "민재야, 괜찮아. layover가 세 시간이라 다음 비행기 안 놓쳐.",
+      "step2": "민재야, 괜찮아. ( l______ )가 세 시간이라 다음 비행기 안 놓쳐.",
       "step3": "Relax! We have a three-hour layover. We're fine.",
       "audio": "audio/P07.mp3",
       "audio_slow": "audio/P07_slow.mp3",
@@ -271,14 +323,30 @@
     {
       "panel": 8,
       "image": "AD_U01_P08.png",
-      "speaker": "A2",
-      "speaker_position": "center",
+      "speaker": [
+        "A2",
+        "A1"
+      ],
+      "speaker_position": [
+        "center",
+        "left"
+      ],
+      "tone": [
+        "30대 남자가 여자친구에게 신나서 말하듯.",
+        "30대 여자가 남자친구에게 반갑게 말하듯."
+      ],
       "target_words": [
         "boarding pass",
         "aisle"
       ],
-      "step1": "내 boarding pass 보니까 aisle 자리네. 통로 쪽!",
-      "step2": "내 ( b_______ p___ ) 보니까 ( a____ ) 자리네. 통로 쪽!",
+      "step1": [
+        "지우야, 내 boarding pass 봐. 바로 네 옆자리야!",
+        "오, 잘됐다! 너 aisle 자리네. 화장실 가기 편하겠다."
+      ],
+      "step2": [
+        "지우야, 내 ( b_______ p___ ) 봐. 바로 네 옆자리야!",
+        "오, 잘됐다! 너 ( a____ ) 자리네. 화장실 가기 편하겠다."
+      ],
       "step3": "My boarding pass says I have an aisle seat.",
       "audio": "audio/P08.mp3",
       "audio_slow": "audio/P08_slow.mp3",
@@ -289,11 +357,12 @@
       "image": "AD_U01_P09.png",
       "speaker": "A1",
       "speaker_position": "left",
+      "tone": "30대 여자가 남자친구에게 다정하게 달래듯.",
       "target_words": [
         "turbulence"
       ],
-      "step1": "걱정 마, 잠깐 흔들리는 turbulence일 뿐이야.",
-      "step2": "걱정 마, 잠깐 흔들리는 ( t_________ )일 뿐이야.",
+      "step1": "민재야, 괜찮아. 그냥 turbulence야. 금방 지나가.",
+      "step2": "민재야, 괜찮아. 그냥 ( t_________ )야. 금방 지나가.",
       "step3": "Don't worry, we just hit some turbulence.",
       "audio": "audio/P09.mp3",
       "audio_slow": "audio/P09_slow.mp3",
@@ -304,11 +373,12 @@
       "image": "AD_U01_P10.png",
       "speaker": "A3",
       "speaker_position": "right",
+      "tone": "호주인 친구가 한국인 친구들에게 반갑게 맞이하듯.",
       "target_words": [
         "destination"
       ],
-      "step1": "드디어 최종 destination인 시드니 도착! 환영해!",
-      "step2": "드디어 최종 ( d__________ )인 시드니 도착! 환영해!",
+      "step1": "지우야, 민재야! 드디어 destination 도착! 시드니에 온 걸 환영해!",
+      "step2": "지우야, 민재야! 드디어 ( d__________ ) 도착! 시드니에 온 걸 환영해!",
       "step3": "You've reached your destination! Welcome to Sydney!",
       "audio": "audio/P10.mp3",
       "audio_slow": "audio/P10_slow.mp3",

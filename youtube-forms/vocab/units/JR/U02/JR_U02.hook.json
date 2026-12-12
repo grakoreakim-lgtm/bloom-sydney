@@ -1,0 +1,15 @@
+{
+  "note": "sample 2026-12-11 (research proposal 3): a 'which word?' contrast question in the first seconds, answered right away",
+  "ko": {
+    "panel": 3,
+    "line": "장난감을 전부 제자리에 착착! 영어로는?",
+    "ask": "clean일까요? tidy일까요?",
+    "answer": "tidy",
+    "cards": [
+      { "word": "tidy", "meaning": "어질러진 걸 제자리로 정리", "nuance": "장난감·책·옷을 원래 자리에" },
+      { "word": "clean", "meaning": "더러운 걸 깨끗하게", "nuance": "먼지·얼룩·때를 없앨 때" }
+    ],
+    "audio": { "clean": "audio/W_clean.mp3" },
+    "more": "오늘 단어 12개도 이렇게 상황으로 익혀요!"
+  }
+}

@@ -160,11 +160,12 @@
       "image": "AD_U02_P01.png",
       "speaker": "A2",
       "speaker_position": "left",
+      "tone": "30대 남자가 여자친구에게 다정하게 말하듯.",
       "target_words": [
         "overhead compartment"
       ],
-      "step1": "가방은 머리 위 overhead compartment에 올려 두자.",
-      "step2": "가방은 머리 위 ( o_______ c__________ )에 올려 두자.",
+      "step1": "지우야, 네 가방도 줘. overhead compartment에 같이 올릴게.",
+      "step2": "지우야, 네 가방도 줘. ( o_______ c__________ )에 같이 올릴게.",
       "step3": "Let's put our bags in the overhead compartment.",
       "audio": "audio/P01.mp3",
       "audio_slow": "audio/P01_slow.mp3",
@@ -175,11 +176,12 @@
       "image": "AD_U02_P02.png",
       "speaker": "female",
       "speaker_position": "right",
+      "tone": "승무원이 손님에게 친절하게 안내하듯.",
       "target_words": [
         "fasten"
       ],
-      "step1": "곧 이륙합니다. 좌석 벨트를 꼭 fasten해 주세요.",
-      "step2": "곧 이륙합니다. 좌석 벨트를 꼭 ( f_____ )해 주세요.",
+      "step1": "손님, 곧 이륙합니다. 좌석 벨트 fasten, 다시 한번 확인해 주세요.",
+      "step2": "손님, 곧 이륙합니다. 좌석 벨트 ( f_____ ), 다시 한번 확인해 주세요.",
       "step3": "We're taking off soon. Please fasten your seatbelt.",
       "audio": "audio/P02.mp3",
       "audio_slow": "audio/P02_slow.mp3",
@@ -188,13 +190,14 @@
     {
       "panel": 3,
       "image": "AD_U02_P03.png",
-      "speaker": "female",
-      "speaker_position": "right",
+      "speaker": "A1",
+      "speaker_position": "center",
+      "tone": "30대 여자가 남자친구에게 신나서 말하듯.",
       "target_words": [
         "refreshments"
       ],
-      "step1": "음료랑 과자 같은 refreshments 좀 드릴까요?",
-      "step2": "음료랑 과자 같은 ( r___________ ) 좀 드릴까요?",
+      "step1": "민재야, refreshments 왔어! 주스에 과자까지 공짜래.",
+      "step2": "민재야, ( r___________ ) 왔어! 주스에 과자까지 공짜래.",
       "step3": "Would you like some light refreshments?",
       "audio": "audio/P03.mp3",
       "audio_slow": "audio/P03_slow.mp3",
@@ -205,11 +208,12 @@
       "image": "AD_U02_P04.png",
       "speaker": "A1",
       "speaker_position": "center",
+      "tone": "30대 여자가 승무원에게 공손하게 부탁하듯.",
       "target_words": [
         "blanket"
       ],
-      "step1": "친구가 좀 추워해서요. blanket 하나만 주시겠어요?",
-      "step2": "친구가 좀 추워해서요. ( b______ ) 하나만 주시겠어요?",
+      "step1": "저기요, 친구가 덜덜 떨어서요. 혹시 blanket 하나만 받을 수 있을까요?",
+      "step2": "저기요, 친구가 덜덜 떨어서요. 혹시 ( b______ ) 하나만 받을 수 있을까요?",
       "step3": "My friend is cold. Could I get a blanket, please?",
       "audio": "audio/P04.mp3",
       "audio_slow": "audio/P04_slow.mp3",
@@ -218,14 +222,30 @@
     {
       "panel": 5,
       "image": "AD_U02_P05.png",
-      "speaker": "male",
-      "speaker_position": "right",
+      "speaker": [
+        "male",
+        "A2"
+      ],
+      "speaker_position": [
+        "right",
+        "left"
+      ],
+      "tone": [
+        "입국 심사관이 여행객에게 차분하게 묻듯.",
+        "30대 남자가 입국 심사관에게 밝게 대답하듯."
+      ],
       "target_words": [
         "purpose",
         "duration"
       ],
-      "step1": "방문 purpose가 뭐예요? 며칠 계세요, duration은요?",
-      "step2": "방문 ( p______ )가 뭐예요? 며칠 계세요, ( d_______ )은요?",
+      "step1": [
+        "안녕하세요. 이번 방문 purpose가 어떻게 되세요?",
+        "관광이요! 머무는 duration은 딱 일주일이에요."
+      ],
+      "step2": [
+        "안녕하세요. 이번 방문 ( p______ )가 어떻게 되세요?",
+        "관광이요! 머무는 ( d_______ )은 딱 일주일이에요."
+      ],
       "step3": "What's the purpose and duration of your visit?",
       "audio": "audio/P05.mp3",
       "audio_slow": "audio/P05_slow.mp3",
@@ -235,12 +255,13 @@
       "panel": 6,
       "image": "AD_U02_P06.png",
       "speaker": "A2",
-      "speaker_position": "left",
+      "speaker_position": "center",
+      "tone": "30대 남자가 입국 심사관에게 자신 있게 말하듯.",
       "target_words": [
         "accommodation"
       ],
-      "step1": "accommodation은 시내 호텔로 예약했어요. 여기 확인서요!",
-      "step2": "( a____________ )은 시내 호텔로 예약했어요. 여기 확인서요!",
+      "step1": "여기요! accommodation은 시내 호텔로 일주일 예약했어요.",
+      "step2": "여기요! ( a____________ )은 시내 호텔로 일주일 예약했어요.",
       "step3": "My accommodation is a downtown hotel. Here's the booking.",
       "audio": "audio/P06.mp3",
       "audio_slow": "audio/P06_slow.mp3",
@@ -249,14 +270,30 @@
     {
       "panel": 7,
       "image": "AD_U02_P07.png",
-      "speaker": "A2",
-      "speaker_position": "center",
+      "speaker": [
+        "A1",
+        "A2"
+      ],
+      "speaker_position": [
+        "left",
+        "center"
+      ],
+      "tone": [
+        "30대 여자가 남자친구에게 후련하게 말하듯.",
+        "30대 남자가 여자친구에게 뿌듯하게 자랑하듯."
+      ],
       "target_words": [
         "immigration",
         "stamp"
       ],
-      "step1": "드디어 immigration 통과했다! 여권에 stamp도 쾅 찍혔어.",
-      "step2": "드디어 ( i__________ ) 통과했다! 여권에 ( s____ )도 쾅 찍혔어.",
+      "step1": [
+        "와, 민재야! immigration 생각보다 금방 끝났다!",
+        "지우야, 이거 봐! 여권에 stamp 쾅 찍혔어!"
+      ],
+      "step2": [
+        "와, 민재야! ( i__________ ) 생각보다 금방 끝났다!",
+        "지우야, 이거 봐! 여권에 ( s____ ) 쾅 찍혔어!"
+      ],
       "step3": "We got through immigration! I got my stamp!",
       "audio": "audio/P07.mp3",
       "audio_slow": "audio/P07_slow.mp3",
@@ -265,14 +302,30 @@
     {
       "panel": 8,
       "image": "AD_U02_P08.png",
-      "speaker": "A1",
-      "speaker_position": "right",
+      "speaker": [
+        "A2",
+        "A1"
+      ],
+      "speaker_position": [
+        "left",
+        "center"
+      ],
+      "tone": [
+        "30대 남자가 여자친구에게 걱정스럽게 묻듯.",
+        "30대 여자가 남자친구에게 가볍게 타이르듯."
+      ],
       "target_words": [
         "customs",
         "declare"
       ],
-      "step1": "이 음식은 customs에서 declare해야 돼. 그냥 나가면 안 돼.",
-      "step2": "이 음식은 ( c______ )에서 ( d______ )해야 돼. 그냥 나가면 안 돼.",
+      "step1": [
+        "지우야, 그 김치 들고 customs 그냥 통과해도 돼?",
+        "민재야, 음식은 declare부터 해야지. 빨간 줄로 와!"
+      ],
+      "step2": [
+        "지우야, 그 김치 들고 ( c______ ) 그냥 통과해도 돼?",
+        "민재야, 음식은 ( d______ )부터 해야지. 빨간 줄로 와!"
+      ],
       "step3": "We need to declare this food at customs.",
       "audio": "audio/P08.mp3",
       "audio_slow": "audio/P08_slow.mp3",
@@ -281,14 +334,30 @@
     {
       "panel": 9,
       "image": "AD_U02_P09.png",
-      "speaker": "A2",
-      "speaker_position": "left",
+      "speaker": [
+        "A2",
+        "A1"
+      ],
+      "speaker_position": [
+        "left",
+        "center"
+      ],
+      "tone": [
+        "30대 남자가 여자친구에게 뿌듯하게 말하듯.",
+        "30대 여자가 남자친구에게 들떠서 묻듯."
+      ],
       "target_words": [
         "transfer",
         "shuttle"
       ],
-      "step1": "호텔까지 transfer는 걱정 마. 무료 shuttle이 계속 다니거든.",
-      "step2": "호텔까지 ( t_______ )는 걱정 마. 무료 ( s______ )이 계속 다니거든.",
+      "step1": [
+        "지우야, 호텔 transfer 내가 예약해 놨어. 저기 차 왔다!",
+        "와, 저 shuttle 타면 호텔 앞까지 바로 가?"
+      ],
+      "step2": [
+        "지우야, 호텔 ( t_______ ) 내가 예약해 놨어. 저기 차 왔다!",
+        "와, 저 ( s______ ) 타면 호텔 앞까지 바로 가?"
+      ],
       "step3": "Our transfer to the hotel is a free shuttle!",
       "audio": "audio/P09.mp3",
       "audio_slow": "audio/P09_slow.mp3",
@@ -297,13 +366,14 @@
     {
       "panel": 10,
       "image": "AD_U02_P10.png",
-      "speaker": "A2",
-      "speaker_position": "center",
+      "speaker": "A1",
+      "speaker_position": "right",
+      "tone": "30대 여자가 남자친구에게 장난스럽게 놀리듯.",
       "target_words": [
         "jet lag"
       ],
-      "step1": "jet lag 때문에 낮인데도 눈이 자꾸 감겨…",
-      "step2": "( j__ l__ ) 때문에 낮인데도 눈이 자꾸 감겨…",
+      "step1": "민재야, 커피 마셔도 졸려? jet lag 제대로 왔네!",
+      "step2": "민재야, 커피 마셔도 졸려? ( j__ l__ ) 제대로 왔네!",
       "step3": "This jet lag is killing me. I can't keep my eyes open…",
       "audio": "audio/P10.mp3",
       "audio_slow": "audio/P10_slow.mp3",

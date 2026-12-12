@@ -136,14 +136,30 @@
     {
       "panel": 1,
       "image": "JR_U01_P01.png",
-      "speaker": "J1",
-      "speaker_position": "center",
+      "speaker": [
+        "J1",
+        "J1"
+      ],
+      "speaker_position": [
+        "center",
+        "center"
+      ],
       "target_words": [
         "alarm",
         "sleepy"
       ],
-      "step1": "alarm이 계속 울리는데… 아, 진짜 sleepy해…",
-      "step2": "( a____ )이 계속 울리는데… 아, 진짜 ( s_____ )해…",
+      "step1": [
+        "으, 저 alarm 좀 누가 꺼 줘. 벌써 아침이야?",
+        "콩아, 짖지 마. 나 아직 너무 sleepy해."
+      ],
+      "step2": [
+        "으, 저 ( a____ ) 좀 누가 꺼 줘. 벌써 아침이야?",
+        "콩아, 짖지 마. 나 아직 너무 ( s_____ )해."
+      ],
+      "tone": [
+        "초등학생 남자아이가 잠이 덜 깨서 투덜거리듯.",
+        "초등학생 남자아이가 강아지에게 졸린 목소리로 말하듯."
+      ],
       "step3": "My alarm is ringing, but I feel so sleepy…",
       "audio": "audio/P01.mp3",
       "audio_slow": "audio/P01_slow.mp3",
@@ -157,8 +173,9 @@
       "target_words": [
         "hurry"
       ],
-      "step1": "벌써 8시야! hurry 안 하면 지각이야!",
-      "step2": "벌써 8시야! ( h____ ) 안 하면 지각이야!",
+      "step1": "하준아, 벌써 여덟 시야! 지금 hurry 안 하면 지각이야!",
+      "step2": "하준아, 벌써 여덟 시야! 지금 ( h____ ) 안 하면 지각이야!",
+      "tone": "엄마가 아들에게 조금 다급하게 재촉하듯.",
       "step3": "It's eight already! Hurry up, or you'll be late!",
       "audio": "audio/P02.mp3",
       "audio_slow": "audio/P02_slow.mp3",
@@ -167,14 +184,30 @@
     {
       "panel": 3,
       "image": "JR_U01_P03.png",
-      "speaker": "J1",
-      "speaker_position": "left",
+      "speaker": [
+        "J1",
+        "J1"
+      ],
+      "speaker_position": [
+        "left",
+        "left"
+      ],
       "target_words": [
         "forecast",
         "chilly"
       ],
-      "step1": "forecast에서 오늘 비 온대. 바람도 진짜 chilly해!",
-      "step2": "( f_______ )에서 오늘 비 온대. 바람도 진짜 ( c_____ )해!",
+      "step1": [
+        "엄마, 오늘 forecast 봤어? 하루 종일 비 온대.",
+        "으, 바람이 진짜 chilly해. 후드 입길 잘했다."
+      ],
+      "step2": [
+        "엄마, 오늘 ( f_______ ) 봤어? 하루 종일 비 온대.",
+        "으, 바람이 진짜 ( c_____ )해. 후드 입길 잘했다."
+      ],
+      "tone": [
+        "초등학생 남자아이가 엄마한테 날씨 소식을 전하듯.",
+        "초등학생 남자아이가 몸을 움츠리며 혼잣말하듯."
+      ],
       "step3": "The weather forecast says rain. It's a chilly morning!",
       "audio": "audio/P03.mp3",
       "audio_slow": "audio/P03_slow.mp3",
@@ -188,8 +221,9 @@
       "target_words": [
         "umbrella"
       ],
-      "step1": "하준아, 비 온다니까 umbrella 꼭 챙겨 가!",
-      "step2": "하준아, 비 온다니까 ( u_______ ) 꼭 챙겨 가!",
+      "step1": "하준아, 비 온다니까 노란 umbrella 꼭 챙겨 가!",
+      "step2": "하준아, 비 온다니까 노란 ( u_______ ) 꼭 챙겨 가!",
+      "tone": "엄마가 신발 신는 아들에게 다정하게 챙겨 주듯.",
       "step3": "Hajun, don't forget to take an umbrella!",
       "audio": "audio/P04.mp3",
       "audio_slow": "audio/P04_slow.mp3",
@@ -203,8 +237,9 @@
       "target_words": [
         "pack"
       ],
-      "step1": "가방 다 pack했어! 콩이야, 다녀올게!",
-      "step2": "가방 다 ( p___ )했어! 콩이야, 다녀올게!",
+      "step1": "콩아, 책이랑 필통까지! 가방 pack 다 했어, 다녀올게!",
+      "step2": "콩아, 책이랑 필통까지! 가방 ( p___ ) 다 했어, 다녀올게!",
+      "tone": "초등학생 남자아이가 강아지에게 뿌듯하게 인사하듯.",
       "step3": "I packed my bag! See you later, Kongi!",
       "audio": "audio/P05.mp3",
       "audio_slow": "audio/P05_slow.mp3",
@@ -218,8 +253,9 @@
       "target_words": [
         "sidewalk"
       ],
-      "step1": "하준아, sidewalk로 걸어! 차 온다!",
-      "step2": "하준아, ( s_______ )로 걸어! 차 온다!",
+      "step1": "하준아, 차 와! 얼른 sidewalk로 올라와!",
+      "step2": "하준아, 차 와! 얼른 ( s_______ )로 올라와!",
+      "tone": "초등학생 여자아이가 친구에게 깜짝 놀라 외치듯.",
       "step3": "Hajun, walk on the sidewalk! A car is coming!",
       "audio": "audio/P06.mp3",
       "audio_slow": "audio/P06_slow.mp3",
@@ -233,8 +269,9 @@
       "target_words": [
         "crosswalk"
       ],
-      "step1": "crosswalk에서는 초록불 켜질 때까지 기다려!",
-      "step2": "( c________ )에서는 초록불 켜질 때까지 기다려!",
+      "step1": "얘들아, 멈춰! 빨간불이잖아. crosswalk는 초록불에 건너야지!",
+      "step2": "얘들아, 멈춰! 빨간불이잖아. ( c________ )는 초록불에 건너야지!",
+      "tone": "초등학생 남자아이가 친구들을 막아서며 차분하게 말하듯.",
       "step3": "Wait at the crosswalk until the light turns green!",
       "audio": "audio/P07.mp3",
       "audio_slow": "audio/P07_slow.mp3",
@@ -248,8 +285,9 @@
       "target_words": [
         "arrive"
       ],
-      "step1": "봐! 드디어 학교에 arrive했어!",
-      "step2": "봐! 드디어 학교에 ( a_____ )했어!",
+      "step1": "얘들아, 교문 보인다! 우리 드디어 학교에 arrive했어!",
+      "step2": "얘들아, 교문 보인다! 우리 드디어 학교에 ( a_____ )했어!",
+      "tone": "초등학생 여자아이가 친구들에게 반갑게 말하듯.",
       "step3": "Look! We finally arrived at school!",
       "audio": "audio/P08.mp3",
       "audio_slow": "audio/P08_slow.mp3",
@@ -263,8 +301,9 @@
       "target_words": [
         "on time"
       ],
-      "step1": "휴! 오늘은 나도 늦지 않고 on time에 왔어!",
-      "step2": "휴! 오늘은 나도 늦지 않고 ( o_ t___ )에 왔어!",
+      "step1": "휴, 선생님! 저 오늘은 딱 on time이죠? 아슬아슬했어요.",
+      "step2": "휴, 선생님! 저 오늘은 딱 ( o_ t___ )이죠? 아슬아슬했어요.",
+      "tone": "초등학생 남자아이가 선생님께 안도하며 말하듯.",
       "step3": "Phew! I'm actually on time today!",
       "audio": "audio/P09.mp3",
       "audio_slow": "audio/P09_slow.mp3",

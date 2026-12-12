@@ -145,8 +145,9 @@
       "target_words": [
         "cafeteria"
       ],
-      "step1": "점심시간이다! 얼른 cafeteria에 가자!",
-      "step2": "점심시간이다! 얼른 ( c________ )에 가자!",
+      "step1": "얘들아, 점심시간이다! 얼른 cafeteria로 가자!",
+      "step2": "얘들아, 점심시간이다! 얼른 ( c________ )로 가자!",
+      "tone": "초등학생 남자아이가 친구들에게 신나서 말하듯.",
       "step3": "It's lunchtime! Let's go to the cafeteria!",
       "audio": "audio/P01.mp3",
       "audio_slow": "audio/P01_slow.mp3",
@@ -160,8 +161,9 @@
       "target_words": [
         "menu"
       ],
-      "step1": "오늘 menu는 떡볶이랑 치킨이야!",
-      "step2": "오늘 ( m___ )는 떡볶이랑 치킨이야!",
+      "step1": "얘들아, 오늘 menu 좀 봐! 떡볶이에 치킨까지 있어!",
+      "step2": "얘들아, 오늘 ( m___ ) 좀 봐! 떡볶이에 치킨까지 있어!",
+      "tone": "초등학생 여자아이가 친구들에게 들뜬 목소리로 알려 주듯.",
       "step3": "Today's menu is tteokbokki and fried chicken!",
       "audio": "audio/P02.mp3",
       "audio_slow": "audio/P02_slow.mp3",
@@ -175,8 +177,9 @@
       "target_words": [
         "appetite"
       ],
-      "step1": "오늘따라 appetite가 엄청 좋아요! 많이 주세요!",
-      "step2": "오늘따라 ( a_______ )가 엄청 좋아요! 많이 주세요!",
+      "step1": "와, 떡볶이다! 오늘따라 appetite가 엄청 좋아요. 많이 주세요!",
+      "step2": "와, 떡볶이다! 오늘따라 ( a_______ )가 엄청 좋아요. 많이 주세요!",
+      "tone": "초등학생 남자아이가 급식 조리사님께 신나게 부탁하듯.",
       "step3": "I have a huge appetite today! Lots, please!",
       "audio": "audio/P03.mp3",
       "audio_slow": "audio/P03_slow.mp3",
@@ -190,8 +193,9 @@
       "target_words": [
         "spicy"
       ],
-      "step1": "으악! 떡볶이가 너무 spicy해! 입에 불나!",
-      "step2": "으악! 떡볶이가 너무 ( s____ )해! 입에 불나!",
+      "step1": "으악, 물! 떡볶이가 너무 spicy해! 입에서 불 나!",
+      "step2": "으악, 물! 떡볶이가 너무 ( s____ )해! 입에서 불 나!",
+      "tone": "초등학생 남자아이가 매워서 쩔쩔매며 말하듯.",
       "step3": "Whoa! This tteokbokki is too spicy! My mouth is on fire!",
       "audio": "audio/P04.mp3",
       "audio_slow": "audio/P04_slow.mp3",
@@ -205,8 +209,9 @@
       "target_words": [
         "crunchy"
       ],
-      "step1": "이 치킨 진짜 crunchy해! 소리 들려?",
-      "step2": "이 치킨 진짜 ( c______ )해! 소리 들려?",
+      "step1": "레오야, 이 소리 들려? 치킨이 진짜 crunchy해!",
+      "step2": "레오야, 이 소리 들려? 치킨이 진짜 ( c______ )해!",
+      "tone": "초등학생 여자아이가 친구에게 맛있게 먹으며 자랑하듯.",
       "step3": "This chicken is so crunchy! Can you hear it?",
       "audio": "audio/P05.mp3",
       "audio_slow": "audio/P05_slow.mp3",
@@ -220,8 +225,9 @@
       "target_words": [
         "full"
       ],
-      "step1": "으… 너무 full해. 더는 못 먹겠어.",
-      "step2": "으… 너무 ( f___ )해. 더는 못 먹겠어.",
+      "step1": "서아야, 나 진짜 full해. 한 숟가락도 더는 못 먹겠어.",
+      "step2": "서아야, 나 진짜 ( f___ )해. 한 숟가락도 더는 못 먹겠어.",
+      "tone": "초등학생 남자아이가 친구에게 배를 만지며 힘없이 말하듯.",
       "step3": "Ugh… I'm so full. I can't eat any more.",
       "audio": "audio/P06.mp3",
       "audio_slow": "audio/P06_slow.mp3",
@@ -235,8 +241,9 @@
       "target_words": [
         "leftover"
       ],
-      "step1": "먹을 만큼만 받자. leftover는 아깝잖아!",
-      "step2": "먹을 만큼만 받자. ( l_______ )는 아깝잖아!",
+      "step1": "하준아, 그렇게 남기면 leftover는 다 버려야 돼. 아깝잖아!",
+      "step2": "하준아, 그렇게 남기면 ( l_______ )는 다 버려야 돼. 아깝잖아!",
+      "tone": "초등학생 여자아이가 친구에게 아까워하며 말하듯.",
       "step3": "Take only what you can eat, so there are no leftovers!",
       "audio": "audio/P07.mp3",
       "audio_slow": "audio/P07_slow.mp3",
@@ -245,14 +252,30 @@
     {
       "panel": 8,
       "image": "JR_U03_P08.png",
-      "speaker": "J3",
-      "speaker_position": "center",
+      "speaker": [
+        "J2",
+        "J3"
+      ],
+      "speaker_position": [
+        "right",
+        "center"
+      ],
       "target_words": [
         "dessert",
         "sour"
       ],
-      "step1": "dessert는 자두네! 으, 진짜 sour해!",
-      "step2": "( d______ )는 자두네! 으, 진짜 ( s___ )해!",
+      "step1": [
+        "레오야, dessert로 나온 자두 어때? 맛있지?",
+        "으, 이거 진짜 sour해! 침이 막 나와!"
+      ],
+      "step2": [
+        "레오야, ( d______ )로 나온 자두 어때? 맛있지?",
+        "으, 이거 진짜 ( s___ )해! 침이 막 나와!"
+      ],
+      "tone": [
+        "초등학생 여자아이가 친구에게 장난스럽게 묻듯.",
+        "초등학생 남자아이가 얼굴을 찡그리며 말하듯."
+      ],
       "step3": "We got plums for dessert! Ooh, they're so sour!",
       "audio": "audio/P08.mp3",
       "audio_slow": "audio/P08_slow.mp3",
@@ -266,8 +289,9 @@
       "target_words": [
         "polite"
       ],
-      "step1": "인사도 잘하고, 참 polite하구나!",
-      "step2": "인사도 잘하고, 참 ( p_____ )하구나!",
+      "step1": "어머, 인사도 잘하고 식판도 깨끗하네! 참 polite하구나.",
+      "step2": "어머, 인사도 잘하고 식판도 깨끗하네! 참 ( p_____ )하구나.",
+      "tone": "급식 조리사님이 아이를 흐뭇하게 칭찬하듯.",
       "step3": "You bowed and said thank you. You're so polite!",
       "audio": "audio/P09.mp3",
       "audio_slow": "audio/P09_slow.mp3",
@@ -276,14 +300,30 @@
     {
       "panel": 10,
       "image": "JR_U03_P10.png",
-      "speaker": "J1",
-      "speaker_position": "center",
+      "speaker": [
+        "J1",
+        "J2"
+      ],
+      "speaker_position": [
+        "center",
+        "left"
+      ],
       "target_words": [
         "snack",
         "share"
       ],
-      "step1": "쉬는 시간! 내 snack 같이 share하자!",
-      "step2": "쉬는 시간! 내 ( s____ ) 같이 ( s____ )하자!",
+      "step1": [
+        "얘들아, 쉬는 시간이다! 엄마가 싸 준 snack이야!",
+        "우와, 하준아, 이렇게 share해 줘서 고마워!"
+      ],
+      "step2": [
+        "얘들아, 쉬는 시간이다! 엄마가 싸 준 ( s____ )이야!",
+        "우와, 하준아, 이렇게 ( s____ )해 줘서 고마워!"
+      ],
+      "tone": [
+        "초등학생 남자아이가 친구들에게 신나게 나눠 주듯.",
+        "초등학생 여자아이가 친구에게 고마워하며 말하듯."
+      ],
       "step3": "Break time! Let's all share my snack!",
       "audio": "audio/P10.mp3",
       "audio_slow": "audio/P10_slow.mp3",

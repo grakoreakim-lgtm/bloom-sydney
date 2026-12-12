@@ -1,0 +1,14 @@
+{
+  "ko": {
+    "panel": 3,
+    "line": "창문을 여니 몸이 으슬으슬! 영어로는?",
+    "ask": "cold일까요? chilly일까요?",
+    "answer": "chilly",
+    "cards": [
+      { "word": "chilly", "meaning": "살짝 쌀쌀한", "nuance": "아침저녁 바람이 서늘할 때" },
+      { "word": "cold", "meaning": "추운, 차가운", "nuance": "꽁꽁 얼 만큼 추울 때" }
+    ],
+    "audio": { "cold": "audio/W_cold.mp3" },
+    "more": "오늘 단어 11개도 이렇게 상황으로 익혀요!"
+  }
+}

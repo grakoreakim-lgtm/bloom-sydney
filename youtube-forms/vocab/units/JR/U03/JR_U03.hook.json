@@ -1,0 +1,14 @@
+{
+  "ko": {
+    "panel": 4,
+    "line": "떡볶이 한 입에 입에서 불이 나요! 영어로는?",
+    "ask": "hot일까요? spicy일까요?",
+    "answer": "spicy",
+    "cards": [
+      { "word": "spicy", "meaning": "매운", "nuance": "고추처럼 혀가 얼얼할 때" },
+      { "word": "hot", "meaning": "뜨거운, 더운", "nuance": "주로 온도가 높을 때" }
+    ],
+    "audio": { "hot": "audio/W_hot.mp3" },
+    "more": "오늘 단어 12개도 이렇게 상황으로 익혀요!"
+  }
+}

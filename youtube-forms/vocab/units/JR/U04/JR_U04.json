@@ -145,14 +145,30 @@
     {
       "panel": 1,
       "image": "JR_U04_P01.png",
-      "speaker": "J2",
-      "speaker_position": "center",
+      "speaker": [
+        "J1",
+        "J3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
       "target_words": [
         "puppy",
         "kitten"
       ],
-      "step1": "와, puppy도 있고 kitten도 있어! 다 너무 귀여워!",
-      "step2": "와, ( p____ )도 있고 ( k_____ )도 있어! 다 너무 귀여워!",
+      "step1": [
+        "서아야, 이쪽 좀 봐! 꼬물꼬물 puppy들이 엄청 많아!",
+        "얘들아, 여기는 kitten들이야! 털실 갖고 논다!"
+      ],
+      "step2": [
+        "서아야, 이쪽 좀 봐! 꼬물꼬물 ( p____ )들이 엄청 많아!",
+        "얘들아, 여기는 ( k_____ )들이야! 털실 갖고 논다!"
+      ],
+      "tone": [
+        "초등학생 남자아이가 친구에게 신나서 말하듯.",
+        "초등학생 남자아이가 친구들에게 반갑게 알려 주듯."
+      ],
       "step3": "Wow! So many cute puppies and tiny kittens!",
       "audio": "audio/P01.mp3",
       "audio_slow": "audio/P01_slow.mp3",
@@ -166,8 +182,9 @@
       "target_words": [
         "curious"
       ],
-      "step1": "뭐든지 킁킁 냄새 맡고, 다 궁금한가 봐. 완전 curious하네!",
-      "step2": "뭐든지 킁킁 냄새 맡고, 다 궁금한가 봐. 완전 ( c______ )하네!",
+      "step1": "얘 좀 봐, 상자도 신발도 다 킁킁대. 완전 curious하네!",
+      "step2": "얘 좀 봐, 상자도 신발도 다 킁킁대. 완전 ( c______ )하네!",
+      "tone": "초등학생 남자아이가 강아지를 보며 신기해하듯.",
       "step3": "He sniffs everything. He's curious about it all!",
       "audio": "audio/P02.mp3",
       "audio_slow": "audio/P02_slow.mp3",
@@ -181,8 +198,9 @@
       "target_words": [
         "gentle"
       ],
-      "step1": "아직 아기라서, 살살 gentle하게 만져 줘야 해.",
-      "step2": "아직 아기라서, 살살 ( g_____ )하게 만져 줘야 해.",
+      "step1": "그렇지, 아직 아기라서 아주 gentle하게 쓰다듬어 줘야 해.",
+      "step2": "그렇지, 아직 아기라서 아주 ( g_____ )하게 쓰다듬어 줘야 해.",
+      "tone": "보호소 선생님이 아이에게 차분하고 다정하게 알려 주듯.",
       "step3": "He's still a baby. Please be gentle with him.",
       "audio": "audio/P03.mp3",
       "audio_slow": "audio/P03_slow.mp3",
@@ -196,8 +214,9 @@
       "target_words": [
         "adopt"
       ],
-      "step1": "저, 비스킷 adopt할래요! 오늘부터 우리 가족이에요!",
-      "step2": "저, 비스킷 ( a____ )할래요! 오늘부터 우리 가족이에요!",
+      "step1": "저, 얘 adopt할래요! 이름은 비스킷, 오늘부터 우리 가족이에요!",
+      "step2": "저, 얘 ( a____ )할래요! 이름은 비스킷, 오늘부터 우리 가족이에요!",
+      "tone": "초등학생 남자아이가 보호소 선생님께 기쁘게 말하듯.",
       "step3": "I'll adopt him! Biscuit, you're part of our family now!",
       "audio": "audio/P04.mp3",
       "audio_slow": "audio/P04_slow.mp3",
@@ -211,8 +230,9 @@
       "target_words": [
         "feed"
       ],
-      "step1": "밥은 하루에 두 번, 한 컵씩 feed해 주면 돼.",
-      "step2": "밥은 하루에 두 번, 한 컵씩 ( f___ )해 주면 돼.",
+      "step1": "레오야, 하루에 두 번! 이 컵으로 한 컵씩 feed해 주면 돼.",
+      "step2": "레오야, 하루에 두 번! 이 컵으로 한 컵씩 ( f___ )해 주면 돼.",
+      "tone": "초등학생 남자아이가 친구에게 친절하게 알려 주듯.",
       "step3": "Feed him twice a day, one small cup each time!",
       "audio": "audio/P05.mp3",
       "audio_slow": "audio/P05_slow.mp3",
@@ -226,8 +246,9 @@
       "target_words": [
         "leash"
       ],
-      "step1": "산책 가기 전엔, leash부터 꼭 채워야 해. 안 그러면 막 뛰어나가거든.",
-      "step2": "산책 가기 전엔, ( l____ )부터 꼭 채워야 해. 안 그러면 막 뛰어나가거든.",
+      "step1": "레오야, 문 열기 전에 leash부터 채워야 해. 안 그럼 뛰쳐나가!",
+      "step2": "레오야, 문 열기 전에 ( l____ )부터 채워야 해. 안 그럼 뛰쳐나가!",
+      "tone": "초등학생 여자아이가 친구에게 야무지게 일러 주듯.",
       "step3": "Always put a leash on him before a walk!",
       "audio": "audio/P06.mp3",
       "audio_slow": "audio/P06_slow.mp3",
@@ -241,8 +262,9 @@
       "target_words": [
         "bark"
       ],
-      "step1": "괜찮아, 콩이를 처음 봐서 그래. 낯설면 저렇게 bark하는 거야.",
-      "step2": "괜찮아, 콩이를 처음 봐서 그래. 낯설면 저렇게 ( b___ )하는 거야.",
+      "step1": "레오야, 괜찮아! 처음 만나서 그래. 저 bark도 인사하는 거야.",
+      "step2": "레오야, 괜찮아! 처음 만나서 그래. 저 ( b___ )도 인사하는 거야.",
+      "tone": "초등학생 남자아이가 친구를 웃으며 안심시키듯.",
       "step3": "It's okay! He's barking at Kongi because they just met.",
       "audio": "audio/P07.mp3",
       "audio_slow": "audio/P07_slow.mp3",
@@ -256,8 +278,9 @@
       "target_words": [
         "wag"
       ],
-      "step1": "이제 친해졌나 봐! 둘이 꼬리를 살랑살랑 wag하고 있어!",
-      "step2": "이제 친해졌나 봐! 둘이 꼬리를 살랑살랑 ( w__ )하고 있어!",
+      "step1": "얘들아, 둘이 친구 됐나 봐! 꼬리 wag하는 거 좀 봐!",
+      "step2": "얘들아, 둘이 친구 됐나 봐! 꼬리 ( w__ )하는 거 좀 봐!",
+      "tone": "초등학생 여자아이가 친구들에게 즐겁게 말하듯.",
       "step3": "They're friends now! They're both wagging their tails!",
       "audio": "audio/P08.mp3",
       "audio_slow": "audio/P08_slow.mp3",
@@ -266,14 +289,30 @@
     {
       "panel": 9,
       "image": "JR_U04_P09.png",
-      "speaker": "J3",
-      "speaker_position": "center",
+      "speaker": [
+        "J3",
+        "J2"
+      ],
+      "speaker_position": [
+        "center",
+        "left"
+      ],
       "target_words": [
         "vet",
         "healthy"
       ],
-      "step1": "오늘 vet한테 다녀왔는데, 비스킷 아주 healthy하대! 아픈 데 없대.",
-      "step2": "오늘 ( v__ )한테 다녀왔는데, 비스킷 아주 ( h______ )하대! 아픈 데 없대.",
+      "step1": [
+        "서아야, vet 선생님이 엄지 척 해 주셨어!",
+        "응, 비스킷 아주 healthy하대! 아픈 데 하나도 없대."
+      ],
+      "step2": [
+        "서아야, ( v__ ) 선생님이 엄지 척 해 주셨어!",
+        "응, 비스킷 아주 ( h______ )하대! 아픈 데 하나도 없대."
+      ],
+      "tone": [
+        "초등학생 남자아이가 친구에게 신나서 말하듯.",
+        "초등학생 여자아이가 친구에게 안심하며 말하듯."
+      ],
       "step3": "The vet says Biscuit is happy and healthy!",
       "audio": "audio/P09.mp3",
       "audio_slow": "audio/P09_slow.mp3",
@@ -287,8 +326,9 @@
       "target_words": [
         "responsible"
       ],
-      "step1": "밥도 챙기고 산책도 매일 하고. 레오 너, 진짜 responsible한 주인이다!",
-      "step2": "밥도 챙기고 산책도 매일 하고. 레오 너, 진짜 ( r__________ )한 주인이다!",
+      "step1": "레오야, 밥, 산책, 빗질까지 매일! 너 진짜 responsible한 주인이다!",
+      "step2": "레오야, 밥, 산책, 빗질까지 매일! 너 진짜 ( r__________ )한 주인이다!",
+      "tone": "초등학생 남자아이가 친구를 진심으로 칭찬하듯.",
       "step3": "Food and walks every day! You're a responsible owner, Leo!",
       "audio": "audio/P10.mp3",
       "audio_slow": "audio/P10_slow.mp3",

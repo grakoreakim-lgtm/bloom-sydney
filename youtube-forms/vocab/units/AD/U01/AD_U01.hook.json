@@ -1,0 +1,14 @@
+{
+  "ko": {
+    "panel": 4,
+    "line": "찻잔을 뽁뽁이로 싸서 품에 안고 타요! 영어로는?",
+    "ask": "weak일까요? fragile일까요?",
+    "answer": "fragile",
+    "cards": [
+      { "word": "fragile", "meaning": "깨지기 쉬운", "nuance": "유리·찻잔처럼 잘 깨질 때" },
+      { "word": "weak", "meaning": "힘이 약한", "nuance": "몸·힘·체력이 약할 때" }
+    ],
+    "audio": { "weak": "audio/W_weak.mp3" },
+    "more": "오늘 단어 14개도 이렇게 상황으로 익혀요!"
+  }
+}

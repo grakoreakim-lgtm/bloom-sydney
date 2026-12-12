@@ -21,7 +21,7 @@ fs.mkdirSync(path.join(dst, 'panels'), { recursive: true }); fs.mkdirSync(path.j
 let n = 0;
 for (const p of Object.keys(ready.files)) {
   const from = path.join(src, p);
-  if (p === `${ready.unit}.json`) fs.copyFileSync(from, path.join(dst, p));
+  if (p === `${ready.unit}.json` || p === `${ready.unit}.hook.json`) fs.copyFileSync(from, path.join(dst, p));   // hook.json: owner 2026-12-12 §38 contrast question
   else if (/^audio\/(?:[a-z]{2}\/)?[^/]+\.mp3$/.test(p) && !/_slow\.mp3$/.test(p)) { fs.mkdirSync(path.dirname(path.join(dst, p)), { recursive: true }); fs.copyFileSync(from, path.join(dst, p)); }
   else if (/^panels\/[^/]+\.png$/.test(p)) execFileSync('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '85', from, '--out', path.join(dst, p.replace(/\.png$/, '.jpg'))], { stdio: 'ignore' });
   else continue;

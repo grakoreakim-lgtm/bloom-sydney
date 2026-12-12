@@ -173,11 +173,12 @@
       "image": "IE_U01_P01.png",
       "speaker": "I1",
       "speaker_position": "left",
+      "tone": "20대 여자 학생이 친구에게 어이없어하며 말하듯.",
       "target_words": [
         "syllabus"
       ],
-      "step1": "이 syllabus, 20년째 그대로예요! 배우는 내용이 똑같아요.",
-      "step2": "이 ( s_______ ), 20년째 그대로예요! 배우는 내용이 똑같아요.",
+      "step1": "샘, 이 먼지 좀 봐요. 이 syllabus, 20년째 한 글자도 안 바뀌었대요.",
+      "step2": "샘, 이 먼지 좀 봐요. 이 ( s_______ ), 20년째 한 글자도 안 바뀌었대요.",
       "step3": "This course syllabus hasn't changed in twenty years!",
       "audio": "audio/P01.mp3",
       "audio_slow": "audio/P01_slow.mp3",
@@ -186,14 +187,30 @@
     {
       "panel": 2,
       "image": "IE_U01_P02.png",
-      "speaker": "I3",
-      "speaker_position": "right",
+      "speaker": [
+        "I3",
+        "I1"
+      ],
+      "speaker_position": [
+        "right",
+        "center"
+      ],
+      "tone": [
+        "20대 영국인 남자가 친구에게 작게 속삭이듯.",
+        "20대 여자 학생이 친구에게 한숨 쉬며 말하듯."
+      ],
       "target_words": [
         "outdated",
         "rigid"
       ],
-      "step1": "outdated한 교재에, 규칙도 진짜 rigid해요.",
-      "step2": "( o_______ )한 교재에, 규칙도 진짜 ( r____ )해요.",
+      "step1": [
+        "하린 씨, 아직도 자 들고 칠판 수업이에요. 완전 outdated하네요.",
+        "그러게요. 질문 하나 못 하게 하고, 분위기가 너무 rigid해요."
+      ],
+      "step2": [
+        "하린 씨, 아직도 자 들고 칠판 수업이에요. 완전 ( o_______ )하네요.",
+        "그러게요. 질문 하나 못 하게 하고, 분위기가 너무 ( r____ )해요."
+      ],
       "step3": "The textbooks are outdated, and the rules are so rigid.",
       "audio": "audio/P02.mp3",
       "audio_slow": "audio/P02_slow.mp3",
@@ -204,11 +221,12 @@
       "image": "IE_U01_P03.png",
       "speaker": "I2",
       "speaker_position": "center",
+      "tone": "선생님이 학생에게 안타까워하며 설명하듯.",
       "target_words": [
         "disparity"
       ],
-      "step1": "옆 동네 학교와 비교하면 disparity가 엄청나죠.",
-      "step2": "옆 동네 학교와 비교하면 ( d________ )가 엄청나죠.",
+      "step1": "하린 씨, 한쪽은 노트북, 한쪽은 낡은 책 한 권이죠. 이 disparity 좀 봐요.",
+      "step2": "하린 씨, 한쪽은 노트북, 한쪽은 낡은 책 한 권이죠. 이 ( d________ ) 좀 봐요.",
       "step3": "There's a huge disparity between the two schools.",
       "audio": "audio/P03.mp3",
       "audio_slow": "audio/P03_slow.mp3",
@@ -219,11 +237,12 @@
       "image": "IE_U01_P04.png",
       "speaker": "I2",
       "speaker_position": "left",
+      "tone": "선생님이 학생에게 차분하게 설명하듯.",
       "target_words": [
         "attainment"
       ],
-      "step1": "학업 attainment도 지역 평균보다 한참 아래예요.",
-      "step2": "학업 ( a_________ )도 지역 평균보다 한참 아래예요.",
+      "step1": "하린 씨, 점선이 지역 평균이에요. 이 아이들 attainment는 한참 아래고요.",
+      "step2": "하린 씨, 점선이 지역 평균이에요. 이 아이들 ( a_________ )는 한참 아래고요.",
       "step3": "Academic attainment is far below the local average.",
       "audio": "audio/P04.mp3",
       "audio_slow": "audio/P04_slow.mp3",
@@ -232,14 +251,30 @@
     {
       "panel": 5,
       "image": "IE_U01_P05.png",
-      "speaker": "I3",
-      "speaker_position": "center",
+      "speaker": [
+        "I2",
+        "I3"
+      ],
+      "speaker_position": [
+        "right",
+        "center"
+      ],
+      "tone": [
+        "선생님이 학생에게 걱정스럽게 말하듯.",
+        "20대 영국인 남자가 선생님께 속상해하며 말하듯."
+      ],
       "target_words": [
         "literacy",
         "dropout"
       ],
-      "step1": "literacy가 낮은 아이들은 결국 dropout이 되기 쉬워요.",
-      "step2": "( l_______ )가 낮은 아이들은 결국 ( d______ )이 되기 쉬워요.",
+      "step1": [
+        "샘, 저 아이는 책 한 줄 읽기도 버거워해요. literacy가 문제예요.",
+        "선생님, 저 형도 그랬대요. 결국 졸업도 못 하고 dropout이 됐어요."
+      ],
+      "step2": [
+        "샘, 저 아이는 책 한 줄 읽기도 버거워해요. ( l_______ )가 문제예요.",
+        "선생님, 저 형도 그랬대요. 결국 졸업도 못 하고 ( d______ )이 됐어요."
+      ],
       "step3": "Kids with low literacy often end up as dropouts.",
       "audio": "audio/P05.mp3",
       "audio_slow": "audio/P05_slow.mp3",
@@ -250,11 +285,12 @@
       "image": "IE_U01_P06.png",
       "speaker": "I1",
       "speaker_position": "center",
+      "tone": "20대 여자 학생이 선생님께 단호하게 말하듯.",
       "target_words": [
         "reform"
       ],
-      "step1": "답은 하나예요. 교육을 확 바꾸는 reform이요!",
-      "step2": "답은 하나예요. 교육을 확 바꾸는 ( r_____ )이요!",
+      "step1": "선생님, 땜질로는 안 돼요. 확 뜯어고치는 reform이 필요해요.",
+      "step2": "선생님, 땜질로는 안 돼요. 확 뜯어고치는 ( r_____ )이 필요해요.",
       "step3": "There's only one answer: education reform!",
       "audio": "audio/P06.mp3",
       "audio_slow": "audio/P06_slow.mp3",
@@ -265,11 +301,12 @@
       "image": "IE_U01_P07.png",
       "speaker": "I2",
       "speaker_position": "right",
+      "tone": "선생님이 학생에게 따뜻하게 설명하듯.",
       "target_words": [
         "holistic"
       ],
-      "step1": "점수 말고 아이 전체를 보는 holistic 교육이요.",
-      "step2": "점수 말고 아이 전체를 보는 ( h_______ ) 교육이요.",
+      "step1": "하린 씨, 성적은 한 조각일 뿐이에요. 마음까지 채워야 holistic한 교육이죠.",
+      "step2": "하린 씨, 성적은 한 조각일 뿐이에요. 마음까지 채워야 ( h_______ )한 교육이죠.",
       "step3": "Not just test scores. A holistic approach to each child.",
       "audio": "audio/P07.mp3",
       "audio_slow": "audio/P07_slow.mp3",
@@ -280,11 +317,12 @@
       "image": "IE_U01_P08.png",
       "speaker": "I3",
       "speaker_position": "left",
+      "tone": "20대 영국인 남자가 선생님께 신나서 소개하듯.",
       "target_words": [
         "vocational"
       ],
-      "step1": "대학만 답은 아니죠. vocational 교육도 같이 해야 해요.",
-      "step2": "대학만 답은 아니죠. ( v_________ ) 교육도 같이 해야 해요.",
+      "step1": "선생님, 이것 보세요! 자전거 수리, 요리, 목공까지. vocational 교육 제대로네요!",
+      "step2": "선생님, 이것 보세요! 자전거 수리, 요리, 목공까지. ( v_________ ) 교육 제대로네요!",
       "step3": "Uni isn't for everyone. Let's offer vocational training!",
       "audio": "audio/P08.mp3",
       "audio_slow": "audio/P08_slow.mp3",
@@ -293,14 +331,30 @@
     {
       "panel": 9,
       "image": "IE_U01_P09.png",
-      "speaker": "I1",
-      "speaker_position": "left",
+      "speaker": [
+        "I1",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "left"
+      ],
+      "tone": [
+        "20대 여자 학생이 친구에게 뿌듯하게 말하듯.",
+        "20대 여자 학생이 친구에게 차분하게 설명하듯."
+      ],
       "target_words": [
         "tailor",
         "proficiency"
       ],
-      "step1": "아이마다 proficiency가 다르니까, 수업을 거기 맞춰 tailor해요.",
-      "step2": "아이마다 ( p__________ )가 다르니까, 수업을 거기 맞춰 ( t_____ )해요.",
+      "step1": [
+        "이 줄자 보여요? 아이 한 명 한 명한테 tailor한 수업이에요.",
+        "계단 높이가 다르죠? proficiency에 따라 책 두께도 달라요."
+      ],
+      "step2": [
+        "이 줄자 보여요? 아이 한 명 한 명한테 ( t_____ )한 수업이에요.",
+        "계단 높이가 다르죠? ( p__________ )에 따라 책 두께도 달라요."
+      ],
       "step3": "Let's tailor lessons to each student's proficiency level.",
       "audio": "audio/P09.mp3",
       "audio_slow": "audio/P09_slow.mp3",
@@ -309,14 +363,30 @@
     {
       "panel": 10,
       "image": "IE_U01_P10.png",
-      "speaker": "I2",
-      "speaker_position": "center",
+      "speaker": [
+        "I2",
+        "I3"
+      ],
+      "speaker_position": [
+        "center",
+        "right"
+      ],
+      "tone": [
+        "선생님이 학생에게 차분하게 설명하듯.",
+        "20대 영국인 남자가 선생님께 기분 좋게 말하듯."
+      ],
       "target_words": [
         "allocate",
         "faculty"
       ],
-      "step1": "예산은 좋은 faculty를 뽑는 데 먼저 allocate해요.",
-      "step2": "예산은 좋은 ( f______ )를 뽑는 데 먼저 ( a_______ )해요.",
+      "step1": [
+        "샘, 병마다 allocate한 돈이 달라요. 제일 급한 데부터 많이요.",
+        "선생님, 뒤에 새로 오신 분들 다 우리 faculty예요? 든든하네요!"
+      ],
+      "step2": [
+        "샘, 병마다 ( a_______ )한 돈이 달라요. 제일 급한 데부터 많이요.",
+        "선생님, 뒤에 새로 오신 분들 다 우리 ( f______ )예요? 든든하네요!"
+      ],
       "step3": "Let's allocate funds to hiring more faculty first.",
       "audio": "audio/P10.mp3",
       "audio_slow": "audio/P10_slow.mp3",
@@ -327,11 +397,12 @@
       "image": "IE_U01_P11.png",
       "speaker": "I3",
       "speaker_position": "center",
+      "tone": "20대 영국인 남자가 학생들에게 반갑게 맞이하듯.",
       "target_words": [
         "inclusive"
       ],
-      "step1": "아무도 소외되지 않는 inclusive한 학교로 만들어요!",
-      "step2": "아무도 소외되지 않는 ( i________ )한 학교로 만들어요!",
+      "step1": "어서 와요! 휠체어도 경사로로 쭉. 여긴 정말 inclusive한 학교예요!",
+      "step2": "어서 와요! 휠체어도 경사로로 쭉. 여긴 정말 ( i________ )한 학교예요!",
       "step3": "An inclusive school where nobody gets left out!",
       "audio": "audio/P11.mp3",
       "audio_slow": "audio/P11_slow.mp3",
@@ -342,11 +413,12 @@
       "image": "IE_U01_P12.png",
       "speaker": "I1",
       "speaker_position": "right",
+      "tone": "20대 여자 학생이 친구에게 기쁘게 말하듯.",
       "target_words": [
         "competence"
       ],
-      "step1": "1년 뒤, 아이들의 competence가 확 늘었어요!",
-      "step2": "1년 뒤, 아이들의 ( c_________ )가 확 늘었어요!",
+      "step1": "샘, 저 애가 바퀴를 직접 고쳤대요. 1년 만에 competence가 확 늘었어요!",
+      "step2": "샘, 저 애가 바퀴를 직접 고쳤대요. 1년 만에 ( c_________ )가 확 늘었어요!",
       "step3": "A year later, the students have gained real competence!",
       "audio": "audio/P12.mp3",
       "audio_slow": "audio/P12_slow.mp3",
