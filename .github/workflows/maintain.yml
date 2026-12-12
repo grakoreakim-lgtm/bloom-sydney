@@ -5,7 +5,9 @@ name: maintain
 on:
   workflow_dispatch:
     inputs:
-      only: { description: 'disclosure, playlists, affiliate, links, subscribe, stats, watermark (comma separated) — empty = all', required: false, default: '' }
+      only: { description: 'disclosure, playlists, affiliate, links, subscribe, stats, watermark, year (comma separated) — empty = all', required: false, default: '' }
+      year_dry: { description: 'only=year: list the titles, change nothing', type: boolean, default: true }
+      year_max: { description: 'only=year: most title updates in this run (50 quota units each)', required: false, default: '20' }
 
 jobs:
   maintain:
@@ -29,7 +31,7 @@ jobs:
           YT_REFRESH_TOKEN_APPS: ${{ secrets.YT_REFRESH_TOKEN_APPS }}
         run: node upload/secrets-from-env.js
       - name: Maintain
-        env: { ONLY: '${{ github.event.inputs.only }}' }
+        env: { ONLY: '${{ github.event.inputs.only }}', YEAR_DRY: "${{ github.event.inputs.year_dry == 'true' && '1' || '0' }}", YEAR_MAX: '${{ github.event.inputs.year_max }}' }
         run: |
           set -o pipefail
           node upload/maintain.js --config upload/config.ci.json ${ONLY:+--only "$ONLY"} | tee -a $GITHUB_STEP_SUMMARY

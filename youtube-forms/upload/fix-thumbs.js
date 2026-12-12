@@ -24,7 +24,7 @@ const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e
       fs.mkdirSync(root, { recursive: true });
       const { chromium } = require('playwright'); const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 1024, height: 576 } });
       await pg.goto(form.url.mock); await pg.waitForTimeout(800); await pg.screenshot({ path: shot }); await b.close();
-      await thumbnail({ flag: form.flag || '', lang, year: '2026', shot, lines: cfg.thumbText?.[`${formId}:${lang}`] }, out);
+      await thumbnail({ flag: form.flag || '', lang, year: String(cfg.titleYear || '2026'), shot, lines: cfg.thumbText?.[`${formId}:${lang}`] }, out);
       const yt = google.youtube({ version: 'v3', auth: await authorize(cfg.channels?.[lang] || lang) });
       await yt.thumbnails.set({ videoId: id, media: { body: fs.createReadStream(out) } });
       console.log(`✔ thumbnail set (direct)  https://youtu.be/${id}  (${lang})`); ok++;
@@ -61,7 +61,7 @@ const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e
           flag: (row['국가'].match(/^\S+/) || [''])[0],
           country: form.country?.[lang] || form.country?.en || row['국가'].replace(/^\S+\s/, ''),
           form: form.title?.[lang] || form.title?.en || row['서식/주제'],
-          lang, year: row['날짜'].slice(0, 4), shot, lines: cfg.thumbText?.[`${formId}:${lang}`],
+          lang, year: String(cfg.titleYear || row['날짜'].slice(0, 4)), shot, lines: cfg.thumbText?.[`${formId}:${lang}`],
         }, out);
         const yt = google.youtube({ version: 'v3', auth: await authorize(cfg.channels?.[lang] || lang) });
         await yt.thumbnails.set({ videoId: id, media: { body: fs.createReadStream(out) } });

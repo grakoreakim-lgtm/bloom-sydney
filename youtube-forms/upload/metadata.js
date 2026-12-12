@@ -38,7 +38,7 @@ function buildMetadata(row, form, timeline, aff, cfg) {
   const official = (row['공식 URL(설명란 1줄)'] && row['공식 URL(설명란 1줄)'].startsWith('http')) ? row['공식 URL(설명란 1줄)'] : (form?.url?.live || '');
   const seo = loadSeo(cfg);
   const kw = form?.id ? entryFor(seo, form.id, lang) : null;
-  const year = row['날짜'].slice(0, 4);
+  const year = String(cfg.titleYear || row['날짜'].slice(0, 4));   // cfg.titleYear: the year shown in titles (owner 2026-12-12: 2027)
   const country = row['국가'].replace(/^\S+\s/, '');
   const formName = form?.title?.[lang] || row['서식/주제'];
   const title = (kw ? fillTitle((kw.titles && kw.titles[0]) || '{primary} {year} | {hook}', kw, year) : row['제목(초안)']).slice(0, 100);
