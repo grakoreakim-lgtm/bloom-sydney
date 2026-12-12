@@ -166,7 +166,7 @@ async function transcribe(buf, lang) {
       body: JSON.stringify({ contents: [{ parts: [{ inlineData: { mimeType: 'audio/mp3', data: buf.toString('base64') } }, { text: `Transcribe this ${lang === 'ko' ? 'Korean' : lang} speech exactly as spoken, word for word. Write numbers and English words the way they are spoken. Output only the transcript.` }] }], generationConfig: { temperature: 0 } }),
       signal: AbortSignal.timeout(120000),
     }).catch((e) => ({ ok: false, status: 0, text: async () => e.message }));
-    if (!res.ok) continue;
+    if (!res.ok) { transcribe.lastError = `${model} ${res.status}: ${String(await res.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 300)}`; continue; }
     const txt = (await res.json()).candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
     if (txt) return txt.trim();
   }
@@ -305,6 +305,7 @@ async function narrate(form, lang, cacheDir, opts = {}) {
     const pre = premadeFile(lang, line.text);
     if (!opts.dryRun && opts.premade !== false && fs.existsSync(pre)) fs.copyFileSync(pre, file);
     else if (!fs.existsSync(file)) {
+      if (opts.onlyCached) continue;   // only listing the clips already made (avatar/voices-ci.js)
       if (opts.dryRun) {
         const sec = Math.max(1.2, Math.min(12, line.text.length / (lang === 'ko' ? 5.5 : 14)));   // rough speaking time
         execSync(`ffmpeg -y -loglevel error -f lavfi -i anullsrc=r=24000:cl=mono -t ${sec.toFixed(2)} -c:a libmp3lame -q:a 9 "${file}"`);
@@ -323,4 +324,4 @@ async function narrate(form, lang, cacheDir, opts = {}) {
   return clips;
 }
 
-module.exports = { checkLog, similarity, premadeFile, geminiExhausted, setBudget, buildScript, narrate, synthesize, splitSentences, fillerClip, withFiller, fillersAtPauses, VOICES };
+module.exports = { checkLog, similarity, transcribe, forCheck, premadeFile, geminiExhausted, setBudget, buildScript, narrate, synthesize, splitSentences, fillerClip, withFiller, fillersAtPauses, VOICES };
