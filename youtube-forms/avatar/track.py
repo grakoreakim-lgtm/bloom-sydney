@@ -79,7 +79,7 @@ def disc(r, fill=255):
 
 
 INSIDE = np.asarray(disc(D / 2 - 5)).astype(np.float32) / 255
-OUT_OK = (INSIDE < 0.5) & (yy < CCY + D * 0.15)          # a gesture may leave the circle, the lower body may not
+OUT_OK = (INSIDE < 0.5) & (yy < CCY + D * 0.42)          # a gesture (raised hand at shoulder height) may leave the circle; only pixels that differ from the base pose
 
 
 def badge():
