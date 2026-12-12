@@ -4,13 +4,10 @@
 #   kit      → the layer kit (mouths, eyes, two gestures) edited from the chosen base (request.base)
 #   voices   → the narration clips of request.forms in tts.sets.gemini (cache files + transcription-check log)
 # Recording, the character overlay and the mux run elsewhere from those files; nothing is uploaded to YouTube.
-# Started by a push of youtube-forms/avatar/ci-request.json on the work branch, or by hand.
+# Started by hand (Actions → tutor-sample → Run workflow); it reads youtube-forms/avatar/ci-request.json.
 name: tutor-sample
 
 on:
-  push:
-    branches: [claude/zealous-lovelace-so5st4]
-    paths: [youtube-forms/avatar/ci-request.json]
   workflow_dispatch:
 
 permissions:
