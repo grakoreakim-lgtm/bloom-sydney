@@ -86,6 +86,7 @@ jobs:
           npm install --no-save playwright@1.50.0
           npx playwright install --with-deps chromium
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-cjk > /dev/null
+          pip install -q numpy pillow   # guide character overlay (avatar/track.py, OWNER-RULES §40)
 
       - name: Light install (maintenance only tonight)
         if: steps.gate.outputs.work != 'true'

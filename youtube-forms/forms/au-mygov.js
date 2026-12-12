@@ -65,7 +65,7 @@ const selectors = {
   secretQ1: '#secretQ1', secretA1: '#secretA1', secretRow: '#secretRow',
   linkServices: '#linkServices',
   linkAto: '#linkAto', atoCard: '#atoCard', atoProof: '#atoProof', atoProofRow: '#atoProofRow',
-  medicareCard: '#medicareCard', medicareRow: '#medicareBox', irn: '#irn', irnRow: '#irnRow',
+  medicareCard: '#medicareCard', medicareRow: '#medicareBox || #medicareBox + .hint', irn: '#irn', irnRow: '#irnRow || #medicareBox + .hint',
   clOnline: '#clOnline', clBox: '#clBox',
   linkBtn: '#linkBtn',
 };

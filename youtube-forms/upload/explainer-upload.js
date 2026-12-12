@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Upload explainer videos (Wren / Mockday worked-question format, follow-done-ops explainer/FORMAT.md) that the Mac rendered
 // and put on the release "explainer-queue" of this repo: for each <slug>.mp4 there is <slug>.json
-//   { channel: 'wren'|'testhub', title, description, tags, madeForKids, thumb?: '<slug>.jpg', srt?: '<slug>.srt', lang: 'en' }
+//   { channel: 'wren'|'testhub', title, description, tags, madeForKids, thumb?: '<slug>.jpg', srt?: '<slug>.srt', lang: 'en',
+//     privacy?: 'unlisted' }   (owner 2026-12-12: site explainer videos go up unlisted and are embedded on wrenprep.com; picked ones public)
 // Usage: node upload/explainer-upload.js <dir> [--only slug,slug] --config upload/config.ci.json
 // Prints "✔ <slug> https://youtu.be/<id>" per upload (the Mac reads these lines into the ledger); the workflow then deletes
 // the uploaded assets from the release.
@@ -23,7 +24,7 @@ const ALLOWED = ['wren', 'testhub'];
       if (!ALLOWED.includes(m.channel)) throw new Error(`channel ${m.channel} not allowed`);
       if (!fs.existsSync(video)) throw new Error('mp4 missing');
       const r = await upload(m.channel, { title: m.title, description: m.description, tags: m.tags || [], categoryId: '27', defaultLanguage: m.lang || 'en' },
-        video, m.thumb ? path.join(dir, m.thumb) : null, { publishNow: true, madeForKids: Boolean(m.madeForKids), expectChannel: cfg.channelIds?.[m.channel] });
+        video, m.thumb ? path.join(dir, m.thumb) : null, { publishNow: true, privacy: m.privacy === 'unlisted' ? 'unlisted' : undefined, madeForKids: Boolean(m.madeForKids), expectChannel: cfg.channelIds?.[m.channel] });
       if (m.srt && fs.existsSync(path.join(dir, m.srt)) && !r.duplicate) {
         try {
           const { google } = require('googleapis'); const { authorize } = require('./auth');
