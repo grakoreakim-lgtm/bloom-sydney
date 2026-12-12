@@ -83,7 +83,8 @@ async function synthChunk(voice, t, speakingRate) {
   }
   if (provider === 'gemini') {             // Gemini TTS via the Gemini API (AI Studio key); style via a spoken instruction
     const key = process.env.GEMINI_API_KEY; if (!key) throw new Error('GEMINI_API_KEY is not set');
-    const models = [voice.model, 'gemini-2.5-pro-preview-tts', 'gemini-2.5-flash-preview-tts'].filter(Boolean);
+    // owner 2026-12-12 (OWNER-RULES §38/§40): Gemini 3.1 Flash TTS, the voice the vocab comics chose
+    const models = [voice.model, 'gemini-3.1-flash-tts-preview', 'gemini-2.5-flash-preview-tts'].filter(Boolean);
     const say = voice.prompt ? `${voice.prompt}\n\n${t}` : t;
     let lastErr = '';
     if (geminiExhausted()) throw new Error('Gemini TTS daily quota used up (skipped; marker out/gemini-exhausted-<date>)');
@@ -101,7 +102,7 @@ async function synthChunk(voice, t, speakingRate) {
           const body = await res.text().catch(() => '');
           if (/per ?day|PerDay|daily|spend(ing)? cap/i.test(body)) {   // daily quota or the monthly spend cap: waiting will not help today
             fs.mkdirSync(path.dirname(EXHAUSTED()), { recursive: true }); fs.writeFileSync(EXHAUSTED(), body.slice(0, 500));
-            throw new Error(`Gemini TTS daily quota used up (${model})`);
+            throw new Error(`Gemini TTS ${/spend(ing)? cap/i.test(body) ? 'MONTHLY SPEND CAP reached (owner decides; raise it in AI Studio)' : 'daily quota used up'} (${model}): ${body.replace(/\s+/g, ' ').slice(0, 300)}`);
           }
           lastErr = `${model} 429`; await new Promise((r) => setTimeout(r, 8000 * (attempt + 1))); continue;
         }
@@ -144,6 +145,66 @@ async function synthChunk(voice, t, speakingRate) {
   return Buffer.from((await res.json()).audioContent, 'base64');
 }
 
+// Gemini listens to a clip and writes down what it hears (the vocab comics' check, OWNER-RULES §38): a clip that drops,
+// repeats or garbles words is made again. Returns 0..1 (1 = the transcript matches the script).
+const normSpeech = (s) => String(s || '').toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}]/gu, '');
+function similarity(a, b) {
+  a = normSpeech(a); b = normSpeech(b); if (!a.length || !b.length) return 0;
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return 1 - prev[b.length] / Math.max(a.length, b.length);
+}
+async function transcribe(buf, lang) {
+  const key = process.env.GEMINI_API_KEY; if (!key) throw new Error('GEMINI_API_KEY is not set');
+  // 2026-12-12: gemini-2.5-flash-lite answers 404 "no longer available to new users" and points to 3.5-flash-lite
+  const errs = [];
+  for (const model of ['gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash']) {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify({ contents: [{ parts: [{ inlineData: { mimeType: 'audio/mp3', data: buf.toString('base64') } }, { text: `Transcribe this ${lang === 'ko' ? 'Korean' : lang} speech exactly as spoken, word for word. Write numbers and English words the way they are spoken. Output only the transcript.` }] }], generationConfig: { temperature: 0 } }),
+      signal: AbortSignal.timeout(120000),
+    }).catch((e) => ({ ok: false, status: 0, text: async () => e.message }));
+    if (!res.ok) { errs.push(`${model} ${res.status}: ${String(await res.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 200)}`); transcribe.lastError = errs.join(' || '); continue; }
+    const txt = (await res.json()).candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
+    if (txt) return txt.trim();
+  }
+  return null;   // the checker itself is down: do not block the video on it
+}
+// numbers and Latin letters are often written differently by the listener ("3" vs "삼", "QR" vs "큐알"): compare without them
+const forCheck = (s) => String(s || '').replace(/[0-9A-Za-z]+/g, ' ');
+const checkLog = [];   // [{ text, score, tries }] — read by run-day.js for the QA log
+
+async function synthVoice(voice, t, speakingRate) {
+  let buf = await synthChunk(voice, t, speakingRate);
+  // tempo (owner 2026-12-12: 1.1× the natural Gemini pace) — pitch is kept (atempo)
+  const tempo = Number(voice.tempo || 1);
+  const speed = (b) => {
+    if (tempo === 1) return b;
+    const tmp = path.join(require('os').tmpdir(), `tempo-${process.pid}-${Date.now()}`);
+    fs.writeFileSync(`${tmp}.in.mp3`, b);
+    execSync(`ffmpeg -y -loglevel error -i "${tmp}.in.mp3" -filter:a atempo=${tempo} -ar 24000 -ac 1 -c:a libmp3lame -q:a 2 "${tmp}.mp3"`);
+    const o = fs.readFileSync(`${tmp}.mp3`); fs.unlinkSync(`${tmp}.in.mp3`); fs.unlinkSync(`${tmp}.mp3`); return o;
+  };
+  if (!voice.check) return speed(buf);
+  const min = voice.check.min ?? 0.85, tries = voice.check.tries ?? 5;
+  let best = { buf, score: -1 };
+  for (let i = 0; i < tries; i++) {
+    if (i) buf = await synthChunk(voice, t, speakingRate);
+    const heard = await transcribe(buf, voice.check.lang || 'ko').catch(() => null);
+    if (heard == null) { best = { buf, score: null }; break; }
+    const score = Math.max(similarity(heard, t), similarity(forCheck(heard), forCheck(t)));
+    if (score > best.score) best = { buf, score, heard };
+    if (score >= min) break;
+    console.warn(`    voice check ${score.toFixed(2)} < ${min} (try ${i + 1}/${tries}): heard "${heard.slice(0, 80)}"`);
+  }
+  checkLog.push({ text: t.slice(0, 80), score: best.score, heard: best.score != null && best.score < min ? best.heard : undefined });
+  return speed(best.buf);
+}
+
 async function synthesize(text, lang, outFile, voices = VOICES, speakingRate = 1.0) {
   const voice = voices[lang] || VOICES[lang];
   // Plain text, one request per sentence, joined with a short real silence (clean, even breathing room).
@@ -151,7 +212,7 @@ async function synthesize(text, lang, outFile, voices = VOICES, speakingRate = 1
   const parts = [];
   for (const [i, sTxt] of sentences.entries()) {
     const f = sentences.length === 1 ? outFile : `${outFile}.part${i}.mp3`;
-    fs.writeFileSync(f, await synthChunk(voice, sTxt, speakingRate));
+    fs.writeFileSync(f, await synthVoice(voice, sTxt, speakingRate));
     parts.push(f);
   }
   if (parts.length > 1) {
@@ -246,6 +307,7 @@ async function narrate(form, lang, cacheDir, opts = {}) {
     const pre = premadeFile(lang, line.text);
     if (!opts.dryRun && opts.premade !== false && fs.existsSync(pre)) fs.copyFileSync(pre, file);
     else if (!fs.existsSync(file)) {
+      if (opts.onlyCached) continue;   // only listing the clips already made (avatar/voices-ci.js)
       if (opts.dryRun) {
         const sec = Math.max(1.2, Math.min(12, line.text.length / (lang === 'ko' ? 5.5 : 14)));   // rough speaking time
         execSync(`ffmpeg -y -loglevel error -f lavfi -i anullsrc=r=24000:cl=mono -t ${sec.toFixed(2)} -c:a libmp3lame -q:a 9 "${file}"`);
@@ -264,4 +326,4 @@ async function narrate(form, lang, cacheDir, opts = {}) {
   return clips;
 }
 
-module.exports = { premadeFile, geminiExhausted, setBudget, buildScript, narrate, synthesize, splitSentences, fillerClip, withFiller, fillersAtPauses, VOICES };
+module.exports = { checkLog, similarity, transcribe, forCheck, premadeFile, geminiExhausted, setBudget, buildScript, narrate, synthesize, splitSentences, fillerClip, withFiller, fillersAtPauses, VOICES };
