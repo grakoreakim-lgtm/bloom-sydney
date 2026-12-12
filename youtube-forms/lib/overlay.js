@@ -106,19 +106,58 @@ function findEl(selector) {
   if (m) return document.querySelectorAll(m[1])[Number(m[2])] || null;
   return document.querySelector(s);
 }
-function rectOf(selector) {
-  const parts = selector.split('||').map((x) => findEl(x)).filter(Boolean);
+// The box frames a field as one unit (owner 2026-12-12): a typing field's own title right above it and its small hint
+// right below are inside the box, so the ring never cuts through them. Radio/checkbox groups already frame the whole
+// row through the step's `hl` (fieldset / row), titles included. Text further away is left out (and stays readable).
+function fieldUnit(el) {
+  if (!/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) || /^(radio|checkbox|hidden)$/.test(el.type)) return [el];
+  const out = [el]; let box = el.getBoundingClientRect(); box = { l: box.left, r: box.right, t: box.top, b: box.bottom };
+  // text near the field: its own wrapper (two levels up), no inputs inside, short, visible
+  const root = (el.parentElement && el.parentElement.parentElement) || document.body;
+  const texts = [...root.querySelectorAll('label,legend,span,small,p,div,h3,h4')].filter((t) => {
+    if (t.contains(el) || t.querySelector('input,select,textarea,button,label,div,p')) return false;
+    const s = (t.textContent || '').trim(); const q = t.getBoundingClientRect();
+    return s.length > 0 && s.length < 160 && q.width > 0 && q.height > 0 && q.height < 64;
+  });
+  const isTitle = (t) => t.tagName === 'LABEL' || t.tagName === 'LEGEND' || /^H/.test(t.tagName) || (el.labels && [...el.labels].includes(t));
+  const across = (q) => q.right > box.l && q.left < box.r;
+  // upwards: a hint above the field, then the title; stop at the title (anything higher belongs to the field before)
+  for (let k = 0; k < 3; k++) {
+    const cand = texts.filter((t) => !out.includes(t)).map((t) => [t, t.getBoundingClientRect()]).filter(([, q]) => across(q) && q.bottom <= box.t + 2 && box.t - q.bottom < 30)
+      .sort((a, b) => b[1].bottom - a[1].bottom)[0];
+    if (!cand) break;
+    out.push(cand[0]); box.t = Math.min(box.t, cand[1].top); box.l = Math.min(box.l, cand[1].left); box.r = Math.max(box.r, cand[1].right);
+    if (isTitle(cand[0])) break;
+  }
+  // downwards: one small hint right under the field (a title there is the next field's)
+  const own = el.getBoundingClientRect();
+  const hint = texts.filter((t) => !out.includes(t) && !isTitle(t)).map((t) => [t, t.getBoundingClientRect()]).filter(([, q]) => q.right > own.left && q.left < own.right && q.top >= own.bottom - 2 && q.top - own.bottom < 22 && q.height < 48)
+    .sort((a, b) => a[1].top - b[1].top)[0];
+  if (hint) out.push(hint[0]);
+  return out;
+}
+function rectOf(selector, unit = false) {
+  let parts = selector.split('||').map((x) => findEl(x)).filter(Boolean);
   if (!parts.length) return null;
   parts[0].scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
+  if (unit) parts = parts.flatMap(fieldUnit);
   const rs = parts.map((e) => e.getBoundingClientRect());
   const L = Math.min(...rs.map((r) => r.left)), T = Math.min(...rs.map((r) => r.top)), R = Math.max(...rs.map((r) => r.right)), B = Math.max(...rs.map((r) => r.bottom));
   return { x: L + window.scrollX, y: T + window.scrollY, w: R - L, h: B - T, vx: L, vy: T };
 }
 function highlight(selector, pulse = true) {
-  install(); const r = rectOf(selector); const ring = document.getElementById('yt-ring'); const ar = document.getElementById('yt-arrow');
+  install(); const r = rectOf(selector, true); const ring = document.getElementById('yt-ring'); const ar = document.getElementById('yt-arrow');
   if (!r) { ring.style.display = 'none'; ar.className = 'yt-ov'; return null; }
-  const pad = 10;
-  Object.assign(ring.style, { display: 'block', left: (r.x - pad) + 'px', top: (r.y - pad) + 'px', width: (r.w + pad * 2) + 'px', height: (r.h + pad * 2) + 'px' });
+  // text that is not part of the box (a note under a button, the next section's title) is left out cleanly:
+  // the margin on that side shrinks so the ring stops just short of it instead of running through it
+  const pad = 10; let pt = pad, pb = pad;
+  for (const t of document.querySelectorAll('label,legend,span,small,p,div,h2,h3,h4,a')) {
+    if (t.closest('.yt-ov') || ![...t.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
+    const q = t.getBoundingClientRect(); if (!q.height || q.right <= r.vx - pad || q.left >= r.vx + r.w + pad) continue;
+    if (q.bottom > r.vy - pad && q.bottom <= r.vy + 1) pt = Math.min(pt, Math.max(2, r.vy - q.bottom - 1));
+    if (q.top < r.vy + r.h + pad && q.top >= r.vy + r.h - 1) pb = Math.min(pb, Math.max(2, q.top - (r.vy + r.h) - 1));
+  }
+  Object.assign(ring.style, { display: 'block', left: (r.x - pad) + 'px', top: (r.y - pt) + 'px', width: (r.w + pad * 2) + 'px', height: (r.h + pt + pb) + 'px' });
   ring.classList.toggle('pulse', pulse);
   Object.assign(ar.style, { left: (r.x + Math.min(r.w, 360) - 10) + 'px', top: (r.y - 62) + 'px' }); ar.className = 'yt-ov on';
   return r;
@@ -185,7 +224,7 @@ module.exports = {
     window.__ytOverlay = (function(){
       const OVERLAY_CSS = ${JSON.stringify(OVERLAY_CSS)}; const CURSOR_SVG = ${JSON.stringify(CURSOR_SVG)};
       ${install.toString()} const esc = ${esc.toString()}; const mark = ${mark.toString()};
-      ${setStep.toString()} ${setEasyPill.toString()} ${findEl.toString()} ${rectOf.toString()} ${highlight.toString()} ${clearHighlight.toString()}
+      ${setStep.toString()} ${setEasyPill.toString()} ${findEl.toString()} ${fieldUnit.toString()} ${rectOf.toString()} ${highlight.toString()} ${clearHighlight.toString()}
       ${callout.toString()} ${pause.toString()} ${hidePause.toString()} ${card.toString()} ${hideCard.toString()} ${moveCursor.toString()} ${clickCursor.toString()} ${setStrings.toString()} ${setZoom.toString()} const MARK_COLORS = ${JSON.stringify(MARK_COLORS)}; ${syncMark.toString()}
       return { install, setStep, setEasyPill, setStrings, highlight, clearHighlight, callout, pause, hidePause, card, hideCard, moveCursor, clickCursor, setZoom, mark: syncMark };
     })();

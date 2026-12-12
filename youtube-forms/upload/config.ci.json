@@ -56,6 +56,8 @@
       21
     ]
   },
+  "avatar": { "enabled": true, "character": "guide", "channels": ["ko", "en", "gov", "apps"] },
+  "_avatar": "Owner 2026-12-12 (§40): one shared guide character in a bottom corner of every tutorial (upload/avatar.js, avatar/track.py, kit in avatar/characters/<character>/). Owner OK on the sample 2026-12-12 (§47 addendum, private ops repo): on for NEW videos of the 따라하기 channels (channels); always in the corner badge, moves or hides when it would cover something. Public videos are not re-uploaded. run-day.js --avatar turns it on for one run anywhere.",
   "tts": {
     "maxMinutesPerVideo": 15,
     "speakingRate": 1,
@@ -119,6 +121,15 @@
       "forms": ["vjw", "sgac", "mdac", "tdac", "esta", "china-arrival", "vn-evisa"]
     },
     "_natural": "2026-12-11 owner: the most-watched Korean tutorials (views on 12-11: vjw 296, sgac 280, mdac 259, tdac 237, esta 222, china-arrival 136, vn-evisa 123) are remade in the natural voice (ElevenLabs Yoori, Eleven v4) without going over the monthly ElevenLabs quota (Creator 121,200 characters; the vocab comics come first, about 2,000 characters per tutorial). Used only by remakes: run-day.js --redo --forms <form>:ko (daily-videos inputs redo + forms), then the replace workflow (upload, then swap). New tutorials keep tts.voices.",
+    "sets": {
+      "gemini": {
+        "ko": { "provider": "gemini", "name": "Leda", "model": "gemini-3.1-flash-tts-preview", "split": false, "tempo": 1.1, "check": { "lang": "ko", "min": 0.85, "tries": 5 }, "prompt": "차분하고 친절한 안내 목소리로, 과장 없이 자연스럽게 한국어로 읽어 주세요. 지시문은 읽지 말고 아래 문장만 읽으세요:" },
+        "en": { "provider": "gemini", "name": "Leda", "model": "gemini-3.1-flash-tts-preview", "split": false, "tempo": 1.1, "check": { "lang": "en", "min": 0.85, "tries": 5 }, "prompt": "Read the following in a calm, friendly guide voice, natural and without exaggeration. Do not read this instruction, only the text below:" }
+      }
+    },
+    "_sets": "Owner 2026-12-12 (OWNER-RULES §40, follow-done-ops): Gemini 3.1 Flash TTS for the tutorials, like the vocab comics (§38): tempo 1.1, every clip transcribed and compared (5 tries). Used with run-day.js --voice-set gemini (sample first); tts.voices switches only after the owner OKs the sample.",
+    "setByChannel": { "ko": "gemini", "en": "gemini" },
+    "_setByChannel": "Owner OK 2026-12-12 (§40/§47): the daily NEW videos of the 따라하기 channels use tts.sets.gemini (other languages of a channel keep tts.voices). If Gemini fails, the usual fallback voice keeps the day going. gov/apps follow later (Gemini spend is shared with the vocab comics; see the private ops notes).",
     "voicesByChannel": {
       "wren": {
         "en": {
