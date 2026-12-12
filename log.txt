@@ -1,0 +1,5 @@
+✔ e_worried.png gemini-3-pro-image-preview
+✔ e_blink.png gemini-3-pro-image-preview
+✔ w_explain.png gemini-3-pro-image-preview
+✔ w_thumbs.png gemini-3-pro-image-preview
+mouth box (np.int64(426), np.int64(425), np.int64(597), np.int64(553)) eye box (np.int64(347), np.int64(227), np.int64(674), np.int64(410))
