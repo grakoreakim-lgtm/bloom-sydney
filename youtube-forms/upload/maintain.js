@@ -30,6 +30,21 @@ const AI_LINE = {
   en: '🎙 Narration uses an AI voice (Google TTS); the steps and content were checked by us.',
 };
 
+// YouTube answers 409 "A conflicting update occurred" when the same video is written again before the
+// previous write has settled (e.g. disclosure then affiliate/subscribe on the same video in one run).
+// Wait and retry those (and 5xx); quota and other errors still fail the run.
+async function updateVideo(yt, params) {
+  for (let i = 0; ; i++) {
+    try { return await yt.videos.update(params); } catch (e) {
+      const code = e?.response?.status || e?.code, msg = e?.response?.data?.error?.message || e.message || '';
+      const transient = code === 409 || /conflicting update/i.test(msg) || (code >= 500 && code < 600);
+      if (!transient || i >= 4) throw e;
+      console.log(`  … ${params?.requestBody?.id}: ${msg.slice(0, 60)} — retry ${i + 1}/4 in ${5 * (i + 1)}s`);
+      await new Promise((r) => setTimeout(r, 5000 * (i + 1)));
+    }
+  }
+}
+
 async function ourVideos(yt) {
   const ch = (await yt.channels.list({ part: ['contentDetails'], mine: true })).data.items?.[0];
   const ids = []; let pageToken;
@@ -57,12 +72,12 @@ async function disclosure(yt, videos, lang) {
       const lines = sn.description.split('\n');
       const tagAt = lines.findIndex((l) => l.trim().startsWith('#'));   // keep hashtags last
       if (tagAt >= 0) lines.splice(tagAt, 0, line, ''); else lines.push('', line);
-      await yt.videos.update({ part: ['snippet'], requestBody: { id: v.id, snippet: { title: sn.title, description: lines.join('\n').slice(0, 4990), tags: sn.tags, categoryId: sn.categoryId, defaultLanguage: sn.defaultLanguage } } });
+      await updateVideo(yt, { part: ['snippet'], requestBody: { id: v.id, snippet: { title: sn.title, description: lines.join('\n').slice(0, 4990), tags: sn.tags, categoryId: sn.categoryId, defaultLanguage: sn.defaultLanguage } } });
       parts.push('description');
     }
     if (needFlag) {
       const status = { privacyStatus: st.privacyStatus, embeddable: st.embeddable, license: st.license, publicStatsViewable: st.publicStatsViewable, selfDeclaredMadeForKids: false, containsSyntheticMedia: true, ...(st.publishAt ? { publishAt: st.publishAt } : {}) };
-      await yt.videos.update({ part: ['status'], requestBody: { id: v.id, status } });
+      await updateVideo(yt, { part: ['status'], requestBody: { id: v.id, status } });
       parts.push('AI flag');
     }
     n++; console.log(`  ✔ ${v.id} ${parts.join(' + ')}  ${sn.title.slice(0, 50)}`);
@@ -135,7 +150,7 @@ async function affiliate(yt, videos, lang, seo, ch) {
     const d = sn.description.split('\n');
     const at = Math.max(0, d.findIndex((x) => /^📌/.test(x)) + 1) || Math.min(2, d.length);   // right after the official-site line
     d.splice(at, 0, ...lines, '');
-    await yt.videos.update({ part: ['snippet'], requestBody: { id: v.id, snippet: { title: sn.title, description: d.join('\n').slice(0, 4990), tags: sn.tags, categoryId: sn.categoryId, defaultLanguage: sn.defaultLanguage } } });
+    await updateVideo(yt, { part: ['snippet'], requestBody: { id: v.id, snippet: { title: sn.title, description: d.join('\n').slice(0, 4990), tags: sn.tags, categoryId: sn.categoryId, defaultLanguage: sn.defaultLanguage } } });
     n++; console.log(`  ✔ affiliate → ${v.id} (${form || 'general'})  ${sn.title.slice(0, 40)}`);
   }
   console.log(`  affiliate: ${n} video(s) updated`);
@@ -146,7 +161,7 @@ async function paidLabel(yt, videos) {
   for (const v of videos) {
     const sn = v.snippet; if (!re.test(sn.title)) continue;
     const d = sn.description.replace(/^(📌 공식 사이트)\s*\(무료\)/m, '$1').replace(/^(📌 Official site)\s*\(free\)/im, '$1'); if (d === sn.description) continue;
-    await yt.videos.update({ part: ['snippet'], requestBody: { id: v.id, snippet: { title: sn.title, description: d, tags: sn.tags, categoryId: sn.categoryId, defaultLanguage: sn.defaultLanguage } } });
+    await updateVideo(yt, { part: ['snippet'], requestBody: { id: v.id, snippet: { title: sn.title, description: d, tags: sn.tags, categoryId: sn.categoryId, defaultLanguage: sn.defaultLanguage } } });
     sn.description = d; n++; console.log(`  ✔ paid label → ${v.id} (${v.status.privacyStatus})  ${sn.title.slice(0, 50)}`);
   }
   console.log(`  paidlabel: ${n} video(s) updated`);
@@ -184,7 +199,7 @@ async function relink(yt, videos) {
     const sn = v.snippet; let d = sn.description;
     for (const r of map) if (v.id !== idOf(r.old)) d = d.split(idOf(r.old)).join(idOf(r.new));
     if (d === sn.description) continue;
-    await yt.videos.update({ part: ['snippet'], requestBody: { id: v.id, snippet: { title: sn.title, description: d, tags: sn.tags, categoryId: sn.categoryId, defaultLanguage: sn.defaultLanguage } } });
+    await updateVideo(yt, { part: ['snippet'], requestBody: { id: v.id, snippet: { title: sn.title, description: d, tags: sn.tags, categoryId: sn.categoryId, defaultLanguage: sn.defaultLanguage } } });
     sn.description = d; n++; console.log(`  ✔ relinked → ${v.id} (${v.status.privacyStatus})  ${sn.title.slice(0, 50)}`);
   }
   console.log(`  relink: ${n} video(s) updated`);
@@ -198,7 +213,7 @@ async function subscribeLink(yt, videos, ch, lang) {
     const d = sn.description.split('\n');
     let at = d.findIndex((x) => /^(구독하면|Subscribe —)/.test(x)); at = at >= 0 ? at + 1 : d.findIndex((x) => x.trim().startsWith('#'));
     if (at < 0) d.push('', line); else d.splice(at, 0, line);
-    await yt.videos.update({ part: ['snippet'], requestBody: { id: v.id, snippet: { title: sn.title, description: d.join('\n').slice(0, 4990), tags: sn.tags, categoryId: sn.categoryId, defaultLanguage: sn.defaultLanguage } } });
+    await updateVideo(yt, { part: ['snippet'], requestBody: { id: v.id, snippet: { title: sn.title, description: d.join('\n').slice(0, 4990), tags: sn.tags, categoryId: sn.categoryId, defaultLanguage: sn.defaultLanguage } } });
     sn.description = d.join('\n'); n++; console.log(`  ✔ subscribe link → ${v.id}  ${sn.title.slice(0, 40)}`);
   }
   console.log(`  subscribe: ${n} video(s) updated`);
@@ -220,7 +235,7 @@ async function titleYear(yt, videos, ch) {
     const loc = (await yt.videos.list({ part: ['localizations'], id: [v.id] })).data.items?.[0]?.localizations || {};
     const locHit = Object.values(loc).some((l) => has(l.title));
     for (const l of Object.values(loc)) if (has(l.title)) l.title = swap(l.title).slice(0, 100);
-    await yt.videos.update({ part: locHit ? ['snippet', 'localizations'] : ['snippet'], requestBody: { id: v.id, snippet: { title, description: sn.description, tags: sn.tags, categoryId: sn.categoryId, defaultLanguage: sn.defaultLanguage }, ...(locHit ? { localizations: loc } : {}) } });
+    await updateVideo(yt, { part: locHit ? ['snippet', 'localizations'] : ['snippet'], requestBody: { id: v.id, snippet: { title, description: sn.description, tags: sn.tags, categoryId: sn.categoryId, defaultLanguage: sn.defaultLanguage }, ...(locHit ? { localizations: loc } : {}) } });
     n++; console.log(`  YEAR ${ch} ✔ ${v.id}  ${sn.title}  →  ${title}${locHit ? '  (+ localized titles)' : ''}`);
   }
   if (!dry) console.log(`  YEAR ${ch}: ${n} updated, ${Math.max(0, hit.length - n)} left`);
