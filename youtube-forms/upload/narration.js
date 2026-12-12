@@ -160,13 +160,15 @@ function similarity(a, b) {
 }
 async function transcribe(buf, lang) {
   const key = process.env.GEMINI_API_KEY; if (!key) throw new Error('GEMINI_API_KEY is not set');
-  for (const model of ['gemini-2.5-flash', 'gemini-2.5-flash-lite']) {
+  // 2026-12-12: gemini-2.5-flash-lite answers 404 "no longer available to new users" and points to 3.5-flash-lite
+  const errs = [];
+  for (const model of ['gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash']) {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify({ contents: [{ parts: [{ inlineData: { mimeType: 'audio/mp3', data: buf.toString('base64') } }, { text: `Transcribe this ${lang === 'ko' ? 'Korean' : lang} speech exactly as spoken, word for word. Write numbers and English words the way they are spoken. Output only the transcript.` }] }], generationConfig: { temperature: 0 } }),
       signal: AbortSignal.timeout(120000),
     }).catch((e) => ({ ok: false, status: 0, text: async () => e.message }));
-    if (!res.ok) { transcribe.lastError = `${model} ${res.status}: ${String(await res.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 300)}`; continue; }
+    if (!res.ok) { errs.push(`${model} ${res.status}: ${String(await res.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 200)}`); transcribe.lastError = errs.join(' || '); continue; }
     const txt = (await res.json()).candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('') || '';
     if (txt) return txt.trim();
   }
