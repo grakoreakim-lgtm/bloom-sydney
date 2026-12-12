@@ -716,5 +716,35 @@
   "form": "phrases:wren-holiday-plan",
   "idx": 1,
   "date": "2026-12-12"
+ },
+ "rOmQoq2Y8L4": {
+  "main": "hdrrJdiMf-Q",
+  "phraseMain": "UIm8_ie1HHg",
+  "funnel": "vjw",
+  "channel": "en",
+  "lang": "en",
+  "form": "phrases:jp-convenience-comic-en",
+  "idx": 6,
+  "date": "2026-12-13"
+ },
+ "GtP9fGzjpcU": {
+  "main": "hdrrJdiMf-Q",
+  "phraseMain": "UIm8_ie1HHg",
+  "funnel": "vjw",
+  "channel": "en",
+  "lang": "en",
+  "form": "phrases:jp-convenience-comic-en",
+  "idx": 7,
+  "date": "2026-12-13"
+ },
+ "d3umnrl886k": {
+  "main": "SQlQ8Ev1IFo",
+  "phraseMain": "3K-wKeOSbqg",
+  "funnel": "vjw",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:jp-convenience-comic",
+  "idx": 6,
+  "date": "2026-12-13"
  }
 }
