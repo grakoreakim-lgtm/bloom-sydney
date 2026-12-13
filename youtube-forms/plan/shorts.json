@@ -746,5 +746,25 @@
   "form": "phrases:jp-convenience-comic",
   "idx": 6,
   "date": "2026-12-13"
+ },
+ "kBTKQixarJU": {
+  "main": "SQlQ8Ev1IFo",
+  "phraseMain": "3K-wKeOSbqg",
+  "funnel": "vjw",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:jp-convenience-comic",
+  "idx": 7,
+  "date": "2026-12-14"
+ },
+ "eUJ0sJQdXFk": {
+  "main": "hdrrJdiMf-Q",
+  "phraseMain": "klrxh2P4zl4",
+  "funnel": "vjw",
+  "channel": "en",
+  "lang": "en",
+  "form": "phrases:jp-airport-en",
+  "idx": 1,
+  "date": "2026-12-14"
  }
 }
