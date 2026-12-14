@@ -385,7 +385,76 @@ if (SHORTS_ONLY && !opt('retitle') && !opt('series-link')) (async () => {
   if (flag('upload') && flag('public')) await uploadShorts(files, null);
 })().catch((e) => { console.error(e.stderr?.toString() || e); process.exit(1); });
 
-if (!opt('retitle') && !opt('series-link') && !flag('thumb-only') && !SHORTS_ONLY) (async () => {
+// ---------- --volume (owner 2026-12-12, OWNER-RULES §29/§45-5): this unit's three voice-only parts for the "권" long video ----------
+// upload/vocab-volume.js joins the parts of several units (title card, music, before-sleep review, chapters). Per §29:
+//   ① story   — every panel's mixed line (audio/<lang>/Pnn.mp3), the guess beat, then the small word/meaning box (= Round 1, no hook)
+//   ② words   — each word on its panel picture: English → pause → meaning (narrator clip audio/<lang>/M_<word>.mp3) → English again
+//   ③ english — every panel's English line, a little slower, with a pause after it
+// Writes out/vocab/<ID>-<lang>/<ID>.vol.{story,words,english}.mp4 + <ID>.vol.json. No music, no progress bar, no chips (§43).
+const VOLUME = flag('volume');
+const VOL_TXT = { ko: { story: ['① 이야기로 듣기', '영어 단어가 나오면 뜻을 먼저 짐작해 보세요'], words: ['② 단어 익히기', '영어 → 잠깐 생각 → 뜻'], english: ['③ 영어로만 듣기', '눈 감고 들어도 괜찮아요'], unit: (n) => `${n}과` } }[LANG];
+const mClip = (w) => path.join(UNIT, 'audio', LANG, `M_${w.word.replace(/\W+/g, '_').replace(/^_|_$/g, '')}.mp3`);
+if (VOLUME) (async () => {
+  if (!VOL_TXT) throw new Error(`--volume: no volume texts for "${LANG}" yet (ko only)`);
+  const miss = U.words.filter((w) => !fs.existsSync(mClip(w))).map((w) => path.relative(UNIT, mClip(w)));
+  if (miss.length) { console.log(`QA FAIL (volume) — meaning clips missing (vocab-comics scripts/meaning_voice.py):\n${miss.map((x) => '  ✖ ' + x).join('\n')}`); process.exit(1); }
+  const { encodeScenes } = require('./vocab-scenes');
+  const browser = await chromium.launch(); const page = await browser.newPage({ viewport: { width: W, height: H } });
+  const render = async (html) => { const o = tmp('png'), f = o.replace(/\.png$/, '.html'); fs.writeFileSync(f, `<!doctype html><meta charset="utf-8">${html}`);
+    await page.goto(`file://${f}`); await page.evaluate(() => document.fonts.ready); await page.screenshot({ path: o, omitBackground: true }); return o; };
+  const renderGloss = async (html) => { const ov = await render(html);   // same as the daily build: overlay + rounded mask of #gloss for the blurred backdrop
+    const r = await page.evaluate(() => { const b = document.getElementById('gloss').getBoundingClientRect(); const g = document.getElementById('gloss');
+      document.body.style.background = '#000'; [...document.body.children].forEach((e) => { if (e !== g) e.style.visibility = 'hidden'; });
+      g.style.background = '#fff'; g.style.boxShadow = 'none'; g.style.border = '2px solid #fff'; g.style.color = '#fff'; g.querySelectorAll('*').forEach((e) => { e.style.color = '#fff'; });
+      const ev = (v) => v + (v % 2); const x = Math.floor(b.x / 2) * 2, y = Math.floor(b.y / 2) * 2; return { x, y, w: ev(Math.ceil(b.right) - x), h: ev(Math.ceil(b.bottom) - y) }; });
+    const mask = tmp('png'); await page.screenshot({ path: mask, clip: { x: r.x, y: r.y, width: r.w, height: r.h } });
+    return { ov, blur: { ...r, mask } }; };
+  const wa = (w) => ({ f: aud(wordOf[w].audio), d: wordOf[w].audio_sec || dur(aud(wordOf[w].audio)) });
+  const head = async (k) => ({ img: OPEN, parts: [{ ov: await render(roundCard(`${VOL_TXT.unit(Number(U.unit))} · ${U.title_local}`, VOL_TXT[k][0], VOL_TXT[k][1])), d: 2.6 }], sounds: [] });
+  const parts = {};
+  // ① story
+  { const sc = [await head('story')];
+    for (const p of U.panels) {
+      const lines = arr(p.step1), pos = arr(p.speaker_position), sounds = []; const sv = await sentenceVoice(p);
+      if (!sv) throw new Error(`panel ${p.panel}: no mixed line voice`);
+      sounds.push({ f: sv.f, at: 0.6 }); const dA = 0.6 + sv.d + 0.5 + 0.4, dQ = Number(cfg.vocabGuessSec) || 2.5;
+      let tw = dA + dQ + 0.3; p.target_words.forEach((x) => { sounds.push({ f: wa(x).f, at: tw }); tw += wa(x).d + 0.5; });
+      const b1 = say(lines.map((l) => hi(l, p.target_words)), pos), G = await renderGloss(page0(b1 + glossBox(p.target_words.map((x) => wordOf[x]))));
+      sc.push({ img: pic(p.image), parts: [{ ov: await render(page0(b1)), d: dA }, { ov: await render(page0(b1 + guessTag())), d: dQ }, { ov: G.ov, blur: G.blur, d: Math.max(2.4, tw - dA - dQ + 0.8) }], sounds });
+    }
+    parts.story = sc; }
+  // ② words (story order)
+  { const sc = [await head('words')];
+    const card = (w, show) => page0(`${shade(0.45)}<div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border:8px solid ${INK};border-radius:48px;padding:50px 90px;text-align:center;min-width:900px;box-shadow:0 14px 0 rgba(29,36,51,.3)">
+      <div style="font-size:${w.word.length > 10 ? 120 : 150}px;line-height:1.1">${esc(w.word)}</div>
+      <div style="font-size:${w.meaning.length > 22 ? 54 : w.meaning.length > 12 ? 68 : 84}px;margin-top:22px;max-width:1300px;${show ? '' : 'visibility:hidden'}"><span style="background:${YEL};border-radius:16px;padding:0 22px;box-decoration-break:clone;-webkit-box-decoration-break:clone">${esc(w.meaning)}</span></div></div>`);
+    for (const w of U.words) {
+      const e = wa(w.word), m = { f: mClip(w), d: dur(mClip(w)) }, dA = 0.5 + e.d + 2.5;
+      sc.push({ img: pic(panelOf(w.panel).image), parts: [{ ov: await render(card(w, false)), d: dA }, { ov: await render(card(w, true)), d: 0.3 + m.d + 0.6 + e.d + 1.0 }],
+        sounds: [{ f: e.f, at: 0.5 }, { f: m.f, at: dA + 0.3 }, { f: e.f, at: dA + 0.3 + m.d + 0.6 }] });
+    }
+    parts.words = sc; }
+  // ③ english (a little slower: atempo 0.9)
+  { const sc = [await head('english')];
+    for (const p of U.panels) {
+      const pv = panelVoice(p), slow = path.join(TTSDIR, `slow-${ID}-P${p.panel}.wav`);
+      if (!fs.existsSync(slow)) sh(`ffmpeg -y -loglevel error -i "${pv.f}" -af atempo=0.9 -ar 44100 -ac 1 "${slow}"`);
+      const d = dur(slow), en = arr(p.step3).map((l) => hi(l, p.target_words, true)).join('<br>');
+      sc.push({ img: pic(p.image), parts: [{ ov: await render(page0(bubble(en, arr(p.speaker_position)[0], { en: true }))), d: 0.5 + d + 1.5 }], sounds: [{ f: slow, at: 0.5 }] });
+    }
+    parts.english = sc; }
+  await browser.close();
+  const info = { unit: ID, lang: LANG, series: U.series, n: Number(U.unit), title: U.title_local, parts: [], words: U.words.map((w) => ({ word: w.word, meaning: w.meaning, en: aud(w.audio), m: mClip(w), img: pic(panelOf(w.panel).image) })) };
+  for (const k of ['story', 'words', 'english']) {
+    const f = path.join(OUT, `${ID}.vol.${k}.mp4`); const d = encodeScenes(parts[k], f, { tmpDir: path.join(TMP, k), W, H, FPS, log: console.log });
+    info.parts.push({ name: k, label: VOL_TXT[k][0], file: f, d }); console.log(`✔ ${f} (${mmss(d)})`);
+  }
+  fs.writeFileSync(path.join(OUT, `${ID}.vol.json`), JSON.stringify(info, null, 1));
+  fs.rmSync(TMP, { recursive: true, force: true });
+  console.log(`VOLUME PARTS OK ${ID} ${LANG} — ${mmss(info.parts.reduce((a, x) => a + x.d, 0))}`);
+})().catch((e) => { console.error(e.stderr?.toString() || e); process.exit(1); });
+
+if (!opt('retitle') && !opt('series-link') && !flag('thumb-only') && !SHORTS_ONLY && !VOLUME) (async () => {
   const browser = SRTFOR ? { close() {} } : await chromium.launch();
   const page = SRTFOR ? null : await browser.newPage({ viewport: { width: W, height: H } });
   const render = async (html, out, opaque) => { if (SRTFOR) return null; const o = out || tmp('png'), f = o.replace(/\.png$/, '.html'); fs.writeFileSync(f, `<!doctype html><meta charset="utf-8">${html}`);
