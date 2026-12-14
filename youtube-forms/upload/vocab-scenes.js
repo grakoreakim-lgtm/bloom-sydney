@@ -19,7 +19,7 @@ function encodeScenes(scenes, out, { tmpDir, W = 1920, H = 1080, FPS = 30, log =
     const o = tmp('mp4'), n = Math.max(1, Math.round(s.d * FPS)); let t = 0;
     const ins = s.parts.map((p) => `-loop 1 -t ${s.d.toFixed(3)} -i "${p.ov}"`).join(' '), masks = s.parts.filter((p) => p.blur);
     const mIns = masks.map((p) => `-loop 1 -t ${s.d.toFixed(3)} -i "${p.blur.mask}"`).join(' ');
-    const zoom = s.still ? `scale=${Math.round(W * 1.04 / 2) * 2}:${Math.round(H * 1.04 / 2) * 2},crop=${W}:${H},fps=${FPS}` : `scale=${W * 2}:${H * 2},zoompan=z='1+0.05*on/${n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${n}:s=${W}x${H}:fps=${FPS}`;
+    const zoom = s.still ? `scale=${Math.round(W * 1.08 / 2) * 2}:${Math.round(H * 1.08 / 2) * 2},crop=${W}:${H},fps=${FPS}` : `scale=${W * 2}:${H * 2},zoompan=z='1+0.05*on/${n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${n}:s=${W}x${H}:fps=${FPS}`;
     let chain = `[0:v]${zoom}${s.dim ? `,eq=brightness=${-s.dim}:saturation=${1 - s.dim}` : ''}[b0]`;
     s.parts.forEach((p, k) => { const en = `enable='between(t,${t.toFixed(3)},${(t + p.d - 0.001).toFixed(3)})'`; let src = `b${k}`;
       if (p.blur) { const B = p.blur, mi = s.parts.length + 1 + masks.indexOf(p);

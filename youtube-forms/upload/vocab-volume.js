@@ -92,7 +92,7 @@ const FONT = "'Noto Sans CJK KR','Pretendard','Noto Sans KR',system-ui,sans-seri
       <div style="position:absolute;right:50px;bottom:40px;font-size:32px;color:rgba(255,255,255,.55);font-weight:700">${w.unit}과</div>`;
     for (const w of words) {
       const de = dur(w.en), dm = dur(w.m), tA = 0.5 + de + 2.0;
-      sc.push({ img: w.img, still: true, dim: 0.45, parts: [{ ov: await render(card(w, false)), d: tA }, { ov: await render(card(w, true)), d: 0.3 + dm + 1.4 }], sounds: [{ f: w.en, at: 0.5 }, { f: w.m, at: tA + 0.3 }] });
+      sc.push({ img: w.img, still: true, dim: 0.6, parts: [{ ov: await render(card(w, false)), d: tA }, { ov: await render(card(w, true)), d: 0.3 + dm + 1.4 }], sounds: [{ f: w.en, at: 0.5 }, { f: w.m, at: tA + 0.3 }] });
     }
     const d = encodeScenes(sc, f, { tmpDir: path.join(TMP, 'rv'), log: console.log }); segs.push({ file: f, d, chapter: TXT.reviewCh });
   }
