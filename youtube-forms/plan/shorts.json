@@ -766,5 +766,35 @@
   "form": "phrases:jp-airport-en",
   "idx": 1,
   "date": "2026-12-14"
+ },
+ "N0FLH47rs2U": {
+  "main": "hdrrJdiMf-Q",
+  "phraseMain": "klrxh2P4zl4",
+  "funnel": "vjw",
+  "channel": "en",
+  "lang": "en",
+  "form": "phrases:jp-airport-en",
+  "idx": 2,
+  "date": "2026-12-15"
+ },
+ "ZBoJt8eTKQw": {
+  "main": "hdrrJdiMf-Q",
+  "phraseMain": "klrxh2P4zl4",
+  "funnel": "vjw",
+  "channel": "en",
+  "lang": "en",
+  "form": "phrases:jp-airport-en",
+  "idx": 3,
+  "date": "2026-12-15"
+ },
+ "7ssUp-9WY18": {
+  "main": "SQlQ8Ev1IFo",
+  "phraseMain": "B170eBBWtEA",
+  "funnel": "vjw",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:jp-airport",
+  "idx": 1,
+  "date": "2026-12-15"
  }
 }
