@@ -889,5 +889,47 @@
   "form": "phrases:jp-airport",
   "idx": 3,
   "date": "2026-12-17"
+ },
+ "rAOblsRsQA4": {
+  "main": "n8bXlDaYjdw",
+  "channel": "mdko",
+  "lang": "ko",
+  "form": "vocab:IE_U01",
+  "date": "2026-12-16"
+ },
+ "GKEWmVoFz5I": {
+  "main": "n8bXlDaYjdw",
+  "channel": "mdko",
+  "lang": "ko",
+  "form": "vocab:IE_U01",
+  "date": "2026-12-16"
+ },
+ "DjbyWHdIqC8": {
+  "main": "n8bXlDaYjdw",
+  "channel": "mdko",
+  "lang": "ko",
+  "form": "vocab:IE_U01",
+  "date": "2026-12-16"
+ },
+ "DwLlxeva-2M": {
+  "main": "MbaRVt76lb4",
+  "channel": "mdko",
+  "lang": "ko",
+  "form": "vocab:TF_U01",
+  "date": "2026-12-16"
+ },
+ "6RhVvlx8sv8": {
+  "main": "MbaRVt76lb4",
+  "channel": "mdko",
+  "lang": "ko",
+  "form": "vocab:TF_U01",
+  "date": "2026-12-16"
+ },
+ "KNX7XXmpc1Q": {
+  "main": "MbaRVt76lb4",
+  "channel": "mdko",
+  "lang": "ko",
+  "form": "vocab:TF_U01",
+  "date": "2026-12-16"
  }
 }
