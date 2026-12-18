@@ -394,6 +394,15 @@ if (SHORTS_ONLY && !opt('retitle') && !opt('series-link')) (async () => {
 const VOLUME = flag('volume');
 const VOL_TXT = { ko: { story: ['① 이야기로 듣기', '영어 단어가 나오면 뜻을 먼저 짐작해 보세요'], words: ['② 단어 익히기', '영어 → 잠깐 생각 → 뜻'], english: ['③ 영어로만 듣기', '눈 감고 들어도 괜찮아요'], unit: (n) => `${n}과` } }[LANG];
 const mClip = (w) => path.join(UNIT, 'audio', LANG, `M_${w.word.replace(/\W+/g, '_').replace(/^_|_$/g, '')}.mp3`);
+// --volume-info: only this unit's word data for the volume Shorts (upload/vocab-volume.js --shorts) — no rendering
+if (flag('volume-info')) {
+  const miss = U.words.filter((w) => !fs.existsSync(mClip(w))).map((w) => path.relative(UNIT, mClip(w)));
+  if (miss.length) { console.log(`QA FAIL (volume) — meaning clips missing (vocab-comics scripts/meaning_voice.py):\n${miss.map((x) => '  ✖ ' + x).join('\n')}`); process.exit(1); }
+  const info = { unit: ID, lang: LANG, series: U.series, n: Number(U.unit), title: U.title_local, open: OPEN,
+    words: U.words.map((w) => ({ word: w.word, meaning: w.meaning, en: aud(w.audio), m: mClip(w), img: pic(panelOf(w.panel).image) })) };
+  fs.writeFileSync(path.join(OUT, `${ID}.volinfo.json`), JSON.stringify(info, null, 1)); fs.rmSync(TMP, { recursive: true, force: true });
+  console.log(`VOLUME INFO OK ${ID} ${LANG} (${info.words.length} words)`); process.exit(0);
+}
 if (VOLUME) (async () => {
   if (!VOL_TXT) throw new Error(`--volume: no volume texts for "${LANG}" yet (ko only)`);
   const miss = U.words.filter((w) => !fs.existsSync(mClip(w))).map((w) => path.relative(UNIT, mClip(w)));

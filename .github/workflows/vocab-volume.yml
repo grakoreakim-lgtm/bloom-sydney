@@ -11,6 +11,9 @@ on:
       lang: { description: 'language (ko only for now)', required: true, default: 'ko' }
       commute: { description: '20-minute version (words only) instead of the long one', type: boolean, default: false }
       upload: { description: 'upload (private)', type: boolean, default: true }
+      shorts: { description: 'one ~40 s Short per unit instead (keep units to 1-2 a run)', type: boolean, default: false }
+      main: { description: 'Shorts: video id of the volume they point to', required: false, default: '' }
+      public: { description: 'Shorts: upload public (only after the owner OK)', type: boolean, default: false }
 
 permissions:
   contents: read
@@ -46,10 +49,13 @@ jobs:
           LG: ${{ github.event.inputs.lang }}
           CM: ${{ github.event.inputs.commute }}
           UP: ${{ github.event.inputs.upload }}
+          SH: ${{ github.event.inputs.shorts }}
+          MN: ${{ github.event.inputs.main }}
+          PB: ${{ github.event.inputs.public }}
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
         run: |
           set -o pipefail
-          node upload/vocab-volume.js "$SR" "$RG" --vol "$VL" --lang "${LG:-ko}" --config upload/config.ci.json $([ "$CM" = "true" ] && echo --commute) $([ "$UP" = "true" ] && echo --upload) | tee -a $GITHUB_STEP_SUMMARY
+          node upload/vocab-volume.js "$SR" "$RG" --vol "$VL" --lang "${LG:-ko}" --config upload/config.ci.json $([ "$CM" = "true" ] && echo --commute) $([ "$UP" = "true" ] && echo --upload) $([ "$SH" = "true" ] && echo --shorts) $([ -n "$MN" ] && echo --main "$MN") $([ "$PB" = "true" ] && echo --public) | tee -a $GITHUB_STEP_SUMMARY
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: 'vocab-volume-${{ github.run_id }}', path: "youtube-forms/out/vocab/*-vol*/*.png\nyoutube-forms/out/vocab/*-vol*/*.txt\nyoutube-forms/out/vocab/*-vol*/*.json", retention-days: 14, if-no-files-found: ignore }
+        with: { name: 'vocab-volume-${{ github.run_id }}', path: "youtube-forms/out/vocab/*-vol*/*.png\nyoutube-forms/out/vocab/*-vol*/*.txt\nyoutube-forms/out/vocab/*-vol*/*.json\nyoutube-forms/out/vocab/*-vol*-shorts/*.mp4", retention-days: 14, if-no-files-found: ignore }

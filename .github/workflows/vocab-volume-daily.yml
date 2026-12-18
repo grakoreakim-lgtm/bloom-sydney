@@ -1,0 +1,45 @@
+# Vocab "권" Shorts, one a day (OWNER-RULES §29; owner OK 2026-12-18): vocab/volume-today.js reads vocab/volumes.json and
+# uploads today's Short (public, pointing to the volume). 08:50 UTC = 16:50 Malaysia, after the 16:20 Wren upload (§46).
+name: vocab-volume-daily
+
+on:
+  schedule:
+    - cron: '50 8 * * *'
+  workflow_dispatch:
+    inputs:
+      date: { description: 'Malaysia date to act as (YYYY-MM-DD), empty = today', required: false, default: '' }
+
+permissions:
+  contents: read
+
+concurrency: { group: vocab-volume-daily, cancel-in-progress: false }
+
+jobs:
+  short:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults: { run: { working-directory: youtube-forms } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Install
+        run: |
+          npm install --no-audit --no-fund
+          npm install --no-save playwright@1.50.0
+          npx playwright install --with-deps chromium
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-cjk > /dev/null
+      - name: Write secrets
+        env:
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
+          YT_REFRESH_TOKEN_MDKO: ${{ secrets.YT_REFRESH_TOKEN_MDKO }}
+          YT_REFRESH_TOKEN_MDJA: ${{ secrets.YT_REFRESH_TOKEN_MDJA }}
+          YT_REFRESH_TOKEN_MDZH: ${{ secrets.YT_REFRESH_TOKEN_MDZH }}
+        run: node upload/secrets-from-env.js
+      - name: Today's Short
+        env:
+          DT: ${{ github.event.inputs.date }}
+        run: |
+          set -o pipefail
+          node vocab/volume-today.js $([ -n "$DT" ] && echo --date "$DT") --config upload/config.ci.json | tee -a $GITHUB_STEP_SUMMARY

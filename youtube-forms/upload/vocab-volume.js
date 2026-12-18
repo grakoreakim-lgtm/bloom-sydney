@@ -6,7 +6,12 @@
 //   English → 2 s → meaning, ~5 s a word) → end card, one quiet music track under all of it, ducked under the voices.
 // --commute (20-min version, "출퇴근길/등굣길"): title card → the ② words part of every unit → end card. Not a re-upload of the
 //   long one with a new title (§29): it is a different, shorter video.
-// Upload: always PRIVATE (the owner sees the first volume before anything goes public, §45-5); JR = made for kids.
+// --shorts (§29 "쇼츠"): one vertical Short (~40 s) per unit in the range — new first frame, then up to 7 of its words
+//   (English → think → meaning), end card pointing to the volume (--main <videoId>). Upload private unless --public; keep the
+//   range to 1–2 units a run (§45-8, and each upload costs 1,600 quota units). JR is made for kids: YouTube allows no "related
+//   video" there, so only the description's first line points to the volume.
+// Upload: PRIVATE (the owner sees the first volume before anything goes public, §45-5); --public (after that OK) then makes it
+//   public and adds it to its situation playlist (vocab/volume-publish.js). JR = made for kids.
 // Titles follow §45-5 ("단어 수 + 이야기로 외우는 + 틀어 두는 상황"), with the real length — no "저절로 외워진다"-type claims (§29).
 const fs = require('fs');
 const path = require('path');
@@ -17,9 +22,9 @@ const { pickBgm } = require('./mux');
 const argv = process.argv.slice(2);
 const flag = (k) => argv.includes(`--${k}`);
 const opt = (k, d) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : d; };
-const [SERIES, RANGE] = argv.filter((a, i) => !a.startsWith('--') && !['--lang', '--vol', '--config'].includes(argv[i - 1]));
+const [SERIES, RANGE] = argv.filter((a, i) => !a.startsWith('--') && !['--lang', '--vol', '--config', '--main'].includes(argv[i - 1]));
 if (!/^[A-Z]{2}$/.test(SERIES || '') || !/^\d+-\d+$/.test(RANGE || '')) { console.error('usage: vocab-volume.js JR 1-8 [--lang ko] [--vol 1] [--commute] [--rebuild] [--upload]'); process.exit(1); }
-const LANG = opt('lang', 'ko'), VOL = Number(opt('vol', 1)), COMMUTE = flag('commute');
+const LANG = opt('lang', 'ko'), VOL = Number(opt('vol', 1)), COMMUTE = flag('commute'), SHORTS = flag('shorts'), MAIN = opt('main', '');
 const CFG_FILE = opt('config', path.join(__dirname, 'config.ci.json'));
 const cfg = JSON.parse(fs.readFileSync(CFG_FILE, 'utf8'));
 const ROOT = path.join(__dirname, '..');
@@ -41,11 +46,14 @@ const TXT = { ko: {
   leadCommute: (n, units) => `만화 영단어 ${units}의 단어 ${n}개를 영어 → 뜻 → 영어 순서로 빠르게 듣습니다. 등굣길·출퇴근길에 틀어 두세요.`,
   wordsHead: '📖 단어', chaptersHead: '⏱ 챕터', ai: '그림과 음성은 AI로 만들었습니다.', playlist: COMMUTE ? { JR: '등굣길 영단어', def: '출퇴근길 영단어' } : { def: '잠들기 전 영단어' },
   tags: ['만화 영단어', '영어 단어', '영단어 암기', '잠들기 전 영어', '영어 듣기'], hashtags: ['만화영단어', '영어단어', '영어공부'],
+  short: { ask: (k) => `단어 ${k}개, 몇 개 알아요?`, sub: '40초 복습 · 뜻을 먼저 떠올려 보세요', badge: (vol, n) => `${vol}권 ${n}과`,
+    end: (n, k) => `${n}과 단어 ${k}개 복습 끝!`, more: (vol) => `${vol}권 전체 이어 듣기 ▶`, moreKids: (vol) => `${vol}권 전체는 채널에서 ▶`,
+    title: (o) => `${o.series} ${o.k}개, 몇 개 알아요? | 만화 영단어 ${o.vol}권 ${o.n}과 #shorts`, link: (vol) => `▶ ${vol}권 전체 듣기` },
   thumb: (n, len) => [`${n}개`, len, COMMUTE ? '단어만 빠르게' : '잠들기 전 · 이야기로'],
 } }[LANG];
 if (!TXT) { console.error(`no volume texts for "${LANG}" (ko only for now)`); process.exit(1); }
 const pick = (o) => o[SERIES] ?? o.def;
-const OUT = path.join(ROOT, 'out', 'vocab', `${SERIES}-vol${VOL}-${LANG}${COMMUTE ? '-commute' : ''}`); fs.mkdirSync(OUT, { recursive: true });
+const OUT = path.join(ROOT, 'out', 'vocab', `${SERIES}-vol${VOL}-${LANG}${COMMUTE ? '-commute' : SHORTS ? '-shorts' : ''}`); fs.mkdirSync(OUT, { recursive: true });
 const TMP = path.join(OUT, '_tmp'); fs.rmSync(TMP, { recursive: true, force: true }); fs.mkdirSync(TMP, { recursive: true });
 let seq = 0; const tmp = (ext) => path.join(TMP, `${String(++seq).padStart(5, '0')}.${ext}`);
 const esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -53,6 +61,7 @@ const mmss = (s) => { s = Math.floor(s); const h = Math.floor(s / 3600), m = Mat
 const FONT = "'Noto Sans CJK KR','Pretendard','Noto Sans KR',system-ui,sans-serif";
 
 (async () => {
+  if (SHORTS) return shorts();
   // ---------- unit parts ----------
   const units = [];
   for (const id of ids) {
@@ -139,5 +148,73 @@ const FONT = "'Noto Sans CJK KR','Pretendard','Noto Sans KR',system-ui,sans-seri
   const up = await upload(channel, { title, description, tags: [...TXT.tags, ...words.slice(0, 12).map((w) => w.word)].slice(0, 25), categoryId: '27', defaultLanguage: LANG }, main, thumb,
     { review: true, publishNow: false, expectChannel: cfg.channelIds[channel], madeForKids: SERIES === 'JR' });
   console.log(`✔ uploaded to "${channel}" (private) ${up.url}${up.duplicate ? ' (already there)' : ''}`);
+  if (flag('public')) {   // only after the owner's OK on this series' first volume (§45-5): public + its situation playlist
+    const { google } = require('googleapis'); const { authorize } = require('./auth'); const { publishOne } = require('../vocab/volume-publish');
+    await publishOne(google.youtube({ version: 'v3', auth: await authorize(channel) }), cfg, { ch: channel, id: up.url.split('/').pop(), playlist: pick(TXT.playlist) });
+  }
   fs.writeFileSync(path.join(OUT, 'upload.json'), JSON.stringify({ series: SERIES, vol: VOL, lang: LANG, commute: COMMUTE, title, ...up }, null, 1));
 })().catch((e) => { console.error(e.stderr?.toString() || e); process.exit(1); });
+
+// ---------- --shorts: one vertical ~40 s Short per unit (§29), pointing to the volume ----------
+async function shorts() {
+  if (MAIN && !/^[\w-]{11}$/.test(MAIN)) throw new Error(`--main wants a YouTube video id (11 characters), got "${MAIN}"`);
+  const SW = 1080, SH = 1920, color = SERIES_COLOR[SERIES] || YEL, KIDS = SERIES === 'JR', ST = TXT.short;
+  const { chromium } = require('playwright');
+  const browser = await chromium.launch(); const page = await browser.newPage({ viewport: { width: SW, height: SH } });
+  const shot = async (inner) => { const o = tmp('png'), f = o.replace(/\.png$/, '.html');
+    fs.writeFileSync(f, `<!doctype html><meta charset="utf-8"><style>html,body{margin:0;width:${SW}px;height:${SH}px;overflow:hidden}</style><body style="background:linear-gradient(#141b2e,#0b1220);color:#fff;font-family:${FONT};font-weight:900;position:relative;word-break:keep-all">${inner}</body>`);
+    await page.goto(`file://${f}`); await page.evaluate(() => document.fonts.ready); await page.screenshot({ path: o }); return o; };
+  const made = [];
+  for (const id of ids) {
+    const dir = path.join(ROOT, 'vocab', 'units', SERIES, id.slice(3));
+    execFileSync(process.execPath, [...process.execArgv, path.join(__dirname, 'vocab-comic.js'), dir, '--lang', LANG, '--volume-info', '--config', CFG_FILE], { stdio: 'inherit' });
+    const u = JSON.parse(fs.readFileSync(path.join(ROOT, 'out', 'vocab', `${id}-${LANG}`, `${id}.volinfo.json`), 'utf8'));
+    // words for ~40 s: spread over the story, at most 7
+    const all = u.words.filter((w) => w.en && w.img && fs.existsSync(w.en)), want = Math.min(7, all.length);
+    const ws = Array.from({ length: want }, (_, i) => all[Math.floor((i * all.length) / want)]);
+    const badge = `<div style="position:absolute;left:60px;top:80px;background:${color};color:${INK};font-size:46px;padding:8px 30px;border-radius:16px;border:5px solid ${INK}">${esc(TXT.series[SERIES])} · ${esc(ST.badge(VOL, u.n))}</div>`;
+    const picBox = (img, dim) => `<div style="position:absolute;left:0;top:640px;width:${SW}px;height:760px;overflow:hidden"><img src="file://${img}" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%;${dim ? 'filter:brightness(.4)' : ''}"></div>`;
+    const count = (i) => `<div style="position:absolute;right:60px;top:92px;font-size:44px;color:rgba(255,255,255,.75)">${i}/${ws.length}</div>`;
+    const card = (w, show) => `<div style="position:absolute;left:0;right:0;top:210px;height:400px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 40px">
+      <div style="font-size:${w.word.length > 10 ? 110 : 140}px;line-height:1.05">${esc(w.word)}</div></div>
+      <div style="position:absolute;left:50px;right:50px;top:1450px;text-align:center;font-size:${w.meaning.length > 14 ? 64 : 84}px;line-height:1.25">${show
+        ? `<span style="background:${YEL};color:${INK};border-radius:18px;padding:4px 26px;box-decoration-break:clone;-webkit-box-decoration-break:clone">${esc(w.meaning)}</span>`
+        : `<span style="color:rgba(255,255,255,.6)">🤔 …</span>`}</div>`;
+    const parts = [], sounds = []; let t = 0;
+    parts.push({ ov: await shot(`${badge}${picBox(u.open, true)}<div style="position:absolute;left:0;right:0;top:700px;height:640px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 60px">
+      <div style="font-size:104px;line-height:1.2">${esc(ST.ask(ws.length))}</div><div style="font-size:50px;margin-top:30px;color:${YEL}">${esc(ST.sub)}</div></div>`), d: 2.0 }); t += 2.0;
+    for (const [i, w] of ws.entries()) {
+      const de = dur(w.en), dm = dur(w.m), dA = 0.3 + de + 1.5, dB = 0.2 + dm + 0.6;
+      parts.push({ ov: await shot(`${badge}${count(i + 1)}${card(w, false)}${picBox(w.img)}`), d: dA }); sounds.push({ f: w.en, at: t + 0.3 }); t += dA;
+      parts.push({ ov: await shot(`${badge}${count(i + 1)}${card(w, true)}${picBox(w.img)}`), d: dB }); sounds.push({ f: w.m, at: t + 0.2 }); t += dB;
+    }
+    const more = KIDS || !MAIN ? ST.moreKids(VOL) : ST.more(VOL);
+    parts.push({ ov: await shot(`${badge}${picBox(u.open, true)}<div style="position:absolute;left:0;right:0;top:700px;height:640px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 60px">
+      <div style="font-size:96px;line-height:1.2">${esc(ST.end(u.n, ws.length))}</div>
+      <div style="margin-top:46px"><span style="background:#ff2d2d;color:#fff;font-size:60px;padding:16px 40px;border-radius:20px">${esc(more)}</span></div></div>`), d: 3.5 });
+    const silent = path.join(TMP, `${id}.voice.mp4`);
+    const length = encodeScenes([{ img: null, still: true, parts, sounds: sounds.map((x) => ({ ...x })) }], silent, { tmpDir: path.join(TMP, id), W: SW, H: SH, FPS });
+    const file = path.join(OUT, `${id}.volshort.mp4`), bgm = pickBgm(cfg.bgm, `${id}-volshort`, ROOT), vol = ((cfg.bgmVolume || 0.14) * 0.8).toFixed(3);
+    if (bgm) sh(`ffmpeg -y -loglevel error -i "${silent}" -stream_loop -1 -i "${bgm}" -filter_complex "[0:a]asplit=2[v1][sc];[1:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=${vol},afade=t=in:d=1,afade=t=out:st=${Math.max(0, length - 1.5).toFixed(2)}:d=1.5[bg];[bg][sc]sidechaincompress=threshold=0.015:ratio=6:attack=30:release=600[bgd];[v1][bgd]amix=inputs=2:duration=first:normalize=0[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 160k -ar 44100 -ac 2 -t ${length.toFixed(3)} -movflags +faststart "${file}"`);
+    else fs.copyFileSync(silent, file);
+    const title = ST.title({ series: TXT.series[SERIES], k: ws.length, vol: VOL, n: u.n }).slice(0, 100);
+    const description = [MAIN ? `${ST.link(VOL)}: https://youtu.be/${MAIN}` : null, '', `${u.n}과 ${u.title}`, ...u.words.map((w) => `${w.word} ${w.meaning}`), '', TXT.ai, '',
+      [...TXT.hashtags, 'shorts'].map((h) => `#${h}`).join(' ')].filter((x) => x !== null).join('\n').slice(0, 4900);
+    console.log(`✔ ${file} (${length.toFixed(1)} s, ${ws.length} words)\n  ${title}`);
+    made.push({ unit: id, file, title, description, words: ws.map((w) => w.word), length: Number(length.toFixed(1)) });
+  }
+  await browser.close();
+  fs.writeFileSync(path.join(OUT, 'shorts.json'), JSON.stringify(made.map(({ file, ...m }) => m), null, 1));
+  if (!flag('upload')) { fs.rmSync(TMP, { recursive: true, force: true }); return; }
+  if (made.length > 2) throw new Error(`--shorts --upload: ${made.length} units in one run — keep it to 1–2 a day (§45-8)`);
+  const channel = { ko: 'mdko', ja: 'mdja', zh: 'mdzh' }[LANG], pub = flag('public');
+  if (!cfg.channelIds?.[channel]) throw new Error(`channel "${channel}" has no channelIds entry`);
+  const { upload } = require('./upload');
+  for (const m of made) {
+    const up = await upload(channel, { title: m.title, description: m.description, tags: [...TXT.tags, ...m.words, 'shorts'].slice(0, 20), categoryId: '27', defaultLanguage: LANG }, m.file, null,
+      { review: !pub, publishNow: pub, expectChannel: cfg.channelIds[channel], madeForKids: SERIES === 'JR' });
+    m.url = up.url; console.log(`✔ volume short uploaded to "${channel}" (${pub ? 'PUBLIC' : 'private'}) ${up.url}${MAIN && SERIES !== 'JR' ? ` for https://youtu.be/${MAIN}` : ''}${up.duplicate ? ' (already there)' : ''}`);
+  }
+  fs.writeFileSync(path.join(OUT, 'shorts.json'), JSON.stringify(made.map(({ file, ...m }) => m), null, 1));
+  fs.rmSync(TMP, { recursive: true, force: true });
+}
