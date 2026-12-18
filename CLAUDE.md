@@ -21,3 +21,7 @@ Start here:
 
 Always: the owner reads Korean (plain words); never print or commit secrets; recordings use fictional data and never
 press Submit/Pay; outward actions (emails, comment replies, publishing changes) need the owner's approval first.
+
+When a chunk of work is done (owner, 2026-12-06, OWNER-RULES §26–27): update your row in follow-done-ops `HANDOVER.md`,
+then end your reply with "이 작업은 끝났어요. 이 탭은 닫아도 됩니다. 다음 작업은 새 탭에서 시작해 주세요." plus one line the
+owner can paste into the new tab. Don't say it while work is still open. One task per tab; use many agents only when urgent.
