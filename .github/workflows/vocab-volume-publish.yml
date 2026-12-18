@@ -1,0 +1,38 @@
+# Make vocab "권" videos PUBLIC and add them to their situation playlist (vocab/volume-publish.js; OWNER-RULES §29/§45-5,
+# only after the owner's OK). The made-for-kids flag is kept. Only the vocab channels; nothing is deleted.
+name: vocab-volume-publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      videos: { description: 'channel:videoId=playlist title, comma-separated (e.g. mdko:YvHVGeMZdtg=잠들기 전 영단어)', required: true }
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults: { run: { working-directory: youtube-forms } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Install
+        run: npm install --no-audit --no-fund
+      - name: Write secrets
+        env:
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
+          YT_REFRESH_TOKEN_TESTHUB: ${{ secrets.YT_REFRESH_TOKEN_TESTHUB }}
+          YT_REFRESH_TOKEN_MDKO: ${{ secrets.YT_REFRESH_TOKEN_MDKO }}
+          YT_REFRESH_TOKEN_MDJA: ${{ secrets.YT_REFRESH_TOKEN_MDJA }}
+          YT_REFRESH_TOKEN_MDZH: ${{ secrets.YT_REFRESH_TOKEN_MDZH }}
+        run: node upload/secrets-from-env.js
+      - name: Publish
+        env:
+          VIDS: ${{ github.event.inputs.videos }}
+        run: |
+          set -o pipefail
+          node vocab/volume-publish.js "$VIDS" --config upload/config.ci.json | tee -a $GITHUB_STEP_SUMMARY

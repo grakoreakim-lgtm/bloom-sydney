@@ -1,0 +1,6 @@
+{
+ "_comment": "Vocab \"권\" volumes (OWNER-RULES §29/§45-5). Owner OK on JR vol 1 on 2026-12-18 (\"1~4번을 진행\"). vocab/volume-today.js (workflow vocab-volume-daily, once a day after the Wren upload) puts up ONE Short a day: unit = first unit + days since shortsFrom (Malaysia date), public, pointing to main. Add a volume here only after the owner has OK'd it.",
+ "volumes": [
+  { "series": "JR", "vol": 1, "units": "1-8", "lang": "ko", "main": "YvHVGeMZdtg", "shortsFrom": "2026-12-19" }
+ ]
+}

@@ -10,7 +10,8 @@
 //   (English → think → meaning), end card pointing to the volume (--main <videoId>). Upload private unless --public; keep the
 //   range to 1–2 units a run (§45-8, and each upload costs 1,600 quota units). JR is made for kids: YouTube allows no "related
 //   video" there, so only the description's first line points to the volume.
-// Upload: always PRIVATE (the owner sees the first volume before anything goes public, §45-5); JR = made for kids.
+// Upload: PRIVATE (the owner sees the first volume before anything goes public, §45-5); --public (after that OK) then makes it
+//   public and adds it to its situation playlist (vocab/volume-publish.js). JR = made for kids.
 // Titles follow §45-5 ("단어 수 + 이야기로 외우는 + 틀어 두는 상황"), with the real length — no "저절로 외워진다"-type claims (§29).
 const fs = require('fs');
 const path = require('path');
@@ -147,6 +148,10 @@ const FONT = "'Noto Sans CJK KR','Pretendard','Noto Sans KR',system-ui,sans-seri
   const up = await upload(channel, { title, description, tags: [...TXT.tags, ...words.slice(0, 12).map((w) => w.word)].slice(0, 25), categoryId: '27', defaultLanguage: LANG }, main, thumb,
     { review: true, publishNow: false, expectChannel: cfg.channelIds[channel], madeForKids: SERIES === 'JR' });
   console.log(`✔ uploaded to "${channel}" (private) ${up.url}${up.duplicate ? ' (already there)' : ''}`);
+  if (flag('public')) {   // only after the owner's OK on this series' first volume (§45-5): public + its situation playlist
+    const { google } = require('googleapis'); const { authorize } = require('./auth'); const { publishOne } = require('../vocab/volume-publish');
+    await publishOne(google.youtube({ version: 'v3', auth: await authorize(channel) }), cfg, { ch: channel, id: up.url.split('/').pop(), playlist: pick(TXT.playlist) });
+  }
   fs.writeFileSync(path.join(OUT, 'upload.json'), JSON.stringify({ series: SERIES, vol: VOL, lang: LANG, commute: COMMUTE, title, ...up }, null, 1));
 })().catch((e) => { console.error(e.stderr?.toString() || e); process.exit(1); });
 
