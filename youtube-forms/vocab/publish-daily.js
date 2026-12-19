@@ -19,7 +19,7 @@ const fs = require('fs'), path = require('path'), { execFileSync } = require('ch
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : d; };
 const DRY = argv.includes('--dry');
-const LIMIT = Number(opt('limit', 2));
+const LIMIT_ARG = opt('limit', null);   // LIMIT itself is set below, after the config is read
 const HOME = process.env.HOME || '/Users/k';
 const OUTPUT = opt('output', `${HOME}/code/mec/vocab-comics/output`);
 const WORK = opt('work', `${HOME}/.follow-done-studio/vocab-publish`);
@@ -31,6 +31,8 @@ const VC = opt('vocab-comics', `${HOME}/code/mec/vocab-comics`), VPY = path.join
 const ORDER = ['JR', 'AD', 'TC', 'IE', 'TF'];
 const LANGS = [['ko', 'mdko'], ['ja', 'mdja'], ['zh', 'mdzh'], ['en', 'testhub']];
 const PCFG = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'upload', 'config.ci.json'), 'utf8')); } catch { return {}; } })();
+// owner 2026-12-19 (OWNER-RULES §54): at most 3 uploads a day per channel → 1 unit a day (ko main + 2 Shorts, ja/zh 3 Shorts, en 1 main)
+const LIMIT = Number(LIMIT_ARG ?? PCFG.vocabUnitsPerDay ?? 2);
 const VOCAB_SHORTS = PCFG.vocabShorts || [];
 // owner 2026-12-10 (#6, OWNER-RULES §34): with flow v2, these languages get Shorts only (no main video) until their mains come back
 const SHORTS_ONLY = PCFG.vocabFlow === 'v2' ? (PCFG.vocabShortsOnly || []) : [];
