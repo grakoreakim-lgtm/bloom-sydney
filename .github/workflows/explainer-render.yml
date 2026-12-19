@@ -1,0 +1,102 @@
+# DRAFT (CL-3, 2026-12-19) — render ONE explainer episode in the cloud as a test. No upload, no release, no YouTube secrets.
+# Design: follow-done-ops explainer/CLOUD-RENDER.md. The episode, the engine and the product content stay in the private repos
+# (follow-done-ops via OPS_DEPLOY_KEY, vocabmap-au via WREN_DEPLOY_KEY); nothing from them is committed here or printed to the log.
+# The mp4 is kept as a short-lived workflow artifact (this repo is public: any signed-in GitHub user could fetch it for 3 days;
+# the test episode is a site video that is already on YouTube as unlisted).
+name: explainer-render
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode: { description: 'episode id in follow-done-ops explainer/episodes (Wren only in this draft)', required: true, default: 'wren-s-oc-reading-1-q20' }
+      ops_ref: { description: 'follow-done-ops branch with the engine', required: true, default: 'cloud/explainer-render' }
+
+permissions:
+  contents: read
+
+concurrency: { group: explainer-render, cancel-in-progress: false }
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      EP_ID: ${{ github.event.inputs.episode }}
+      EXPLAINER_WORK: ${{ github.workspace }}/_work
+      EXPLAINER_REPO: ${{ github.workspace }}/_ops
+      WREN_REPO: ${{ github.workspace }}/_wren
+      WREN_URL: http://127.0.0.1:8765
+      EXPLAINER_PYTHON: python3
+    steps:
+      - name: Check inputs and secrets
+        env:
+          HAS_OPS: ${{ secrets.OPS_DEPLOY_KEY != '' }}
+          HAS_WREN: ${{ secrets.WREN_DEPLOY_KEY != '' }}
+          HAS_TTS: ${{ secrets.ELEVENLABS_API_KEY != '' }}
+        run: |
+          echo "$EP_ID" | grep -qE '^wren-[a-z0-9-]+$' || { echo "::error::this draft renders Wren episodes only (wren-…)"; exit 1; }
+          miss=""; [ "$HAS_OPS" = true ] || miss="$miss OPS_DEPLOY_KEY"; [ "$HAS_WREN" = true ] || miss="$miss WREN_DEPLOY_KEY"; [ "$HAS_TTS" = true ] || miss="$miss ELEVENLABS_API_KEY"
+          [ -z "$miss" ] || { echo "::error::missing repository secret(s):$miss (see follow-done-ops explainer/CLOUD-RENDER.md §4)"; exit 1; }
+
+      - name: Private ops repo (episode + engine)
+        uses: actions/checkout@v4
+        with: { repository: grakoreakim-lgtm/follow-done-ops, ref: '${{ github.event.inputs.ops_ref }}', ssh-key: '${{ secrets.OPS_DEPLOY_KEY }}', path: _ops, sparse-checkout: explainer }
+      - name: Private Wren repo (site + question data)
+        uses: actions/checkout@v4
+        with: { repository: grakoreakim-lgtm/vocabmap-au, ssh-key: '${{ secrets.WREN_DEPLOY_KEY }}', path: _wren, sparse-checkout: "web\ndata" }
+
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+
+      - name: Engine copy with its own node_modules (same layout as the Mac job)
+        run: |
+          set -e
+          test -f "_ops/explainer/episodes/$EP_ID/episode.mjs" || { echo "::error::no episode $EP_ID on ${{ github.event.inputs.ops_ref }}"; exit 1; }
+          mkdir -p "$EXPLAINER_WORK/src" && cp -r _ops/explainer/src/. "$EXPLAINER_WORK/src/" && cp -r _ops/explainer/sfx "$EXPLAINER_WORK/src/sfx"
+          cd "$EXPLAINER_WORK/src" && echo '{"private":true,"type":"module"}' > package.json
+          npm i -s --no-audit --no-fund playwright ffmpeg-static @fontsource/caveat
+          npx -s playwright install --with-deps --only-shell chromium
+          pip install -q cmudict
+
+      - name: Serve the Wren site on :8765
+        run: |
+          (cd _wren/web && nohup python3 -m http.server 8765 --bind 127.0.0.1 > /dev/null 2>&1 &)
+          for i in $(seq 1 20); do curl -sf -o /dev/null http://127.0.0.1:8765/app/index.html && break; sleep 1; done
+          curl -sf -o /dev/null http://127.0.0.1:8765/app/index.html && echo "wren site up"
+
+      - name: Render (main + Short when the episode has one)
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          WREN_UP: '1'
+        run: |
+          set -o pipefail
+          start=$(date +%s)
+          node "$EXPLAINER_WORK/src/daily.mjs" render "$EP_ID" 2>&1 | grep -vE '^\s*$' | tail -40
+          echo "render_seconds=$(( $(date +%s) - start ))" >> "$GITHUB_ENV"
+
+      - name: Compare with the Mac render (timeline length)
+        if: always()
+        run: |
+          O="$EXPLAINER_WORK/episodes/$EP_ID/out"; ls -la "$O" 2>/dev/null | grep -E 'mp4|timeline' || true
+          {
+            echo "### explainer-render · $EP_ID"
+            echo "render time: ${render_seconds:-?} s"
+            for m in main short; do
+              [ -f "$O/$m.mp4" ] || continue
+              slug=$EP_ID; [ $m = short ] && slug=$EP_ID-short
+              node -e 'const fs=require("fs");const [a,b,m,mp4]=process.argv.slice(1);const t=f=>{try{return JSON.parse(fs.readFileSync(f,"utf8")).total.toFixed(1)}catch{return "-"}};console.log(`- ${m}: cloud ${t(a)} s · Mac ${t(b)} s · ${(fs.statSync(mp4).size/1e6).toFixed(1)} MB`)' \
+                "$O/$m-timeline.json" "_ops/explainer/timelines/$slug.json" "$m" "$O/$m.mp4"
+            done
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the video (3 days)
+        uses: actions/upload-artifact@v4
+        with:
+          name: explainer-${{ github.event.inputs.episode }}
+          path: |
+            ${{ github.workspace }}/_work/episodes/${{ github.event.inputs.episode }}/out/*.mp4
+            ${{ github.workspace }}/_work/episodes/${{ github.event.inputs.episode }}/out/*-timeline.json
+          retention-days: 3
+          if-no-files-found: error
