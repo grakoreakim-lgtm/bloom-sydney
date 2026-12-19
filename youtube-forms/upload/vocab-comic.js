@@ -312,7 +312,9 @@ if (flag('thumb-only')) renderThumb().then((f) => console.log(`✔ ${f}`)).catch
 const BGVOL = ((cfg.bgmVolume || 0.14) * 0.8).toFixed(3);
 const waG = (w) => ({ f: aud(wordOf[w].audio), d: wordOf[w].audio_sec || dur(aud(wordOf[w].audio)) });
 function shortPicks() {
-  const want = V2 ? Number(cfg.vocabShortsPerUnit?.[U.series] ?? cfg.vocabShortsPerUnit?.default ?? 1) : 1;
+  const want0 = V2 ? Number(cfg.vocabShortsPerUnit?.[U.series] ?? cfg.vocabShortsPerUnit?.default ?? 1) : 1;
+  // owner 2026-12-19 (OWNER-RULES §54): at most 3 uploads a day per channel → ko (main + Shorts) caps its Shorts here
+  const want = Math.min(want0, Number(cfg.vocabShortsMaxPerLang?.[LANG] ?? 99));
   const out = [{ p: HOOKP, w: HOOKW }];
   const n = U.panels.length, cand = U.panels.filter((p) => p !== HOOKP && p.target_words.length === 1 && wordOf[p.target_words[0]]);
   for (const at of [0.5, 0.85, 0.3, 0.7, 1]) {
