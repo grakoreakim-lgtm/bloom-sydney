@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       only: { description: 'slugs to upload (comma-separated); empty = everything queued', required: false, default: '' }
+      ops_dir: { description: 'take the files from this folder of the private ops repo instead of the release (cloud sessions cannot upload release assets)', required: false, default: '' }
 
 permissions:
   contents: write
@@ -30,16 +31,28 @@ jobs:
           YT_REFRESH_TOKEN_WREN: ${{ secrets.YT_REFRESH_TOKEN_WREN }}
           YT_REFRESH_TOKEN_TESTHUB: ${{ secrets.YT_REFRESH_TOKEN_TESTHUB }}
         run: node upload/secrets-from-env.js
+      - name: Private ops repo (follow-done-ops)
+        if: github.event.inputs.ops_dir != ''
+        uses: actions/checkout@v4
+        with: { repository: grakoreakim-lgtm/follow-done-ops, ssh-key: '${{ secrets.OPS_DEPLOY_KEY }}', path: _ops }
       - name: Download queue
-        env: { GH_TOKEN: '${{ github.token }}' }
-        run: mkdir -p ../queue && gh release download explainer-queue -R "$GITHUB_REPOSITORY" -D ../queue --clobber && ls -la ../queue
+        env: { GH_TOKEN: '${{ github.token }}', OPS_DIR: '${{ github.event.inputs.ops_dir }}' }
+        run: |
+          mkdir -p ../queue
+          if [ -n "$OPS_DIR" ]; then
+            case "$OPS_DIR" in *..*|/*) echo "bad ops_dir"; exit 1;; esac
+            cp -v "$GITHUB_WORKSPACE/_ops/$OPS_DIR"/* ../queue/
+          else
+            gh release download explainer-queue -R "$GITHUB_REPOSITORY" -D ../queue --clobber
+          fi
+          ls -la ../queue
       - name: Upload
         env: { ONLY: '${{ github.event.inputs.only }}' }
         run: |
           set -o pipefail
           node upload/explainer-upload.js ../queue $([ -n "$ONLY" ] && echo --only "$ONLY") --config upload/config.ci.json | tee ../upload.log | tee -a $GITHUB_STEP_SUMMARY
       - name: Remove uploaded assets
-        if: always()
+        if: always() && github.event.inputs.ops_dir == ''
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           for s in $(grep -oE '^✔ [^ ]+' ../upload.log 2>/dev/null | cut -c5-); do
