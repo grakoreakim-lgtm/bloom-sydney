@@ -971,5 +971,25 @@
   "form": "phrases:jp-airport",
   "idx": 7,
   "date": "2026-12-19"
+ },
+ "btQZtlxFvzY": {
+  "main": "SQlQ8Ev1IFo",
+  "phraseMain": "7Ra_QlWSqF4",
+  "funnel": "vjw",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:jp-hotel",
+  "idx": 2,
+  "date": "2026-12-20"
+ },
+ "T-6jpK2SxWU": {
+  "main": "SQlQ8Ev1IFo",
+  "phraseMain": "7Ra_QlWSqF4",
+  "funnel": "vjw",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:jp-hotel",
+  "idx": 6,
+  "date": "2026-12-20"
  }
 }
