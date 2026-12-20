@@ -29,6 +29,7 @@ async function fetchThumb(id) {
   for (const v of vids) {
     try {
       const { buf, name } = await fetchThumb(v.id);
+      fs.writeFileSync(path.join(OUT, `${v.id}.orig.jpg`), buf);
       const src = `data:image/jpeg;base64,${buf.toString('base64')}`;
       await page.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>
         body{margin:0;width:1280px;height:720px;overflow:hidden;position:relative;font-family:"Pretendard","Noto Sans CJK KR","Noto Sans KR","Segoe UI",system-ui,sans-serif}
