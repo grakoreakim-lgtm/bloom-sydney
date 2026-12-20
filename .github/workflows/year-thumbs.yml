@@ -1,0 +1,49 @@
+# Change only the year badge on existing tutorial thumbnails (owner 2026-12-20). Preview first (apply=false): the new images
+# and a contact sheet go to branch thumb-preview; apply=true sets them on YouTube.
+name: year-thumbs
+
+on:
+  workflow_dispatch:
+    inputs:
+      videos: { description: 'channel:videoId,… (ko / en)', required: true }
+      year: { description: 'new year', required: false, default: '2027' }
+      apply: { description: 'set the new thumbnails on YouTube (false = preview only)', type: boolean, default: false }
+
+permissions:
+  contents: write
+
+jobs:
+  thumbs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults: { run: { working-directory: youtube-forms } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Install
+        run: |
+          npm install --no-audit --no-fund
+          npm install --no-save playwright@1.50.0
+          npx playwright install --with-deps chromium
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk > /dev/null
+      - name: Write secrets
+        env:
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
+          YT_REFRESH_TOKEN_KO: ${{ secrets.YT_REFRESH_TOKEN_KO }}
+          YT_REFRESH_TOKEN_EN: ${{ secrets.YT_REFRESH_TOKEN_EN }}
+        run: node upload/secrets-from-env.js
+      - name: Make (and set) thumbnails
+        env: { VIDEOS: '${{ github.event.inputs.videos }}', YEAR: '${{ github.event.inputs.year }}', APPLY: '${{ github.event.inputs.apply }}' }
+        run: node upload/year-thumbs.js --videos "$VIDEOS" --year "$YEAR" --out ../thumbs $([ "$APPLY" = "true" ] && echo --apply) --config upload/config.ci.json | tee -a $GITHUB_STEP_SUMMARY
+      - name: Publish preview to branch thumb-preview
+        if: always()
+        working-directory: .
+        run: |
+          [ -d thumbs ] || exit 0
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git fetch origin thumb-preview 2>/dev/null && git checkout -q -B thumb-preview origin/thumb-preview || git checkout -q --orphan thumb-preview
+          git rm -rq --cached . 2>/dev/null || true
+          mkdir -p preview && cp thumbs/*.png preview/
+          git add preview && git commit -qm "year-thumbs preview ${{ github.run_id }}" && git push -q origin thumb-preview
