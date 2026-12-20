@@ -39,19 +39,24 @@ async function fetchThumb(id) {
         const img = document.getElementById('i'); const c = document.createElement('canvas'); c.width = 1280; c.height = 720;
         const g = c.getContext('2d'); g.drawImage(img, 0, 0, 1280, 720);
         const X0 = 980, Y0 = 0, W = 300, H = 160; const d = g.getImageData(X0, Y0, W, H).data;
-        const white = (x, y) => { const i = ((y - Y0) * W + (x - X0)) * 4; return d[i] > 225 && d[i + 1] > 225 && d[i + 2] > 225; };
-        // rows/cols where most pixels in the candidate box are white
-        let best = null;
-        for (let y = 10; y < 130; y++) {
-          let run = 0, end = -1, len = 0;
-          for (let x = X0; x < 1280; x++) { if (white(x, y)) { run++; if (run > len) { len = run; end = x; } } else run = 0; }
-          if (len >= 90) { if (!best) best = { top: y, bottom: y, left: end - len + 1, right: end }; else { best.bottom = y; best.left = Math.min(best.left, end - len + 1); best.right = Math.max(best.right, end); } }
+        const white = (x, y) => { const i = ((y - Y0) * W + (x - X0)) * 4; return d[i] > 220 && d[i + 1] > 220 && d[i + 2] > 220; };
+        // thumbnail.js puts the badge at right:40px top:34px: its right edge is near x=1239. Find a row inside its top padding
+        // whose white run ends there, then walk up/down the left padding column (no digits there) to get the real edges.
+        let row = -1, left = 9999, right = -1;
+        for (let y = 30; y <= 46 && row < 0; y++) {
+          let x = 1250; while (x > 1225 && !white(x, y)) x--;
+          if (x <= 1225) continue;
+          let s = x; while (s > X0 && white(s - 1, y)) s--;
+          if (x - s >= 90) { row = y; left = s; right = x; }
         }
-        return best;
+        if (row < 0) return null;
+        const col = left + 14;   // past the 14px corner radius, before the 22px padding ends
+        let top = row; while (top > 0 && white(col, top - 1)) top--;
+        let bottom = row; while (bottom < 150 && white(col, bottom + 1)) bottom++;
+        return { top, bottom, left, right };
       });
-      if (!box || box.bottom - box.top < 25 || box.right < 1180) throw new Error(`year badge not found (${JSON.stringify(box)})`);
-      // rows that are white for 90+ px are the badge's padding rows above and below the digits, so top/bottom/left/right are
-      // the badge edges; cover them with 2px to spare (JPEG edges)
+      if (!box || box.bottom - box.top < 40 || box.bottom - box.top > 90 || box.right > 1250) throw new Error(`year badge not found (${JSON.stringify(box)})`);
+      // cover the old badge with 2px to spare (JPEG edges)
       const pad = 2; const b = { left: box.left - pad, top: box.top - pad, width: box.right - box.left + 1 + pad * 2, height: box.bottom - box.top + 1 + pad * 2 };
       await page.evaluate((b) => { const y = document.getElementById('y'); Object.assign(y.style, { display: 'flex', left: b.left + 'px', top: Math.max(0, b.top) + 'px', width: b.width + 'px', height: b.height + 'px' }); }, b);
       const out = path.join(OUT, `${v.id}.png`);
