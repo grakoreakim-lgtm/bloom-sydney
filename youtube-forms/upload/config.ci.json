@@ -60,7 +60,8 @@
   "_avatar": "Owner 2026-12-12 (§40): one shared guide character in a bottom corner of every tutorial (upload/avatar.js, avatar/track.py, kit in avatar/characters/<character>/). Owner OK on the sample 2026-12-12 (§47 addendum, private ops repo): on for NEW videos of the 따라하기 channels (channels); always in the corner badge, moves or hides when it would cover something. Public videos are not re-uploaded. run-day.js --avatar turns it on for one run anywhere.",
   "tts": {
     "maxMinutesPerVideo": 15,
-    "speakingRate": 1,
+    "speakingRate": 1.1,
+    "_speakingRate": "Owner 2026-12-20 (ops OWNER-RULES §59): every video at 1.1x. Google Chirp voices read at 1.1; the Gemini sets already use tempo 1.1.",
     "voices": {
       "ko": {
         "languageCode": "ko-KR",
