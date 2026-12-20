@@ -51,7 +51,14 @@ async function fetchThumb(id) {
           if (x - s >= 90) { row = y; left = s; right = x; }
         }
         if (row < 0) return null;
-        const col = left + 14;   // past the 14px corner radius, before the 22px padding ends
+        // the first rows are shortened by the rounded corners: take the widest run a few rows lower (still above the digits)
+        for (let y = row + 3; y <= row + 9; y++) {
+          let x = 1250; while (x > 1225 && !white(x, y)) x--;
+          if (x <= 1225) continue;
+          let st = x; while (st > X0 && white(st - 1, y)) st--;
+          if (x - st >= 90) { left = Math.min(left, st); right = Math.max(right, x); }
+        }
+        const col = left + 8;   // inside the left padding (digits start ~20px in)
         let top = row; while (top > 0 && white(col, top - 1)) top--;
         let bottom = row; while (bottom < 150 && white(col, bottom + 1)) bottom++;
         return { top, bottom, left, right };
