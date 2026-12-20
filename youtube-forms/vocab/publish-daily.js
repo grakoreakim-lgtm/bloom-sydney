@@ -76,6 +76,15 @@ const picks = [...retry];
 // ledger.replaced[id].old and go private once the new version of that language is up (vocab-privatize workflow, below).
 ledger.replaced = ledger.replaced || {};
 for (const id of Object.keys(ledger.replaced)) if (picks.length < LIMIT && !ledger.units[id] && !picks.includes(id)) picks.push(id);
+// Owner-chosen next units (ledger.priority, e.g. ["IE_U03", "IE_U04"]; owner 2026-12-20 §62): one run takes up to LIMIT of them,
+// ahead of the round-robin, even when retries are also running (retries finish languages already started). A unit leaves the list
+// by itself once it is in ledger.units. lastSeries is not moved, so the round-robin carries on where it was.
+const fresh = () => picks.filter((x) => !retry.includes(x)).length;
+for (const id of ledger.priority || []) {
+  const m = /^([A-Z]{2})_U(\d+)$/.exec(id); if (!m || fresh() >= LIMIT) continue;
+  if (ledger.units[id] || picks.includes(id) || !ready(unitDir(m[1], Number(m[2])))) continue;
+  picks.push(id);
+}
 // New units only when config vocabNewUnits is not false (off while the older backlog still has the pre-§31 Korean lines).
 const NEW_UNITS = PCFG.vocabNewUnits !== false;
 const lastSeries = ledger.lastSeries || 'TF';
