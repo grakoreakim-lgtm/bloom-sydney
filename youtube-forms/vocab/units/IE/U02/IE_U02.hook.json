@@ -1,0 +1,14 @@
+{
+  "ko": {
+    "panel": 4,
+    "line": "시험 앞두고 밤새 책 산더미에 커피 세 잔! 영어로는?",
+    "ask": "study일까요? cramming일까요?",
+    "answer": "cramming",
+    "cards": [
+      { "word": "cramming", "meaning": "시험 직전 몰아서 공부", "nuance": "짧은 시간에 한꺼번에 외울 때" },
+      { "word": "study", "meaning": "공부, 배우기", "nuance": "평소 하는 모든 공부" }
+    ],
+    "audio": { "study": "audio/W_study.mp3" },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}
