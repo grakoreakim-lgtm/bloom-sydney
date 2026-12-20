@@ -46,4 +46,4 @@ jobs:
           git fetch origin thumb-preview 2>/dev/null && git checkout -q -B thumb-preview origin/thumb-preview || git checkout -q --orphan thumb-preview
           git rm -rq --cached . 2>/dev/null || true
           mkdir -p preview && cp thumbs/*.png thumbs/*.jpg preview/ 2>/dev/null || true
-          git add preview && git commit -qm "year-thumbs preview ${{ github.run_id }}" && git push -q origin thumb-preview
+          git add preview && { git diff --cached --quiet || { git commit -qm "year-thumbs preview ${{ github.run_id }}" && git push -q origin thumb-preview; }; }
