@@ -1,0 +1,428 @@
+{
+  "series": "IE",
+  "unit": 2,
+  "title_ko": "조기 교육, 사교육 및 학업 성취도",
+  "title_en": "Early Education",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    }
+  ],
+  "words": [
+    {
+      "word": "tuition",
+      "pos": "n.",
+      "meaning_ko": "(개인) 교습, 과외 수업",
+      "collocation": "private tuition",
+      "panel": 1,
+      "audio_sec": 0.94,
+      "audio": "audio/W_tuition.mp3"
+    },
+    {
+      "word": "peer pressure",
+      "pos": "n.",
+      "meaning_ko": "또래 압력, 또래 집단의 압박",
+      "collocation": "give in to peer pressure",
+      "panel": 2,
+      "audio_sec": 1.2,
+      "audio": "audio/W_peer_pressure.mp3"
+    },
+    {
+      "word": "rote learning",
+      "pos": "n.",
+      "meaning_ko": "기계적 암기, 주입식 암기 학습",
+      "collocation": "rely on rote learning",
+      "panel": 3,
+      "audio_sec": 1.44,
+      "audio": "audio/W_rote_learning.mp3"
+    },
+    {
+      "word": "cramming",
+      "pos": "n.",
+      "meaning_ko": "벼락치기 (공부)",
+      "collocation": "late-night cramming",
+      "panel": 4,
+      "audio_sec": 0.89,
+      "audio": "audio/W_cramming.mp3"
+    },
+    {
+      "word": "burnout",
+      "pos": "n.",
+      "meaning_ko": "번아웃, 극도의 피로로 인한 의욕 상실",
+      "collocation": "lead to burnout",
+      "panel": 4,
+      "audio_sec": 0.86,
+      "audio": "audio/W_burnout.mp3"
+    },
+    {
+      "word": "cognitive",
+      "pos": "adj.",
+      "meaning_ko": "인지의, 인지적인",
+      "collocation": "cognitive development",
+      "panel": 5,
+      "audio_sec": 0.99,
+      "audio": "audio/W_cognitive.mp3"
+    },
+    {
+      "word": "formative",
+      "pos": "adj.",
+      "meaning_ko": "(인격·발달) 형성에 중요한",
+      "collocation": "formative years",
+      "panel": 6,
+      "audio_sec": 1.23,
+      "audio": "audio/W_formative.mp3"
+    },
+    {
+      "word": "upbringing",
+      "pos": "n.",
+      "meaning_ko": "양육, (가정) 교육, 성장 환경",
+      "collocation": "a good upbringing",
+      "panel": 7,
+      "audio_sec": 0.89,
+      "audio": "audio/W_upbringing.mp3"
+    },
+    {
+      "word": "nurture",
+      "pos": "n.",
+      "meaning_ko": "양육, 보살핌",
+      "collocation": "care and nurture",
+      "panel": 7,
+      "audio_sec": 0.91,
+      "audio": "audio/W_nurture.mp3"
+    },
+    {
+      "word": "critical thinking",
+      "pos": "n.",
+      "meaning_ko": "비판적 사고",
+      "collocation": "develop critical thinking",
+      "panel": 8,
+      "audio_sec": 1.38,
+      "audio": "audio/W_critical_thinking.mp3"
+    },
+    {
+      "word": "underprivileged",
+      "pos": "adj.",
+      "meaning_ko": "(사회·경제적으로) 혜택받지 못한, 소외된",
+      "collocation": "underprivileged children",
+      "panel": 9,
+      "audio_sec": 1.33,
+      "audio": "audio/W_underprivileged.mp3"
+    },
+    {
+      "word": "aptitude",
+      "pos": "n.",
+      "meaning_ko": "적성, 소질",
+      "collocation": "have an aptitude for",
+      "panel": 10,
+      "audio_sec": 1.07,
+      "audio": "audio/W_aptitude.mp3"
+    },
+    {
+      "word": "foster",
+      "pos": "v.",
+      "meaning_ko": "(재능·능력을) 기르다, 육성하다",
+      "collocation": "foster a talent",
+      "panel": 10,
+      "audio_sec": 1.02,
+      "audio": "audio/W_foster.mp3"
+    },
+    {
+      "word": "affluent",
+      "pos": "adj.",
+      "meaning_ko": "부유한, 풍족한",
+      "collocation": "an affluent family",
+      "panel": 11,
+      "audio_sec": 0.99,
+      "audio": "audio/W_affluent.mp3"
+    },
+    {
+      "word": "merit",
+      "pos": "n.",
+      "meaning_ko": "(노력으로 얻은) 실력, 가치, 장점",
+      "collocation": "judge on merit",
+      "panel": 11,
+      "audio_sec": 0.86,
+      "audio": "audio/W_merit.mp3"
+    },
+    {
+      "word": "milestone",
+      "pos": "n.",
+      "meaning_ko": "중요한 단계, 이정표",
+      "collocation": "reach a milestone",
+      "panel": 12,
+      "audio_sec": 1.2,
+      "audio": "audio/W_milestone.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U02_P01.png",
+      "speaker": "I3",
+      "speaker_position": "right",
+      "tone": "20대 영국인 남자가 친구에게 놀라서 묻듯.",
+      "target_words": [
+        "tuition"
+      ],
+      "step1": "하린 씨, 벌써 밤 10시예요. 애들이 이제야 tuition 끝나고 나오는 거예요?",
+      "step2": "하린 씨, 벌써 밤 10시예요. 애들이 이제야 ( t______ ) 끝나고 나오는 거예요?",
+      "step3": "It's 10 p.m. and they're only now leaving private tuition?",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 3.13
+    },
+    {
+      "panel": 2,
+      "image": "IE_U02_P02.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "tone": "20대 여자 학생이 친구에게 안쓰러워하며 말하듯.",
+      "target_words": [
+        "peer pressure"
+      ],
+      "step1": "샘, 저 애 좀 봐요. 친구들이 다 들어가니까 peer pressure에 못 이기는 거예요.",
+      "step2": "샘, 저 애 좀 봐요. 친구들이 다 들어가니까 ( p___ p_______ )에 못 이기는 거예요.",
+      "step3": "All her friends go, so she gives in to peer pressure.",
+      "audio": "audio/P02.mp3",
+      "audio_slow": "audio/P02_slow.mp3",
+      "audio_sec": 3.11
+    },
+    {
+      "panel": 3,
+      "image": "IE_U02_P03.png",
+      "speaker": "I3",
+      "speaker_position": "right",
+      "tone": "20대 영국인 남자가 친구에게 답답해하며 말하듯.",
+      "target_words": [
+        "rote learning"
+      ],
+      "step1": "하린 씨, 저 애들 꼭 앵무새 같아요. 뜻도 모르고 rote learning만 하네요.",
+      "step2": "하린 씨, 저 애들 꼭 앵무새 같아요. 뜻도 모르고 ( r___ l_______ )만 하네요.",
+      "step3": "They rely on rote learning, with no real understanding.",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 3.11
+    },
+    {
+      "panel": 4,
+      "image": "IE_U02_P04.png",
+      "speaker": [
+        "I1",
+        "I3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "tone": [
+        "20대 여자 학생이 친구에게 걱정스럽게 말하듯.",
+        "20대 영국인 남자가 친구에게 안타까워하며 말하듯."
+      ],
+      "target_words": [
+        "cramming",
+        "burnout"
+      ],
+      "step1": [
+        "샘, 저 커피 잔들 좀 봐요. 시험 앞두고 밤새 cramming 중이에요.",
+        "하린 씨, 옆자리 애는 아예 엎드렸어요. 결국 burnout이 왔네요."
+      ],
+      "step2": [
+        "샘, 저 커피 잔들 좀 봐요. 시험 앞두고 밤새 ( c_______ ) 중이에요.",
+        "하린 씨, 옆자리 애는 아예 엎드렸어요. 결국 ( b______ )이 왔네요."
+      ],
+      "step3": "All that late-night cramming leads to burnout.",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 2.69
+    },
+    {
+      "panel": 5,
+      "image": "IE_U02_P05.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "tone": "선생님이 학생들에게 흥미롭게 보여 주듯.",
+      "target_words": [
+        "cognitive"
+      ],
+      "step1": "하린 씨, 이 뇌 좀 봐요. 문제집 대신 블록으로 논 아이예요. cognitive 발달이 확 다르죠.",
+      "step2": "하린 씨, 이 뇌 좀 봐요. 문제집 대신 블록으로 논 아이예요. ( c________ ) 발달이 확 다르죠.",
+      "step3": "Cognitive development comes from play, not worksheets.",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 3.29
+    },
+    {
+      "panel": 6,
+      "image": "IE_U02_P06.png",
+      "speaker": "I2",
+      "speaker_position": "left",
+      "tone": "선생님이 학생에게 차분하게 일러 주듯.",
+      "target_words": [
+        "formative"
+      ],
+      "step1": "하린 씨, 점토는 마르기 전에 빚어야 해요. 아이도 첫 5년이 formative 시기예요.",
+      "step2": "하린 씨, 점토는 마르기 전에 빚어야 해요. 아이도 첫 5년이 ( f________ ) 시기예요.",
+      "step3": "The first five years are a child's formative years.",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 2.64
+    },
+    {
+      "panel": 7,
+      "image": "IE_U02_P07.png",
+      "speaker": [
+        "I3",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "tone": [
+        "20대 영국인 남자가 선생님께 신기해하며 말하듯.",
+        "선생님이 학생에게 다정하게 설명하듯."
+      ],
+      "target_words": [
+        "upbringing",
+        "nurture"
+      ],
+      "step1": [
+        "선생님, 같은 싹인데 이렇게 달라요? 결국 upbringing 차이네요.",
+        "샘, 물 주고 지지대도 세워 주고. 이런 nurture가 있어야 쑥쑥 자라요."
+      ],
+      "step2": [
+        "선생님, 같은 싹인데 이렇게 달라요? 결국 ( u_________ ) 차이네요.",
+        "샘, 물 주고 지지대도 세워 주고. 이런 ( n______ )가 있어야 쑥쑥 자라요."
+      ],
+      "step3": "A good upbringing is all about care and nurture.",
+      "audio": "audio/P07.mp3",
+      "audio_slow": "audio/P07_slow.mp3",
+      "audio_sec": 2.77
+    },
+    {
+      "panel": 8,
+      "image": "IE_U02_P08.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "tone": "20대 여자 학생이 선생님께 반갑게 알려 주듯.",
+      "target_words": [
+        "critical thinking"
+      ],
+      "step1": "선생님, 책이랑 어항을 번갈아 보면서 갸웃해요. critical thinking이 자라는 중이에요!",
+      "step2": "선생님, 책이랑 어항을 번갈아 보면서 갸웃해요. ( c_______ t_______ )이 자라는 중이에요!",
+      "step3": "Kids develop critical thinking by asking questions.",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 3.0
+    },
+    {
+      "panel": 9,
+      "image": "IE_U02_P09.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "tone": "20대 영국인 남자가 친구에게 속상해하며 말하듯.",
+      "target_words": [
+        "underprivileged"
+      ],
+      "step1": "하린 씨, 여기 애들은 저 학교를 유리창 너머로만 봐요. underprivileged한 아이들한텐 기회가 없어요.",
+      "step2": "하린 씨, 여기 애들은 저 학교를 유리창 너머로만 봐요. ( u______________ )한 아이들한텐 기회가 없어요.",
+      "step3": "Underprivileged children never even get that chance.",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 2.64
+    },
+    {
+      "panel": 10,
+      "image": "IE_U02_P10.png",
+      "speaker": [
+        "I2",
+        "I3"
+      ],
+      "speaker_position": [
+        "center",
+        "right"
+      ],
+      "tone": [
+        "선생님이 학생에게 기쁘게 알려 주듯.",
+        "20대 영국인 남자가 선생님께 신나서 말하듯."
+      ],
+      "target_words": [
+        "aptitude",
+        "foster"
+      ],
+      "step1": [
+        "샘, 이 아이는 붓만 잡으면 눈이 반짝여요. 그림에 aptitude가 있어요.",
+        "선생님, 이 친구는 블록에 푹 빠졌어요. 한 상자 더 가져왔으니까 이 재능, 같이 foster해요!"
+      ],
+      "step2": [
+        "샘, 이 아이는 붓만 잡으면 눈이 반짝여요. 그림에 ( a_______ )가 있어요.",
+        "선생님, 이 친구는 블록에 푹 빠졌어요. 한 상자 더 가져왔으니까 이 재능, 같이 ( f_____ )해요!"
+      ],
+      "step3": "Find what each kid has an aptitude for and foster it.",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 3.32
+    },
+    {
+      "panel": 11,
+      "image": "IE_U02_P11.png",
+      "speaker": [
+        "I1",
+        "I1"
+      ],
+      "speaker_position": [
+        "center",
+        "center"
+      ],
+      "tone": [
+        "20대 여자 학생이 친구에게 단호하게 말하듯.",
+        "20대 여자 학생이 친구에게 차분하게 설명하듯."
+      ],
+      "target_words": [
+        "affluent",
+        "merit"
+      ],
+      "step1": [
+        "돈 자루가 아무리 무거워도요, affluent한 집이라고 점수를 더 주면 안 되죠.",
+        "저울은 공책이랑 메달 쪽으로 기울잖아요. 아이들은 merit으로 봐야죠."
+      ],
+      "step2": [
+        "돈 자루가 아무리 무거워도요, ( a_______ )한 집이라고 점수를 더 주면 안 되죠.",
+        "저울은 공책이랑 메달 쪽으로 기울잖아요. 아이들은 ( m____ )으로 봐야죠."
+      ],
+      "step3": "Judge kids on merit, not on how affluent their family is.",
+      "audio": "audio/P11.mp3",
+      "audio_slow": "audio/P11_slow.mp3",
+      "audio_sec": 3.63
+    },
+    {
+      "panel": 12,
+      "image": "IE_U02_P12.png",
+      "speaker": "I3",
+      "speaker_position": "right",
+      "tone": "20대 영국인 남자가 아이들에게 기쁘게 알리듯.",
+      "target_words": [
+        "milestone"
+      ],
+      "step1": "다들 박수! 반년 동안 한 칸씩 왔어요. 이 큰 돌이 우리 첫 milestone이에요!",
+      "step2": "다들 박수! 반년 동안 한 칸씩 왔어요. 이 큰 돌이 우리 첫 ( m________ )이에요!",
+      "step3": "Six months on, the kids have reached a big milestone!",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 3.06
+    }
+  ]
+}
