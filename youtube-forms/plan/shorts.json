@@ -991,5 +991,25 @@
   "form": "phrases:jp-hotel",
   "idx": 6,
   "date": "2026-12-20"
+ },
+ "zwHEAJaHfdw": {
+  "main": "SQlQ8Ev1IFo",
+  "phraseMain": "7Ra_QlWSqF4",
+  "funnel": "vjw",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:jp-hotel",
+  "idx": 1,
+  "date": "2026-12-21"
+ },
+ "8h0dvR-K6Hc": {
+  "main": "SQlQ8Ev1IFo",
+  "phraseMain": "7Ra_QlWSqF4",
+  "funnel": "vjw",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:jp-hotel",
+  "idx": 3,
+  "date": "2026-12-21"
  }
 }
