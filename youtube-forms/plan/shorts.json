@@ -1025,5 +1025,25 @@
   "lang": "ko",
   "form": "vocab:IE_U02",
   "date": "2026-12-20"
+ },
+ "TV9KsV7GP-w": {
+  "main": "SQlQ8Ev1IFo",
+  "phraseMain": "7Ra_QlWSqF4",
+  "funnel": "vjw",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:jp-hotel",
+  "idx": 4,
+  "date": "2026-12-22"
+ },
+ "YC0Nl0IWF5w": {
+  "main": "SQlQ8Ev1IFo",
+  "phraseMain": "7Ra_QlWSqF4",
+  "funnel": "vjw",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:jp-hotel",
+  "idx": 5,
+  "date": "2026-12-22"
  }
 }
