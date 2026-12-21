@@ -1,0 +1,14 @@
+{
+  "ko": {
+    "panel": 3,
+    "line": "꽃다발 받고 회사를 떠난 뒤, 다달이 받는 돈! 영어로는?",
+    "ask": "salary일까요? pension일까요?",
+    "answer": "pension",
+    "cards": [
+      { "word": "pension", "meaning": "은퇴 후 받는 연금", "nuance": "일을 그만둔 뒤 다달이" },
+      { "word": "salary", "meaning": "일하고 받는 월급", "nuance": "회사에 다니는 동안 받는 돈" }
+    ],
+    "audio": { "salary": "audio/W_salary.mp3" },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}
