@@ -1,0 +1,40 @@
+{
+ "title": "Social Inclusion",
+ "words": {
+  "minority": "a smaller group within a bigger population",
+  "stereotype": "a fixed, too-simple idea about a group",
+  "prejudice": "an unfair opinion formed before knowing someone",
+  "discrimination": "treating people unfairly because of who they are",
+  "barrier": "something that blocks the way",
+  "marginalize": "to push people to the edge of society",
+  "equality": "the same rights for everyone",
+  "advocate": "to publicly speak up in support of",
+  "legislation": "laws made by a government",
+  "assimilate": "to become just like the main group",
+  "integrate": "to join and fit into a group",
+  "diversity": "many different kinds of people or things",
+  "tolerance": "accepting people who are different",
+  "empower": "to give someone strength and confidence",
+  "cohesion": "people staying closely joined together",
+  "harmonious": "peaceful and getting along well"
+ },
+ "panels": {},
+ "synonyms": {
+  "minority": "smaller group, underrepresented group",
+  "stereotype": "generalization, cliché",
+  "prejudice": "bias, preconception",
+  "discrimination": "unfair treatment, bias",
+  "barrier": "obstacle, hurdle",
+  "marginalize": "exclude, sideline",
+  "equality": "fairness, parity",
+  "advocate": "champion, promote",
+  "legislation": "laws, statutes",
+  "assimilate": "conform, blend in",
+  "integrate": "fit in, become part of",
+  "diversity": "variety, multiculturalism",
+  "tolerance": "acceptance, open-mindedness",
+  "empower": "enable, strengthen",
+  "cohesion": "unity, solidarity",
+  "harmonious": "peaceful, united"
+ }
+}

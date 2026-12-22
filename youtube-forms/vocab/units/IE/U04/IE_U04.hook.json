@@ -1,0 +1,14 @@
+{
+  "ko": {
+    "panel": 5,
+    "line": "말이 안 통해서 못 넘는 보이지 않는 벽! 영어로는?",
+    "ask": "wall일까요? barrier일까요?",
+    "answer": "barrier",
+    "cards": [
+      { "word": "barrier", "meaning": "앞을 가로막는 장벽", "nuance": "말·돈·규칙도 장벽이 돼요" },
+      { "word": "wall", "meaning": "건물의 벽, 담", "nuance": "벽돌로 쌓은 눈에 보이는 벽" }
+    ],
+    "audio": { "wall": "audio/W_wall.mp3" },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

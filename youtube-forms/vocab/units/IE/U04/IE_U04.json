@@ -1,0 +1,428 @@
+{
+  "series": "IE",
+  "unit": 4,
+  "title_ko": "소수자 권리와 포용적 사회 통합",
+  "title_en": "Social Inclusion",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    }
+  ],
+  "words": [
+    {
+      "word": "minority",
+      "pos": "n.",
+      "meaning_ko": "소수 (집단), 소수자",
+      "collocation": "a small minority",
+      "panel": 1,
+      "audio_sec": 1.28,
+      "audio": "audio/W_minority.mp3"
+    },
+    {
+      "word": "stereotype",
+      "pos": "n.",
+      "meaning_ko": "고정관념",
+      "collocation": "a common stereotype",
+      "panel": 2,
+      "audio_sec": 0.99,
+      "audio": "audio/W_stereotype.mp3"
+    },
+    {
+      "word": "prejudice",
+      "pos": "n.",
+      "meaning_ko": "편견, 선입견",
+      "collocation": "have a prejudice against",
+      "panel": 3,
+      "audio_sec": 0.84,
+      "audio": "audio/W_prejudice.mp3"
+    },
+    {
+      "word": "discrimination",
+      "pos": "n.",
+      "meaning_ko": "차별",
+      "collocation": "face discrimination",
+      "panel": 4,
+      "audio_sec": 1.33,
+      "audio": "audio/W_discrimination.mp3"
+    },
+    {
+      "word": "barrier",
+      "pos": "n.",
+      "meaning_ko": "장벽, 장애물",
+      "collocation": "a language barrier",
+      "panel": 5,
+      "audio_sec": 0.91,
+      "audio": "audio/W_barrier.mp3"
+    },
+    {
+      "word": "marginalize",
+      "pos": "v.",
+      "meaning_ko": "(사회의) 주변으로 밀어내다, 소외시키다",
+      "collocation": "get marginalized",
+      "panel": 5,
+      "audio_sec": 1.46,
+      "audio": "audio/W_marginalize.mp3"
+    },
+    {
+      "word": "equality",
+      "pos": "n.",
+      "meaning_ko": "평등",
+      "collocation": "equality for all",
+      "panel": 6,
+      "audio_sec": 1.04,
+      "audio": "audio/W_equality.mp3"
+    },
+    {
+      "word": "advocate",
+      "pos": "v.",
+      "meaning_ko": "옹호하다, 지지하다",
+      "collocation": "advocate equality",
+      "panel": 6,
+      "audio_sec": 0.94,
+      "audio": "audio/W_advocate.mp3"
+    },
+    {
+      "word": "legislation",
+      "pos": "n.",
+      "meaning_ko": "법률, 법률 제정",
+      "collocation": "pass legislation",
+      "panel": 7,
+      "audio_sec": 1.1,
+      "audio": "audio/W_legislation.mp3"
+    },
+    {
+      "word": "assimilate",
+      "pos": "v.",
+      "meaning_ko": "동화되다 (자기 문화를 버리고 다수와 똑같아지다)",
+      "collocation": "be forced to assimilate",
+      "panel": 8,
+      "audio_sec": 1.02,
+      "audio": "audio/W_assimilate.mp3"
+    },
+    {
+      "word": "integrate",
+      "pos": "v.",
+      "meaning_ko": "(사회에) 통합되다, 어우러지다",
+      "collocation": "integrate into society",
+      "panel": 9,
+      "audio_sec": 1.04,
+      "audio": "audio/W_integrate.mp3"
+    },
+    {
+      "word": "diversity",
+      "pos": "n.",
+      "meaning_ko": "다양성",
+      "collocation": "cultural diversity",
+      "panel": 10,
+      "audio_sec": 1.15,
+      "audio": "audio/W_diversity.mp3"
+    },
+    {
+      "word": "tolerance",
+      "pos": "n.",
+      "meaning_ko": "관용, (다름을) 받아들임",
+      "collocation": "show tolerance",
+      "panel": 10,
+      "audio_sec": 1.07,
+      "audio": "audio/W_tolerance.mp3"
+    },
+    {
+      "word": "empower",
+      "pos": "v.",
+      "meaning_ko": "힘을 실어 주다, 자신감·능력을 갖게 하다",
+      "collocation": "empower someone to",
+      "panel": 11,
+      "audio_sec": 0.97,
+      "audio": "audio/W_empower.mp3"
+    },
+    {
+      "word": "cohesion",
+      "pos": "n.",
+      "meaning_ko": "결속, 화합",
+      "collocation": "social cohesion",
+      "panel": 12,
+      "audio_sec": 1.2,
+      "audio": "audio/W_cohesion.mp3"
+    },
+    {
+      "word": "harmonious",
+      "pos": "adj.",
+      "meaning_ko": "조화로운, 화목한",
+      "collocation": "a harmonious community",
+      "panel": 12,
+      "audio_sec": 1.23,
+      "audio": "audio/W_harmonious.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U04_P01.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "tone": "선생님이 학생에게 차분하게 설명하듯.",
+      "target_words": [
+        "minority"
+      ],
+      "step1": "하린 씨, 회색 구슬 사이에 주황은 딱 네 개예요. 이 동네 이주민이 그만큼 minority죠.",
+      "step2": "하린 씨, 회색 구슬 사이에 주황은 딱 네 개예요. 이 동네 이주민이 그만큼 ( m_______ )죠.",
+      "step3": "Migrants are still a small minority in this town.",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 2.72
+    },
+    {
+      "panel": 2,
+      "image": "IE_U04_P02.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "tone": "20대 영국인 남자가 친구에게 못마땅해하며 말하듯.",
+      "target_words": [
+        "stereotype"
+      ],
+      "step1": "하린 씨, 틀 하나로 찍으니 다 똑같은 얼굴이죠. 사람을 이렇게 보는 게 stereotype이에요.",
+      "step2": "하린 씨, 틀 하나로 찍으니 다 똑같은 얼굴이죠. 사람을 이렇게 보는 게 ( s_________ )이에요.",
+      "step3": "Thinking they're all alike is a common stereotype.",
+      "audio": "audio/P02.mp3",
+      "audio_slow": "audio/P02_slow.mp3",
+      "audio_sec": 2.59
+    },
+    {
+      "panel": 3,
+      "image": "IE_U04_P03.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "tone": "20대 여자 학생이 선생님께 속상해하며 작게 말하듯.",
+      "target_words": [
+        "prejudice"
+      ],
+      "step1": "선생님, 저 손님은 웃으며 인사했는데 아저씨는 팔짱부터 끼네요. 저게 바로 prejudice예요.",
+      "step2": "선생님, 저 손님은 웃으며 인사했는데 아저씨는 팔짱부터 끼네요. 저게 바로 ( p________ )예요.",
+      "step3": "He has a prejudice against her before she even speaks.",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 2.9
+    },
+    {
+      "panel": 4,
+      "image": "IE_U04_P04.png",
+      "speaker": "I3",
+      "speaker_position": "right",
+      "tone": "20대 영국인 남자가 선생님께 억울해하며 말하듯.",
+      "target_words": [
+        "discrimination"
+      ],
+      "step1": "선생님, 서류는 똑같은데 저 사람한테만 웃어 주네요. 이건 discrimination이에요!",
+      "step2": "선생님, 서류는 똑같은데 저 사람한테만 웃어 주네요. 이건 ( d_____________ )이에요!",
+      "step3": "Same CV, yet she faced discrimination.",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 2.87
+    },
+    {
+      "panel": 5,
+      "image": "IE_U04_P05.png",
+      "speaker": [
+        "I2",
+        "I1"
+      ],
+      "speaker_position": [
+        "center",
+        "left"
+      ],
+      "tone": [
+        "선생님이 학생에게 안타까워하며 설명하듯.",
+        "20대 여자 학생이 선생님께 마음 아파하며 말하듯."
+      ],
+      "target_words": [
+        "barrier",
+        "marginalize"
+      ],
+      "step1": [
+        "하린 씨, 저분은 말이 안 통해서 저 안에 못 들어가요. 언어가 큰 barrier죠.",
+        "선생님, 음식까지 만들어 왔는데 혼자 벽 밖에 서 있네요. 저렇게 marginalize되는 거군요."
+      ],
+      "step2": [
+        "하린 씨, 저분은 말이 안 통해서 저 안에 못 들어가요. 언어가 큰 ( b______ )죠.",
+        "선생님, 음식까지 만들어 왔는데 혼자 벽 밖에 서 있네요. 저렇게 ( m__________ )되는 거군요."
+      ],
+      "step3": "Language barriers mean newcomers get marginalized.",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 2.85
+    },
+    {
+      "panel": 6,
+      "image": "IE_U04_P06.png",
+      "speaker": [
+        "I3",
+        "I3"
+      ],
+      "speaker_position": [
+        "center",
+        "center"
+      ],
+      "tone": [
+        "20대 영국인 남자가 의원들에게 차분하게 설명하듯.",
+        "20대 영국인 남자가 의원들에게 단호하게 말하듯."
+      ],
+      "target_words": [
+        "equality",
+        "advocate"
+      ],
+      "step1": [
+        "의원님들, 저울 양쪽에 누가 서든 똑같이 수평이어야 해요. 그게 equality예요.",
+        "저는 오늘, 목소리를 못 내는 이웃들을 advocate하러 나왔어요."
+      ],
+      "step2": [
+        "의원님들, 저울 양쪽에 누가 서든 똑같이 수평이어야 해요. 그게 ( e_______ )예요.",
+        "저는 오늘, 목소리를 못 내는 이웃들을 ( a_______ )하러 나왔어요."
+      ],
+      "step3": "I'm here to advocate equality for all residents.",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 2.74
+    },
+    {
+      "panel": 7,
+      "image": "IE_U04_P07.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "tone": "선생님이 학생에게 벅찬 마음으로 기뻐하며 말하듯.",
+      "target_words": [
+        "legislation"
+      ],
+      "step1": "샘, 방금 의사봉 소리 들었죠? 우리가 바라던 legislation이 드디어 통과됐어요!",
+      "step2": "샘, 방금 의사봉 소리 들었죠? 우리가 바라던 ( l__________ )이 드디어 통과됐어요!",
+      "step3": "At last, the council has passed new legislation!",
+      "audio": "audio/P07.mp3",
+      "audio_slow": "audio/P07_slow.mp3",
+      "audio_sec": 3.24
+    },
+    {
+      "panel": 8,
+      "image": "IE_U04_P08.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "tone": "20대 여자 학생이 이웃 편을 들며 속상하게 말하듯.",
+      "target_words": [
+        "assimilate"
+      ],
+      "step1": "이건 아니에요. 노란 조각을 회색으로 칠해야만 끼워 준다니, 억지로 assimilate하라는 거잖아요.",
+      "step2": "이건 아니에요. 노란 조각을 회색으로 칠해야만 끼워 준다니, 억지로 ( a_________ )하라는 거잖아요.",
+      "step3": "Being forced to assimilate means losing your colour.",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 2.59
+    },
+    {
+      "panel": 9,
+      "image": "IE_U04_P09.png",
+      "speaker": "I2",
+      "speaker_position": "right",
+      "tone": "선생님이 학생에게 따뜻하게 보여 주듯.",
+      "target_words": [
+        "integrate"
+      ],
+      "step1": "하린 씨, 봐요. 노란색 그대로인데 딱 맞죠? 이렇게 integrate되는 거예요.",
+      "step2": "하린 씨, 봐요. 노란색 그대로인데 딱 맞죠? 이렇게 ( i________ )되는 거예요.",
+      "step3": "To integrate into society, you keep your own colour.",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 3.08
+    },
+    {
+      "panel": 10,
+      "image": "IE_U04_P10.png",
+      "speaker": [
+        "I1",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "left"
+      ],
+      "tone": [
+        "20대 여자 학생이 친구에게 신나서 말하듯.",
+        "20대 여자 학생이 친구에게 흐뭇하게 말하듯."
+      ],
+      "target_words": [
+        "diversity",
+        "tolerance"
+      ],
+      "step1": [
+        "와, 천막마다 나라도 음식도 다 달라요. 이런 diversity가 이 동네 자랑이에요.",
+        "저 아저씨 보세요. 처음엔 팔짱 끼던 분이 이젠 엄지 척이에요. 이게 tolerance죠."
+      ],
+      "step2": [
+        "와, 천막마다 나라도 음식도 다 달라요. 이런 ( d________ )가 이 동네 자랑이에요.",
+        "저 아저씨 보세요. 처음엔 팔짱 끼던 분이 이젠 엄지 척이에요. 이게 ( t________ )죠."
+      ],
+      "step3": "Cultural diversity thrives when we show tolerance.",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 3.0
+    },
+    {
+      "panel": 11,
+      "image": "IE_U04_P11.png",
+      "speaker": "I3",
+      "speaker_position": "right",
+      "tone": "20대 영국인 남자가 친구에게 뿌듯하게 말하듯.",
+      "target_words": [
+        "empower"
+      ],
+      "step1": "하린 씨, 처음엔 말도 없던 분이 이젠 수업을 이끌어요. 그 교육이 저분을 제대로 empower했네요!",
+      "step2": "하린 씨, 처음엔 말도 없던 분이 이젠 수업을 이끌어요. 그 교육이 저분을 제대로 ( e______ )했네요!",
+      "step3": "Training and opportunities empowered her to lead.",
+      "audio": "audio/P11.mp3",
+      "audio_slow": "audio/P11_slow.mp3",
+      "audio_sec": 2.74
+    },
+    {
+      "panel": 12,
+      "image": "IE_U04_P12.png",
+      "speaker": [
+        "I1",
+        "I3"
+      ],
+      "speaker_position": [
+        "center",
+        "right"
+      ],
+      "tone": [
+        "20대 여자 학생이 선생님께 뭉클해하며 말하듯.",
+        "20대 영국인 남자가 친구에게 잔을 들며 기분 좋게."
+      ],
+      "target_words": [
+        "cohesion",
+        "harmonious"
+      ],
+      "step1": [
+        "선생님, 처음엔 다들 따로였는데 이젠 한 식탁에 둘러앉았어요. 이런 cohesion, 정말 뭉클해요.",
+        "하린 씨, 건배해요! 다 같이 나눠 먹으니 우리 동네 참 harmonious하네요."
+      ],
+      "step2": [
+        "선생님, 처음엔 다들 따로였는데 이젠 한 식탁에 둘러앉았어요. 이런 ( c_______ ), 정말 뭉클해요.",
+        "하린 씨, 건배해요! 다 같이 나눠 먹으니 우리 동네 참 ( h_________ )하네요."
+      ],
+      "step3": "Social cohesion has made us a harmonious community.",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 2.72
+    }
+  ]
+}
