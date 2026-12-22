@@ -46,7 +46,6 @@ const chans = CHANNELS.includes('all') ? Object.keys(SERIES.channels) : CHANNELS
 const norm = (l) => { const s = String(l || '').toLowerCase(); return s.startsWith('zh') ? 'zh' : s.slice(0, 2); };
 const ytLang = (l) => (l === 'zh' ? 'zh-TW' : l);
 const idOf = (u) => (String(u || '').match(/(?:youtu\.be\/|[?&]v=|shorts\/)([\w-]{11})/) || [])[1] || null;
-const secs = (iso) => { const m = String(iso || '').match(/P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/) || []; return (+m[1] || 0) * 86400 + (+m[2] || 0) * 3600 + (+m[3] || 0) * 60 + (+m[4] || 0); };
 
 // ---------- ledgers (video id → what it is) ----------
 function vocabIndex() {
@@ -72,7 +71,8 @@ function explainerIndex() {
 }
 function formIndex() {
   const map = new Map();
-  for (const [id, s] of Object.entries(readJson(path.join(ROOT, 'plan', 'shorts.json'), {}))) map.set(id, { form: s.form, short: true, main: s.main || null });
+  // a phrase Short's "main" is the funnel video (e.g. Visit Japan Web), its lesson is "phraseMain"
+  for (const [id, s] of Object.entries(readJson(path.join(ROOT, 'plan', 'shorts.json'), {}))) map.set(id, { form: s.form, short: true, main: s.phraseMain || (String(s.form).startsWith('phrases:') ? null : s.main) || null });
   for (const [k, p] of Object.entries(readJson(path.join(ROOT, 'plan', 'produced.json'), {}))) {
     const form = k.startsWith('phrases:') ? k : k.split(':')[0];
     for (const u of [p.url, p.replaced]) { const id = idOf(u); if (id && !map.has(id)) map.set(id, { form, short: false }); }
@@ -127,35 +127,44 @@ function mainLang(cat, v, chLang) {
 }
 const vocabAliases = (cat, lang) => { const S = STRINGS[lang]; const code = cat.match?.vocab; return S && code && S.series?.[code] ? [`${S.series[code]} · ${S.badge}`] : []; };
 
-function classify(v, cats, idx, ch) {
+// → { cat, via, short (true/false from a ledger, undefined = unknown), main (id of the video a Short belongs to), unitN }
+function classify(v, cats, idx, ch, titleFirst) {
   const id = v.id, title = v.snippet.title || '';
   const ov = SERIES.overrides?.[id] ?? SERIES.overrides?.[`${ch}:${id}`];
   if (ov === 'skip') return { skip: 'override: skip' };
-  if (ov) { const cat = cats.find((c) => c.key === ov); if (cat) return { cat, via: 'override' }; }
+  const er = idx.explainer.map.get(id), fr = idx.forms.get(id);
+  const info = { short: er ? er.short : fr ? fr.short : undefined, main: er?.main || fr?.main || null };
+  // override: "<category key>" or { "category": "<key>", "main": "<videoId of the lesson this Short belongs to>" }
+  if (ov) { const o = typeof ov === 'string' ? { category: ov } : ov, cat = cats.find((c) => c.key === o.category); if (cat) return { ...info, ...(o.main ? { main: o.main } : {}), cat, via: 'override' }; }
   const vr = idx.vocab.map.get(id);
   if (vr) { const cat = cats.find((c) => c.match?.vocab === vr.series); if (cat) return { cat, via: `vocab ledger ${vr.unit}${vr.replaced ? ' (replaced)' : ''}`, unitN: vr.n, short: vr.short }; return { none: `vocab ledger ${vr.unit}: no category for series ${vr.series} on ${ch}` }; }
-  const er = idx.explainer.map.get(id);
-  if (er) { const cat = cats.find((c) => (c.match?.episode || []).some((re) => new RegExp(re, 'i').test(er.episode))); if (cat) return { cat, via: `explainer ${er.episode}`, short: er.short, main: er.main }; }
-  const fr = idx.forms.get(id);
-  if (fr) { const cat = cats.find((c) => (c.match?.forms || []).some((re) => new RegExp(re, 'i').test(fr.form))); if (cat) return { cat, via: `form ${fr.form}`, short: fr.short, main: fr.main }; }
-  const cat = cats.find((c) => (c.match?.title || []).some((re) => new RegExp(re, 'iu').test(title)));
-  if (cat) return { cat, via: 'title', short: fr?.short || er?.short, main: fr?.main || er?.main };
-  return { none: er ? `explainer episode ${er.episode} matches no category` : fr ? `form ${fr.form} matches no category` : 'no rule matched' };
+  const byTitle = () => { const cat = cats.find((c) => (c.match?.title || []).some((re) => new RegExp(re, 'iu').test(title))); return cat && { ...info, cat, via: 'title' }; };
+  if (titleFirst) { const t = byTitle(); if (t) return t; }
+  if (er) { const cat = cats.find((c) => (c.match?.episode || []).some((re) => new RegExp(re, 'i').test(er.episode))); if (cat) return { ...info, cat, via: `explainer ${er.episode}` }; }
+  if (fr) { const cat = cats.find((c) => (c.match?.forms || []).some((re) => new RegExp(re, 'i').test(fr.form))); if (cat) return { ...info, cat, via: `form ${fr.form}` }; }
+  const t = byTitle(); if (t) return t;
+  return { ...info, none: er ? `explainer episode ${er.episode} matches no category` : fr ? `form ${fr.form} matches no category` : 'no rule matched' };
 }
 
 async function planChannel(ch, src, idx) {
   const C = SERIES.channels[ch], chLang = C.lang, cats = C.categories;
   const out = { channel: ch, channelTitle: src.channelTitle, considered: 0, skipped: [], unclassified: [], warnings: [], playlists: [], rows: [] };
   const when = (v) => v.status?.publishAt || v.snippet.publishedAt || '';
-  const members = new Map(cats.map((c) => [c.key, []]));
+  const members = new Map(cats.map((c) => [c.key, []])), seen = new Map(), locSkipped = {};
   for (const v of src.videos) {
     const p = v.status?.privacyStatus;
     if (p === 'private' && !v.status?.publishAt) { out.skipped.push({ id: v.id, why: 'private' }); continue; }
     if (p === 'unlisted') { out.skipped.push({ id: v.id, why: 'unlisted', title: v.snippet.title }); continue; }
     out.considered++;
-    const c = classify(v, cats, idx, ch);
+    const c = classify(v, cats, idx, ch, C.titleFirst);
     if (c.skip) { out.skipped.push({ id: v.id, why: c.skip, title: v.snippet.title }); continue; }
-    const short = Boolean(c.short) || ST.isShortTitle(v.snippet.title) || secs(v.contentDetails?.duration) <= 60;
+    // Short: what a ledger says, else "#shorts" in the title (duration alone is not used: some intros are under a minute)
+    const short = c.short ?? ST.isShortTitle(v.snippet.title);
+    seen.set(v.id, { v, c, short });
+  }
+  // a Short follows the video it belongs to (explainer episode main, "실수 TOP 3" tutorial, phrase lesson): same category
+  for (const x of seen.values()) { const m = x.short && x.c.main ? seen.get(x.c.main) : null; if (m?.c?.cat && x.c.cat !== m.c.cat && !x.c.unitN) { x.c = { ...x.c, cat: m.c.cat, via: `${x.c.via || 'no rule'} → main ${x.c.main}` }; } }
+  for (const { v, c, short } of seen.values()) {
     if (!c.cat) { out.unclassified.push({ id: v.id, short, title: v.snippet.title, why: c.none, date: when(v).slice(0, 10) }); continue; }
     members.get(c.cat.key).push({ v, cat: c.cat, via: c.via, short, unitN: c.unitN, main: c.main });
   }
@@ -215,8 +224,8 @@ async function planChannel(ch, src, idx) {
       for (const [L, x] of Object.entries(loc)) {
         const l = norm(L), spec = titleSpec(m.cat, l);
         if (l === norm(sn.defaultLanguage) && x.title === sn.title) { if (r.changed) { x.title = r.title; } if (x.description === sn.description) x.description = desc; if (r.changed) locChanges.push({ lang: L, old: sn.title, new: r.title, mirror: true }); continue; }
-        if (!spec) { if (m.n != null) out.warnings.push(`${v.id}: localized title (${L}) has no "${l}" template in category ${cat.key} — left as it is`); continue; }
-        const lr = m.n != null ? ST.seriesTitle(x.title || '', spec, { n: m.n, short: m.short }) : { changed: false };
+        if (!spec) { if (m.n != null) locSkipped[L] = (locSkipped[L] || 0) + 1; }
+        const lr = m.n != null && spec ? ST.seriesTitle(x.title || '', spec, { n: m.n, short: m.short }) : { changed: false };
         if (x.title && lr.changed) { locChanges.push({ lang: L, old: x.title, new: lr.title }); x.title = lr.title; }
         if (x.description) { const lline = (SERIES.seriesLine[l] || SERIES.seriesLine.en).replace('{url}', ST.playlistUrl(plId)); const nd = ST.withSeriesLine(x.description, lline, plId); if (ST.len(nd) <= 5000 && nd !== x.description) { x.description = nd; locChanges.push({ lang: L, desc: true }); } }
       }
@@ -229,6 +238,8 @@ async function planChannel(ch, src, idx) {
     }
     P.members = desired;
   }
+  const ls = Object.entries(locSkipped);
+  if (ls.length) out.warnings.push(`localized titles left without a number (no template for that language; their description still gets the series line, in English): ${ls.map(([l, k]) => `${l} ×${k}`).join(', ')}`);
   return out;
 }
 
@@ -308,7 +319,7 @@ function report(plans) {
     } catch (e) {
       const msg = e?.response?.data?.error?.message || e.message;
       if (isQuota(e)) { console.log(`  ⚠ ${ch}: YouTube API quota used up — stopped; run again after the reset`); stopped = stopped || 'YouTube quotaExceeded'; }
-      else { console.log(`  ✖ ${ch}: ${msg}`); process.exitCode = 1; }
+      else { console.log(`  ✖ ${ch}: ${msg}`); if (process.env.ORGANIZE_DEBUG) console.log(e.stack); process.exitCode = 1; }
     }
     if (stopped && APPLY) break;
   }
