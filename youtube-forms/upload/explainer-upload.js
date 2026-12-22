@@ -4,6 +4,7 @@
 //   { channel: 'wren'|'testhub', title, description, tags, madeForKids, thumb?: '<slug>.jpg', srt?: '<slug>.srt', lang: 'en',
 //     privacy?: 'unlisted' }   (owner 2026-12-12: site explainer videos go up unlisted and are embedded on wrenprep.com; picked ones public)
 // Usage: node upload/explainer-upload.js <dir> [--only slug,slug] --config upload/config.ci.json
+// A Wren Short (<slug> ending in -short) longer than 25 s is refused (short-cap.js) and stays in the queue.
 // Prints "✔ <slug> https://youtu.be/<id>" per upload (the Mac reads these lines into the ledger); the workflow then deletes
 // the uploaded assets from the release.
 const fs = require('fs'), path = require('path');
@@ -11,6 +12,7 @@ const argv = process.argv.slice(2);
 const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : null; };
 const dir = argv.find((a) => !a.startsWith('--') && a !== opt('only') && a !== opt('config'));
 const ALLOWED = ['wren', 'testhub'];
+const { mp4Duration, shortCapProblem } = require('./short-cap');
 (async () => {
   const cfg = JSON.parse(fs.readFileSync(opt('config') || path.join(__dirname, 'config.ci.json'), 'utf8'));
   const { upload } = require('./upload');
@@ -23,6 +25,8 @@ const ALLOWED = ['wren', 'testhub'];
     try {
       if (!ALLOWED.includes(m.channel)) throw new Error(`channel ${m.channel} not allowed`);
       if (!fs.existsSync(video)) throw new Error('mp4 missing');
+      const tooLong = shortCapProblem(m.channel, slug, m, mp4Duration(video));
+      if (tooLong) throw new Error(tooLong);
       const r = await upload(m.channel, { title: m.title, description: m.description, tags: m.tags || [], categoryId: '27', defaultLanguage: m.lang || 'en' },
         video, m.thumb ? path.join(dir, m.thumb) : null, { publishNow: true, privacy: m.privacy === 'unlisted' ? 'unlisted' : undefined, madeForKids: Boolean(m.madeForKids), expectChannel: cfg.channelIds?.[m.channel] });
       if (m.srt && fs.existsSync(path.join(dir, m.srt)) && !r.duplicate) {
