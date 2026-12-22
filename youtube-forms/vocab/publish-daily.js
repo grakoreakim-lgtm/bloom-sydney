@@ -46,13 +46,50 @@ const sh = (cmd, args, o = {}) => execFileSync(cmd, args, { encoding: 'utf8', st
 const env = { ...process.env, GH_TOKEN: sh(GH, ['auth', 'token', '-u', 'grakoreakim-lgtm']).trim() };
 const gh = (args, o = {}) => sh(GH, args, { env, ...o });
 const git = (cwd, args) => sh('git', args, { cwd, env });
+const ID = ['-c', 'user.name=vocab-publish', '-c', 'user.email=vocab-publish@users.noreply.github.com'];
+const pause = (sec) => sh('sleep', [String(sec)]);
+const LEDGER_REL = 'youtube-forms/ops/vocab/published.json';
 
-function syncRepo(dir, repo) {
-  if (!fs.existsSync(path.join(dir, '.git'))) { fs.mkdirSync(path.dirname(dir), { recursive: true }); gh(['repo', 'clone', repo, dir, '--', '-q']); }
-  git(dir, ['fetch', '-q', 'origin']); git(dir, ['checkout', '-q', '-f', 'main']); git(dir, ['reset', '-q', '--hard', 'origin/main']); git(dir, ['clean', '-qfd']);
+// Network first (2026-12-22): launchd starts a missed run the moment the Mac wakes, often before Wi-Fi is back
+// (12-22 19:25: "Could not resolve host: github.com" → crash). Wait up to 10 minutes for github.com before touching anything.
+function waitForGithub(minutes = 10) {
+  for (let t = 0; ; t++) {
+    try { sh('git', ['ls-remote', '-q', '--exit-code', `https://github.com/${REPO}.git`, 'HEAD'], { env, timeout: 60000 }); if (t) log(`network back after ~${t * 30}s`); return true; }
+    catch (e) {
+      if (t * 30 >= minutes * 60) { log(`stop: github.com unreachable for ${minutes} min (${String(e.stderr || e.message).split('\n')[0]}) — nothing changed, next run tries again`); return false; }
+      if (!t) log('waiting for the network (github.com)…');
+      pause(30);
+    }
+  }
 }
-syncRepo(PUB, REPO); syncRepo(OPS, OPS_REPO);
-const LEDGER = path.join(OPS, 'youtube-forms/ops/vocab/published.json');
+
+// Never drop our own commits (2026-12-22): on 12-21 the ledger commit in OPS could not be pushed (network down) and the next
+// run's reset --hard origin/main would have thrown it away — and then uploaded the same videos again. With keep, a ledger left
+// uncommitted is committed, local main commits that origin does not have are rebased and pushed BEFORE the reset, and if that
+// fails the run stops (throws) with nothing reset.
+function syncRepo(dir, repo, keep = false) {
+  if (!fs.existsSync(path.join(dir, '.git'))) { fs.mkdirSync(path.dirname(dir), { recursive: true }); gh(['repo', 'clone', repo, dir, '--', '-q']); }
+  git(dir, ['fetch', '-q', 'origin']);
+  if (keep) {
+    git(dir, ['checkout', '-q', 'main']);   // not -f: a ledger written but not committed must survive
+    if (git(dir, ['status', '--porcelain', '--', LEDGER_REL]).trim()) {
+      git(dir, ['add', '--', LEDGER_REL]); git(dir, [...ID, 'commit', '-q', '-m', `vocab publish: ledger left uncommitted by an earlier run (saved ${today})`]);
+      log(`${path.basename(dir)}: committed a ledger left uncommitted by an earlier run`);
+    }
+    const ahead = Number(git(dir, ['rev-list', '--count', 'origin/main..main']).trim());
+    if (ahead) {
+      log(`${path.basename(dir)}: ${ahead} local commit(s) not on GitHub yet — pushing them before the reset`);
+      try { git(dir, ['pull', '-q', '--rebase', 'origin', 'main']); git(dir, ['push', '-q', 'origin', 'HEAD:main']); }
+      catch (e) { try { git(dir, ['rebase', '--abort']); } catch {} throw new Error(`${repo}: local commits could not be pushed (${String(e.stderr || e.message).split('\n')[0]}) — kept, nothing reset`); }
+      git(dir, ['fetch', '-q', 'origin']);
+    }
+  }
+  git(dir, ['checkout', '-q', '-f', 'main']); git(dir, ['reset', '-q', '--hard', 'origin/main']); git(dir, ['clean', '-qfd']);
+}
+if (!waitForGithub()) process.exit(1);
+try { syncRepo(PUB, REPO); syncRepo(OPS, OPS_REPO, true); }
+catch (e) { log(`stop: ${e.message}`); alertIssue([`업로드를 멈춤: ${e.message}`], `만화 영단어 자동 업로드(${today})가 시작 단계에서 멈췄습니다(아무것도 올리지 않음). 맥에 GitHub에 못 올린 기록이 있으면 그것부터 합쳐야 다음 실행이 돕니다(영상 중복 업로드 방지).`); process.exit(1); }
+const LEDGER = path.join(OPS, LEDGER_REL);
 const ledger = fs.existsSync(LEDGER) ? JSON.parse(fs.readFileSync(LEDGER, 'utf8')) : { _: 'Vocab-comic units published by vocab/publish-daily.js (bloom-sydney). videos: language → URL.', units: {} };
 const problems = [];
 
@@ -280,15 +317,24 @@ fs.mkdirSync(path.dirname(LEDGER), { recursive: true });
 fs.writeFileSync(LEDGER, JSON.stringify(ledger, null, 1) + '\n');
 try {
   git(OPS, ['add', LEDGER]);
-  git(OPS, ['-c', 'user.name=vocab-publish', '-c', 'user.email=vocab-publish@users.noreply.github.com', 'commit', '-q', '-m', `vocab publish ${today}: ${picks.join(', ')}`]);
-  git(OPS, ['pull', '-q', '--rebase', 'origin', 'main']); git(OPS, ['push', '-q', 'origin', 'HEAD:main']);
+  git(OPS, [...ID, 'commit', '-q', '-m', `vocab publish ${today}: ${picks.join(', ')}`]);
 } catch (e) { problems.push(`기록 저장 실패: ${String(e.stderr || e.message).split('\n')[0]}`); }
-if (problems.length) {
-  const body = `만화 영단어 자동 업로드(${today})에서 문제가 있었습니다. 다음 실행 때 빠진 언어만 다시 시도합니다(유닛당 최대 3번).\n\n${problems.map((p) => `- ${p}`).join('\n')}\n\n맥북 로그: ~/.follow-done-studio/vocab-publish.log`;
+// push with retries (2026-12-22: one network drop left the 12-21 ledger only on the Mac); a commit still not pushed is pushed
+// first by the next run (syncRepo keep), never reset away
+for (let t = 0, lastErr = null; t < 4; t++) {
+  try { if (t) pause(60); git(OPS, ['pull', '-q', '--rebase', 'origin', 'main']); git(OPS, ['push', '-q', 'origin', 'HEAD:main']); if (t) log(`ledger pushed on try ${t + 1}`); break; }
+  catch (e) {
+    lastErr = e; try { git(OPS, ['rebase', '--abort']); } catch {}
+    if (t === 3) { problems.push(`기록 올리기 실패(맥에 남아 있음, 다음 실행이 먼저 올림): ${String(lastErr.stderr || lastErr.message).split('\n')[0]}`); log(problems.at(-1)); }
+  }
+}
+if (problems.length) { alertIssue(problems); process.exitCode = 1; }
+// Any failure opens or comments on the follow-done-ops issue; with no network, the lines stay in the Mac log at least.
+function alertIssue(lines, head = `만화 영단어 자동 업로드(${today})에서 문제가 있었습니다. 다음 실행 때 빠진 언어만 다시 시도합니다(유닛당 최대 3번).`) {
+  const body = `${head}\n\n${lines.map((p) => `- ${p}`).join('\n')}\n\n맥북 로그: ~/.follow-done-studio/vocab-publish.log`;
   try {
     const n = gh(['issue', 'list', '-R', OPS_REPO, '--state', 'open', '--search', '만화 영단어 자동 업로드 in:title', '--json', 'number', '-q', '.[0].number']).trim();
     if (n) gh(['issue', 'comment', n, '-R', OPS_REPO, '--body', body]); else gh(['issue', 'create', '-R', OPS_REPO, '--title', `만화 영단어 자동 업로드 문제 (${today})`, '--body', body]);
-  } catch (e) { log('issue failed', e.message); }
-  process.exitCode = 1;
+  } catch (e) { log('issue failed', String(e.message).split('\n')[0]); for (const p of lines) log('problem:', p); }
 }
 log(`end: ${picks.map((id) => `${id}=${ledger.units[id]?.status}`).join(', ')}`);
