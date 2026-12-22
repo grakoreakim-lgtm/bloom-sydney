@@ -1,8 +1,24 @@
 {
  "_comment": "Written by upload/seo-review.js every two weeks. terms = real YouTube search terms that brought views (per form/lang), merged into tags and the description of new videos. videos = per-video title variant state.",
- "updatedAt": "2026-12-07T11:35:20.708Z",
+ "updatedAt": "2026-12-21T08:57:11.758Z",
  "terms": {
   "esim:ko": [
+   {
+    "term": "이심 사용법 갤럭시",
+    "views": 7
+   },
+   {
+    "term": "이심",
+    "views": 5
+   },
+   {
+    "term": "이심 사용법",
+    "views": 5
+   },
+   {
+    "term": "이심 설치방법",
+    "views": 5
+   },
    {
     "term": "세일리 이심",
     "views": 2
@@ -12,20 +28,54 @@
     "views": 2
    }
   ],
-  "grab:ko": [],
+  "grab:ko": [
+   {
+    "term": "그랩 카드 등록",
+    "views": 15
+   },
+   {
+    "term": "그랩 사용법",
+    "views": 13
+   },
+   {
+    "term": "그랩사용법",
+    "views": 6
+   },
+   {
+    "term": "싱가포르 그랩 사용법",
+    "views": 4
+   },
+   {
+    "term": "그랩",
+    "views": 2
+   },
+   {
+    "term": "그랩 카드 등록 방법",
+    "views": 2
+   }
+  ],
   "sgac:ko": [
    {
     "term": "싱가포르 입국신고서 작성",
-    "views": 33
+    "views": 54
    }
   ],
   "mdac:ko": [
    {
     "term": "말레이시아 입국신고서",
-    "views": 13
+    "views": 40
+   },
+   {
+    "term": "말레이시아입국신고서",
+    "views": 3
    }
   ],
-  "grab:en": [],
+  "grab:en": [
+   {
+    "term": "grab",
+    "views": 2
+   }
+  ],
   "sgac:en": [
    {
     "term": "myica sg arrival card",
@@ -45,7 +95,7 @@
   "vjw:ko": [
    {
     "term": "비짓재팬웹 등록방법",
-    "views": 37
+    "views": 58
    },
    {
     "term": "일본입국신고서 작성",
@@ -64,8 +114,24 @@
     "views": 5
    },
    {
+    "term": "일본 비짓재팬 등록",
+    "views": 5
+   },
+   {
     "term": "점천수",
     "views": 4
+   },
+   {
+    "term": "비짓재팬 등록방법",
+    "views": 3
+   },
+   {
+    "term": "후쿠오카 사투리",
+    "views": 3
+   },
+   {
+    "term": "visit japan web 등록",
+    "views": 3
    },
    {
     "term": "어린 신부",
@@ -73,10 +139,6 @@
    },
    {
     "term": "visit japan web 등록 방법",
-    "views": 2
-   },
-   {
-    "term": "비짓재팬 등록방법",
     "views": 2
    },
    {
@@ -90,49 +152,97 @@
    {
     "term": "아타타메테",
     "views": 2
-   },
-   {
-    "term": "꼬막눈 쌍수",
-    "views": 2
    }
   ],
   "china-arrival:ko": [
    {
-    "term": "중국 전자입국신고서",
-    "views": 6
-   },
-   {
     "term": "중국입국신고서 작성",
-    "views": 3
+    "views": 161
    },
    {
     "term": "중국 입국신고서",
-    "views": 3
+    "views": 61
+   },
+   {
+    "term": "중국 입국신고서 작성",
+    "views": 19
    },
    {
     "term": "중국출입국신고서",
+    "views": 16
+   },
+   {
+    "term": "중국입국신고서",
+    "views": 11
+   },
+   {
+    "term": "중국 전자입국신고서",
+    "views": 7
+   },
+   {
+    "term": "상하이 입국신고서",
+    "views": 7
+   },
+   {
+    "term": "중국전자입국신고서",
+    "views": 6
+   },
+   {
+    "term": "중국 입국심사",
+    "views": 5
+   },
+   {
+    "term": "중국 온라인 입국신고서",
+    "views": 4
+   },
+   {
+    "term": "알리페이 입국신고서",
+    "views": 3
+   },
+   {
+    "term": "중국 입국",
+    "views": 3
+   },
+   {
+    "term": "중국입국심사",
     "views": 2
    }
   ],
   "tdac:ko": [
    {
-    "term": "태국 입국신고서",
-    "views": 13
+    "term": "태국입국신고서 작성",
+    "views": 52
    },
    {
-    "term": "tdac 작성",
-    "views": 7
+    "term": "태국 입국신고서",
+    "views": 47
    },
    {
     "term": "태국 입국신고서 작성법",
-    "views": 7
+    "views": 16
+   },
+   {
+    "term": "tdac 작성",
+    "views": 15
+   },
+   {
+    "term": "태국입국심사",
+    "views": 6
+   },
+   {
+    "term": "tdac 하는법",
+    "views": 6
    },
    {
     "term": "치앙마이 입국신고서",
     "views": 5
    },
    {
-    "term": "태국입국신고서 작성",
+    "term": "태국 입국심사",
+    "views": 5
+   },
+   {
+    "term": "tdac",
     "views": 4
    },
    {
@@ -140,22 +250,30 @@
     "views": 3
    },
    {
-    "term": "tdac",
-    "views": 3
+    "term": "땅스부대찌개",
+    "views": 2
    },
    {
-    "term": "땅스부대찌개",
+    "term": "태국입국",
+    "views": 2
+   },
+   {
+    "term": "태국전자입국신고서",
+    "views": 2
+   },
+   {
+    "term": "tdf",
     "views": 2
    }
   ],
   "esta:ko": [
    {
     "term": "esta 비자 신청 방법",
-    "views": 15
+    "views": 27
    },
    {
     "term": "esta 비자 모바일 신청 방법",
-    "views": 4
+    "views": 5
    },
    {
     "term": "esta",
@@ -164,11 +282,35 @@
   ],
   "vjw:en": [
    {
+    "term": "eki",
+    "views": 18
+   },
+   {
+    "term": "deku angst",
+    "views": 5
+   },
+   {
     "term": "visit japan web 教學",
     "views": 2
    },
    {
     "term": "south park kyle",
+    "views": 2
+   },
+   {
+    "term": "مترو الانفاق",
+    "views": 2
+   },
+   {
+    "term": "people cracking in bed sus",
+    "views": 2
+   },
+   {
+    "term": "atatamete kudasai",
+    "views": 2
+   },
+   {
+    "term": "visit japan web",
     "views": 2
    }
   ],
@@ -179,6 +321,10 @@
    }
   ],
   "tdac:en": [
+   {
+    "term": "tdac",
+    "views": 7
+   },
    {
     "term": "tdac thailand",
     "views": 5
@@ -192,22 +338,34 @@
     "views": 3
    },
    {
-    "term": "tdac",
-    "views": 2
+    "term": "tdac form thailand",
+    "views": 3
    },
    {
     "term": "thailand tdac form",
-    "views": 2
-   },
-   {
-    "term": "tdac form thailand",
     "views": 2
    }
   ],
   "esta:en": [
    {
     "term": "esta",
+    "views": 4
+   }
+  ],
+  "vn-evisa:ko": [
+   {
+    "term": "베트남 전자입국신고서",
     "views": 2
+   }
+  ],
+  "uk-eta:ko": [
+   {
+    "term": "영국 eta 신청방법",
+    "views": 13
+   },
+   {
+    "term": "영국 eta",
+    "views": 12
    }
   ]
  },
