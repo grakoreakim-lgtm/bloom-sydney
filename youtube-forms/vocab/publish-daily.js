@@ -112,13 +112,19 @@ const picks = [...retry];
 // Replacements first (owner 2026-12-10/11): units in ledger.replaced whose new version is not up yet. Their old videos stay in
 // ledger.replaced[id].old and go private once the new version of that language is up (vocab-privatize workflow, below).
 ledger.replaced = ledger.replaced || {};
-for (const id of Object.keys(ledger.replaced)) if (picks.length < LIMIT && !ledger.units[id] && !picks.includes(id)) picks.push(id);
+// Same-day cap (2026-12-23): a unit already started today (MYT) — e.g. by a hand run in the morning — counts against today's
+// new units, so the 17:30 run does not put a second unit on the same channels that day (ko 4, ja/zh 3 a day, OWNER-RULES §54/§69).
+// A hand run with --limit is not reduced.
+const startedToday = Object.entries(ledger.units).filter(([id, u]) => u.date === today && !retry.includes(id)).length;
+const FRESH_LIMIT = LIMIT_ARG != null ? LIMIT : Math.max(0, LIMIT - startedToday);
+if (FRESH_LIMIT < LIMIT) log(`same-day cap: ${startedToday} unit(s) already started today → ${FRESH_LIMIT} new unit(s) this run`);
+const fresh = () => picks.filter((x) => !retry.includes(x)).length;
+for (const id of Object.keys(ledger.replaced)) if (fresh() < FRESH_LIMIT && !ledger.units[id] && !picks.includes(id)) picks.push(id);
 // Owner-chosen next units (ledger.priority, e.g. ["IE_U03", "IE_U04"]; owner 2026-12-20 §62): one run takes up to LIMIT of them,
 // ahead of the round-robin, even when retries are also running (retries finish languages already started). A unit leaves the list
 // by itself once it is in ledger.units. lastSeries is not moved, so the round-robin carries on where it was.
-const fresh = () => picks.filter((x) => !retry.includes(x)).length;
 for (const id of ledger.priority || []) {
-  const m = /^([A-Z]{2})_U(\d+)$/.exec(id); if (!m || fresh() >= LIMIT) continue;
+  const m = /^([A-Z]{2})_U(\d+)$/.exec(id); if (!m || fresh() >= FRESH_LIMIT) continue;
   if (ledger.units[id] || picks.includes(id) || !ready(unitDir(m[1], Number(m[2])))) continue;
   picks.push(id);
 }
@@ -126,7 +132,7 @@ for (const id of ledger.priority || []) {
 const NEW_UNITS = PCFG.vocabNewUnits !== false;
 const lastSeries = ledger.lastSeries || 'TF';
 let i = (ORDER.indexOf(lastSeries) + 1) % ORDER.length, guard = 0;
-while (NEW_UNITS && picks.length < LIMIT && guard++ < 200) {
+while (NEW_UNITS && picks.length < LIMIT && fresh() < FRESH_LIMIT && guard++ < 200) {
   const code = ORDER[i]; i = (i + 1) % ORDER.length;
   const n = (avail[code] || []).shift(); if (n === undefined) { if (ORDER.every((c) => !(avail[c] || []).length)) break; continue; }
   if (picks.includes(idOf(code, n)) || ledger.replaced[idOf(code, n)]) continue;
