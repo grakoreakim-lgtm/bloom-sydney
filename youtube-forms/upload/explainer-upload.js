@@ -10,7 +10,8 @@ const fs = require('fs'), path = require('path');
 const argv = process.argv.slice(2);
 const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : null; };
 const dir = argv.find((a) => !a.startsWith('--') && a !== opt('only') && a !== opt('config'));
-const ALLOWED = ['wren', 'testhub'];
+// 'en' = Copy My Screen: owner 2026-12-22 (ops OWNER-RULES §70) — the Simplified Chinese MDAC/SGAC tutorials go up there
+const ALLOWED = ['wren', 'testhub', 'en'];
 (async () => {
   const cfg = JSON.parse(fs.readFileSync(opt('config') || path.join(__dirname, 'config.ci.json'), 'utf8'));
   const { upload } = require('./upload');
@@ -23,7 +24,7 @@ const ALLOWED = ['wren', 'testhub'];
     try {
       if (!ALLOWED.includes(m.channel)) throw new Error(`channel ${m.channel} not allowed`);
       if (!fs.existsSync(video)) throw new Error('mp4 missing');
-      const r = await upload(m.channel, { title: m.title, description: m.description, tags: m.tags || [], categoryId: '27', defaultLanguage: m.lang || 'en' },
+      const r = await upload(m.channel, { title: m.title, description: m.description, tags: m.tags || [], categoryId: m.categoryId || '27', defaultLanguage: m.lang || 'en' },
         video, m.thumb ? path.join(dir, m.thumb) : null, { publishNow: true, privacy: m.privacy === 'unlisted' ? 'unlisted' : undefined, madeForKids: Boolean(m.madeForKids), expectChannel: cfg.channelIds?.[m.channel] });
       if (m.srt && fs.existsSync(path.join(dir, m.srt)) && !r.duplicate) {
         try {
