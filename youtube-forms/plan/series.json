@@ -45,7 +45,7 @@
      "key": "japanese", "numbering": "seq", "position": "front",
      "playlist": { "ko": "일본 여행 일본어 — 장소별", "en": "Japanese for Travel — by Place" },
      "description": { "ko": "식당·편의점·호텔·전철·택시·공항… 일본 여행에서 바로 쓰는 일본어를 장소별로. 번호 순서대로 따라 말해 보세요.", "en": "Japanese you can use on your trip, place by place: restaurants, convenience stores, hotels, trains, taxis, the airport." },
-     "match": { "forms": ["^phrases:jp-", "^spot:jp-"], "title": ["일본어", "일본\\s?여행\\s?회화", "틀린\\s?그림", "다른\\s?그림", "Japanese"] },
+     "match": { "forms": ["^phrases:jp-", "^spot:jp-"], "title": ["일본어", "일본\\s?여행\\s?회화", "틀린\\s?그림", "다른\\s?그림", "일본 (식당|편의점|호텔|공항|전철|택시|역)", "초밥", "스미마셍|쿠다사이|오네가이시마스|데스카", "Japanese"] },
      "titles": {
       "ko": { "main": ["여행 일본어 {n}편 · {title}"], "short": ["{title} · 여행 일본어 {n}편 #shorts"] },
       "en": { "main": ["Travel Japanese {n}: {title}"], "short": ["{title} · Travel Japanese {n} #shorts"] }
@@ -63,7 +63,7 @@
      "match": { "title": ["^(?!.*[\\u3040-\\u30ff]).*[\\u4e00-\\u9fff]{3,}"] },
      "titles": {
       "zh": { "main": ["{title}｜入境卡教學 {n}"], "short": ["{title}｜入境卡教學 {n} #shorts"] },
-      "en": { "main": ["{title} | 入境卡教學 {n}"], "short": ["{title} | 入境卡教學 {n} #shorts"] }
+      "en": { "main": ["{title} · Arrival Card Guide in Chinese {n}"], "short": ["{title} · Arrival Card Guide in Chinese {n} #shorts"] }
      }
     },
     {
@@ -98,6 +98,8 @@
   },
   "wren": {
    "lang": "en",
+   "titleFirst": true,
+   "_titleFirst": "Wren main titles carry their label (OC Maths Trap / OC Thinking Skills …), so the title decides before the episode slug; a Short follows its main video.",
    "categories": [
     {
      "key": "start", "numbering": "seq", "position": "end",
@@ -117,7 +119,7 @@
      "key": "reading", "numbering": "seq", "position": "front",
      "playlist": { "en": "OC & Selective Reading" },
      "description": { "en": "Reading questions from OC and Selective practice, worked through step by step." },
-     "match": { "episode": ["reading", "^wren-rr-"], "forms": ["^phrases:wren-(reading|vocab)"], "title": ["Reading"] },
+     "match": { "episode": ["reading"], "forms": ["^phrases:wren-(reading|vocab)"], "title": ["Reading"] },
      "titles": { "en": { "parse": "^(?<label>(?:OC|Selective)?\\s*Reading(?: Trap| Skills?)?)\\s*[:：\\-–—]\\s*(?<rest>.+)$", "main": ["{label} #{n}: {rest}", "Reading #{n}: {title}"], "short": ["{title} | Reading #{n} #shorts"] } }
     },
     {
@@ -131,14 +133,14 @@
      "key": "maths", "numbering": "seq", "position": "front",
      "playlist": { "en": "OC Maths Traps" },
      "description": { "en": "The traps hidden in OC Mathematical Reasoning questions — one question at a time, worked through step by step." },
-     "match": { "episode": ["^wren-(frac|cnt|wp|time|meas|num|seq|q-meas|q-num|q-seq|s-oc-maths)"], "title": ["Maths? Trap", "Mathematical Reasoning", "\\bMaths?\\b"] },
+     "match": { "episode": ["^wren-(frac|cnt|wp|time|meas|num|seq|rr|q-(frac|cnt|wp|time|meas|num|seq|rr))", "^wren-s-oc-maths"], "title": ["Maths? Trap", "Mathematical Reasoning", "\\bMaths?\\b"] },
      "titles": { "en": { "parse": "^(?<label>(?:OC )?Maths? Trap)\\s*[:：\\-–—]\\s*(?<rest>.+)$", "main": ["{label} #{n}: {rest}", "OC Maths Trap #{n}: {title}"], "short": ["{title} | OC Maths Trap #{n} #shorts"] } }
     },
     {
      "key": "thinking", "numbering": "seq", "position": "front",
      "playlist": { "en": "OC Thinking Skills" },
      "description": { "en": "OC Thinking Skills questions — spot the trap, then reason it through step by step." },
-     "match": { "episode": ["^wren-(spat|ded|flw|ts|q-ded|q-spat)"], "forms": ["^phrases:wren-ts-"], "title": ["Thinking"] },
+     "match": { "episode": ["^wren-(spat|ded|flw|ts|q-(spat|ded|flw))", "^wren-s-oc-thinking"], "forms": ["^phrases:wren-ts-"], "title": ["Thinking"] },
      "titles": { "en": { "parse": "^(?<label>(?:OC )?Thinking (?:Trap|Skills?))\\s*[:：\\-–—]\\s*(?<rest>.+)$", "main": ["{label} #{n}: {rest}", "OC Thinking Skills #{n}: {title}"], "short": ["{title} | OC Thinking Skills #{n} #shorts"] } }
     }
    ]
@@ -150,7 +152,7 @@
      "key": "IE", "numbering": "unit", "position": "front",
      "playlist": { "en": "IELTS Vocabulary by Topic" },
      "description": { "en": "Must-know IELTS words, one topic per lesson: see the situation in a comic, guess, then remember. Lessons in number order." },
-     "match": { "vocab": "IE" },
+     "match": { "vocab": "IE", "title": ["Must-Know IELTS Words|IELTS Vocabulary by Topic"] },
      "titles": { "en": {
       "parse": "^See the Situation, Learn (?<count>\\d+) .+? \\| (?<topic>.+?)(?:\\s*[(（].*|\\s+(?:Pre-?A1|[ABC][12])\\S*)?$",
       "clean": ["\\s*\\|[^|]*$"],
@@ -162,13 +164,13 @@
      "playlist": { "en": "IELTS Reading & Listening Practice" },
      "description": { "en": "IELTS questions worked through step by step: the trap, the reasoning, the answer." },
      "match": { "episode": ["^md-ielts-"], "forms": ["^phrases:th-ielts-"], "title": ["IELTS"] },
-     "titles": { "en": { "main": ["IELTS Practice {n}: {title}"], "short": ["{title} | IELTS Practice {n} #shorts"] } }
+     "titles": { "en": { "parse": "^IELTS\\s+(?<rest>.+)$", "main": ["IELTS Practice {n} · {rest}", "IELTS Practice {n} · {title}"], "short": ["{title} | IELTS Practice {n} #shorts"] } }
     },
     {
      "key": "TC", "numbering": "unit", "position": "front",
      "playlist": { "en": "TOEIC Vocabulary" },
      "description": { "en": "Must-know TOEIC words, one workplace situation per lesson. Lessons in number order." },
-     "match": { "vocab": "TC" },
+     "match": { "vocab": "TC", "title": ["Must-Know TOEIC Words|TOEIC Vocabulary"] },
      "titles": { "en": {
       "parse": "^See the Situation, Learn (?<count>\\d+) .+? \\| (?<topic>.+?)(?:\\s*[(（].*|\\s+(?:Pre-?A1|[ABC][12])\\S*)?$",
       "clean": ["\\s*\\|[^|]*$"],
@@ -180,13 +182,13 @@
      "playlist": { "en": "TOEIC Part 5 & 7 Practice" },
      "description": { "en": "TOEIC Part 5 and Part 7 questions worked through step by step." },
      "match": { "episode": ["^md-toeic-"], "forms": ["^phrases:th-toeic-"], "title": ["TOEIC"] },
-     "titles": { "en": { "main": ["TOEIC Practice {n}: {title}"], "short": ["{title} | TOEIC Practice {n} #shorts"] } }
+     "titles": { "en": { "parse": "^TOEIC\\s+(?<rest>.+)$", "main": ["TOEIC Practice {n} · {rest}", "TOEIC Practice {n} · {title}"], "short": ["{title} | TOEIC Practice {n} #shorts"] } }
     },
     {
      "key": "TF", "numbering": "unit", "position": "front",
      "playlist": { "en": "TOEFL Vocabulary" },
      "description": { "en": "Must-know TOEFL words, one academic topic per lesson. Lessons in number order." },
-     "match": { "vocab": "TF" },
+     "match": { "vocab": "TF", "title": ["Must-Know TOEFL Words|TOEFL Vocabulary"] },
      "titles": { "en": {
       "parse": "^See the Situation, Learn (?<count>\\d+) .+? \\| (?<topic>.+?)(?:\\s*[(（].*|\\s+(?:Pre-?A1|[ABC][12])\\S*)?$",
       "clean": ["\\s*\\|[^|]*$"],
@@ -198,13 +200,13 @@
      "playlist": { "en": "TOEFL Reading & Writing Practice" },
      "description": { "en": "TOEFL questions worked through step by step." },
      "match": { "episode": ["^md-toefl-"], "forms": ["^phrases:th-toefl-"], "title": ["TOEFL"] },
-     "titles": { "en": { "main": ["TOEFL Practice {n}: {title}"], "short": ["{title} | TOEFL Practice {n} #shorts"] } }
+     "titles": { "en": { "parse": "^TOEFL\\s+(?<rest>.+)$", "main": ["TOEFL Practice {n} · {rest}", "TOEFL Practice {n} · {title}"], "short": ["{title} | TOEFL Practice {n} #shorts"] } }
     },
     {
      "key": "AD", "numbering": "unit", "position": "front",
      "playlist": { "en": "Everyday English Words" },
      "description": { "en": "English words for travel and daily life, one situation per lesson. Lessons in number order." },
-     "match": { "vocab": "AD" },
+     "match": { "vocab": "AD", "title": ["Everyday English Words"] },
      "titles": { "en": {
       "parse": "^See the Situation, Learn (?<count>\\d+) .+? \\| (?<topic>.+?)(?:\\s*[(（].*|\\s+(?:Pre-?A1|[ABC][12])\\S*)?$",
       "clean": ["\\s*\\|[^|]*$"],
@@ -215,7 +217,7 @@
      "key": "JR", "numbering": "unit", "position": "front",
      "playlist": { "en": "Easy English Words (Kids)" },
      "description": { "en": "Easy English words for children, one picture story per lesson. Lessons in number order." },
-     "match": { "vocab": "JR" },
+     "match": { "vocab": "JR", "title": ["Easy English Words"] },
      "titles": { "en": {
       "parse": "^See the Situation, Learn (?<count>\\d+) .+? \\| (?<topic>.+?)(?:\\s*[(（].*|\\s+(?:Pre-?A1|[ABC][12])\\S*)?$",
       "clean": ["\\s*\\|[^|]*$"],
@@ -238,7 +240,7 @@
      "key": "IE", "numbering": "unit", "position": "front",
      "playlist": { "ko": "아이엘츠 주제별 영단어" },
      "description": { "ko": "아이엘츠 빈출 어휘를 주제별로, 만화 속 상황을 보고 뉘앙스로 외워요. 1과부터 순서대로 보세요." },
-     "match": { "vocab": "IE" },
+     "match": { "vocab": "IE", "title": ["아이엘츠"] },
      "titles": { "ko": {
       "parse": "^상황 보고 뉘앙스로 외우는 .+? (?<count>\\d+)개 \\| (?<topic>.+?)(?:\\s*[(（].*|\\s+(?:Pre-?A1|[ABC][12])\\S*)?$",
       "clean": ["\\s*\\|[^|]*$"],
@@ -250,7 +252,7 @@
      "key": "TC", "numbering": "unit", "position": "front",
      "playlist": { "ko": "토익 빈출 어휘" },
      "description": { "ko": "토익에 자주 나오는 어휘를 직장 상황 만화로 외워요. 1과부터 순서대로 보세요." },
-     "match": { "vocab": "TC" },
+     "match": { "vocab": "TC", "title": ["토익"] },
      "titles": { "ko": {
       "parse": "^상황 보고 뉘앙스로 외우는 .+? (?<count>\\d+)개 \\| (?<topic>.+?)(?:\\s*[(（].*|\\s+(?:Pre-?A1|[ABC][12])\\S*)?$",
       "clean": ["\\s*\\|[^|]*$"],
@@ -262,7 +264,7 @@
      "key": "TF", "numbering": "unit", "position": "front",
      "playlist": { "ko": "토플 빈출 어휘" },
      "description": { "ko": "토플에 자주 나오는 학술 어휘를 만화 속 상황으로 외워요. 1과부터 순서대로 보세요." },
-     "match": { "vocab": "TF" },
+     "match": { "vocab": "TF", "title": ["토플"] },
      "titles": { "ko": {
       "parse": "^상황 보고 뉘앙스로 외우는 .+? (?<count>\\d+)개 \\| (?<topic>.+?)(?:\\s*[(（].*|\\s+(?:Pre-?A1|[ABC][12])\\S*)?$",
       "clean": ["\\s*\\|[^|]*$"],
@@ -274,7 +276,7 @@
      "key": "AD", "numbering": "unit", "position": "front",
      "playlist": { "ko": "영어회화 필수 단어 (여행·일상)" },
      "description": { "ko": "여행과 일상에서 바로 쓰는 영어 단어를 만화 속 상황으로 외워요. 1과부터 순서대로 보세요." },
-     "match": { "vocab": "AD" },
+     "match": { "vocab": "AD", "title": ["영어회화 필수 단어"] },
      "titles": { "ko": {
       "parse": "^상황 보고 뉘앙스로 외우는 .+? (?<count>\\d+)개 \\| (?<topic>.+?)(?:\\s*[(（].*|\\s+(?:Pre-?A1|[ABC][12])\\S*)?$",
       "clean": ["\\s*\\|[^|]*$"],
@@ -303,7 +305,7 @@
      "key": "IE", "numbering": "unit", "position": "front",
      "playlist": { "ja": "IELTS頻出単語（トピック別）" },
      "description": { "ja": "IELTSによく出る英単語をトピック別に、マンガの場面でニュアンスごと覚えます。第1課から順番にどうぞ。" },
-     "match": { "vocab": "IE" },
+     "match": { "vocab": "IE", "title": ["IELTS"] },
      "titles": { "ja": {
       "parse": "^場面を見てニュアンスで覚える.+?(?<count>\\d+)個｜(?<topic>.+?)(?:\\s*[(（].*|\\s+(?:Pre-?A1|[ABC][12])\\S*)?$",
       "clean": ["\\s*[|｜][^|｜]*$"],
@@ -314,7 +316,7 @@
      "key": "TC", "numbering": "unit", "position": "front",
      "playlist": { "ja": "TOEIC頻出単語" },
      "description": { "ja": "TOEICによく出る英単語を、職場の場面のマンガで覚えます。第1課から順番にどうぞ。" },
-     "match": { "vocab": "TC" },
+     "match": { "vocab": "TC", "title": ["TOEIC"] },
      "titles": { "ja": {
       "parse": "^場面を見てニュアンスで覚える.+?(?<count>\\d+)個｜(?<topic>.+?)(?:\\s*[(（].*|\\s+(?:Pre-?A1|[ABC][12])\\S*)?$",
       "clean": ["\\s*[|｜][^|｜]*$"],
@@ -325,7 +327,7 @@
      "key": "TF", "numbering": "unit", "position": "front",
      "playlist": { "ja": "TOEFL頻出単語" },
      "description": { "ja": "TOEFLによく出るアカデミックな英単語を、マンガの場面で覚えます。第1課から順番にどうぞ。" },
-     "match": { "vocab": "TF" },
+     "match": { "vocab": "TF", "title": ["TOEFL"] },
      "titles": { "ja": {
       "parse": "^場面を見てニュアンスで覚える.+?(?<count>\\d+)個｜(?<topic>.+?)(?:\\s*[(（].*|\\s+(?:Pre-?A1|[ABC][12])\\S*)?$",
       "clean": ["\\s*[|｜][^|｜]*$"],
@@ -336,7 +338,7 @@
      "key": "AD", "numbering": "unit", "position": "front",
      "playlist": { "ja": "英会話の必須単語（旅行・日常）" },
      "description": { "ja": "旅行や日常ですぐ使える英単語を、マンガの場面で覚えます。第1課から順番にどうぞ。" },
-     "match": { "vocab": "AD" },
+     "match": { "vocab": "AD", "title": ["英会話"] },
      "titles": { "ja": {
       "parse": "^場面を見てニュアンスで覚える.+?(?<count>\\d+)個｜(?<topic>.+?)(?:\\s*[(（].*|\\s+(?:Pre-?A1|[ABC][12])\\S*)?$",
       "clean": ["\\s*[|｜][^|｜]*$"],
@@ -347,7 +349,7 @@
      "key": "JR", "numbering": "unit", "position": "front",
      "playlist": { "ja": "小学生の必須英単語" },
      "description": { "ja": "小学生が覚えたい英単語を、絵のお話で覚えます。第1課から順番にどうぞ。" },
-     "match": { "vocab": "JR" },
+     "match": { "vocab": "JR", "title": ["小学生"] },
      "titles": { "ja": {
       "parse": "^場面を見てニュアンスで覚える.+?(?<count>\\d+)個｜(?<topic>.+?)(?:\\s*[(（].*|\\s+(?:Pre-?A1|[ABC][12])\\S*)?$",
       "clean": ["\\s*[|｜][^|｜]*$"],
@@ -363,7 +365,7 @@
      "key": "IE", "numbering": "unit", "position": "front",
      "playlist": { "zh": "雅思高頻單字（主題分類）" },
      "description": { "zh": "雅思常考單字按主題分類，看漫畫情境記住語感。請從第1課依序觀看。" },
-     "match": { "vocab": "IE" },
+     "match": { "vocab": "IE", "title": ["雅思"] },
      "titles": { "zh": {
       "parse": "^看情境學語感：.+?(?<count>\\d+)個｜(?<topic>.+?)(?:\\s*[(（].*|\\s+(?:Pre-?A1|[ABC][12])\\S*)?$",
       "clean": ["\\s*[|｜][^|｜]*$"],
@@ -374,7 +376,7 @@
      "key": "TC", "numbering": "unit", "position": "front",
      "playlist": { "zh": "多益高頻單字" },
      "description": { "zh": "多益常考單字，用職場情境漫畫記住。請從第1課依序觀看。" },
-     "match": { "vocab": "TC" },
+     "match": { "vocab": "TC", "title": ["多益"] },
      "titles": { "zh": {
       "parse": "^看情境學語感：.+?(?<count>\\d+)個｜(?<topic>.+?)(?:\\s*[(（].*|\\s+(?:Pre-?A1|[ABC][12])\\S*)?$",
       "clean": ["\\s*[|｜][^|｜]*$"],
@@ -385,7 +387,7 @@
      "key": "TF", "numbering": "unit", "position": "front",
      "playlist": { "zh": "托福高頻單字" },
      "description": { "zh": "托福常考學術單字，看漫畫情境記住。請從第1課依序觀看。" },
-     "match": { "vocab": "TF" },
+     "match": { "vocab": "TF", "title": ["托福"] },
      "titles": { "zh": {
       "parse": "^看情境學語感：.+?(?<count>\\d+)個｜(?<topic>.+?)(?:\\s*[(（].*|\\s+(?:Pre-?A1|[ABC][12])\\S*)?$",
       "clean": ["\\s*[|｜][^|｜]*$"],
@@ -396,7 +398,7 @@
      "key": "AD", "numbering": "unit", "position": "front",
      "playlist": { "zh": "英語會話必備單字（旅行・日常）" },
      "description": { "zh": "旅行和日常馬上用得到的英文單字，看漫畫情境記住。請從第1課依序觀看。" },
-     "match": { "vocab": "AD" },
+     "match": { "vocab": "AD", "title": ["英語會話"] },
      "titles": { "zh": {
       "parse": "^看情境學語感：.+?(?<count>\\d+)個｜(?<topic>.+?)(?:\\s*[(（].*|\\s+(?:Pre-?A1|[ABC][12])\\S*)?$",
       "clean": ["\\s*[|｜][^|｜]*$"],
@@ -407,7 +409,7 @@
      "key": "JR", "numbering": "unit", "position": "front",
      "playlist": { "zh": "兒童必學英文單字" },
      "description": { "zh": "小朋友必學的英文單字，用圖畫故事記住。請從第1課依序觀看。" },
-     "match": { "vocab": "JR" },
+     "match": { "vocab": "JR", "title": ["兒童"] },
      "titles": { "zh": {
       "parse": "^看情境學語感：.+?(?<count>\\d+)個｜(?<topic>.+?)(?:\\s*[(（].*|\\s+(?:Pre-?A1|[ABC][12])\\S*)?$",
       "clean": ["\\s*[|｜][^|｜]*$"],

@@ -106,3 +106,8 @@ test('description: series line goes second (Shorts keep their first line), never
   assert.strictEqual(d2, `${line}\n⬅ 이전 편: https://youtu.be/y\n\n본문`);
   assert.strictEqual(ST.withSeriesLine('', line, 'PL1'), line);
 });
+
+test('shortening keeps as much as fits: a weak break late beats a strong break early', () => {
+  const r = ST.seriesTitle('How to Install a Travel eSIM 2027 | Buy, Set Up, Avoid Roaming Charges (Step-by-Step)', spec('en', 'apps', 'en'), { n: 1 });
+  assert.strictEqual(r.title, 'How to Install a Travel eSIM 2027 | Buy, Set Up, Avoid Roaming Charges · Travel Apps 1');
+});
