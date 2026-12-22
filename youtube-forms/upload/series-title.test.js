@@ -111,3 +111,10 @@ test('shortening keeps as much as fits: a weak break late beats a strong break e
   const r = ST.seriesTitle('How to Install a Travel eSIM 2027 | Buy, Set Up, Avoid Roaming Charges (Step-by-Step)', spec('en', 'apps', 'en'), { n: 1 });
   assert.strictEqual(r.title, 'How to Install a Travel eSIM 2027 | Buy, Set Up, Avoid Roaming Charges · Travel Apps 1');
 });
+
+test('a romanized phrase is dropped whole, never cut in half', () => {
+  const r = ST.seriesTitle('"Do you have an English menu?" in Japanese? | Eigo no menyuu wa arimasu ka? #Shorts', spec('en', 'japanese', 'en'), { n: 1, short: true });
+  assert.strictEqual(r.title, '"Do you have an English menu?" in Japanese? · Travel Japanese 1 #shorts');
+  const z = ST.seriesTitle('SG Arrival Card Tutorial 2027 | Follow Along to Fill It Out in 5 Minutes (Official & Free)', spec('en', 'zh-arrival', 'en'), { n: 2 });
+  assert.strictEqual(z.title, 'SG Arrival Card Tutorial 2027 | Follow Along to Fill It Out in 5 Minutes · Chinese Guide 2');
+});

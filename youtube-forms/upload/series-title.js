@@ -34,16 +34,17 @@ function shorten(text, budget) {
   if (len(text) <= budget) return text;
   if (budget <= 0) return '';
   const head = cut(text, budget + 1);
-  // strongest break first (" | " before " (" before ", " before a space), but only if it keeps at least 60% of the room;
-  // otherwise the break that keeps the most
-  const SEPS = [' | ', '｜', ' — ', ' – ', ' - ', ' (', '（', ' · ', ': ', '：', ', ', '、', '，', ' '];
-  let out = null, best = -1;
-  for (const sep of SEPS) {
-    const i = head.lastIndexOf(sep); if (i < Math.min(8, budget / 2)) continue;
-    if (i >= budget * 0.6) { out = head.slice(0, i); break; }
-    if (i > best) best = i;
+  // drop whole segments rather than cut a phrase in half (a romanized Japanese line cut mid-way changes its meaning):
+  // a strong break (" | ", " — ", " (") is taken if it keeps at least 40% of the room, a weaker one (", ", ": ") 60%,
+  // a plain space last
+  const SEPS = [[' | ', 0.4], ['｜', 0.4], [' — ', 0.4], [' – ', 0.4], [' - ', 0.4], [' (', 0.4], ['（', 0.4],
+    [' · ', 0.6], [': ', 0.6], ['：', 0.6], [', ', 0.6], ['、', 0.6], ['，', 0.6], [' ', 0]];
+  let out = null;
+  for (const [sep, keep] of SEPS) {
+    const i = head.lastIndexOf(sep);
+    if (i >= Math.max(Math.min(8, budget / 2), budget * keep)) { out = head.slice(0, i); break; }
   }
-  if (out == null) out = best > 0 ? head.slice(0, best) : cut(text, budget);
+  if (out == null) out = cut(text, budget);
   out = out.replace(/\s*[|｜:：,，、·—–-]\s*$/u, '').trim();
   // unbalanced ( or （ → cut before it
   for (const [o, c] of [['(', ')'], ['（', '）'], ['[', ']'], ['「', '」']]) {
