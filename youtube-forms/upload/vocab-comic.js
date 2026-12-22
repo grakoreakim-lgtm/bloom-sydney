@@ -16,7 +16,7 @@ const flag = (k) => argv.includes(`--${k}`);
 const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : null; };
 const cfg = JSON.parse(fs.readFileSync(opt('config') || path.join(__dirname, 'config.ci.json'), 'utf8'));
 const ROOT = path.join(__dirname, '..');
-const UNIT = path.resolve(argv.find((a) => !a.startsWith('--') && ![opt('config'), opt('channel'), opt('lang'), opt('srt-for'), opt('video'), opt('native-cc'), opt('flow'), opt('retitle'), opt('series-link')].includes(a)));
+const UNIT = path.resolve(argv.find((a) => !a.startsWith('--') && ![opt('config'), opt('channel'), opt('lang'), opt('srt-for'), opt('video'), opt('native-cc'), opt('flow'), opt('retitle'), opt('series-link'), opt('social'), opt('social-cta')].includes(a)));
 const jsonFile = fs.readdirSync(UNIT).find((f) => /^[A-Z]{2}_U\d+\.json$/.test(f));
 if (!jsonFile) { console.error(`no <CODE>_U<nn>.json in ${UNIT}`); process.exit(1); }
 const U = JSON.parse(fs.readFileSync(path.join(UNIT, jsonFile), 'utf8'));
@@ -71,7 +71,16 @@ const FLOW = opt('flow') || cfg.vocabFlow || 'classic';
 // end as a spaced "bonus review" (1, 3 and 7 units back), and a "how many did you get?" score card comes before the end card.
 // Shorts in v2: several per unit (cfg.vocabShortsPerUnit) in a full-height vertical layout. classic stays exactly as before.
 const V2 = FLOW === 'v2';
-const SHORTS_ONLY = flag('shorts-only');   // owner 2026-12-10 (#6): ja/zh get Shorts only for now — build + upload the Shorts, no main video
+const SHORTS_ONLY = flag('shorts-only') || !!opt('social');
+// --social ig|th (owner 2026-12-22: the same Shorts, lightly edited for Instagram Reels / Threads, on accounts made for English
+// learners — never the Wren accounts). Builds only: writes <ID>.short<n>.<ig|th>.mp4 next to the YouTube Shorts and never uploads.
+// Differences from the YouTube Short: text kept out of the Instagram top bar (~220 px), bottom caption area (~380 px) and right
+// icon column (~150 px); the whole 16:9 panel shows (no crop); a quiz kicker on the first frame; the YouTube-only line
+// "all N words in the main video ▶" is replaced by a follow line; a 3 s end card points to --social-cta yt (the YouTube channel,
+// default for ko — Mockday does not sell in Korea) or test (Mockday free mock test, default for ja/zh/en).
+const SOC = opt('social');
+if (SOC && !['ig', 'th'].includes(SOC)) { console.log(`✖ --social must be ig or th (got "${SOC}")`); process.exit(1); }
+if (SOC && flag('upload')) { console.log('✖ --social builds files only (posting goes through Buffer / the posting route), drop --upload'); process.exit(1); }   // owner 2026-12-10 (#6): ja/zh get Shorts only for now — build + upload the Shorts, no main video
 
 // previous unit of the same series, for the review quiz at the start (owner 2026-12-09 #5: spaced recall across episodes).
 // Read from the sibling folder in this repo (published units stay there). Used only when that unit has ja/zh/en files too, so
@@ -325,6 +334,8 @@ function shortPicks() {
   return out.slice(0, Math.max(1, want));
 }
 async function buildShorts() {
+  if (SOC && KIDS) { console.log('✖ --social: the elementary (JR) series is made for kids — not for Instagram/Threads'); process.exit(1); }
+  const SOCCTA = SOC ? (opt('social-cta') || (LANG === 'ko' ? 'yt' : 'test')) : null;
   fs.mkdirSync(TMP, { recursive: true });   // the main build already removed its scratch folder
   const SW = 1080, SH = 1920, col = { JR: '#FFD400', AD: '#3DDC84', TC: '#4FA3FF', IE: '#B98CFF', TF: '#FF9F43' }[U.series] || YEL;
   const sb = await chromium.launch(); const sp = await sb.newPage({ viewport: { width: SW, height: SH } });
@@ -334,9 +345,15 @@ async function buildShorts() {
   const files = [];
   for (const [si, { p, w }] of shortPicks().entries()) {
     const sentence = arr(p.step1).map((l) => hi(l, [w.word])).join('<br>');
-    const badge = `<div style="position:absolute;left:60px;top:${V2 ? 70 : 90}px;background:${col};color:${INK};font-size:44px;padding:8px 30px;border-radius:16px;border:5px solid ${INK}">${esc(S.series[U.series] || T('badge'))} · ${esc(U.level)}</div>`;
+    const badge = SOC ? `<div style="position:absolute;left:60px;top:240px;background:${col};color:${INK};font-size:42px;padding:8px 28px;border-radius:16px;border:5px solid ${INK}">${esc(S.series[U.series] || T('badge'))} · ${esc(T('socKicker'))}</div>`
+      : `<div style="position:absolute;left:60px;top:${V2 ? 70 : 90}px;background:${col};color:${INK};font-size:44px;padding:8px 30px;border-radius:16px;border:5px solid ${INK}">${esc(S.series[U.series] || T('badge'))} · ${esc(U.level)}</div>`;
     const xPos = { left: 30, center: 50, right: 70 }[arr(p.speaker_position)[0]] ?? 50;
-    const frame = V2
+    const frame = SOC
+      ? (top, mid = '', dim = false) => `${badge}
+      <div style="position:absolute;left:0;right:0;top:330px;height:230px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 60px">${top}</div>
+      <img src="file://${pic(p.image)}" style="position:absolute;left:0;top:570px;width:${SW}px;height:${Math.round(SW * 9 / 16)}px;object-fit:cover;${dim ? 'filter:brightness(.45)' : ''}">
+      <div style="position:absolute;left:60px;right:150px;top:1150px;background:#fff;color:${INK};border:7px solid ${INK};border-radius:36px;padding:22px 30px;font-size:48px;line-height:1.35;text-align:center">${sentence}</div>${mid}`
+      : V2
       ? (top, mid = '', dim = false) => `${badge}
       <div style="position:absolute;left:0;right:0;top:150px;height:270px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 50px">${top}</div>
       <div style="position:absolute;left:0;top:430px;width:${SW}px;height:900px;overflow:hidden"><img src="file://${pic(p.image)}" style="width:100%;height:100%;object-fit:cover;object-position:${xPos}% 40%;${dim ? 'filter:brightness(.45)' : ''}"></div>
@@ -346,20 +363,31 @@ async function buildShorts() {
       <img src="file://${pic(p.image)}" style="position:absolute;left:0;top:540px;width:${SW}px;height:${Math.round(SW * 9 / 16)}px;object-fit:cover;${dim ? 'filter:brightness(.45)' : ''}">
       <div style="position:absolute;left:50px;right:50px;top:1180px;background:#fff;color:${INK};border:7px solid ${INK};border-radius:36px;padding:26px 36px;font-size:54px;line-height:1.35;text-align:center">${sentence}</div>${mid}`;
     const ask = `<div style="font-size:${V2 ? 86 : 92}px;line-height:1.2">🤔 ${T('hookAsk', { word: `<span style="color:${YEL}">${esc(w.word)}</span>` })}</div>`;
-    const count = (n) => V2 ? `<div style="position:absolute;left:50%;top:1110px;transform:translateX(-50%);width:170px;height:170px;border-radius:50%;background:${YEL};border:9px solid ${INK};color:${INK};display:flex;align-items:center;justify-content:center;font-size:110px">${n}</div>`
+    const count = (n) => SOC ? `<div style="position:absolute;left:50%;top:960px;transform:translateX(-50%);width:170px;height:170px;border-radius:50%;background:${YEL};border:9px solid ${INK};color:${INK};display:flex;align-items:center;justify-content:center;font-size:110px">${n}</div>`
+      : V2 ? `<div style="position:absolute;left:50%;top:1110px;transform:translateX(-50%);width:170px;height:170px;border-radius:50%;background:${YEL};border:9px solid ${INK};color:${INK};display:flex;align-items:center;justify-content:center;font-size:110px">${n}</div>`
       : `<div style="position:absolute;left:50%;top:1400px;transform:translateX(-50%);width:170px;height:170px;border-radius:50%;background:${YEL};border:9px solid ${INK};color:${INK};display:flex;align-items:center;justify-content:center;font-size:110px">${n}</div>`;
-    const reveal = `<div style="background:#fff;color:${INK};border:8px solid ${INK};border-radius:40px;padding:${V2 ? '18px 44px' : '24px 50px'}"><div style="font-size:${w.word.length > 10 ? 90 : 116}px;line-height:1.1">${esc(w.word)}</div><div style="font-size:${w.meaning.length > 14 ? 52 : 66}px;margin-top:10px"><span style="background:${YEL};border-radius:14px;padding:0 18px">${esc(w.meaning)}</span></div></div>`;
-    const more = `<div style="position:absolute;left:0;right:0;top:${V2 ? 1150 : 1420}px;text-align:center"><span style="background:#ff2d2d;color:#fff;font-size:${V2 ? 52 : 56}px;padding:16px 40px;border-radius:20px">${esc(T('shortMore', { n: U.words.length }))}</span></div>`;
+    const reveal = `<div style="background:#fff;color:${INK};border:8px solid ${INK};border-radius:40px;padding:${V2 || SOC ? '18px 44px' : '24px 50px'}"><div style="font-size:${w.word.length > 10 ? 90 : 116}px;line-height:1.1">${esc(w.word)}</div><div style="font-size:${w.meaning.length > 14 ? 52 : 66}px;margin-top:10px"><span style="background:${YEL};border-radius:14px;padding:0 18px">${esc(w.meaning)}</span></div></div>`;
+    const more = SOC ? `<div style="position:absolute;left:0;right:0;top:1000px;text-align:center"><span style="background:#ff2d2d;color:#fff;font-size:50px;padding:16px 40px;border-radius:20px">${esc(T('socFollow'))}</span></div>`
+      : `<div style="position:absolute;left:0;right:0;top:${V2 ? 1150 : 1420}px;text-align:center"><span style="background:#ff2d2d;color:#fff;font-size:${V2 ? 52 : 56}px;padding:16px 40px;border-radius:20px">${esc(T('shortMore', { n: U.words.length }))}</span></div>`;
     const sv = await sentenceVoice(p), wa1 = waG(w.word), dA = Math.max(2.4, (sv ? sv.d : wa1.d) + 1.0);
     const parts = [{ f: await shot(frame(ask)), d: dA }];
     for (const n of [3, 2, 1]) parts.push({ f: await shot(frame(ask, count(n))), d: 0.8 });
     const dR = Math.max(3.0, 0.3 + wa1.d * 2 + 1.4); parts.push({ f: await shot(frame(reveal)), d: dR });
     parts.push({ f: await shot(frame(reveal, more, true)), d: 3.2 });
+    if (SOC) {   // end card: where to go next (inside the safe area: 330–1400 px, clear of the right icon column)
+      const exam = { IE: 'IELTS', TF: 'TOEFL', TC: 'TOEIC' }[U.series] || 'IELTS';
+      const go = SOCCTA === 'yt' ? T('socYt', { n: U.words.length, handle: cfg.channelHandles?.[CHANNEL] || '' }) : T('socTest', { exam });
+      parts.push({ f: await shot(`<div style="position:absolute;left:70px;right:150px;top:420px;height:980px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:56px;text-align:center">
+        <div style="background:${col};color:${INK};font-size:54px;padding:12px 36px;border-radius:20px;border:6px solid ${INK}">${esc(S.series[U.series] || T('badge'))}</div>
+        <div style="font-size:72px;line-height:1.3">${esc(w.word)} = <span style="color:${YEL}">${esc(w.meaning)}</span></div>
+        <div style="background:#fff;color:${INK};border:8px solid ${INK};border-radius:36px;padding:30px 40px;font-size:56px;line-height:1.35">${esc(go)}</div>
+        <div style="font-size:50px;color:#cfd6e6">${esc(T('socFollow'))}</div></div>`), d: 3.0 });
+    }
     const sl = parts.reduce((a, x) => a + x.d, 0), sil = tmp('mp4');
     sh(`ffmpeg -y -loglevel error ${parts.map((x) => `-loop 1 -t ${x.d.toFixed(3)} -framerate ${FPS} -i "${x.f}"`).join(' ')} -filter_complex "${parts.map((_, k) => `[${k}:v]fps=${FPS},format=yuv420p,setsar=1[v${k}]`).join(';')};${parts.map((_, k) => `[v${k}]`).join('')}concat=n=${parts.length}:v=1:a=0[v]" -map "[v]" -c:v libx264 -preset veryfast -crf 21 -r ${FPS} "${sil}"`);
     const tR = dA + 2.4, sev = [{ f: sv ? sv.f : wa1.f, at: 0.4 }, { f: wa1.f, at: tR + 0.3 }, { f: wa1.f, at: tR + 0.3 + wa1.d + 0.6 }];
     const svoice = tmp('wav'); sh(`ffmpeg -y -loglevel error ${sev.map((e) => `-i "${e.f}"`).join(' ')} -filter_complex "${sev.map((e, k) => `[${k}:a]aresample=44100,aformat=channel_layouts=mono,adelay=${Math.round(e.at * 1000)}[a${k}]`).join(';')};${sev.map((_, k) => `[a${k}]`).join('')}amix=inputs=${sev.length}:normalize=0:duration=longest,apad=whole_dur=${sl.toFixed(3)}[a]" -map "[a]" -t ${sl.toFixed(3)} -c:a pcm_s16le "${svoice}"`);
-    const file = path.join(OUT, `${ID}.short${si ? si + 1 : ''}.mp4`), sbgm = pickBgm(cfg.bgm, `${ID}-short${si}`, ROOT);
+    const file = path.join(OUT, `${ID}.short${si ? si + 1 : ''}${SOC ? `.${SOC}` : ''}.mp4`), sbgm = pickBgm(cfg.bgm, `${ID}-short${si}`, ROOT);
     const smix = sbgm ? `-stream_loop -1 -i "${sbgm}" -filter_complex "[1:a]asplit=2[v1][sc];[2:a]volume=${BGVOL},afade=t=in:d=1,afade=t=out:st=${Math.max(0, sl - 1.5).toFixed(2)}:d=1.5[bg];[bg][sc]sidechaincompress=threshold=0.015:ratio=6:attack=30:release=600[bgd];[v1][bgd]amix=inputs=2:duration=first:normalize=0[a]" -map 0:v -map "[a]"` : '-map 0:v -map 1:a';
     sh(`ffmpeg -y -loglevel error -i "${sil}" -i "${svoice}" ${smix} -c:v copy -c:a aac -b:a 160k -ar 44100 -ac 2 -t ${sl.toFixed(3)} -movflags +faststart "${file}"`);
     console.log(`✔ short ${file} (${sl.toFixed(1)} s, word "${w.word}")`);
