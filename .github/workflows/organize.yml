@@ -1,0 +1,70 @@
+# Category playlists + numbered titles on every channel (owner 2026-12-23, follow-done-ops OWNER-RULES §71).
+# Existing videos are never re-uploaded — only put into their category playlist and retitled (plan/series.json).
+# Default is a DRY RUN: the plan goes to the step summary and the artifact organize-plan (nothing changes on YouTube).
+# apply = true writes at most max_writes changes (50 quota units each, shared with the daily uploads); run it again on
+# later days until "Planned writes" is 0. No schedule yet (the coordinator reviews the dry run first).
+name: organize
+
+on:
+  workflow_dispatch:
+    inputs:
+      channels: { description: 'channel keys, comma-separated (ko,en,wren,testhub,mdko,mdja,mdzh) — all = every channel', required: false, default: 'all' }
+      apply: { description: 'apply the changes (otherwise dry run: plan only)', type: boolean, default: false }
+      max_writes: { description: 'most playlist/title writes in this run (50 quota units each)', required: false, default: '100' }
+
+permissions:
+  contents: read
+
+concurrency: { group: organize, cancel-in-progress: false }
+
+jobs:
+  organize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults: { run: { working-directory: youtube-forms } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm install --no-audit --no-fund
+      - name: Private ops repo (vocab + explainer ledgers, read only)
+        uses: actions/checkout@v4
+        with: { repository: grakoreakim-lgtm/follow-done-ops, ssh-key: '${{ secrets.OPS_DEPLOY_KEY }}', path: _ops }
+      - name: Write secrets
+        env:
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
+          YT_REFRESH_TOKEN_KO: ${{ secrets.YT_REFRESH_TOKEN_KO }}
+          YT_REFRESH_TOKEN_EN: ${{ secrets.YT_REFRESH_TOKEN_EN }}
+          YT_TOKEN_EN_JSON: ${{ secrets.YT_TOKEN_EN_JSON }}
+          YT_REFRESH_TOKEN_WREN: ${{ secrets.YT_REFRESH_TOKEN_WREN }}
+          YT_REFRESH_TOKEN_TESTHUB: ${{ secrets.YT_REFRESH_TOKEN_TESTHUB }}
+          YT_REFRESH_TOKEN_MDKO: ${{ secrets.YT_REFRESH_TOKEN_MDKO }}
+          YT_REFRESH_TOKEN_MDJA: ${{ secrets.YT_REFRESH_TOKEN_MDJA }}
+          YT_REFRESH_TOKEN_MDZH: ${{ secrets.YT_REFRESH_TOKEN_MDZH }}
+        run: node upload/secrets-from-env.js
+      - name: Test title formatter
+        run: node --test upload/series-title.test.js
+      - name: Organize
+        env:
+          CHANNELS: ${{ github.event.inputs.channels }}
+          APPLY: ${{ github.event.inputs.apply }}
+          MAX_WRITES: ${{ github.event.inputs.max_writes }}
+        run: |
+          set -o pipefail
+          case "$MAX_WRITES" in ''|*[!0-9]*) echo "max_writes must be a number"; exit 1;; esac
+          rc=0
+          node upload/organize.js --config upload/config.ci.json --ops ../_ops --channels "${CHANNELS:-all}" --max-writes "$MAX_WRITES" \
+            $([ "$APPLY" = "true" ] && echo --apply) --out ../organize-plan.json --dump ../organize-videos.json || rc=$?
+          [ -f ../organize-plan.md ] && cat ../organize-plan.md >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 'organize-plan-${{ github.run_id }}'
+          path: |
+            organize-plan.json
+            organize-plan.md
+            organize-videos.json
+          retention-days: 14
+          if-no-files-found: ignore
