@@ -330,7 +330,7 @@
   "vocabShorts": ["mdko", "mdja", "mdzh"],
   "_vocabShorts": "2026-12-09 owner (#7): with each public vocab main video on these channels, a ~15 s one-word Short (the opening quiz word) whose description first line links the main video; the publisher lists Short → main in plan/shorts.json for the PC helper (Related video). en/testhub left out (low upload limit). JR Shorts are made for kids like their mains.",
   "vocabSeriesLink": true,
-  "seriesTitles": false,
+  "seriesTitles": true,
   "_seriesTitles": "2026-12-23 (owner, follow-done-ops OWNER-RULES §71): true = new vocab uploads are born with the numbered title and join the category playlist from plan/series.json (upload/vocab-series.js, vocab-comic.js). Keep false until the first upload/organize.js --apply has renamed the old vocab playlists (organize.yml) — switch both on together.",
   "vocabShortsPerUnit": { "JR": 2, "default": 3 },
   "_vocabShortsPerUnit": "2026-12-10 owner (#2, OWNER-RULES §34): flow v2 makes this many Shorts per unit (different words across the story, full-height layout); JR was 1 (made for kids); 2026-12-19 owner approval 12-18 #10 (YT-2): JR 1 -> 2 (future units only; AD/TC/IE/TF already make 3). classic flow always makes 1.",
