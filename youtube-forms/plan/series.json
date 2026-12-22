@@ -63,7 +63,7 @@
      "match": { "title": ["^(?!.*[\\u3040-\\u30ff]).*[\\u4e00-\\u9fff]{3,}"] },
      "titles": {
       "zh": { "main": ["{title}｜入境卡教學 {n}"], "short": ["{title}｜入境卡教學 {n} #shorts"] },
-      "en": { "main": ["{title} · Arrival Card Guide in Chinese {n}"], "short": ["{title} · Arrival Card Guide in Chinese {n} #shorts"] }
+      "en": { "main": ["{title} · Chinese Guide {n}"], "short": ["{title} · Chinese Guide {n} #shorts"] }
      }
     },
     {
@@ -130,18 +130,18 @@
      "titles": { "en": { "parse": "^(?<label>Selective(?: Maths?| Thinking)?(?: Trap| Skills?)?)\\s*[:：\\-–—]\\s*(?<rest>.+)$", "main": ["{label} #{n}: {rest}", "Selective Practice #{n}: {title}"], "short": ["{title} | Selective Practice #{n} #shorts"] } }
     },
     {
-     "key": "maths", "numbering": "seq", "position": "front",
-     "playlist": { "en": "OC Maths Traps" },
-     "description": { "en": "The traps hidden in OC Mathematical Reasoning questions — one question at a time, worked through step by step." },
-     "match": { "episode": ["^wren-(frac|cnt|wp|time|meas|num|seq|rr|q-(frac|cnt|wp|time|meas|num|seq|rr))", "^wren-s-oc-maths"], "title": ["Maths? Trap", "Mathematical Reasoning", "\\bMaths?\\b"] },
-     "titles": { "en": { "parse": "^(?<label>(?:OC )?Maths? Trap)\\s*[:：\\-–—]\\s*(?<rest>.+)$", "main": ["{label} #{n}: {rest}", "OC Maths Trap #{n}: {title}"], "short": ["{title} | OC Maths Trap #{n} #shorts"] } }
-    },
-    {
      "key": "thinking", "numbering": "seq", "position": "front",
      "playlist": { "en": "OC Thinking Skills" },
      "description": { "en": "OC Thinking Skills questions — spot the trap, then reason it through step by step." },
-     "match": { "episode": ["^wren-(spat|ded|flw|ts|q-(spat|ded|flw))", "^wren-s-oc-thinking"], "forms": ["^phrases:wren-ts-"], "title": ["Thinking"] },
+     "match": { "episode": ["^wren-(spat|ded|flw|ts|q-(spat|ded|flw))", "^wren-s-oc-thinking"], "forms": ["^phrases:wren-ts-"], "title": ["^(OC )?Thinking (Skills?|Trap)", "Thinking Skills"] },
      "titles": { "en": { "parse": "^(?<label>(?:OC )?Thinking (?:Trap|Skills?))\\s*[:：\\-–—]\\s*(?<rest>.+)$", "main": ["{label} #{n}: {rest}", "OC Thinking Skills #{n}: {title}"], "short": ["{title} | OC Thinking Skills #{n} #shorts"] } }
+    },
+    {
+     "key": "maths", "numbering": "seq", "position": "front",
+     "playlist": { "en": "OC Maths Traps" },
+     "description": { "en": "The traps hidden in OC Mathematical Reasoning questions — one question at a time, worked through step by step." },
+     "match": { "episode": ["^wren-(frac|cnt|wp|time|meas|num|seq|rr|q-(frac|cnt|wp|time|meas|num|seq|rr))", "^wren-s-oc-maths"], "title": ["^(OC )?Maths? Trap", "Mathematical Reasoning"] },
+     "titles": { "en": { "parse": "^(?<label>(?:OC )?Maths? Trap)\\s*[:：\\-–—]\\s*(?<rest>.+)$", "main": ["{label} #{n}: {rest}", "OC Maths Trap #{n}: {title}"], "short": ["{title} | OC Maths Trap #{n} #shorts"] } }
     }
    ]
   },
@@ -419,5 +419,12 @@
    ]
   }
  },
- "overrides": {}
+ "_overrides": "video id → category key, or { category, main } to tie a Short to its lesson (number shared). 2026-12-23: three early restaurant phrase Shorts and two spot-the-difference Shorts that plan/shorts.json does not tie to a lesson.",
+ "overrides": {
+  "VjMtFiOWHQU": { "category": "japanese", "main": "EpjxLcb2UIk" },
+  "UFcOM8FgvJ8": { "category": "japanese", "main": "EpjxLcb2UIk" },
+  "eIzmWXaWYos": { "category": "japanese", "main": "EpjxLcb2UIk" },
+  "k3vaO92bh20": { "category": "japanese", "main": "gyX_lXvdBL8" },
+  "xM4QrkbhdAo": { "category": "japanese", "main": "gyX_lXvdBL8" }
+ }
 }

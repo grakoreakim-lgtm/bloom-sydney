@@ -134,7 +134,8 @@ function classify(v, cats, idx, ch, titleFirst) {
   if (ov === 'skip') return { skip: 'override: skip' };
   const er = idx.explainer.map.get(id), fr = idx.forms.get(id);
   const info = { short: er ? er.short : fr ? fr.short : undefined, main: er?.main || fr?.main || null };
-  if (ov) { const cat = cats.find((c) => c.key === ov); if (cat) return { ...info, cat, via: 'override' }; }
+  // override: "<category key>" or { "category": "<key>", "main": "<videoId of the lesson this Short belongs to>" }
+  if (ov) { const o = typeof ov === 'string' ? { category: ov } : ov, cat = cats.find((c) => c.key === o.category); if (cat) return { ...info, ...(o.main ? { main: o.main } : {}), cat, via: 'override' }; }
   const vr = idx.vocab.map.get(id);
   if (vr) { const cat = cats.find((c) => c.match?.vocab === vr.series); if (cat) return { cat, via: `vocab ledger ${vr.unit}${vr.replaced ? ' (replaced)' : ''}`, unitN: vr.n, short: vr.short }; return { none: `vocab ledger ${vr.unit}: no category for series ${vr.series} on ${ch}` }; }
   const byTitle = () => { const cat = cats.find((c) => (c.match?.title || []).some((re) => new RegExp(re, 'iu').test(title))); return cat && { ...info, cat, via: 'title' }; };
