@@ -217,3 +217,4 @@ module.exports = {
   ],
 };
 module.exports.stepsLive = [...LIVE.steps(route), module.exports.steps[module.exports.steps.length - 1]];
+require('./zh/merge')(module.exports, 'zh', require('./zh/sgac'));   // Simplified Chinese edition (owner 2026-12-21)

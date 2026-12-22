@@ -215,3 +215,4 @@ module.exports = {
     }},
   ],
 };
+require('./zh/merge')(module.exports, 'zh', require('./zh/mdac'));   // Simplified Chinese edition (owner 2026-12-21)
