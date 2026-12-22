@@ -31,6 +31,17 @@ const headless = process.argv.includes('--headless');
 const cfg = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.ci.json'), 'utf8'));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const T = { related: /관련 동영상|Related video|Related content/i, save: /^\s*(저장|Save)\s*$/i, done: /^\s*(완료|Done|선택|Select|확인|OK)\s*$/i, signin: /accounts\.google\.com/ };
+// Studio's one-time welcome dialog ("YouTube 스튜디오에 오신 것을 환영합니다" + 계속) covers the edit page, so every click timed out:
+// channel mdko failed this way every day from 12-12 to 12-22 (all fail-*.png show it). Close it with its own button.
+const WELCOME = { text: /YouTube\s*스튜디오에 오신 것을 환영합니다|Welcome to YouTube Studio/i, ok: /^\s*(계속|Continue|시작하기|Get started)\s*$/i };
+async function closeWelcome(page) {
+  for (let i = 0; i < 2; i++) {
+    if (!(await page.getByText(WELCOME.text).first().isVisible().catch(() => false))) return;
+    const ok = page.getByRole('button', { name: WELCOME.ok }).first();
+    if (await ok.count()) await ok.click({ timeout: 5000 }).catch(() => {}); else await page.keyboard.press('Escape').catch(() => {});
+    console.log('  ↺ closed the "Welcome to YouTube Studio" dialog'); await sleep(1500);
+  }
+}
 
 async function titleOf(id) {
   try { const r = await fetch(`https://www.youtube.com/oembed?url=https://youtu.be/${id}&format=json`); if (r.ok) return (await r.json()).title; } catch {}
@@ -106,6 +117,8 @@ async function switchChannel(page, ch) {
         await sleep(5000); await page.reload({ waitUntil: 'domcontentloaded' }).catch(() => {});
         await page.waitForLoadState('networkidle').catch(() => {}); await sleep(4000);
       }
+
+      await closeWelcome(page);
 
       // 1) the "Related video" field
       const trigger = page.getByText(T.related).first();
