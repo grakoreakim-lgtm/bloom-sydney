@@ -162,7 +162,7 @@ async function planChannel(ch, src, idx) {
     seen.set(v.id, { v, c, short });
   }
   // a Short follows the video it belongs to (explainer episode main, "실수 TOP 3" tutorial, phrase lesson): same category
-  for (const x of seen.values()) { const m = x.short && x.c.main && seen.get(x.c.main); if (m?.c.cat && x.c.cat !== m.c.cat && !x.c.unitN) { x.c = { ...x.c, cat: m.c.cat, via: `${x.c.via || 'no rule'} → main ${x.c.main}` }; } }
+  for (const x of seen.values()) { const m = x.short && x.c.main ? seen.get(x.c.main) : null; if (m?.c?.cat && x.c.cat !== m.c.cat && !x.c.unitN) { x.c = { ...x.c, cat: m.c.cat, via: `${x.c.via || 'no rule'} → main ${x.c.main}` }; } }
   for (const { v, c, short } of seen.values()) {
     if (!c.cat) { out.unclassified.push({ id: v.id, short, title: v.snippet.title, why: c.none, date: when(v).slice(0, 10) }); continue; }
     members.get(c.cat.key).push({ v, cat: c.cat, via: c.via, short, unitN: c.unitN, main: c.main });
@@ -318,7 +318,7 @@ function report(plans) {
     } catch (e) {
       const msg = e?.response?.data?.error?.message || e.message;
       if (isQuota(e)) { console.log(`  ⚠ ${ch}: YouTube API quota used up — stopped; run again after the reset`); stopped = stopped || 'YouTube quotaExceeded'; }
-      else { console.log(`  ✖ ${ch}: ${msg}`); process.exitCode = 1; }
+      else { console.log(`  ✖ ${ch}: ${msg}`); if (process.env.ORGANIZE_DEBUG) console.log(e.stack); process.exitCode = 1; }
     }
     if (stopped && APPLY) break;
   }
