@@ -66,6 +66,13 @@ Windows 작업 스케줄러 / macOS launchd / cron 에 아침 6시로 등록하�
 - **재생목록**: `playlists`의 `"phrases:<id>"` 줄 순서대로 시리즈 재생목록을 만듭니다(`maintain`).
 - 쇼츠 → 본편 연결은 `plan/shorts.json`. `replace.js`로 본편을 교체하면 옛 본편을 가리키던 쇼츠도 새 본편으로 고쳐집니다.
 
+## 카테고리 재생목록 + 제목 번호 (2026-12-23, follow-done-ops OWNER-RULES §71)
+
+- 규칙: `plan/series.json`(채널별 카테고리·재생목록 이름·제목 틀). 실행: `organize` 워크플로 → `upload/organize.js`. 기본은 **미리보기**(아무것도 안 바꿈, 계획표만).
+- `apply`를 켜면 한 번에 `max_writes`건(기본 100건 = 5,000 단위)만 바꾸고 멈춥니다. 다음 날 다시 돌리면 이어서 합니다. 이미 올라간 영상은 다시 올리지 않고 재생목록에 넣고 제목·설명란 한 줄만 바꿉니다.
+- 번호는 제목 안에 들어가고, 다음 실행 때 제목에서 다시 읽습니다(따로 저장 파일 없음). 단어 만화는 장부의 과 번호.
+- 새 단어 만화는 `config.ci.json → seriesTitles: true`일 때 처음부터 번호 붙은 제목으로 올라가고 새 이름 재생목록에 들어갑니다(첫 `apply`와 같이 켭니다).
+
 ## 새 채널 wren · testhub (2026-12-04, `ops/OWNER-RULES.md` 11장)
 
 - 같은 저장소·같은 Google Cloud 프로젝트. 채널 키 `wren`(영어, 호주 학부모, Wren 소개)·`testhub`(2026-12-05부터 영어, 동남아 영어 시험 수험생, 공개 이름 "Mockday — IELTS · TOEFL · TOEIC · PTE Practice" @mockdayprep; mockdayprep.com 출시 전에는 링크 없음 — `cta` 빈 값).

@@ -156,6 +156,9 @@ if (flag('check')) { console.log(`QA OK ${ID} ${LANG}`); process.exit(0); }   //
 // owner 2026-12-08: the title says you learn from the situation in the picture ("상황 보고 뉘앙스로 외우는 …", strings.json title/series)
 // YouTube allows 100 characters: drop example words from the "(a, b, c…)" part until it fits, never cut a word in half
 const titleOf = () => { const t = (k) => T('title', { series: S.series[U.series] || S.series.JR, n: U.words.length, topic: U.title_local, lead: U.words.slice(0, k).map((w) => w.word).join(', '), level: U.level });
+  // owner 2026-12-23 (§71): with config seriesTitles on, the title is born numbered from plan/series.json ("아이엘츠 주제별 영단어 4과 · …")
+  const numbered = require('./vocab-series').seriesTitleFor(cfg, { channel: CHANNEL, series: U.series, lang: LANG, n: Number(U.unit), vars: { topic: U.title_local, count: U.words.length, title: U.title_local } });
+  if (numbered) return numbered;
   for (const k of [3, 2, 1]) if (t(k).length <= 100) return t(k);
   return t(0).replace(/\s*[(（]…[)）]/, '').replace(/\s+/g, ' ').slice(0, 100); };
 // --retitle <videoId>: give an already-uploaded video of this unit + language the current title (no build, no upload; 51 quota units)
@@ -291,7 +294,7 @@ const endCard = () => { const cols = U.words.length > 8 ? 3 : 2; return page0(`$
 // --series-link <videoId>: put an already-uploaded video of this unit + language into its series playlist, add ⬅/➡ links, and set
 // the made-for-kids flag (JR) — no build, no upload (owner 2026-12-09 #4, #9; upload/vocab-series.js). Run them in unit order.
 const KIDS = U.series === 'JR';   // owner 2026-12-09 (#9): elementary series = made for kids
-const seriesLink = (videoId) => require('./vocab-series').linkSeries({ channel: CHANNEL, videoId, series: U.series, S, lang: { zh: 'zh-TW' }[LANG] || LANG, kids: KIDS });
+const seriesLink = (videoId) => require('./vocab-series').linkSeries({ channel: CHANNEL, videoId, series: U.series, S, lang: { zh: 'zh-TW' }[LANG] || LANG, kids: KIDS, cfg });
 if (opt('series-link')) seriesLink(opt('series-link')).catch((e) => { console.error(String(e.message || e)); process.exit(1); });
 // ---------- thumbnail: a quiz (owner 2026-12-09 #6) ----------
 // the opening quiz's picture and word, big "word = ?", the series name in its own fixed colour (one look per series), the topic small.
@@ -403,7 +406,8 @@ async function uploadShorts(files, mainId) {
   const { upload } = require('./upload');
   const sub = cfg.channelIds?.[CHANNEL] ? `🔔 ${T('subWord')}: https://www.youtube.com/channel/${cfg.channelIds[CHANNEL]}?sub_confirmation=1` : null;
   for (const { file, w } of files) { try {
-    const sTitle = `${T('hookAsk', { word: w.word })} | ${S.series[U.series] || T('badge')} #shorts`.slice(0, 100);
+    const sTitle = require('./vocab-series').seriesTitleFor(cfg, { channel: CHANNEL, series: U.series, lang: LANG, n: Number(U.unit), short: true, vars: { title: T('hookAsk', { word: w.word }) } })
+      || `${T('hookAsk', { word: w.word })} | ${S.series[U.series] || T('badge')} #shorts`.slice(0, 100);
     const sDesc = [mainId ? `▶ ${T('shortMore', { n: U.words.length })}: https://youtu.be/${mainId}` : sub, '', `${w.word} — ${w.meaning}`, '', T('aiNote'), '', [...S.hashtags, 'shorts'].map((h) => `#${h}`).join(' ')].filter((x) => x !== null).join('\n');
     const su = await upload(CHANNEL, { title: sTitle, description: sDesc, tags: [...S.tags, w.word, 'shorts'].slice(0, 20), categoryId: '27', defaultLanguage: { zh: 'zh-TW' }[LANG] || LANG }, file, null, { review: false, publishNow: true, expectChannel: cfg.channelIds?.[CHANNEL] || null, madeForKids: KIDS, allowDuplicate: flag('replace') });
     console.log(`✔ short uploaded to "${CHANNEL}" (PUBLIC) ${su.url}${mainId ? ` for https://youtu.be/${mainId}` : ' (shorts only)'}${su.duplicate ? ' (already there)' : ''}`);
