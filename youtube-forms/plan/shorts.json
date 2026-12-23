@@ -1069,5 +1069,25 @@
   "lang": "ko",
   "form": "vocab:IE_U03",
   "date": "2026-12-21"
+ },
+ "yzmB7AXRm1Y": {
+  "main": "SQlQ8Ev1IFo",
+  "phraseMain": "VYMbUboH4ag",
+  "funnel": "vjw",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:jp-transport",
+  "idx": 1,
+  "date": "2026-12-24"
+ },
+ "9-zqgPX2JkM": {
+  "main": "SQlQ8Ev1IFo",
+  "phraseMain": "VYMbUboH4ag",
+  "funnel": "vjw",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:jp-transport",
+  "idx": 6,
+  "date": "2026-12-24"
  }
 }
