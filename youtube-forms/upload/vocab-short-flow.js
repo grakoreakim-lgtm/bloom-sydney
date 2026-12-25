@@ -140,9 +140,9 @@ async function build(c) {
 async function thumb({ EXAM, U, T, S, INK, SERIES_COLOR, FONT, esc, pic, panelOf, chromium, out }) {
   const col = SERIES_COLOR[U.series] || '#FFD400', b = await chromium.launch(), pg = await b.newPage({ viewport: { width: 1280, height: 720 } }), f = out.replace('.png', '.html');
   fs.writeFileSync(f, `<!doctype html><meta charset="utf-8"><style>html,body{margin:0;width:1280px;height:720px;overflow:hidden}</style><body style="font-family:${FONT};font-weight:900;position:relative;word-break:keep-all">
-    <img src="file://${pic(panelOf(EXAM.thumb_panel || EXAM.lines[0].panel).image)}" style="position:absolute;inset:0;width:1280px;height:720px;object-fit:cover">
+    <img src="file://${pic(panelOf(EXAM.thumb_panel || EXAM.lines?.[0].panel || 1).image)}" style="position:absolute;inset:0;width:1280px;height:720px;object-fit:cover">
     <div style="position:absolute;left:0;right:0;top:0;height:204px;background:${INK};display:flex;align-items:center;justify-content:center"><span id="t" style="font-size:150px;line-height:1.1;color:#fff;white-space:nowrap">${esc(topicOf(EXAM, U))}</span></div>
-    <div style="position:absolute;left:30px;bottom:26px;background:${col};color:${INK};font-size:64px;line-height:1.25;padding:6px 32px;border-radius:20px;border:6px solid ${INK}">${esc(T('sfThumb', { exam: examName(S, U), n: U.words.length }))}</div></body>`);
+    <div style="position:absolute;left:30px;bottom:26px;background:${col};color:${INK};font-size:64px;line-height:1.25;padding:6px 32px;border-radius:20px;border:6px solid ${INK}">${esc(S.sfThumbBySeries?.[U.series] ? S.sfThumbBySeries[U.series].replace('{u}', Number(U.unit)).replace('{exam}', examName(S, U)).replace('{n}', U.words.length) : T('sfThumb', { exam: examName(S, U), n: U.words.length }))}</div></body>`);
   await pg.goto(`file://${f}`); await pg.evaluate(() => document.fonts.ready);
   await pg.evaluate(() => { const t = document.getElementById('t'); for (let z = 150; z > 50 && t.getBoundingClientRect().width > 1200; z -= 4) t.style.fontSize = `${z}px`; });   // long topics shrink to one line
   await pg.screenshot({ path: out }); await b.close(); fs.rmSync(f);

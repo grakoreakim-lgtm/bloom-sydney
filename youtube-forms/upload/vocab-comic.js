@@ -164,7 +164,7 @@ if ((cfg.vocabMixedVoice || []).includes(LANG)) U.panels.forEach((p) => {
 { let hx = null; try { hx = JSON.parse(fs.readFileSync(path.join(UNIT, `${ID}.hook.json`), 'utf8'))[LANG] || null; } catch (e) { if (fs.existsSync(path.join(UNIT, `${ID}.hook.json`))) problems.push(`${ID}.hook.json: ${e.message}`); }
   if (hx) { if (!hx.cards?.some((c) => c.word === hx.answer) || !wordOf[hx.answer]) problems.push(`hook: answer "${hx.answer}" must be a unit word and one of the cards`);
     Object.values(hx.audio || {}).forEach((a) => { if (!fs.existsSync(aud(a))) problems.push(`hook: ${a} is missing`); }); } }
-if (SFLOW) problems.push(...SHORTFLOW.check({ EXAM, U, ID, UNIT, LANG, wordOf, reOf }));
+if (SFLOW && !(flag('thumb-only') && EXAM.missing)) problems.push(...SHORTFLOW.check({ EXAM, U, ID, UNIT, LANG, wordOf, reOf }));
 if (problems.length) { console.log('QA FAIL (before build)\n' + problems.map((x) => '  ✖ ' + x).join('\n')); process.exit(1); }
 if (flag('check')) { console.log(`QA OK ${ID} ${LANG}`); process.exit(0); }   // input check only (vocab/publish-daily.js)
 // owner 2026-12-08: the title says you learn from the situation in the picture ("상황 보고 뉘앙스로 외우는 …", strings.json title/series)
