@@ -76,7 +76,12 @@ const V2 = FLOW === 'v2';
 // the hook is <ID>.hook.json. Scenes and thumbnail: upload/vocab-short-flow.js. Builds only: it refuses --upload and makes no Shorts;
 // the other flows are not affected.
 const SFLOW = FLOW === 'short', SHORTFLOW = SFLOW ? require('./vocab-short-flow') : null;
-if (SFLOW && ['upload', 'shorts-only', 'social', 'srt-for', 'volume'].some((k) => flag(k))) { console.log('✖ --flow short only builds the main video (not approved for publishing yet)'); process.exit(1); }
+if (SFLOW && ['shorts-only', 'social', 'srt-for', 'volume'].some((k) => flag(k))) { console.log('✖ --flow short only builds the main video'); process.exit(1); }
+// --publish-at <ISO time> (owner 2026-12-25: upload hidden now, one unit opens per day): private + YouTube's own schedule, never --public.
+// The unit's Shorts come from a second call: --flow v2 --shorts-only --main <video id> --publish-at <ISO time> (each a bit later than the last).
+const PUBAT = opt('publish-at') || null;
+if (PUBAT && (flag('public') || !(Date.parse(PUBAT) > Date.now() + 15 * 60e3))) { console.log(`✖ --publish-at ${PUBAT}: must be at least 15 minutes ahead, and not together with --public`); process.exit(1); }
+if (SFLOW && flag('upload') && !PUBAT) { console.log('✖ --flow short uploads only with --publish-at (scheduled)'); process.exit(1); }
 if (SFLOW && LANG !== 'ko') { console.log('✖ --flow short: Korean edition only for now'); process.exit(1); }
 const EXAM = SFLOW ? SHORTFLOW.readExam(UNIT, ID) : null;
 const SHORTS_ONLY = flag('shorts-only') || !!opt('social');
@@ -415,18 +420,19 @@ async function buildShorts() {
 async function uploadShorts(files, mainId) {
   const { upload } = require('./upload');
   const sub = cfg.channelIds?.[CHANNEL] ? `🔔 ${T('subWord')}: https://www.youtube.com/channel/${cfg.channelIds[CHANNEL]}?sub_confirmation=1` : null;
-  for (const { file, w } of files) { try {
+  for (const [si, { file, w }] of files.entries()) { try {
+    const at = PUBAT ? new Date(Date.parse(PUBAT) + si * 2 * 3600e3).toISOString() : undefined;   // scheduled: 2 hours apart
     const sTitle = require('./vocab-series').seriesTitleFor(cfg, { channel: CHANNEL, series: U.series, lang: LANG, n: Number(U.unit), short: true, vars: { title: T('hookAsk', { word: w.word }) } })
       || `${T('hookAsk', { word: w.word })} | ${S.series[U.series] || T('badge')} #shorts`.slice(0, 100);
     const sDesc = [mainId ? `▶ ${T('shortMore', { n: U.words.length })}: https://youtu.be/${mainId}` : sub, '', `${w.word} — ${w.meaning}`, '', T('aiNote'), '', [...S.hashtags, 'shorts'].map((h) => `#${h}`).join(' ')].filter((x) => x !== null).join('\n');
-    const su = await upload(CHANNEL, { title: sTitle, description: sDesc, tags: [...S.tags, w.word, 'shorts'].slice(0, 20), categoryId: '27', defaultLanguage: { zh: 'zh-TW' }[LANG] || LANG }, file, null, { review: false, publishNow: true, expectChannel: cfg.channelIds?.[CHANNEL] || null, madeForKids: KIDS, allowDuplicate: flag('replace') });
-    console.log(`✔ short uploaded to "${CHANNEL}" (PUBLIC) ${su.url}${mainId ? ` for https://youtu.be/${mainId}` : ' (shorts only)'}${su.duplicate ? ' (already there)' : ''}`);
+    const su = await upload(CHANNEL, { title: sTitle, description: sDesc, tags: [...S.tags, w.word, 'shorts'].slice(0, 20), categoryId: '27', publishAt: at, defaultLanguage: { zh: 'zh-TW' }[LANG] || LANG }, file, null, { review: false, publishNow: !PUBAT, expectChannel: cfg.channelIds?.[CHANNEL] || null, madeForKids: KIDS, allowDuplicate: flag('replace') });
+    console.log(`✔ short uploaded to "${CHANNEL}" (${at ? `scheduled ${at}` : 'PUBLIC'}) ${su.url}${mainId ? ` for https://youtu.be/${mainId}` : ' (shorts only)'}${su.duplicate ? ' (already there)' : ''}`);
   } catch (e) { console.log(`⚠ short NOT uploaded (${String(e.message).split('\n')[0]})`); } }
 }
 // --shorts-only (owner 2026-12-10 #6: ja/zh mains paused): build the Shorts; with --upload --public put them up without a main video
 if (SHORTS_ONLY && !opt('retitle') && !opt('series-link')) (async () => {
   const files = await buildShorts();
-  if (flag('upload') && flag('public')) await uploadShorts(files, null);
+  if (flag('upload') && (flag('public') || PUBAT)) await uploadShorts(files, opt('main') || null);
 })().catch((e) => { console.error(e.stderr?.toString() || e); process.exit(1); });
 
 // ---------- --volume (owner 2026-12-12, OWNER-RULES §29/§45-5): this unit's three voice-only parts for the "권" long video ----------
@@ -729,8 +735,8 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only') && !SHORTS_ONL
   const pub = flag('public');
   // --replace (2026-12-11): a new version of a unit already on the channel (ledger.replaced) — upload even though the title is
   // the same; without it upload.js returns the OLD video as "already there" and the publisher would set that one private.
-  const up = await upload(CHANNEL, { title, description, tags: [...S.tags, U.title_local, ...U.words.map((w) => w.word)].slice(0, 25), categoryId: '27', defaultLanguage: { zh: 'zh-TW' }[LANG] || LANG }, main, thumb, { review: !pub, publishNow: pub, expectChannel: cfg.channelIds?.[CHANNEL] || null, madeForKids: KIDS, allowDuplicate: flag('replace') });
-  console.log(`✔ uploaded to "${CHANNEL}" (${pub ? 'PUBLIC' : 'private'}) ${up.url}${up.duplicate ? ' (already there)' : ''}`);
+  const up = await upload(CHANNEL, { title, description, tags: [...S.tags, U.title_local, ...U.words.map((w) => w.word)].slice(0, 25), categoryId: '27', publishAt: PUBAT || undefined, defaultLanguage: { zh: 'zh-TW' }[LANG] || LANG }, main, thumb, { review: !pub && !PUBAT, publishNow: pub, expectChannel: cfg.channelIds?.[CHANNEL] || null, madeForKids: KIDS, allowDuplicate: flag('replace') });
+  console.log(`✔ uploaded to "${CHANNEL}" (${pub ? 'PUBLIC' : PUBAT ? `scheduled ${PUBAT}` : 'private'}) ${up.url}${up.duplicate ? ' (already there)' : ''}`);
   if (S.ccHead && up.id && !up.duplicate) {   // the "turn on subtitles" notice only makes sense with a real subtitle track
     try { await addCaption(CHANNEL, up.id, 'en', srt); console.log('✔ subtitles uploaded (English)'); } catch (e) { console.log(`⚠ subtitles NOT uploaded (${String(e.message).split('\n')[0]}) — the .srt file is in the run's artifact`); }
     nativeCc(up.id, CHANNEL);
@@ -749,5 +755,5 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only') && !SHORTS_ONL
     console.log('✔ word-list comment posted (pin it in Studio)');
   } catch (e) { console.log(`⚠ word-list comment NOT posted (${String(e.message).split('\n')[0]})`); } }
   if (pub && up.id && cfg.vocabSeriesLink !== false) { try { await seriesLink(up.id); } catch (e) { console.log(`⚠ series playlist/links NOT done (${String(e.message).split('\n')[0]}) — run again with --series-link ${up.id}`); } }
-  fs.writeFileSync(path.join(OUT, `${ID}.upload.json`), JSON.stringify({ unit: ID, lang: LANG, channel: CHANNEL, public: pub, ...up }, null, 1));
+  fs.writeFileSync(path.join(OUT, `${ID}.upload.json`), JSON.stringify({ unit: ID, lang: LANG, channel: CHANNEL, public: pub, publishAt: PUBAT, ...up }, null, 1));
 })().catch((e) => { console.error(e.stderr?.toString() || e); process.exit(1); });

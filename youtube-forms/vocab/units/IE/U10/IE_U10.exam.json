@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U10",
+  "lines": [
+    {
+      "word": "sanitation",
+      "panel": 6,
+      "skill": "Writing Task 2",
+      "en": "Poor sanitation in overcrowded areas can lead to serious public health problems.",
+      "ko": "과밀 지역의 열악한 위생 시설은 심각한 보건 문제를 낳을 수 있다."
+    },
+    {
+      "word": "affordable",
+      "panel": 8,
+      "skill": "Writing Task 2",
+      "en": "Young people are leaving major cities because of a shortage of affordable housing.",
+      "ko": "감당할 만한 가격의 집이 부족해 젊은이들이 대도시를 떠나고 있다."
+    },
+    {
+      "word": "density",
+      "panel": 11,
+      "skill": "Writing Task 1",
+      "en": "Population density was highest in the city centre and lowest in the outer suburbs.",
+      "ko": "인구 밀도는 도심에서 가장 높았고 먼 교외에서 가장 낮았다."
+    },
+    {
+      "word": "liveable",
+      "panel": 12,
+      "skill": "Speaking Part 3",
+      "en": "For me, good public transport and green spaces make a city truly liveable.",
+      "ko": "저는 편리한 대중교통과 녹지가 있어야 정말 살기 좋은 도시라고 봐요."
+    }
+  ]
+}

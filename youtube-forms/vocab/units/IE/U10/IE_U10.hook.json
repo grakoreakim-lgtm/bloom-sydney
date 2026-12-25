@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 8,
+    "line": "월세가 시세의 절반이라 보통 사람도 부담 없이 살 수 있는 집이에요. 영어로는?",
+    "ask": "cheap일까요? affordable일까요?",
+    "answer": "affordable",
+    "cards": [
+      {
+        "word": "affordable",
+        "meaning": "감당할 만한 가격의",
+        "nuance": "부담 없는 값, 좋은 뜻"
+      },
+      {
+        "word": "cheap",
+        "meaning": "값싼",
+        "nuance": "싸구려 느낌도 날 때"
+      }
+    ],
+    "audio": {
+      "cheap": "audio/W_cheap.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 6,
+    "line": "차로 도심에 들어올 때마다 내야 하는 돈이에요. 영어로는?",
+    "ask": "fare일까요? toll일까요?",
+    "answer": "toll",
+    "cards": [
+      {
+        "word": "toll",
+        "meaning": "통행료",
+        "nuance": "도로·다리를 지날 때 내는 돈"
+      },
+      {
+        "word": "fare",
+        "meaning": "교통 요금",
+        "nuance": "버스·택시를 탈 때 내는 돈"
+      }
+    ],
+    "audio": {
+      "fare": "audio/W_fare.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

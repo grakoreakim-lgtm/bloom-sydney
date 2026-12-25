@@ -1,0 +1,22 @@
+{
+  "E1": {
+    "text": "Building new roads through forests often destroys the natural habitat of many species.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 4.81
+  },
+  "E2": {
+    "text": "I'd like to talk about a documentary I watched on endangered sea turtles.",
+    "voice": "en-GB-Chirp3-HD-Vindemiatrix",
+    "sec": 3.66
+  },
+  "E3": {
+    "text": "If one species disappears, it can affect the whole ecosystem in unexpected ways.",
+    "voice": "en-GB-Chirp3-HD-Fenrir",
+    "sec": 5.15
+  },
+  "E4": {
+    "text": "Wildlife conservation should not be left entirely to charities and volunteers.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 4.44
+  }
+}

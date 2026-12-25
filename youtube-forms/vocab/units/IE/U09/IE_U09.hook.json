@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 3,
+    "line": "밀렵 때문에 몇십 마리만 남아 사라질 처지에 놓인 코뿔소예요. 영어로는?",
+    "ask": "dangerous일까요? endangered일까요?",
+    "answer": "endangered",
+    "cards": [
+      {
+        "word": "endangered",
+        "meaning": "멸종 위기에 처한",
+        "nuance": "위험을 당하는 쪽일 때"
+      },
+      {
+        "word": "dangerous",
+        "meaning": "위험한",
+        "nuance": "남을 해칠 수 있을 때"
+      }
+    ],
+    "audio": {
+      "dangerous": "audio/W_dangerous.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

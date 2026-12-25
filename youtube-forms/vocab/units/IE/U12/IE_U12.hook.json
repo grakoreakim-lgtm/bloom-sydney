@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 6,
+    "line": "굴뚝에서 나오는, 몸에 해로운 연기예요. 이런 연기, 영어로는?",
+    "ask": "dirty일까요? toxic일까요?",
+    "answer": "toxic",
+    "cards": [
+      {
+        "word": "toxic",
+        "meaning": "유독한",
+        "nuance": "독이 있어 몸에 해로울 때"
+      },
+      {
+        "word": "dirty",
+        "meaning": "더러운",
+        "nuance": "때가 묻어 지저분할 때"
+      }
+    ],
+    "audio": {
+      "dirty": "audio/W_dirty.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

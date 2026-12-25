@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U09",
+  "lines": [
+    {
+      "word": "habitat",
+      "panel": 2,
+      "skill": "Writing Task 2",
+      "en": "Building new roads through forests often destroys the natural habitat of many species.",
+      "ko": "숲에 새 도로를 내면 많은 종의 자연 서식지가 파괴되곤 한다."
+    },
+    {
+      "word": "endangered",
+      "panel": 3,
+      "skill": "Speaking Part 2",
+      "en": "I'd like to talk about a documentary I watched on endangered sea turtles.",
+      "ko": "멸종 위기에 처한 바다거북을 다룬 다큐멘터리 이야기를 할게요."
+    },
+    {
+      "word": "ecosystem",
+      "panel": 5,
+      "skill": "Speaking Part 3",
+      "en": "If one species disappears, it can affect the whole ecosystem in unexpected ways.",
+      "ko": "한 종이 사라지면 생태계 전체가 뜻밖의 영향을 받을 수 있어요."
+    },
+    {
+      "word": "conservation",
+      "panel": 9,
+      "skill": "Writing Task 2",
+      "en": "Wildlife conservation should not be left entirely to charities and volunteers.",
+      "ko": "야생 동물 보전을 자선 단체와 자원봉사자에게만 맡겨서는 안 된다."
+    }
+  ]
+}

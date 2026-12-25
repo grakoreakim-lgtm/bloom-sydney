@@ -1,0 +1,488 @@
+{
+  "series": "IE",
+  "unit": 12,
+  "title_ko": "플라스틱 폐기물과 순환 경제 모델",
+  "title_en": "Waste & Circular Economy",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    }
+  ],
+  "words": [
+    {
+      "word": "disposable",
+      "pos": "adj.",
+      "meaning_ko": "일회용의",
+      "collocation": "disposable cups",
+      "panel": 1,
+      "audio_sec": 1.15,
+      "audio": "audio/W_disposable.mp3"
+    },
+    {
+      "word": "packaging",
+      "pos": "n.",
+      "meaning_ko": "포장재",
+      "collocation": "excess packaging",
+      "panel": 2,
+      "audio_sec": 1.04,
+      "audio": "audio/W_packaging.mp3"
+    },
+    {
+      "word": "consumerism",
+      "pos": "n.",
+      "meaning_ko": "소비주의",
+      "collocation": "rampant consumerism",
+      "panel": 2,
+      "audio_sec": 1.23,
+      "audio": "audio/W_consumerism.mp3"
+    },
+    {
+      "word": "landfill",
+      "pos": "n.",
+      "meaning_ko": "쓰레기 매립지",
+      "collocation": "a landfill site",
+      "panel": 3,
+      "audio_sec": 1.18,
+      "audio": "audio/W_landfill.mp3"
+    },
+    {
+      "word": "non-biodegradable",
+      "pos": "adj.",
+      "meaning_ko": "자연 분해 안 되는",
+      "collocation": "non-biodegradable plastic",
+      "panel": 4,
+      "audio_sec": 1.93,
+      "audio": "audio/W_non-biodegradable.mp3"
+    },
+    {
+      "word": "microplastic",
+      "pos": "n.",
+      "meaning_ko": "미세 플라스틱",
+      "collocation": "microplastic particles",
+      "panel": 5,
+      "audio_sec": 1.33,
+      "audio": "audio/W_microplastic.mp3"
+    },
+    {
+      "word": "contaminate",
+      "pos": "v.",
+      "meaning_ko": "오염시키다",
+      "collocation": "contaminate the water",
+      "panel": 5,
+      "audio_sec": 1.25,
+      "audio": "audio/W_contaminate.mp3"
+    },
+    {
+      "word": "incinerate",
+      "pos": "v.",
+      "meaning_ko": "소각하다",
+      "collocation": "incinerate the waste",
+      "panel": 6,
+      "audio_sec": 1.33,
+      "audio": "audio/W_incinerate.mp3"
+    },
+    {
+      "word": "toxic",
+      "pos": "adj.",
+      "meaning_ko": "유독한",
+      "collocation": "toxic fumes",
+      "panel": 6,
+      "audio_sec": 0.86,
+      "audio": "audio/W_toxic.mp3"
+    },
+    {
+      "word": "ban",
+      "pos": "v.",
+      "meaning_ko": "금지하다",
+      "collocation": "ban plastic bags",
+      "panel": 7,
+      "audio_sec": 0.91,
+      "audio": "audio/W_ban.mp3"
+    },
+    {
+      "word": "reuse",
+      "pos": "v.",
+      "meaning_ko": "재사용하다",
+      "collocation": "reuse glass bottles",
+      "panel": 8,
+      "audio_sec": 1.12,
+      "audio": "audio/W_reuse.mp3"
+    },
+    {
+      "word": "minimize",
+      "pos": "v.",
+      "meaning_ko": "최소화하다",
+      "collocation": "minimize waste",
+      "panel": 8,
+      "audio_sec": 1.1,
+      "audio": "audio/W_minimize.mp3"
+    },
+    {
+      "word": "recycle",
+      "pos": "v.",
+      "meaning_ko": "재활용하다",
+      "collocation": "recycle old cans",
+      "panel": 9,
+      "audio_sec": 1.1,
+      "audio": "audio/W_recycle.mp3"
+    },
+    {
+      "word": "compost",
+      "pos": "n.",
+      "meaning_ko": "퇴비",
+      "collocation": "make compost",
+      "panel": 10,
+      "audio_sec": 0.84,
+      "audio": "audio/W_compost.mp3"
+    },
+    {
+      "word": "upcycle",
+      "pos": "v.",
+      "meaning_ko": "새활용하다",
+      "collocation": "upcycle old jeans",
+      "panel": 11,
+      "audio_sec": 1.12,
+      "audio": "audio/W_upcycle.mp3"
+    },
+    {
+      "word": "circular economy",
+      "pos": "n.",
+      "meaning_ko": "순환 경제",
+      "collocation": "in a circular economy",
+      "panel": 12,
+      "audio_sec": 1.85,
+      "audio": "audio/W_circular_economy.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U12_P01.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "disposable"
+      ],
+      "step1": "어머, 한 번 쓰고 버린 disposable 컵이 쓰레기통에 넘쳐요.",
+      "step2": "어머, 한 번 쓰고 버린 ( d_________ ) 컵이 쓰레기통에 넘쳐요.",
+      "step3": "Look at all these disposable cups. Used once, then binned!",
+      "tone": "이십 대 초반 여학생이 친구에게 넘치는 쓰레기통을 보고 놀라서 말하듯.",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 4.23,
+      "audio_ko": "audio/ko/P01.mp3"
+    },
+    {
+      "panel": 2,
+      "image": "IE_U12_P02.png",
+      "speaker": [
+        "I3",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "packaging",
+        "consumerism"
+      ],
+      "step1": [
+        "헐, 요만한 거 하나에 상자가 세 겹이야, packaging이 너무 많다.",
+        "샘, 필요 없어도 자꾸 사고 또 사는 consumerism이 문제예요."
+      ],
+      "step2": [
+        "헐, 요만한 거 하나에 상자가 세 겹이야, ( p________ )이 너무 많다.",
+        "샘, 필요 없어도 자꾸 사고 또 사는 ( c__________ )이 문제예요."
+      ],
+      "step3": [
+        "Three boxes for tiny earbuds? Such excess packaging!",
+        "We keep buying things we don't need. Rampant consumerism!"
+      ],
+      "tone": [
+        "이십 대 남자가 친구에게 택배 상자를 뜯다가 어이없어서 말하듯.",
+        "이십 대 초반 여학생이 친구에게 쌓인 쇼핑백을 보며 걱정스럽게 말하듯."
+      ],
+      "audio": [
+        "audio/P02_a.mp3",
+        "audio/P02_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P02_a_slow.mp3",
+        "audio/P02_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.4,
+        3.97
+      ],
+      "audio_ko": "audio/ko/P02.mp3"
+    },
+    {
+      "panel": 3,
+      "image": "IE_U12_P03.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "landfill"
+      ],
+      "step1": "우와, 버린 쓰레기가 다 여기 묻히네, 산처럼 쌓인 landfill이야.",
+      "step2": "우와, 버린 쓰레기가 다 여기 묻히네, 산처럼 쌓인 ( l_______ )이야.",
+      "step3": "So all our rubbish gets buried here, in a landfill site.",
+      "tone": "이십 대 남자가 친구에게 쓰레기 산을 올려다보며 기가 막혀서 말하듯.",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 3.34,
+      "audio_ko": "audio/ko/P03.mp3"
+    },
+    {
+      "panel": 4,
+      "image": "IE_U12_P04.png",
+      "speaker": "I2",
+      "speaker_position": "right",
+      "target_words": [
+        "non-biodegradable"
+      ],
+      "step1": "이 비닐은 백 년 가도 안 썩어요, non-biodegradable하죠.",
+      "step2": "이 비닐은 백 년 가도 안 썩어요, ( n________________ )하죠.",
+      "step3": "This non-biodegradable plastic won't rot for centuries.",
+      "tone": "사십 대 여자 튜터가 학생들에게 흙에서 꺼낸 비닐을 보여 주며 진지하게 설명하듯.",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 3.27,
+      "audio_ko": "audio/ko/P04.mp3"
+    },
+    {
+      "panel": 5,
+      "image": "IE_U12_P05.png",
+      "speaker": [
+        "I1",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "microplastic",
+        "contaminate"
+      ],
+      "step1": [
+        "어머, 페트병이 잘게 부서져 모래알 같은 microplastic이 됐어요.",
+        "네, 그게 바다로 흘러가 물고기까지 더럽게 contaminate해요."
+      ],
+      "step2": [
+        "어머, 페트병이 잘게 부서져 모래알 같은 ( m___________ )이 됐어요.",
+        "네, 그게 바다로 흘러가 물고기까지 더럽게 ( c__________ )해요."
+      ],
+      "step3": [
+        "The bottles broke down into tiny microplastic particles.",
+        "They wash out to sea and contaminate the water and fish."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 선생님께 손바닥의 모래를 보며 놀라서 말하듯.",
+        "사십 대 여자 튜터가 학생에게 바다를 가리키며 걱정스럽게 설명하듯."
+      ],
+      "audio": [
+        "audio/P05_a.mp3",
+        "audio/P05_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P05_a_slow.mp3",
+        "audio/P05_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.4,
+        3.13
+      ],
+      "audio_ko": "audio/ko/P05.mp3"
+    },
+    {
+      "panel": 6,
+      "image": "IE_U12_P06.png",
+      "speaker": [
+        "I3",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "incinerate",
+        "toxic"
+      ],
+      "step1": [
+        "그럼 다 불에 태워서 incinerate하면 되잖아!",
+        "태우면 굴뚝에서 몸에 해로운 toxic한 연기가 나와요."
+      ],
+      "step2": [
+        "그럼 다 불에 태워서 ( i_________ )하면 되잖아!",
+        "태우면 굴뚝에서 몸에 해로운 ( t____ )한 연기가 나와요."
+      ],
+      "step3": [
+        "Then let's just incinerate the waste. Burn it all!",
+        "Burning it sends toxic fumes out of the chimney."
+      ],
+      "tone": [
+        "이십 대 남자가 선생님께 좋은 수가 떠오른 듯 자신 있게 말하듯.",
+        "사십 대 여자 튜터가 학생에게 굴뚝을 가리키며 차분히 타이르듯."
+      ],
+      "audio": [
+        "audio/P06_a.mp3",
+        "audio/P06_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P06_a_slow.mp3",
+        "audio/P06_b_slow.mp3"
+      ],
+      "audio_sec": [
+        2.8,
+        2.9
+      ],
+      "audio_ko": "audio/ko/P06.mp3"
+    },
+    {
+      "panel": 7,
+      "image": "IE_U12_P07.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "ban"
+      ],
+      "step1": "와, 이 도시는 비닐봉지를 아예 못 쓰게 ban했대!",
+      "step2": "와, 이 도시는 비닐봉지를 아예 못 쓰게 ( b__ )했대!",
+      "step3": "The city voted to ban plastic bags. None allowed at all!",
+      "tone": "이십 대 남자가 친구에게 시장을 둘러보며 반가워서 말하듯.",
+      "audio": "audio/P07.mp3",
+      "audio_slow": "audio/P07_slow.mp3",
+      "audio_sec": 3.89,
+      "audio_ko": "audio/ko/P07.mp3"
+    },
+    {
+      "panel": 8,
+      "image": "IE_U12_P08.png",
+      "speaker": [
+        "I2",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "reuse",
+        "minimize"
+      ],
+      "step1": [
+        "이 유리병은 씻어서 몇 번이고 다시 reuse해요.",
+        "저도 내 컵을 들고 다녀서 쓰레기를 최대한 적게 minimize할래요."
+      ],
+      "step2": [
+        "이 유리병은 씻어서 몇 번이고 다시 ( r____ )해요.",
+        "저도 내 컵을 들고 다녀서 쓰레기를 최대한 적게 ( m_______ )할래요."
+      ],
+      "step3": [
+        "Don't bin them! We wash and reuse glass bottles here.",
+        "I'll carry my own cup to minimize waste every day."
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 학생들에게 유리병을 들어 보이며 흐뭇하게 설명하듯.",
+        "이십 대 초반 여학생이 선생님께 자기 컵을 들어 보이며 다짐하듯."
+      ],
+      "audio": [
+        "audio/P08_a.mp3",
+        "audio/P08_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P08_a_slow.mp3",
+        "audio/P08_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.45,
+        2.95
+      ],
+      "audio_ko": "audio/ko/P08.mp3"
+    },
+    {
+      "panel": 9,
+      "image": "IE_U12_P09.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "recycle"
+      ],
+      "step1": "우와, 빈 캔을 녹여서 새 캔으로 다시 recycle하는구나!",
+      "step2": "우와, 빈 캔을 녹여서 새 캔으로 다시 ( r______ )하는구나!",
+      "step3": "They melt old cans and recycle them into new ones!",
+      "tone": "이십 대 남자가 친구에게 공장 기계를 보며 신기해서 말하듯.",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 3.19,
+      "audio_ko": "audio/ko/P09.mp3"
+    },
+    {
+      "panel": 10,
+      "image": "IE_U12_P10.png",
+      "speaker": "I2",
+      "speaker_position": "right",
+      "target_words": [
+        "compost"
+      ],
+      "step1": "과일 껍질을 흙에서 푹 썩히면 텃밭에 뿌릴 compost가 돼요.",
+      "step2": "과일 껍질을 흙에서 푹 썩히면 텃밭에 뿌릴 ( c______ )가 돼요.",
+      "step3": "We make compost from fruit peel to feed the garden.",
+      "tone": "사십 대 여자 튜터가 학생들에게 텃밭에서 삽을 들고 다정하게 설명하듯.",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 3.45,
+      "audio_ko": "audio/ko/P10.mp3"
+    },
+    {
+      "panel": 11,
+      "image": "IE_U12_P11.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "upcycle"
+      ],
+      "step1": "샘, 낡은 청바지를 잘라서 예쁜 가방으로 upcycle했어요!",
+      "step2": "샘, 낡은 청바지를 잘라서 예쁜 가방으로 ( u______ )했어요!",
+      "step3": "Look! I decided to upcycle old jeans into this bag.",
+      "tone": "이십 대 초반 여학생이 친구에게 직접 만든 가방을 뿌듯하게 자랑하듯.",
+      "audio": "audio/P11.mp3",
+      "audio_slow": "audio/P11_slow.mp3",
+      "audio_sec": 3.74,
+      "audio_ko": "audio/ko/P11.mp3"
+    },
+    {
+      "panel": 12,
+      "image": "IE_U12_P12.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "circular economy"
+      ],
+      "step1": "버린 게 다시 자원으로 돌고 도는 circular economy예요.",
+      "step2": "버린 게 다시 자원으로 돌고 도는 ( c_______ e______ )예요.",
+      "step3": "Nothing is wasted in a circular economy. It all loops back.",
+      "tone": "사십 대 여자 튜터가 학생들에게 하루를 마무리하며 따뜻하게 말하듯.",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 3.4,
+      "audio_ko": "audio/ko/P12.mp3"
+    }
+  ]
+}

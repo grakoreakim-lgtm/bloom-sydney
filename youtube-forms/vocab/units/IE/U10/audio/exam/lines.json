@@ -1,0 +1,22 @@
+{
+  "E1": {
+    "text": "Poor sanitation in overcrowded areas can lead to serious public health problems.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 4.55
+  },
+  "E2": {
+    "text": "Young people are leaving major cities because of a shortage of affordable housing.",
+    "voice": "en-GB-Chirp3-HD-Vindemiatrix",
+    "sec": 4.1
+  },
+  "E3": {
+    "text": "Population density was highest in the city centre and lowest in the outer suburbs.",
+    "voice": "en-GB-Chirp3-HD-Fenrir",
+    "sec": 4.83
+  },
+  "E4": {
+    "text": "For me, good public transport and green spaces make a city truly liveable.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 4.49
+  }
+}

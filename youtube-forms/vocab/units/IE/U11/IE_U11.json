@@ -1,0 +1,488 @@
+{
+  "series": "IE",
+  "unit": 11,
+  "title_ko": "대중교통 인프라와 친환경 도시 설계",
+  "title_en": "Public Transit",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    }
+  ],
+  "words": [
+    {
+      "word": "commute",
+      "pos": "v.",
+      "meaning_ko": "통근·통학하다",
+      "collocation": "commute to campus",
+      "panel": 1,
+      "audio_sec": 0.84,
+      "audio": "audio/W_commute.mp3"
+    },
+    {
+      "word": "congestion",
+      "pos": "n.",
+      "meaning_ko": "교통 혼잡",
+      "collocation": "traffic congestion",
+      "panel": 2,
+      "audio_sec": 1.2,
+      "audio": "audio/W_congestion.mp3"
+    },
+    {
+      "word": "gridlock",
+      "pos": "n.",
+      "meaning_ko": "완전한 교통 마비",
+      "collocation": "total gridlock",
+      "panel": 2,
+      "audio_sec": 0.89,
+      "audio": "audio/W_gridlock.mp3"
+    },
+    {
+      "word": "pedestrian",
+      "pos": "n.",
+      "meaning_ko": "보행자",
+      "collocation": "pedestrians on the pavement",
+      "panel": 3,
+      "audio_sec": 1.15,
+      "audio": "audio/W_pedestrian.mp3"
+    },
+    {
+      "word": "cyclist",
+      "pos": "n.",
+      "meaning_ko": "자전거 타는 사람",
+      "collocation": "cyclists zip past",
+      "panel": 3,
+      "audio_sec": 1.2,
+      "audio": "audio/W_cyclist.mp3"
+    },
+    {
+      "word": "lane",
+      "pos": "n.",
+      "meaning_ko": "차로",
+      "collocation": "a bike lane",
+      "panel": 4,
+      "audio_sec": 0.81,
+      "audio": "audio/W_lane.mp3"
+    },
+    {
+      "word": "emission",
+      "pos": "n.",
+      "meaning_ko": "배출 가스",
+      "collocation": "exhaust emissions",
+      "panel": 5,
+      "audio_sec": 0.91,
+      "audio": "audio/W_emission.mp3"
+    },
+    {
+      "word": "toll",
+      "pos": "n.",
+      "meaning_ko": "통행료",
+      "collocation": "pay a toll",
+      "panel": 6,
+      "audio_sec": 0.97,
+      "audio": "audio/W_toll.mp3"
+    },
+    {
+      "word": "incentive",
+      "pos": "n.",
+      "meaning_ko": "유인책, 혜택",
+      "collocation": "a real incentive",
+      "panel": 6,
+      "audio_sec": 1.2,
+      "audio": "audio/W_incentive.mp3"
+    },
+    {
+      "word": "subsidize",
+      "pos": "v.",
+      "meaning_ko": "보조금을 대다",
+      "collocation": "subsidize bus fares",
+      "panel": 7,
+      "audio_sec": 1.2,
+      "audio": "audio/W_subsidize.mp3"
+    },
+    {
+      "word": "network",
+      "pos": "n.",
+      "meaning_ko": "연결망",
+      "collocation": "a transport network",
+      "panel": 8,
+      "audio_sec": 0.94,
+      "audio": "audio/W_network.mp3"
+    },
+    {
+      "word": "punctual",
+      "pos": "adj.",
+      "meaning_ko": "시간을 잘 지키는",
+      "collocation": "punctual trains",
+      "panel": 8,
+      "audio_sec": 1.2,
+      "audio": "audio/W_punctual.mp3"
+    },
+    {
+      "word": "accessible",
+      "pos": "adj.",
+      "meaning_ko": "누구나 이용하기 쉬운",
+      "collocation": "fully accessible",
+      "panel": 9,
+      "audio_sec": 1.02,
+      "audio": "audio/W_accessible.mp3"
+    },
+    {
+      "word": "car-free",
+      "pos": "adj.",
+      "meaning_ko": "차 없는",
+      "collocation": "a car-free street",
+      "panel": 10,
+      "audio_sec": 1.18,
+      "audio": "audio/W_car-free.mp3"
+    },
+    {
+      "word": "sustainable",
+      "pos": "adj.",
+      "meaning_ko": "지속 가능한",
+      "collocation": "sustainable transport",
+      "panel": 11,
+      "audio_sec": 1.2,
+      "audio": "audio/W_sustainable.mp3"
+    },
+    {
+      "word": "urban planner",
+      "pos": "n.",
+      "meaning_ko": "도시 계획가",
+      "collocation": "become an urban planner",
+      "panel": 12,
+      "audio_sec": 1.23,
+      "audio": "audio/W_urban_planner.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U11_P01.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "commute"
+      ],
+      "step1": "샘, 저는 매일 집에서 학교까지 버스로 한 시간씩 commute해요.",
+      "step2": "샘, 저는 매일 집에서 학교까지 버스로 한 시간씩 ( c______ )해요.",
+      "step3": "I commute to campus by bus. It's an hour every morning.",
+      "tone": "이십 대 초반 여학생이 친구에게 붐비는 버스 안에서 지쳐서 말하듯.",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 3.24,
+      "audio_ko": "audio/ko/P01.mp3"
+    },
+    {
+      "panel": 2,
+      "image": "IE_U11_P02.png",
+      "speaker": [
+        "I3",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "congestion",
+        "gridlock"
+      ],
+      "step1": [
+        "어휴, 차가 너무 많아서 꽉 막혔어, congestion이 진짜 심하다.",
+        "어머, 교차로 사방이 다 멈췄어요, 꼼짝도 못 하는 gridlock이에요."
+      ],
+      "step2": [
+        "어휴, 차가 너무 많아서 꽉 막혔어, ( c_________ )이 진짜 심하다.",
+        "어머, 교차로 사방이 다 멈췄어요, 꼼짝도 못 하는 ( g_______ )이에요."
+      ],
+      "step3": [
+        "Too many cars! The traffic congestion is awful today.",
+        "Every junction has frozen. It's total gridlock."
+      ],
+      "tone": [
+        "이십 대 남자가 친구에게 창밖을 보며 답답해서 말하듯.",
+        "이십 대 초반 여학생이 친구에게 어이없어하며 말하듯."
+      ],
+      "audio": [
+        "audio/P02_a.mp3",
+        "audio/P02_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P02_a_slow.mp3",
+        "audio/P02_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.42,
+        2.95
+      ],
+      "audio_ko": "audio/ko/P02.mp3"
+    },
+    {
+      "panel": 3,
+      "image": "IE_U11_P03.png",
+      "speaker": [
+        "I1",
+        "I3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "pedestrian",
+        "cyclist"
+      ],
+      "step1": [
+        "샘, 봐요! 인도로 걸어가는 pedestrian들이 우리 버스보다 빨라요!",
+        "저기 자전거 탄 cyclist들도 막힌 차 옆을 쌩쌩 지나가네."
+      ],
+      "step2": [
+        "샘, 봐요! 인도로 걸어가는 ( p_________ )들이 우리 버스보다 빨라요!",
+        "저기 자전거 탄 ( c______ )들도 막힌 차 옆을 쌩쌩 지나가네."
+      ],
+      "step3": [
+        "Look! The pedestrians on the pavement are faster than us!",
+        "And the cyclists are zipping past the stuck cars."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 친구에게 창밖을 가리키며 놀라서 말하듯.",
+        "이십 대 남자가 친구에게 부러워하며 말하듯."
+      ],
+      "audio": [
+        "audio/P03_a.mp3",
+        "audio/P03_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P03_a_slow.mp3",
+        "audio/P03_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.08,
+        2.46
+      ],
+      "audio_ko": "audio/ko/P03.mp3"
+    },
+    {
+      "panel": 4,
+      "image": "IE_U11_P04.png",
+      "speaker": "I2",
+      "speaker_position": "right",
+      "target_words": [
+        "lane"
+      ],
+      "step1": "두 사람, 이쪽이에요! 자전거만 다니는 lane이라 차 막힐 걱정이 없죠.",
+      "step2": "두 사람, 이쪽이에요! 자전거만 다니는 ( l___ )이라 차 막힐 걱정이 없죠.",
+      "step3": "Over here! This lane is for bikes only, so no traffic jams.",
+      "tone": "사십 대 여자 튜터가 학생들에게 자전거 옆에서 반갑게 손짓하며 말하듯.",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 4.13,
+      "audio_ko": "audio/ko/P04.mp3"
+    },
+    {
+      "panel": 5,
+      "image": "IE_U11_P05.png",
+      "speaker": "I2",
+      "speaker_position": "right",
+      "target_words": [
+        "emission"
+      ],
+      "step1": "멈춘 차들이 매연을 계속 뿜어요, 이 emission이 공기를 더럽혀요.",
+      "step2": "멈춘 차들이 매연을 계속 뿜어요, 이 ( e_______ )이 공기를 더럽혀요.",
+      "step3": "Idling cars pump out fumes. That emission fouls the air.",
+      "tone": "사십 대 여자 튜터가 학생들에게 걱정스럽게 설명하듯.",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 3.66,
+      "audio_ko": "audio/ko/P05.mp3"
+    },
+    {
+      "panel": 6,
+      "image": "IE_U11_P06.png",
+      "speaker": [
+        "I3",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "toll",
+        "incentive"
+      ],
+      "step1": [
+        "헐, 차로 도심에 들어올 때마다 돈을 내? 이 toll이 장난 아니다.",
+        "버스 타면 요금을 깎아 줘요, 차를 두고 오게 하는 incentive죠."
+      ],
+      "step2": [
+        "헐, 차로 도심에 들어올 때마다 돈을 내? 이 ( t___ )이 장난 아니다.",
+        "버스 타면 요금을 깎아 줘요, 차를 두고 오게 하는 ( i________ )죠."
+      ],
+      "step3": [
+        "Drivers pay a toll every time they enter the centre?",
+        "But bus riders get a discount. It's a real incentive."
+      ],
+      "tone": [
+        "이십 대 남자가 친구에게 깜짝 놀라서 말하듯.",
+        "사십 대 여자 튜터가 학생에게 차분히 웃으며 설명하듯."
+      ],
+      "audio": [
+        "audio/P06_a.mp3",
+        "audio/P06_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P06_a_slow.mp3",
+        "audio/P06_b_slow.mp3"
+      ],
+      "audio_sec": [
+        2.66,
+        3.53
+      ],
+      "audio_ko": "audio/ko/P06.mp3"
+    },
+    {
+      "panel": 7,
+      "image": "IE_U11_P07.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "subsidize"
+      ],
+      "step1": "와, 버스비가 싸네요! 시가 요금 절반을 대신 subsidize해 주죠?",
+      "step2": "와, 버스비가 싸네요! 시가 요금 절반을 대신 ( s________ )해 주죠?",
+      "step3": "So cheap! Does the city subsidize half of every fare?",
+      "tone": "이십 대 초반 여학생이 선생님께 신기해하며 묻듯.",
+      "audio": "audio/P07.mp3",
+      "audio_slow": "audio/P07_slow.mp3",
+      "audio_sec": 3.68,
+      "audio_ko": "audio/ko/P07.mp3"
+    },
+    {
+      "panel": 8,
+      "image": "IE_U11_P08.png",
+      "speaker": [
+        "I2",
+        "I3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "network",
+        "punctual"
+      ],
+      "step1": [
+        "노선이 거미줄처럼 이어져서, 이 network로 어디든 갈 수 있어요.",
+        "와, 열차가 일 분도 안 늦고 딱 맞춰 왔어! 진짜 punctual하네."
+      ],
+      "step2": [
+        "노선이 거미줄처럼 이어져서, 이 ( n______ )로 어디든 갈 수 있어요.",
+        "와, 열차가 일 분도 안 늦고 딱 맞춰 왔어! 진짜 ( p_______ )하네."
+      ],
+      "step3": [
+        "The lines link up like a web: a dense transport network.",
+        "Right on the minute! These trains are so punctual."
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 학생들에게 노선도를 가리키며 뿌듯하게 설명하듯.",
+        "이십 대 남자가 친구에게 감탄하며 말하듯."
+      ],
+      "audio": [
+        "audio/P08_a.mp3",
+        "audio/P08_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P08_a_slow.mp3",
+        "audio/P08_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.74,
+        3.08
+      ],
+      "audio_ko": "audio/ko/P08.mp3"
+    },
+    {
+      "panel": 9,
+      "image": "IE_U11_P09.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "accessible"
+      ],
+      "step1": "휠체어도 턱 없이 바로 들어가네요, 정말 accessible한 역이에요.",
+      "step2": "휠체어도 턱 없이 바로 들어가네요, 정말 ( a_________ )한 역이에요.",
+      "step3": "No steps, no gaps. The station is fully accessible.",
+      "tone": "이십 대 초반 여학생이 선생님께 감동해서 조용히 말하듯.",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 3.32,
+      "audio_ko": "audio/ko/P09.mp3"
+    },
+    {
+      "panel": 10,
+      "image": "IE_U11_P10.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "car-free"
+      ],
+      "step1": "와, 차가 한 대도 없어! 애들이 맘껏 뛰노는 car-free 거리야.",
+      "step2": "와, 차가 한 대도 없어! 애들이 맘껏 뛰노는 ( c_______ ) 거리야.",
+      "step3": "Not a single car! Kids play freely on this car-free street.",
+      "tone": "이십 대 남자가 친구들에게 신나서 말하듯.",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 3.63,
+      "audio_ko": "audio/ko/P10.mp3"
+    },
+    {
+      "panel": 11,
+      "image": "IE_U11_P11.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "sustainable"
+      ],
+      "step1": "햇빛은 끝이 없으니 계속 달려요, sustainable한 교통이죠.",
+      "step2": "햇빛은 끝이 없으니 계속 달려요, ( s__________ )한 교통이죠.",
+      "step3": "Sunlight never runs out, so it's sustainable transport.",
+      "tone": "사십 대 여자 튜터가 학생들에게 차분하고 뿌듯하게 설명하듯.",
+      "audio": "audio/P11.mp3",
+      "audio_slow": "audio/P11_slow.mp3",
+      "audio_sec": 3.5,
+      "audio_ko": "audio/ko/P11.mp3"
+    },
+    {
+      "panel": 12,
+      "image": "IE_U11_P12.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "urban planner"
+      ],
+      "step1": "박사님, 저도 이런 도시를 설계하는 urban planner가 될래요!",
+      "step2": "박사님, 저도 이런 도시를 설계하는 ( u____ p______ )가 될래요!",
+      "step3": "I want to design cities like this. I'll be an urban planner!",
+      "tone": "이십 대 초반 여학생이 선생님께 결심한 듯 설레며 말하듯.",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 3.89,
+      "audio_ko": "audio/ko/P12.mp3"
+    }
+  ]
+}

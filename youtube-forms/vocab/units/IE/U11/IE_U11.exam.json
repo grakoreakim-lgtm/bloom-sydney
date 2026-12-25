@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U11",
+  "lines": [
+    {
+      "word": "congestion",
+      "panel": 2,
+      "skill": "Writing Task 2",
+      "en": "Charging drivers to enter the city centre is an effective way to ease congestion.",
+      "ko": "도심 진입 차에 요금을 물리는 것은 혼잡을 줄이는 효과적인 방법이다."
+    },
+    {
+      "word": "pedestrian",
+      "panel": 3,
+      "skill": "Writing Task 1",
+      "en": "The map shows that a new footbridge was built for pedestrians near the station.",
+      "ko": "지도를 보면 역 근처에 보행자를 위한 육교가 새로 생겼다."
+    },
+    {
+      "word": "accessible",
+      "panel": 9,
+      "skill": "Speaking Part 3",
+      "en": "Public transport should be accessible to everyone, including elderly and disabled passengers.",
+      "ko": "대중교통은 노인과 장애인을 포함해 누구나 이용하기 쉬워야 해요."
+    },
+    {
+      "word": "sustainable",
+      "panel": 11,
+      "skill": "Writing Task 2",
+      "en": "Cycling is one of the most sustainable ways to travel short distances.",
+      "ko": "자전거는 짧은 거리를 이동하는 가장 지속 가능한 방법 중 하나다."
+    }
+  ]
+}
