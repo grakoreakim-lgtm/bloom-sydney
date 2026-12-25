@@ -27,6 +27,8 @@ for (const p of Object.keys(ready.files)) {
   else continue;
   n++;
 }
+// exam sentences for --flow short (text only; the voice clips are made in the imported folder by vocab/exam_audio.py). Not in READY.json.
+{ const x = `${ready.unit}.exam.json`; if (fs.existsSync(path.join(src, x))) fs.copyFileSync(path.join(src, x), path.join(dst, x)); }
 // next unit of the same series (owner 2026-12-09): its title goes on the end card as a teaser, if that unit is already written
 { const nn = String(Number(m[2]) + 1).padStart(2, '0'), nf = path.join(src, '..', `U${nn}`, `${m[1]}_U${nn}.json`);
   try { const N = JSON.parse(fs.readFileSync(nf, 'utf8'));

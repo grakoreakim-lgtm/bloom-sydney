@@ -71,6 +71,14 @@ const FLOW = opt('flow') || cfg.vocabFlow || 'classic';
 // end as a spaced "bonus review" (1, 3 and 7 units back), and a "how many did you get?" score card comes before the end card.
 // Shorts in v2: several per unit (cfg.vocabShortsPerUnit) in a full-height vertical layout. classic stays exactly as before.
 const V2 = FLOW === 'v2';
+// --flow short (2026-12-25, opt-in): one tight ~4 min pass — hook question (at most 8 s) → the story once, word + meaning in the scene →
+// four exam sentences → quick recall → end card. Extra input per unit: <ID>.exam.json + audio/exam/E1-E4.mp3 (vocab/exam_audio.py);
+// the hook is <ID>.hook.json. Scenes and thumbnail: upload/vocab-short-flow.js. Builds only: it refuses --upload and makes no Shorts;
+// the other flows are not affected.
+const SFLOW = FLOW === 'short', SHORTFLOW = SFLOW ? require('./vocab-short-flow') : null;
+if (SFLOW && ['upload', 'shorts-only', 'social', 'srt-for', 'volume'].some((k) => flag(k))) { console.log('✖ --flow short only builds the main video (not approved for publishing yet)'); process.exit(1); }
+if (SFLOW && LANG !== 'ko') { console.log('✖ --flow short: Korean edition only for now'); process.exit(1); }
+const EXAM = SFLOW ? SHORTFLOW.readExam(UNIT, ID) : null;
 const SHORTS_ONLY = flag('shorts-only') || !!opt('social');
 // --social ig|th (owner 2026-12-22: the same Shorts, lightly edited for Instagram Reels / Threads, on accounts made for English
 // learners — never the Wren accounts). Builds only: writes <ID>.short<n>.<ig|th>.mp4 next to the YouTube Shorts and never uploads.
@@ -151,11 +159,12 @@ if ((cfg.vocabMixedVoice || []).includes(LANG)) U.panels.forEach((p) => {
 { let hx = null; try { hx = JSON.parse(fs.readFileSync(path.join(UNIT, `${ID}.hook.json`), 'utf8'))[LANG] || null; } catch (e) { if (fs.existsSync(path.join(UNIT, `${ID}.hook.json`))) problems.push(`${ID}.hook.json: ${e.message}`); }
   if (hx) { if (!hx.cards?.some((c) => c.word === hx.answer) || !wordOf[hx.answer]) problems.push(`hook: answer "${hx.answer}" must be a unit word and one of the cards`);
     Object.values(hx.audio || {}).forEach((a) => { if (!fs.existsSync(aud(a))) problems.push(`hook: ${a} is missing`); }); } }
+if (SFLOW) problems.push(...SHORTFLOW.check({ EXAM, U, ID, UNIT, LANG, wordOf, reOf }));
 if (problems.length) { console.log('QA FAIL (before build)\n' + problems.map((x) => '  ✖ ' + x).join('\n')); process.exit(1); }
 if (flag('check')) { console.log(`QA OK ${ID} ${LANG}`); process.exit(0); }   // input check only (vocab/publish-daily.js)
 // owner 2026-12-08: the title says you learn from the situation in the picture ("상황 보고 뉘앙스로 외우는 …", strings.json title/series)
 // YouTube allows 100 characters: drop example words from the "(a, b, c…)" part until it fits, never cut a word in half
-const titleOf = () => { const t = (k) => T('title', { series: S.series[U.series] || S.series.JR, n: U.words.length, topic: U.title_local, lead: U.words.slice(0, k).map((w) => w.word).join(', '), level: U.level });
+const titleOf = () => { if (SFLOW) return SHORTFLOW.titleOf({ EXAM, U, T, S }); const t = (k) => T('title', { series: S.series[U.series] || S.series.JR, n: U.words.length, topic: U.title_local, lead: U.words.slice(0, k).map((w) => w.word).join(', '), level: U.level });
   // owner 2026-12-23 (§71): with config seriesTitles on, the title is born numbered from plan/series.json ("아이엘츠 주제별 영단어 4과 · …")
   const numbered = require('./vocab-series').seriesTitleFor(cfg, { channel: CHANNEL, series: U.series, lang: LANG, n: Number(U.unit), vars: { topic: U.title_local, count: U.words.length, title: U.title_local } });
   if (numbered) return numbered;
@@ -239,7 +248,7 @@ const blank = (text) => esc(text).replace(/\(\s*([^)]*_[^)]*)\)/g, (m, a) => `<b
 const POS = { left: 30, center: 50, right: 70 };
 let PRG = null;   // v2: 0..1 progress of the four laps, drawn as a thin bar at the bottom of every lap screen (null = none)
 const progBar = (x) => `<div style="position:absolute;left:0;right:0;bottom:0;height:14px;background:rgba(29,36,51,.35)"><div style="height:100%;width:${(Math.max(0, Math.min(1, x)) * 100).toFixed(1)}%;background:${YEL}"></div></div>`;
-const page0 = (inner) => `<body style="margin:0;width:${W}px;height:${H}px;background:transparent;color:${INK};font-family:${FONT};font-weight:900;position:relative;overflow:hidden;word-break:keep-all">${inner}${V2 && PRG != null ? progBar(PRG) : ''}</body>`;
+const page0 = (inner) => `<body style="margin:0;width:${W}px;height:${H}px;background:transparent;color:${INK};font-family:${FONT};font-weight:900;position:relative;overflow:hidden;word-break:keep-all">${inner}${(V2 || SFLOW) && PRG != null ? progBar(PRG) : ''}</body>`;
 const chip = (label, n, total) => `<div style="position:absolute;left:40px;bottom:36px;background:${INK};color:#fff;font-size:32px;padding:10px 26px;border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.25)">${esc(label)}${n ? ` <span style="color:${YEL}">${n}/${total}</span>` : ''}</div>`;
 function bubble(html, pos, { en = false, note = '', count = '', half = '' } = {}) {
   // half 'L' | 'R' (2026-12-12): two speakers in one panel each get their own bubble, side by side in speaking order, the tail toward the speaker
@@ -300,6 +309,7 @@ if (opt('series-link')) seriesLink(opt('series-link')).catch((e) => { console.er
 // the opening quiz's picture and word, big "word = ?", the series name in its own fixed colour (one look per series), the topic small.
 const SERIES_COLOR = { JR: '#FFD400', AD: '#3DDC84', TC: '#4FA3FF', IE: '#B98CFF', TF: '#FF9F43' };
 async function renderThumb() {
+  if (SFLOW) return SHORTFLOW.thumb({ EXAM, U, T, S, INK, SERIES_COLOR, FONT, esc, pic, panelOf, chromium, out: path.join(OUT, `${ID}.thumb.png`) });
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 1280, height: 720 } });
   const thumb = path.join(OUT, `${ID}.thumb.png`), th = thumb.replace('.png', '.html'), col = SERIES_COLOR[U.series] || YEL;
   const w = HOOKW.word, fsz = w.length > 11 ? 112 : w.length > 8 ? 136 : 160;
@@ -518,6 +528,8 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only') && !SHORTS_ONL
   const wa = (w) => ({ f: aud(wordOf[w].audio), d: wordOf[w].audio_sec || dur(aud(wordOf[w].audio)) });
   const total = U.panels.length;
 
+  if (SFLOW) await SHORTFLOW.build({ EXAM, HOOKX, U, T, S, INK, YEL, SERIES_COLOR, OPEN, END, wordOf, scene, now, chapters, render, renderGloss, page0, bubble, say, hi, chip, shade, esc, arr, pic, aud, dur, wa, panelOf, sentenceVoice, shuffled, progress: (x) => { PRG = x; } });
+  else {   // every other flow, unchanged (not re-indented on purpose)
   if (V2 && HOOKX) {   // owner 2026-12-12 (§38): "which word?" contrast question — two words, 3-2-1, both meanings, answer
     const hp = U.panels.find((p) => p.panel === HOOKX.panel) || HOOKP, b = bubble(esc(HOOKX.line), arr(hp.speaker_position)[0]);
     const ws = HOOKX.cards.map((c) => c.word), wf = (w) => (HOOKX.audio?.[w] ? { f: aud(HOOKX.audio[w]), d: dur(aud(HOOKX.audio[w])) } : wa(w));
@@ -638,6 +650,7 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only') && !SHORTS_ONL
       <div style="font-size:50px;color:${YEL}">SCORE</div><div style="font-size:110px;margin-top:6px">${esc(T('scoreHead'))}</div><div style="font-size:46px;margin-top:22px;font-weight:700;max-width:1600px">${esc(lines)}</div>${ask}</div>`)), d: 4.5, cc: `${T('scoreHead')} ${lines}${KIDS ? '' : ` ${T('scoreAsk')}`}` }]);
   }
   scene(END, [{ ov: await render(endCard()), d: V2 ? 8 : 9, cc: `${T('endLine', { n: U.words.length })} ${U.words.map((w) => w.word).join(', ')}` }]);
+  }
 
   // ---------- subtitles (.srt): what each screen says, so YouTube can auto-translate it into the viewer's language ----------
   const cues = []; { let t = 0; for (const s of scenes) for (const p of s.parts) { if (p.cc) { const last = cues.at(-1); if (last && last.text === p.cc && Math.abs(last.b - t) < 0.01) last.b = t + p.d; else cues.push({ a: t, b: t + p.d, text: p.cc }); } t += p.d; } }
@@ -646,6 +659,10 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only') && !SHORTS_ONL
 
   if (SRTFOR) { fs.rmSync(TMP, { recursive: true, force: true }); console.log(`✔ ${srt} (${cues.length} lines, ${LANG} text on the ${SRTFOR} edition's timeline)`);
     if (opt('video')) { await addCaption(CHANNEL, opt('video'), LANG, srt); console.log(`✔ ${YTLANG[LANG][1]} subtitles added to https://youtu.be/${opt('video')}`); } return; }
+
+  // --flow short --stills: one picture of every screen + the timeline, no video (a quick look before the long render)
+  if (SFLOW && flag('stills')) { await browser.close(); const dir = path.join(OUT, 'stills'); SHORTFLOW.stills({ scenes, dir, sh }); SHORTFLOW.writeTimeline(path.join(OUT, `${ID}.timeline.json`), { length: now(), chapters, scenes, dur });
+    fs.rmSync(TMP, { recursive: true, force: true }); console.log(`STILLS OK ${ID} — ${mmss(now())} (${scenes.length} scenes) → ${dir}`); SHORTFLOW.warn(now()).forEach((x) => console.log('  ⚠ ' + x)); return; }
 
   // ---------- video: per scene, picture with a slow 5% zoom, overlays switched on by time ----------
   const vids = [];
@@ -681,11 +698,11 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only') && !SHORTS_ONL
   fs.rmSync(TMP, { recursive: true, force: true });
 
   // ---------- Shorts (owner 2026-12-09 #7; v2 2026-12-10 #2: several per unit, full-height layout) — see buildShorts() ----------
-  const shortFiles = (cfg.vocabShorts || []).includes(CHANNEL) ? await buildShorts() : [];
+  const shortFiles = !SFLOW && (cfg.vocabShorts || []).includes(CHANNEL) ? await buildShorts() : [];
   const shortFile = shortFiles[0]?.file || null;
 
   // ---------- QA + metadata ----------
-  const warnings = []; if (length > 8 * 60) warnings.push(`video is ${mmss(length)} (longer than 8 minutes)`);
+  const warnings = SFLOW ? SHORTFLOW.warn(length) : []; if (length > 8 * 60) warnings.push(`video is ${mmss(length)} (longer than 8 minutes)`);
   const real = dur(main); if (Math.abs(real - length) > 0.5) warnings.push(`file is ${real.toFixed(1)} s, timeline is ${length.toFixed(1)} s`);
   const title = titleOf();
   const { subLine } = require('./metadata');
@@ -697,7 +714,7 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only') && !SHORTS_ONL
   const sub = cfg.channelIds?.[CHANNEL] ? `🔔 ${T('subWord')}: https://www.youtube.com/channel/${cfg.channelIds[CHANNEL]}?sub_confirmation=1` : null;
   const description = [
     ...links.map((l) => `${l.label?.[LANG] || l.label}: ${fill(l.url)}`), ...(links.length ? [''] : []),
-    ...(S.ccDesc ? [S.ccDesc, ''] : []), T('descLead', { n: U.words.length }), '',
+    ...(S.ccDesc ? [S.ccDesc, ''] : []), T(SFLOW ? 'sfDesc' : 'descLead', { n: U.words.length }), '',
     `📖 ${T('wordsHead')}`, ...U.words.map((w, i) => `${i + 1}. ${w.word} (${w.pos}) — ${w.meaning}${w.collocation ? ` · ${w.collocation}` : ''}${w.synonym ? ` · ≈ ${w.synonym}` : ''}`), '',
     `⏱ ${T('chaptersHead')}`, ...chapters.map((c) => `${mmss(c.t)} ${c.label}`), '',
     sub, T('aiNote'), '', S.hashtags.map((h) => `#${h}`).join(' '),
@@ -705,6 +722,7 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only') && !SHORTS_ONL
   fs.writeFileSync(path.join(OUT, `${ID}.description.txt`), `${title}\n\n${description}`);
   console.log(`QA PASS — ${U.panels.length} panels, ${U.words.length} words, ${mmss(length)} (${scenes.length} scenes, ${ev.length} sounds)`); warnings.forEach((x) => console.log('  ⚠ ' + x));
   console.log(`✔ ${main}`);
+  if (SFLOW) SHORTFLOW.writeTimeline(path.join(OUT, `${ID}.timeline.json`), { length, chapters, scenes, dur });   // for checking picture against sound
   if (!flag('upload')) return;
   if (!cfg.channelIds?.[CHANNEL]) { console.log(`not uploading: channel "${CHANNEL}" has no channelIds entry yet (never upload without the channel guard)`); process.exit(1); }
   const { upload } = require('./upload');

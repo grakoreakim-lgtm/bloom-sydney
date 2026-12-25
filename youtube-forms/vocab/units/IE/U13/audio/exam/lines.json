@@ -1,0 +1,22 @@
+{
+  "E1": {
+    "text": "While automation boosts productivity, it also threatens the jobs of low-skilled workers.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 5.2
+  },
+  "E2": {
+    "text": "Governments should retrain workers who have been displaced by artificial intelligence.",
+    "voice": "en-GB-Chirp3-HD-Vindemiatrix",
+    "sec": 4.49
+  },
+  "E3": {
+    "text": "Constant surveillance at work can damage trust between employers and their staff.",
+    "voice": "en-GB-Chirp3-HD-Fenrir",
+    "sec": 4.15
+  },
+  "E4": {
+    "text": "It was hard at first, but I soon adapted to working from home.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 3.32
+  }
+}

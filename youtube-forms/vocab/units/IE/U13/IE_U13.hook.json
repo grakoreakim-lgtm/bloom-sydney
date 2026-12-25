@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 11,
+    "line": "처음엔 헤맸지만, 이제 새 일에 딱 맞춰 익숙해졌어요. 영어로는?",
+    "ask": "adopt일까요? adapt일까요?",
+    "answer": "adapt",
+    "cards": [
+      {
+        "word": "adapt",
+        "meaning": "적응하다",
+        "nuance": "새 환경에 나를 맞출 때"
+      },
+      {
+        "word": "adopt",
+        "meaning": "채택하다, 입양하다",
+        "nuance": "새것을 골라 받아들일 때"
+      }
+    ],
+    "audio": {
+      "adopt": "audio/W_adopt.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

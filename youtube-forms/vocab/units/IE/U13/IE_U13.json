@@ -1,0 +1,488 @@
+{
+  "series": "IE",
+  "unit": 13,
+  "title_ko": "인공지능(AI) 자동화와 일자리 대체",
+  "title_en": "AI & Future of Work",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    }
+  ],
+  "words": [
+    {
+      "word": "automation",
+      "pos": "n.",
+      "meaning_ko": "자동화",
+      "collocation": "full automation",
+      "panel": 1,
+      "audio_sec": 1.18,
+      "audio": "audio/W_automation.mp3"
+    },
+    {
+      "word": "manual",
+      "pos": "adj.",
+      "meaning_ko": "손으로 하는",
+      "collocation": "manual work",
+      "panel": 2,
+      "audio_sec": 0.78,
+      "audio": "audio/W_manual.mp3"
+    },
+    {
+      "word": "efficiency",
+      "pos": "n.",
+      "meaning_ko": "효율",
+      "collocation": "improve efficiency",
+      "panel": 2,
+      "audio_sec": 1.2,
+      "audio": "audio/W_efficiency.mp3"
+    },
+    {
+      "word": "displace",
+      "pos": "v.",
+      "meaning_ko": "밀어내다, 대체하다",
+      "collocation": "displace workers",
+      "panel": 3,
+      "audio_sec": 1.23,
+      "audio": "audio/W_displace.mp3"
+    },
+    {
+      "word": "redundant",
+      "pos": "adj.",
+      "meaning_ko": "불필요해진, 해고된",
+      "collocation": "be made redundant",
+      "panel": 3,
+      "audio_sec": 1.07,
+      "audio": "audio/W_redundant.mp3"
+    },
+    {
+      "word": "ubiquitous",
+      "pos": "adj.",
+      "meaning_ko": "어디에나 있는",
+      "collocation": "become ubiquitous",
+      "panel": 4,
+      "audio_sec": 1.25,
+      "audio": "audio/W_ubiquitous.mp3"
+    },
+    {
+      "word": "cognitive",
+      "pos": "adj.",
+      "meaning_ko": "인지의, 사고의",
+      "collocation": "cognitive tasks",
+      "panel": 5,
+      "audio_sec": 0.91,
+      "audio": "audio/W_cognitive.mp3"
+    },
+    {
+      "word": "unprecedented",
+      "pos": "adj.",
+      "meaning_ko": "전례 없는",
+      "collocation": "unprecedented change",
+      "panel": 6,
+      "audio_sec": 1.38,
+      "audio": "audio/W_unprecedented.mp3"
+    },
+    {
+      "word": "algorithm",
+      "pos": "n.",
+      "meaning_ko": "알고리즘",
+      "collocation": "a hiring algorithm",
+      "panel": 7,
+      "audio_sec": 1.18,
+      "audio": "audio/W_algorithm.mp3"
+    },
+    {
+      "word": "bias",
+      "pos": "n.",
+      "meaning_ko": "편견, 치우침",
+      "collocation": "gender bias",
+      "panel": 7,
+      "audio_sec": 0.89,
+      "audio": "audio/W_bias.mp3"
+    },
+    {
+      "word": "surveillance",
+      "pos": "n.",
+      "meaning_ko": "감시",
+      "collocation": "constant surveillance",
+      "panel": 8,
+      "audio_sec": 1.23,
+      "audio": "audio/W_surveillance.mp3"
+    },
+    {
+      "word": "autonomy",
+      "pos": "n.",
+      "meaning_ko": "자율성",
+      "collocation": "have no autonomy",
+      "panel": 8,
+      "audio_sec": 0.99,
+      "audio": "audio/W_autonomy.mp3"
+    },
+    {
+      "word": "ethical",
+      "pos": "adj.",
+      "meaning_ko": "윤리적인",
+      "collocation": "ethical AI",
+      "panel": 9,
+      "audio_sec": 0.94,
+      "audio": "audio/W_ethical.mp3"
+    },
+    {
+      "word": "reskill",
+      "pos": "v.",
+      "meaning_ko": "새 기술을 익히다",
+      "collocation": "reskill in robot repair",
+      "panel": 10,
+      "audio_sec": 1.23,
+      "audio": "audio/W_reskill.mp3"
+    },
+    {
+      "word": "adapt",
+      "pos": "v.",
+      "meaning_ko": "적응하다",
+      "collocation": "adapt to change",
+      "panel": 11,
+      "audio_sec": 0.76,
+      "audio": "audio/W_adapt.mp3"
+    },
+    {
+      "word": "coexist",
+      "pos": "v.",
+      "meaning_ko": "공존하다",
+      "collocation": "coexist with robots",
+      "panel": 12,
+      "audio_sec": 1.23,
+      "audio": "audio/W_coexist.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U13_P01.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "automation"
+      ],
+      "step1": "우와, 사람 손 없이 기계가 알아서 다 하는 automation이야!",
+      "step2": "우와, 사람 손 없이 기계가 알아서 다 하는 ( a_________ )이야!",
+      "step3": "No hands at all! This factory runs on full automation.",
+      "tone": "이십 대 남자가 친구에게 로봇 공장을 처음 보고 신나서 말하듯.",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 3.79,
+      "audio_ko": "audio/ko/P01.mp3"
+    },
+    {
+      "panel": 2,
+      "image": "IE_U13_P02.png",
+      "speaker": [
+        "I2",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "manual",
+        "efficiency"
+      ],
+      "step1": [
+        "예전에는 하나하나 손으로 만드는 manual 작업이었어요.",
+        "와, 같은 시간에 열 배나 만들다니, efficiency가 정말 높네요!"
+      ],
+      "step2": [
+        "예전에는 하나하나 손으로 만드는 ( m_____ ) 작업이었어요.",
+        "와, 같은 시간에 열 배나 만들다니, ( e_________ )가 정말 높네요!"
+      ],
+      "step3": [
+        "This used to be slow manual work, all done by hand.",
+        "Ten times more per hour! Robots really improve efficiency."
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 학생들에게 옛날 작업대를 가리키며 차분하게 설명하듯.",
+        "이십 대 초반 여학생이 선생님께 줄지어 나오는 의자를 보며 감탄해서 말하듯."
+      ],
+      "audio": [
+        "audio/P02_a.mp3",
+        "audio/P02_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P02_a_slow.mp3",
+        "audio/P02_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.37,
+        3.97
+      ],
+      "audio_ko": "audio/ko/P02.mp3"
+    },
+    {
+      "panel": 3,
+      "image": "IE_U13_P03.png",
+      "speaker": [
+        "I3",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "displace",
+        "redundant"
+      ],
+      "step1": [
+        "헐, 로봇이 직원들 자리를 빼앗고 다 displace해 버렸어!",
+        "어떡해요, 저분은 할 일이 없어져서 redundant한 직원이 됐대요."
+      ],
+      "step2": [
+        "헐, 로봇이 직원들 자리를 빼앗고 다 ( d_______ )해 버렸어!",
+        "어떡해요, 저분은 할 일이 없어져서 ( r________ )한 직원이 됐대요."
+      ],
+      "step3": [
+        "Look! These robots displace workers from their jobs.",
+        "There's no work left for him. He was made redundant."
+      ],
+      "tone": [
+        "이십 대 남자가 친구에게 짐을 싸서 나가는 직원들을 보고 놀라서 말하듯.",
+        "이십 대 초반 여학생이 친구에게 일자리를 잃은 아저씨를 보며 안타깝게 말하듯."
+      ],
+      "audio": [
+        "audio/P03_a.mp3",
+        "audio/P03_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P03_a_slow.mp3",
+        "audio/P03_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.21,
+        2.38
+      ],
+      "audio_ko": "audio/ko/P03.mp3"
+    },
+    {
+      "panel": 4,
+      "image": "IE_U13_P04.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "ubiquitous"
+      ],
+      "step1": "어머, 카페에도 버스에도 집에도, 로봇이 정말 ubiquitous하네요!",
+      "step2": "어머, 카페에도 버스에도 집에도, 로봇이 정말 ( u_________ )하네요!",
+      "step3": "Cafés, buses, homes! Robots have become ubiquitous.",
+      "tone": "이십 대 초반 여학생이 선생님께 거리를 둘러보며 신기해서 말하듯.",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 3.89,
+      "audio_ko": "audio/ko/P04.mp3"
+    },
+    {
+      "panel": 5,
+      "image": "IE_U13_P05.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "cognitive"
+      ],
+      "step1": "헐, 힘쓰는 일 말고 머리로 생각하는 cognitive한 일도 잘하네!",
+      "step2": "헐, 힘쓰는 일 말고 머리로 생각하는 ( c________ )한 일도 잘하네!",
+      "step3": "It thinks ahead! Even cognitive tasks are easy for it.",
+      "tone": "이십 대 남자가 친구에게 로봇과 체스를 두다가 져서 당황한 듯 말하듯.",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 3.53,
+      "audio_ko": "audio/ko/P05.mp3"
+    },
+    {
+      "panel": 6,
+      "image": "IE_U13_P06.png",
+      "speaker": "I2",
+      "speaker_position": "right",
+      "target_words": [
+        "unprecedented"
+      ],
+      "step1": "이런 변화는 역사상 처음이에요, 정말 unprecedented하죠.",
+      "step2": "이런 변화는 역사상 처음이에요, 정말 ( u____________ )하죠.",
+      "step3": "History has never seen this. It's unprecedented change.",
+      "tone": "사십 대 여자 튜터가 학생들에게 박물관 전시를 가리키며 진지하게 설명하듯.",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 3.06,
+      "audio_ko": "audio/ko/P06.mp3"
+    },
+    {
+      "panel": 7,
+      "image": "IE_U13_P07.png",
+      "speaker": [
+        "I2",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "algorithm",
+        "bias"
+      ],
+      "step1": [
+        "컴퓨터가 정해진 계산 순서대로 사람을 뽑는 algorithm이에요.",
+        "잠깐만요, 남자만 뽑다니, 한쪽으로 치우친 bias가 있네요!"
+      ],
+      "step2": [
+        "컴퓨터가 정해진 계산 순서대로 사람을 뽑는 ( a________ )이에요.",
+        "잠깐만요, 남자만 뽑다니, 한쪽으로 치우친 ( b___ )가 있네요!"
+      ],
+      "step3": [
+        "This algorithm follows set steps to pick who gets hired.",
+        "But it only picks men! That's a clear gender bias."
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 학생들에게 화면을 가리키며 차분하게 설명하듯.",
+        "이십 대 초반 여학생이 선생님께 화면에서 이상한 점을 찾아내고 또렷하게 따지듯."
+      ],
+      "audio": [
+        "audio/P07_a.mp3",
+        "audio/P07_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P07_a_slow.mp3",
+        "audio/P07_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.29,
+        3.6
+      ],
+      "audio_ko": "audio/ko/P07.mp3"
+    },
+    {
+      "panel": 8,
+      "image": "IE_U13_P08.png",
+      "speaker": [
+        "I3",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "surveillance",
+        "autonomy"
+      ],
+      "step1": [
+        "헐, 카메라가 종일 직원들을 지켜보네, surveillance가 심하다!",
+        "맞아요, 쉬는 시간도 스스로 못 정해요, autonomy가 없죠."
+      ],
+      "step2": [
+        "헐, 카메라가 종일 직원들을 지켜보네, ( s___________ )가 심하다!",
+        "맞아요, 쉬는 시간도 스스로 못 정해요, ( a_______ )가 없죠."
+      ],
+      "step3": [
+        "Cameras watch them all day! It's constant surveillance.",
+        "They can't even choose their breaks. They have no autonomy."
+      ],
+      "tone": [
+        "이십 대 남자가 선생님께 책상마다 달린 카메라를 보고 질려서 말하듯.",
+        "사십 대 여자 튜터가 학생에게 직원들을 보며 안타깝게 설명하듯."
+      ],
+      "audio": [
+        "audio/P08_a.mp3",
+        "audio/P08_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P08_a_slow.mp3",
+        "audio/P08_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.24,
+        3.16
+      ],
+      "audio_ko": "audio/ko/P08.mp3"
+    },
+    {
+      "panel": 9,
+      "image": "IE_U13_P09.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "ethical"
+      ],
+      "step1": "차별 없이 바르고 공정하게 쓰는 ethical한 인공지능이 필요해요.",
+      "step2": "차별 없이 바르고 공정하게 쓰는 ( e______ )한 인공지능이 필요해요.",
+      "step3": "We need ethical AI that treats everyone fairly.",
+      "tone": "사십 대 여자 튜터가 학생들에게 중요한 이야기를 따뜻하고 단호하게 말하듯.",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 3.11,
+      "audio_ko": "audio/ko/P09.mp3"
+    },
+    {
+      "panel": 10,
+      "image": "IE_U13_P10.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "reskill"
+      ],
+      "step1": "어머, 아저씨가 로봇 고치는 기술을 새로 배워서 reskill했어요!",
+      "step2": "어머, 아저씨가 로봇 고치는 기술을 새로 배워서 ( r______ )했어요!",
+      "step3": "He lost his job, so he chose to reskill in robot repair.",
+      "tone": "이십 대 초반 여학생이 친구에게 열심히 배우는 아저씨를 보고 반가워서 말하듯.",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 3.76,
+      "audio_ko": "audio/ko/P10.mp3"
+    },
+    {
+      "panel": 11,
+      "image": "IE_U13_P11.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "adapt"
+      ],
+      "step1": "와, 처음엔 낯설어서 헤맸는데, 이제 새 일에 딱 맞춰 adapt했네!",
+      "step2": "와, 처음엔 낯설어서 헤맸는데, 이제 새 일에 딱 맞춰 ( a____ )했네!",
+      "step3": "New job, new tools! He managed to adapt to change.",
+      "tone": "이십 대 남자가 친구에게 능숙해진 아저씨를 보며 감탄해서 말하듯.",
+      "audio": "audio/P11.mp3",
+      "audio_slow": "audio/P11_slow.mp3",
+      "audio_sec": 4.13,
+      "audio_ko": "audio/ko/P11.mp3"
+    },
+    {
+      "panel": 12,
+      "image": "IE_U13_P12.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "coexist"
+      ],
+      "step1": "사람과 로봇이 서로 도우며 한곳에서 함께 coexist하는 거예요.",
+      "step2": "사람과 로봇이 서로 도우며 한곳에서 함께 ( c______ )하는 거예요.",
+      "step3": "Humans can coexist with robots and help each other.",
+      "tone": "사십 대 여자 튜터가 학생들에게 하루를 마무리하며 희망차고 따뜻하게 말하듯.",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 2.98,
+      "audio_ko": "audio/ko/P12.mp3"
+    }
+  ]
+}

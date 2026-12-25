@@ -1,0 +1,19 @@
+{
+ "unit": "IE_U13",
+ "topic": "AI와 일자리",
+ "thumb_panel": 3,
+ "lines": [
+  { "word": "automation", "panel": 1, "skill": "Writing Task 2",
+    "en": "While automation boosts productivity, it also threatens the jobs of low-skilled workers.",
+    "ko": "자동화는 생산성을 높이지만, 저숙련 노동자의 일자리도 위협한다." },
+  { "word": "displace", "panel": 3, "skill": "Writing Task 2",
+    "en": "Governments should retrain workers who have been displaced by artificial intelligence.",
+    "ko": "정부는 인공지능에 밀려 일자리를 잃은 노동자를 재교육해야 한다." },
+  { "word": "surveillance", "panel": 8, "skill": "Writing Task 2",
+    "en": "Constant surveillance at work can damage trust between employers and their staff.",
+    "ko": "직장에서의 끊임없는 감시는 노사 간의 신뢰를 해칠 수 있다." },
+  { "word": "adapt", "panel": 11, "skill": "Speaking Part 1",
+    "en": "It was hard at first, but I soon adapted to working from home.",
+    "ko": "처음엔 힘들었지만, 곧 재택근무에 적응했어요." }
+ ]
+}

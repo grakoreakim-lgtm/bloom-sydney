@@ -71,7 +71,18 @@
   "scoreTip": "맞힐 때마다 손가락 하나씩 세어 보세요!",
   "scoreHead": "몇 개 맞혔나요?",
   "scoreLines": "{a}개 이상: 완벽해요 · {b}~{c}개: 좋아요 · 그보다 적으면 한 번 더 보면 확 늘어요",
-  "scoreAsk": "댓글로 점수를 남겨 주세요"
+  "scoreAsk": "댓글로 점수를 남겨 주세요",
+  "sfTitle": "{exam} {topic} 단어 {n}개 | 만화와 예문으로",
+  "sfTitleShort": "{exam} {topic} 단어 {n}개",
+  "sfThumb": "{exam} 단어 {n}개",
+  "sfStory": "오늘의 이야기",
+  "sfExam": "시험에서는 이렇게",
+  "sfExamSub": "Writing · Speaking 연습 문장 {n}개",
+  "sfExamTag": "연습 문장",
+  "sfRecall": "빠르게 떠올리기",
+  "sfRecallSub": "단어를 보고 뜻을 먼저 말해 보세요",
+  "sfDesc": "만화 한 편으로 영어 단어 {n}개를 익히고, 시험의 Writing·Speaking에 쓸 수 있는 연습 문장으로 확인한 뒤 한 번 더 빠르게 떠올립니다. 예문은 직접 만든 연습용 문장입니다.",
+  "sfExamName": {"IE": "아이엘츠", "TF": "토플", "TC": "토익"}
  },
  "ja": {
   "badge": "マンガで覚える英単語",
