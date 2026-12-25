@@ -255,6 +255,8 @@ if ((prepared.length || pendingShorts.length) && git(PUB, ['status', '--porcelai
 
 // ---- upload (each language once; skip languages already done) ----
 let enDone = 0;
+// owner 2026-12-25: open at a random minute within 30 minutes of 17:30 (start the job at 17:00 so that the earlier half is possible)
+if (picks.some((x) => prepared.includes(x))) execFileSync(process.execPath, [path.join(__dirname, 'wait-random.js'), '17:30', 'vocab-daily'], { stdio: 'inherit' });
 const runIdOf = (out) => (/actions\/runs\/(\d+)/.exec(out) || [])[1];
 const onMain = (id) => { try { git(PUB, ['cat-file', '-e', `origin/main:youtube-forms/vocab/units/${id.split('_')[0]}/${id.split('_')[1]}/${id}.en.json`]); return true; } catch { return false; } };
 git(PUB, ['fetch', '-q', 'origin']);
