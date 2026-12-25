@@ -377,10 +377,12 @@ async function buildShorts() {
   };
   const files = [];
   if (NUANCE && !SOC) {   // owner 2026-12-25: "which of the two?" instead of "what does it mean?"
+    const pick = opt('shorts-pick') ? opt('shorts-pick').split(',').map(Number) : null;   // only these numbers (the others are already up)
     for (const [si, q] of NUANCE.quiz.entries()) {
+      if (pick && !pick.includes(si + 1)) continue;
       const X = await NU.short(q, { U, T, S, INK, YEL, col, wordOf, esc, arr, hi, pic, aud, dur, panelOf, sentenceVoice }), parts = [];
       for (const x of X.parts) parts.push({ f: await shot(x.html), d: x.d });
-      files.push({ file: mux(parts, X.sounds, si), w: wordOf[q.answer], q });
+      files.push({ file: mux(parts, X.sounds, si), w: wordOf[q.answer], q, si });
       console.log(`✔ short ${files.at(-1).file} (${parts.reduce((a, x) => a + x.d, 0).toFixed(1)} s, "${q.answer}" or "${q.other}")`);
     }
     await sb.close(); if (!flag('stills')) fs.rmSync(TMP, { recursive: true, force: true }); return files;
@@ -439,7 +441,7 @@ async function buildShorts() {
 async function uploadShorts(files, mainId) {
   const { upload } = require('./upload');
   const sub = cfg.channelIds?.[CHANNEL] ? `🔔 ${T('subWord')}: https://www.youtube.com/channel/${cfg.channelIds[CHANNEL]}?sub_confirmation=1` : null;
-  for (const [si, { file, w, q }] of files.entries()) { try { const ask = q ? NU.shortTitle(q, wordOf, T) : T('hookAsk', { word: w.word });
+  for (const [i, { file, w, q, si = i }] of files.entries()) { try { const ask = q ? NU.shortTitle(q, wordOf, T) : T('hookAsk', { word: w.word });
     const at = PUBAT ? new Date(Date.parse(PUBAT) + si * 2 * 3600e3).toISOString() : undefined;   // scheduled: 2 hours apart
     const sTitle = require('./vocab-series').seriesTitleFor(cfg, { channel: CHANNEL, series: U.series, lang: LANG, n: Number(U.unit), short: true, vars: { title: ask } })
       || `${ask} | ${S.series[U.series] || T('badge')} #shorts`.slice(0, 100);

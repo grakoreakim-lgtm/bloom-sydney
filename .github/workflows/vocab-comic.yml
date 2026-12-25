@@ -16,6 +16,7 @@ on:
       replace: { description: 'new version of a unit already on the channel: upload even if the same title exists (publisher, ledger.replaced)', type: boolean, default: false }
       flow: { description: 'flow: blank = config vocabFlow (classic) | v2 (owner 2026-12-10 §34 sample/test)', required: false, default: '' }
       publish_at: { description: 'owner 2026-12-25: upload hidden, YouTube opens it at this ISO time (main = short flow, then 3 Shorts from 30 min later, 2 h apart); ko only', required: false, default: '' }
+      part: { description: 'with publish_at: blank = main + 3 Shorts | main = only the main video | shorts:<main video id>[:1,3] = only the Shorts (or only those numbers); publish_at stays the main video time', required: false, default: '' }
       set_titles: { description: 'IELTS main videos: only change the title, "videoId=unit,videoId=unit"; no build, no upload', required: false, default: '' }
       set_titles_apply: { description: 'write the titles (otherwise only show old and new)', type: boolean, default: false }
       unit_list: { description: 'IELTS unit list comment on every public main video: show or apply; no build, no upload', required: false, default: '' }
@@ -67,6 +68,7 @@ jobs:
           RT: ${{ github.event.inputs.retitle }}
           SL: ${{ github.event.inputs.series_link }}
           PA: ${{ github.event.inputs.publish_at }}
+          PART: ${{ github.event.inputs.part }}
           CS: ${{ github.event.inputs.channel_status }}
           PL: ${{ github.event.inputs.playlists }}
           UL: ${{ github.event.inputs.unit_list }}
@@ -84,10 +86,14 @@ jobs:
           if [ -n "$NCC" ]; then node upload/vocab-comic.js "$UNIT" --native-cc "$NCC" $([ -n "$CH" ] && echo --channel "$CH") --config upload/config.ci.json | tee -a $GITHUB_STEP_SUMMARY; exit 0; fi
           if [ -n "$PA" ]; then
             [ "$LG" = "ko" ] && [ "$UP" = "true" ] || { echo "publish_at needs lang=ko and upload=true"; exit 1; }
-            node upload/vocab-comic.js "$UNIT" --lang ko --flow short --config upload/config.ci.json --upload --publish-at "$PA" | tee -a $GITHUB_STEP_SUMMARY
-            ID=$(basename "$(dirname "$UNIT")")_$(basename "$UNIT"); VID=$(node -p "require('./out/vocab/$ID-ko/$ID.upload.json').id")
+            PICK=""; case "$PART" in ""|main) ;; shorts:*) IFS=: read -r _ VID PICK <<< "$PART"; [[ "$VID" =~ ^[A-Za-z0-9_-]{11}$ && "$PICK" =~ ^([123](,[123])*)?$ ]] || { echo "part: shorts:<11-character video id>[:1,2,3]"; exit 1; };; *) echo "unknown part"; exit 1;; esac
+            if [[ "$PART" != shorts:* ]]; then
+              node upload/vocab-comic.js "$UNIT" --lang ko --flow short --config upload/config.ci.json --upload --publish-at "$PA" | tee -a $GITHUB_STEP_SUMMARY
+              ID=$(basename "$(dirname "$UNIT")")_$(basename "$UNIT"); VID=$(node -p "require('./out/vocab/$ID-ko/$ID.upload.json').id")
+              [ "$PART" = "main" ] && exit 0
+            fi
             SAT=$(node -p "new Date(Date.parse(process.env.PA) + 30 * 60e3).toISOString()")
-            node upload/vocab-comic.js "$UNIT" --lang ko --flow v2 --shorts-only --main "$VID" --config upload/config.ci.json --upload --publish-at "$SAT" | tee -a $GITHUB_STEP_SUMMARY
+            node upload/vocab-comic.js "$UNIT" --lang ko --flow v2 --shorts-only --main "$VID" $([ -n "$PICK" ] && echo --shorts-pick "$PICK") --config upload/config.ci.json --upload --publish-at "$SAT" | tee -a $GITHUB_STEP_SUMMARY
             exit 0; fi
           node upload/vocab-comic.js "$UNIT" --lang "${LG:-ko}" $([ -n "$FLOW" ] && echo --flow "$FLOW") $([ "$SO" = "true" ] && echo --shorts-only) $([ "$RP" = "true" ] && echo --replace) $([ -n "$CH" ] && echo --channel "$CH") --config upload/config.ci.json $([ "$UP" = "true" ] && echo --upload) $([ "$PUB" = "true" ] && echo --public) | tee -a $GITHUB_STEP_SUMMARY
       - uses: actions/upload-artifact@v4
