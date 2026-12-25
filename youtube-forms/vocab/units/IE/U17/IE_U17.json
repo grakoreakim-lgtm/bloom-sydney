@@ -1,0 +1,488 @@
+{
+  "series": "IE",
+  "unit": 17,
+  "title_ko": "우주 개발 예산의 타당성 논쟁",
+  "title_en": "Space Exploration",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    }
+  ],
+  "words": [
+    {
+      "word": "exploration",
+      "pos": "n.",
+      "meaning_ko": "탐사, 탐험",
+      "collocation": "space exploration",
+      "panel": 1,
+      "audio_sec": 1.33,
+      "audio": "audio/W_exploration.mp3"
+    },
+    {
+      "word": "astronomical",
+      "pos": "adj.",
+      "meaning_ko": "어마어마한",
+      "collocation": "an astronomical cost",
+      "panel": 2,
+      "audio_sec": 1.23,
+      "audio": "audio/W_astronomical.mp3"
+    },
+    {
+      "word": "poverty",
+      "pos": "n.",
+      "meaning_ko": "빈곤, 가난",
+      "collocation": "tackle poverty",
+      "panel": 3,
+      "audio_sec": 0.78,
+      "audio": "audio/W_poverty.mp3"
+    },
+    {
+      "word": "pressing",
+      "pos": "adj.",
+      "meaning_ko": "긴급한",
+      "collocation": "a pressing issue",
+      "panel": 3,
+      "audio_sec": 1.1,
+      "audio": "audio/W_pressing.mp3"
+    },
+    {
+      "word": "allocate",
+      "pos": "v.",
+      "meaning_ko": "배정하다",
+      "collocation": "allocate funds",
+      "panel": 4,
+      "audio_sec": 0.89,
+      "audio": "audio/W_allocate.mp3"
+    },
+    {
+      "word": "satellite",
+      "pos": "n.",
+      "meaning_ko": "인공위성",
+      "collocation": "a satellite in orbit",
+      "panel": 5,
+      "audio_sec": 1.02,
+      "audio": "audio/W_satellite.mp3"
+    },
+    {
+      "word": "spin-off",
+      "pos": "n.",
+      "meaning_ko": "파생 제품",
+      "collocation": "a spin-off from space research",
+      "panel": 5,
+      "audio_sec": 0.94,
+      "audio": "audio/W_spin-off.mp3"
+    },
+    {
+      "word": "debris",
+      "pos": "n.",
+      "meaning_ko": "잔해, 파편",
+      "collocation": "space debris",
+      "panel": 6,
+      "audio_sec": 0.91,
+      "audio": "audio/W_debris.mp3"
+    },
+    {
+      "word": "private sector",
+      "pos": "n.",
+      "meaning_ko": "민간 부문",
+      "collocation": "in the private sector",
+      "panel": 7,
+      "audio_sec": 1.38,
+      "audio": "audio/W_private_sector.mp3"
+    },
+    {
+      "word": "feasible",
+      "pos": "adj.",
+      "meaning_ko": "실현 가능한",
+      "collocation": "a feasible plan",
+      "panel": 7,
+      "audio_sec": 1.1,
+      "audio": "audio/W_feasible.mp3"
+    },
+    {
+      "word": "colonize",
+      "pos": "v.",
+      "meaning_ko": "개척해 정착하다",
+      "collocation": "colonize Mars",
+      "panel": 8,
+      "audio_sec": 1.23,
+      "audio": "audio/W_colonize.mp3"
+    },
+    {
+      "word": "terrestrial",
+      "pos": "adj.",
+      "meaning_ko": "지구의, 육지의",
+      "collocation": "terrestrial life",
+      "panel": 8,
+      "audio_sec": 1.12,
+      "audio": "audio/W_terrestrial.mp3"
+    },
+    {
+      "word": "extraterrestrial",
+      "pos": "adj.",
+      "meaning_ko": "외계의",
+      "collocation": "extraterrestrial life",
+      "panel": 9,
+      "audio_sec": 1.41,
+      "audio": "audio/W_extraterrestrial.mp3"
+    },
+    {
+      "word": "curiosity",
+      "pos": "n.",
+      "meaning_ko": "호기심",
+      "collocation": "spark curiosity",
+      "panel": 10,
+      "audio_sec": 1.67,
+      "audio": "audio/W_curiosity.mp3"
+    },
+    {
+      "word": "pioneer",
+      "pos": "n.",
+      "meaning_ko": "개척자",
+      "collocation": "a space pioneer",
+      "panel": 11,
+      "audio_sec": 1.1,
+      "audio": "audio/W_pioneer.mp3"
+    },
+    {
+      "word": "justify",
+      "pos": "v.",
+      "meaning_ko": "정당함을 보이다",
+      "collocation": "justify the cost",
+      "panel": 12,
+      "audio_sec": 1.2,
+      "audio": "audio/W_justify.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U17_P01.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "exploration"
+      ],
+      "step1": "와, 출발한다! 아무도 못 가 본 곳으로 떠나는 exploration이야!",
+      "step2": "와, 출발한다! 아무도 못 가 본 곳으로 떠나는 ( e__________ )이야!",
+      "step3": "Lift-off! A new age of space exploration begins!",
+      "tone": "이십 대 남자가 친구에게 로켓이 솟아오르는 걸 보며 가슴이 벅차서 외치듯.",
+      "audio_ko": "audio/ko/P01.mp3",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 3.53
+    },
+    {
+      "panel": 2,
+      "image": "IE_U17_P02.png",
+      "speaker": "I1",
+      "speaker_position": "right",
+      "target_words": [
+        "astronomical"
+      ],
+      "step1": "와, 영수증이 끝없이 길어요, 정말 astronomical한 금액이네요.",
+      "step2": "와, 영수증이 끝없이 길어요, 정말 ( a___________ )한 금액이네요.",
+      "step3": "Look at that bill! Rockets come at an astronomical cost.",
+      "tone": "이십 대 초반 여학생이 친구에게 영수증을 보고 기가 막혀서 말하듯.",
+      "audio_ko": "audio/ko/P02.mp3",
+      "audio": "audio/P02.mp3",
+      "audio_slow": "audio/P02_slow.mp3",
+      "audio_sec": 4.02
+    },
+    {
+      "panel": 3,
+      "image": "IE_U17_P03.png",
+      "speaker": [
+        "I1",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "poverty",
+        "pressing"
+      ],
+      "step1": [
+        "당장 먹을 것도 없는 사람들이 있잖아요, poverty부터 해결해야죠.",
+        "그렇죠, 내일로 미룰 수 없는 아주 pressing한 문제예요."
+      ],
+      "step2": [
+        "당장 먹을 것도 없는 사람들이 있잖아요, ( p______ )부터 해결해야죠.",
+        "그렇죠, 내일로 미룰 수 없는 아주 ( p_______ )한 문제예요."
+      ],
+      "step3": [
+        "Some families can't afford food. Let's tackle poverty.",
+        "Yes, it can't wait. It's a truly pressing issue."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 선생님께 마음이 아파서 간절하게 말하듯.",
+        "사십 대 여자 튜터가 학생에게 고개를 끄덕이며 진지하게 공감하듯."
+      ],
+      "audio_ko": "audio/ko/P03.mp3",
+      "audio": [
+        "audio/P03_a.mp3",
+        "audio/P03_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P03_a_slow.mp3",
+        "audio/P03_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.24,
+        3.06
+      ]
+    },
+    {
+      "panel": 4,
+      "image": "IE_U17_P04.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "allocate"
+      ],
+      "step1": "돈은 정해져 있으니, 병원에 얼마, 우주에 얼마, allocate해야죠.",
+      "step2": "돈은 정해져 있으니, 병원에 얼마, 우주에 얼마, ( a_______ )해야죠.",
+      "step3": "One cake, many needs. We must allocate funds wisely.",
+      "tone": "사십 대 여자 튜터가 학생들에게 케이크를 앞에 두고 차분하게 설명하듯.",
+      "audio_ko": "audio/ko/P04.mp3",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 4.0
+    },
+    {
+      "panel": 5,
+      "image": "IE_U17_P05.png",
+      "speaker": [
+        "I3",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "satellite",
+        "spin-off"
+      ],
+      "step1": [
+        "근데 길 찾기도 날씨 예보도, 하늘에 뜬 satellite 덕분이잖아!",
+        "이 푹신한 베개도, 원래 우주 기술에서 덤으로 나온 spin-off예요."
+      ],
+      "step2": [
+        "근데 길 찾기도 날씨 예보도, 하늘에 뜬 ( s________ ) 덕분이잖아!",
+        "이 푹신한 베개도, 원래 우주 기술에서 덤으로 나온 ( s_______ )예요."
+      ],
+      "step3": [
+        "Maps and weather! We need every satellite in orbit!",
+        "Even this foam pillow is a spin-off from space research."
+      ],
+      "tone": [
+        "이십 대 남자가 친구에게 억울하다는 듯 웃으며 열심히 설득하듯.",
+        "사십 대 여자 튜터가 학생들에게 베개를 눌러 보이며 재미있다는 듯 알려 주듯."
+      ],
+      "audio_ko": "audio/ko/P05.mp3",
+      "audio": [
+        "audio/P05_a.mp3",
+        "audio/P05_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P05_a_slow.mp3",
+        "audio/P05_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.06,
+        3.5
+      ]
+    },
+    {
+      "panel": 6,
+      "image": "IE_U17_P06.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "debris"
+      ],
+      "step1": "어머, 부서진 위성 조각들이 막 떠다녀요, 온통 debris네요.",
+      "step2": "어머, 부서진 위성 조각들이 막 떠다녀요, 온통 ( d_____ )네요.",
+      "step3": "Broken parts everywhere! So much space debris.",
+      "tone": "이십 대 초반 여학생이 선생님께 창밖을 보며 깜짝 놀라 걱정스럽게 말하듯.",
+      "audio_ko": "audio/ko/P06.mp3",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 3.19
+    },
+    {
+      "panel": 7,
+      "image": "IE_U17_P07.png",
+      "speaker": [
+        "I2",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "private sector",
+        "feasible"
+      ],
+      "step1": [
+        "나라 말고 일반 회사도 로켓을 쏴요, private sector의 힘이죠.",
+        "와, 로켓을 다시 쓰면 돈이 덜 드니, 정말 feasible한 계획이네요!"
+      ],
+      "step2": [
+        "나라 말고 일반 회사도 로켓을 쏴요, ( p______ s_____ )의 힘이죠.",
+        "와, 로켓을 다시 쓰면 돈이 덜 드니, 정말 ( f_______ )한 계획이네요!"
+      ],
+      "step3": [
+        "Not just governments! The private sector builds rockets too.",
+        "Reusing rockets cuts costs. Now it's a feasible plan!"
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 학생들에게 공장을 보여 주며 담담하게 설명하듯.",
+        "이십 대 초반 여학생이 선생님께 다시 내려앉는 로켓을 보고 생각이 바뀐 듯 말하듯."
+      ],
+      "audio_ko": "audio/ko/P07.mp3",
+      "audio": [
+        "audio/P07_a.mp3",
+        "audio/P07_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P07_a_slow.mp3",
+        "audio/P07_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.66,
+        3.76
+      ]
+    },
+    {
+      "panel": 8,
+      "image": "IE_U17_P08.png",
+      "speaker": [
+        "I3",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "colonize",
+        "terrestrial"
+      ],
+      "step1": [
+        "우리 화성에 집도 짓고 마을도 만들어서, 아예 colonize하자!",
+        "거긴 공기도 없어요! 땅을 밟고 사는 terrestrial한 삶이 좋아요."
+      ],
+      "step2": [
+        "우리 화성에 집도 짓고 마을도 만들어서, 아예 ( c_______ )하자!",
+        "거긴 공기도 없어요! 땅을 밟고 사는 ( t__________ )한 삶이 좋아요."
+      ],
+      "step3": [
+        "Let's build homes there and colonize Mars!",
+        "No air, no sea? I'll stick with terrestrial life, thanks."
+      ],
+      "tone": [
+        "이십 대 남자가 친구에게 신이 나서 엉뚱한 제안을 하듯.",
+        "이십 대 초반 여학생이 친구에게 손사래를 치며 웃음 섞어 말하듯."
+      ],
+      "audio_ko": "audio/ko/P08.mp3",
+      "audio": [
+        "audio/P08_a.mp3",
+        "audio/P08_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P08_a_slow.mp3",
+        "audio/P08_b_slow.mp3"
+      ],
+      "audio_sec": [
+        2.64,
+        3.71
+      ]
+    },
+    {
+      "panel": 9,
+      "image": "IE_U17_P09.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "extraterrestrial"
+      ],
+      "step1": "헉, 눈이 셋이야! 지구 밖 extraterrestrial 생명체인가 봐!",
+      "step2": "헉, 눈이 셋이야! 지구 밖 ( e_______________ ) 생명체인가 봐!",
+      "step3": "Three eyes, green skin! Is that extraterrestrial life?",
+      "tone": "이십 대 남자가 친구에게 커튼 뒤 그림자를 보고 겁먹어 속삭이듯.",
+      "audio_ko": "audio/ko/P09.mp3",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 3.53
+    },
+    {
+      "panel": 10,
+      "image": "IE_U17_P10.png",
+      "speaker": "I1",
+      "speaker_position": "right",
+      "target_words": [
+        "curiosity"
+      ],
+      "step1": "저건 뭐예요? 왜 빛나요? 아이들 curiosity는 끝이 없네요.",
+      "step2": "저건 뭐예요? 왜 빛나요? 아이들 ( c________ )는 끝이 없네요.",
+      "step3": "Why, why, why? Space sparks children's curiosity.",
+      "tone": "이십 대 초반 여학생이 선생님께 아이들을 보며 귀엽고 흐뭇해서 말하듯.",
+      "audio_ko": "audio/ko/P10.mp3",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 4.1
+    },
+    {
+      "panel": 11,
+      "image": "IE_U17_P11.png",
+      "speaker": "I2",
+      "speaker_position": "left",
+      "target_words": [
+        "pioneer"
+      ],
+      "step1": "아무도 안 가 본 길을 맨 처음 간 pioneer 덕분에 길이 열린 거죠.",
+      "step2": "아무도 안 가 본 길을 맨 처음 간 ( p______ ) 덕분에 길이 열린 거죠.",
+      "step3": "They went where no one had gone. True space pioneers.",
+      "tone": "사십 대 여자 튜터가 학생들에게 동상 앞에서 존경을 담아 말하듯.",
+      "audio_ko": "audio/ko/P11.mp3",
+      "audio": "audio/P11.mp3",
+      "audio_slow": "audio/P11_slow.mp3",
+      "audio_sec": 3.55
+    },
+    {
+      "panel": 12,
+      "image": "IE_U17_P12.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "justify"
+      ],
+      "step1": "이렇게 도움이 된다고 보여 줘야, 큰돈 쓰는 걸 justify할 수 있지!",
+      "step2": "이렇게 도움이 된다고 보여 줘야, 큰돈 쓰는 걸 ( j______ )할 수 있지!",
+      "step3": "Show how it helps people. That's how you justify the cost.",
+      "tone": "이십 대 남자가 친구에게 발표를 마치며 이제 알겠다는 듯 당당하게 말하듯.",
+      "audio_ko": "audio/ko/P12.mp3",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 3.24
+    }
+  ]
+}

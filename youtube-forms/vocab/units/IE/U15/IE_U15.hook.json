@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 1,
+    "line": "버스로 세 시간을 들어가야 하는 산속 외딴 마을이에요. 영어로는?",
+    "ask": "far일까요? remote일까요?",
+    "answer": "remote",
+    "cards": [
+      {
+        "word": "remote",
+        "meaning": "외딴",
+        "nuance": "외져서 사람이 드물 때"
+      },
+      {
+        "word": "far",
+        "meaning": "먼",
+        "nuance": "거리가 멀기만 할 때"
+      }
+    ],
+    "audio": {
+      "far": "audio/W_far.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

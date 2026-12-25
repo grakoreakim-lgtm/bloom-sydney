@@ -1,0 +1,488 @@
+{
+  "series": "IE",
+  "unit": 15,
+  "title_ko": "디지털 격차와 개인정보 프라이버시",
+  "title_en": "Digital Divide & Privacy",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    }
+  ],
+  "words": [
+    {
+      "word": "remote",
+      "pos": "adj.",
+      "meaning_ko": "외딴, 멀리 떨어진",
+      "collocation": "a remote village",
+      "panel": 1,
+      "audio_sec": 0.81,
+      "audio": "audio/W_remote.mp3"
+    },
+    {
+      "word": "access",
+      "pos": "n.",
+      "meaning_ko": "접속, 이용할 기회",
+      "collocation": "internet access",
+      "panel": 2,
+      "audio_sec": 0.97,
+      "audio": "audio/W_access.mp3"
+    },
+    {
+      "word": "digital divide",
+      "pos": "n.",
+      "meaning_ko": "디지털 격차",
+      "collocation": "bridge the digital divide",
+      "panel": 2,
+      "audio_sec": 1.54,
+      "audio": "audio/W_digital_divide.mp3"
+    },
+    {
+      "word": "marginalized",
+      "pos": "adj.",
+      "meaning_ko": "소외된",
+      "collocation": "feel marginalized",
+      "panel": 3,
+      "audio_sec": 1.38,
+      "audio": "audio/W_marginalized.mp3"
+    },
+    {
+      "word": "track",
+      "pos": "v.",
+      "meaning_ko": "추적하다",
+      "collocation": "track your location",
+      "panel": 4,
+      "audio_sec": 0.55,
+      "audio": "audio/W_track.mp3"
+    },
+    {
+      "word": "surveillance",
+      "pos": "n.",
+      "meaning_ko": "감시",
+      "collocation": "under surveillance",
+      "panel": 4,
+      "audio_sec": 1.28,
+      "audio": "audio/W_surveillance.mp3"
+    },
+    {
+      "word": "consent",
+      "pos": "n.",
+      "meaning_ko": "동의",
+      "collocation": "without consent",
+      "panel": 5,
+      "audio_sec": 1.07,
+      "audio": "audio/W_consent.mp3"
+    },
+    {
+      "word": "exploit",
+      "pos": "v.",
+      "meaning_ko": "부당하게 이용하다",
+      "collocation": "exploit older users",
+      "panel": 6,
+      "audio_sec": 1.04,
+      "audio": "audio/W_exploit.mp3"
+    },
+    {
+      "word": "data breach",
+      "pos": "n.",
+      "meaning_ko": "정보 유출",
+      "collocation": "a massive data breach",
+      "panel": 7,
+      "audio_sec": 1.1,
+      "audio": "audio/W_data_breach.mp3"
+    },
+    {
+      "word": "vulnerability",
+      "pos": "n.",
+      "meaning_ko": "취약점",
+      "collocation": "a security vulnerability",
+      "panel": 7,
+      "audio_sec": 1.12,
+      "audio": "audio/W_vulnerability.mp3"
+    },
+    {
+      "word": "encrypt",
+      "pos": "v.",
+      "meaning_ko": "암호화하다",
+      "collocation": "encrypt the data",
+      "panel": 8,
+      "audio_sec": 0.91,
+      "audio": "audio/W_encrypt.mp3"
+    },
+    {
+      "word": "anonymous",
+      "pos": "adj.",
+      "meaning_ko": "익명의",
+      "collocation": "completely anonymous",
+      "panel": 8,
+      "audio_sec": 1.38,
+      "audio": "audio/W_anonymous.mp3"
+    },
+    {
+      "word": "safeguard",
+      "pos": "v.",
+      "meaning_ko": "보호하다",
+      "collocation": "safeguard personal data",
+      "panel": 9,
+      "audio_sec": 1.04,
+      "audio": "audio/W_safeguard.mp3"
+    },
+    {
+      "word": "legislation",
+      "pos": "n.",
+      "meaning_ko": "법률, 입법",
+      "collocation": "pass legislation",
+      "panel": 10,
+      "audio_sec": 1.2,
+      "audio": "audio/W_legislation.mp3"
+    },
+    {
+      "word": "breach",
+      "pos": "v.",
+      "meaning_ko": "위반하다",
+      "collocation": "breach the rules",
+      "panel": 11,
+      "audio_sec": 0.84,
+      "audio": "audio/W_breach.mp3"
+    },
+    {
+      "word": "literacy",
+      "pos": "n.",
+      "meaning_ko": "읽고 쓰고 다루는 능력",
+      "collocation": "digital literacy",
+      "panel": 12,
+      "audio_sec": 1.02,
+      "audio": "audio/W_literacy.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U15_P01.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "remote"
+      ],
+      "step1": "휴, 버스로 세 시간을 들어왔어요, 정말 remote한 산골 마을이네요.",
+      "step2": "휴, 버스로 세 시간을 들어왔어요, 정말 ( r_____ )한 산골 마을이네요.",
+      "step3": "Three hours by bus! This is such a remote village.",
+      "tone": "이십 대 초반 여학생이 친구에게 버스에서 내려 기지개를 켜며 숨을 돌리듯 말하듯.",
+      "audio_ko": "audio/ko/P01.mp3",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 3.79
+    },
+    {
+      "panel": 2,
+      "image": "IE_U15_P02.png",
+      "speaker": [
+        "I3",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "access",
+        "digital divide"
+      ],
+      "step1": [
+        "헐, 신호가 한 칸도 안 떠! 여기선 통신망 access가 아예 안 되네.",
+        "도시는 되는데 여기만 안 되죠, digital divide가 이렇게 커요."
+      ],
+      "step2": [
+        "헐, 신호가 한 칸도 안 떠! 여기선 통신망 ( a_____ )가 아예 안 되네.",
+        "도시는 되는데 여기만 안 되죠, ( d______ d_____ )가 이렇게 커요."
+      ],
+      "step3": [
+        "No signal at all! They have no internet access here.",
+        "We must bridge the digital divide between city and country."
+      ],
+      "tone": [
+        "이십 대 남자가 친구에게 휴대폰을 높이 들고 당황해서 말하듯.",
+        "사십 대 여자 튜터가 학생에게 골짜기 너머 도시를 가리키며 안타깝게 설명하듯."
+      ],
+      "audio_ko": "audio/ko/P02.mp3",
+      "audio": [
+        "audio/P02_a.mp3",
+        "audio/P02_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P02_a_slow.mp3",
+        "audio/P02_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.13,
+        3.24
+      ]
+    },
+    {
+      "panel": 3,
+      "image": "IE_U15_P03.png",
+      "speaker": "I1",
+      "speaker_position": "right",
+      "target_words": [
+        "marginalized"
+      ],
+      "step1": "은행 일도 다 앱으로만 하니까, marginalized된 어르신이 많아요.",
+      "step2": "은행 일도 다 앱으로만 하니까, ( m___________ )된 어르신이 많아요.",
+      "step3": "Everything needs an app, so older people feel marginalized.",
+      "tone": "이십 대 초반 여학생이 선생님께 문 닫힌 창구를 보며 속상해서 말하듯.",
+      "audio_ko": "audio/ko/P03.mp3",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 3.29
+    },
+    {
+      "panel": 4,
+      "image": "IE_U15_P04.png",
+      "speaker": [
+        "I3",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "track",
+        "surveillance"
+      ],
+      "step1": [
+        "헐, 이 앱이 할머니 가시는 데마다 졸졸 따라다니며 track하고 있어!",
+        "어머, 부엌에서 밥하는 것도 지켜봐요, 완전 surveillance네요."
+      ],
+      "step2": [
+        "헐, 이 앱이 할머니 가시는 데마다 졸졸 따라다니며 ( t____ )하고 있어!",
+        "어머, 부엌에서 밥하는 것도 지켜봐요, 완전 ( s___________ )네요."
+      ],
+      "step3": [
+        "This app tracks her location wherever she goes!",
+        "Even in her own kitchen, she's under surveillance."
+      ],
+      "tone": [
+        "이십 대 남자가 친구에게 할머니의 새 휴대폰을 들여다보다 소름 돋은 듯 말하듯.",
+        "이십 대 초반 여학생이 친구에게 선물 받은 기계를 가리키며 찜찜해서 말하듯."
+      ],
+      "audio_ko": "audio/ko/P04.mp3",
+      "audio": [
+        "audio/P04_a.mp3",
+        "audio/P04_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P04_a_slow.mp3",
+        "audio/P04_b_slow.mp3"
+      ],
+      "audio_sec": [
+        2.48,
+        2.72
+      ]
+    },
+    {
+      "panel": 5,
+      "image": "IE_U15_P05.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "consent"
+      ],
+      "step1": "할머니는 좋다고 하신 적 없대요, consent도 없이 정보를 가져갔어요.",
+      "step2": "할머니는 좋다고 하신 적 없대요, ( c______ )도 없이 정보를 가져갔어요.",
+      "step3": "She never said yes. They took her data without consent.",
+      "tone": "이십 대 초반 여학생이 선생님께 억울하다는 듯 또박또박 말하듯.",
+      "audio_ko": "audio/ko/P05.mp3",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 3.27
+    },
+    {
+      "panel": 6,
+      "image": "IE_U15_P06.png",
+      "speaker": "I2",
+      "speaker_position": "right",
+      "target_words": [
+        "exploit"
+      ],
+      "step1": "어르신들이 잘 모르는 걸 노려서, 돈벌이에 exploit하는 거예요.",
+      "step2": "어르신들이 잘 모르는 걸 노려서, 돈벌이에 ( e______ )하는 거예요.",
+      "step3": "They exploit older users to make a quick profit.",
+      "tone": "사십 대 여자 튜터가 학생들에게 화를 누르며 단호하게 설명하듯.",
+      "audio_ko": "audio/ko/P06.mp3",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 2.53
+    },
+    {
+      "panel": 7,
+      "image": "IE_U15_P07.png",
+      "speaker": [
+        "I3",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "data breach",
+        "vulnerability"
+      ],
+      "step1": [
+        "헐, 그 회사가 해킹당해서 고객 정보가 다 샜대, data breach야!",
+        "여기가 허술했네요, 해커가 바로 이 vulnerability를 노렸어요."
+      ],
+      "step2": [
+        "헐, 그 회사가 해킹당해서 고객 정보가 다 샜대, ( d___ b_____ )야!",
+        "여기가 허술했네요, 해커가 바로 이 ( v____________ )를 노렸어요."
+      ],
+      "step3": [
+        "Hackers stole every customer file! A massive data breach!",
+        "They found a weak spot, a serious security vulnerability."
+      ],
+      "tone": [
+        "이십 대 남자가 친구에게 뉴스를 보다가 깜짝 놀라 소리치듯.",
+        "사십 대 여자 튜터가 학생에게 화면을 가리키며 침착하게 짚어 주듯."
+      ],
+      "audio_ko": "audio/ko/P07.mp3",
+      "audio": [
+        "audio/P07_a.mp3",
+        "audio/P07_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P07_a_slow.mp3",
+        "audio/P07_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.53,
+        3.79
+      ]
+    },
+    {
+      "panel": 8,
+      "image": "IE_U15_P08.png",
+      "speaker": [
+        "I1",
+        "I3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "encrypt",
+        "anonymous"
+      ],
+      "step1": [
+        "이렇게 encrypt해 두면 내용이 뒤죽박죽이라 훔쳐 가도 못 읽어요.",
+        "와, 이름도 얼굴도 없으니 누군지 모르겠어, 완전 anonymous하네!"
+      ],
+      "step2": [
+        "이렇게 ( e______ )해 두면 내용이 뒤죽박죽이라 훔쳐 가도 못 읽어요.",
+        "와, 이름도 얼굴도 없으니 누군지 모르겠어, 완전 ( a________ )하네!"
+      ],
+      "step3": [
+        "If we encrypt the data, thieves see only nonsense.",
+        "No name, no face! Her account is completely anonymous."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 선생님과 할머니께 새로 배운 기술을 보여 주며 뿌듯하게 말하듯.",
+        "이십 대 남자가 친구에게 할머니의 새 프로필을 보고 신기해서 말하듯."
+      ],
+      "audio_ko": "audio/ko/P08.mp3",
+      "audio": [
+        "audio/P08_a.mp3",
+        "audio/P08_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P08_a_slow.mp3",
+        "audio/P08_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.37,
+        3.32
+      ]
+    },
+    {
+      "panel": 9,
+      "image": "IE_U15_P09.png",
+      "speaker": "I2",
+      "speaker_position": "right",
+      "target_words": [
+        "safeguard"
+      ],
+      "step1": "비밀번호는 길게, 잠금은 두 번! 그래야 정보를 safeguard하죠.",
+      "step2": "비밀번호는 길게, 잠금은 두 번! 그래야 정보를 ( s________ )하죠.",
+      "step3": "Long password, double lock! Safeguard your personal data.",
+      "tone": "사십 대 여자 튜터가 할머니께 다정하고 또렷하게 일러 드리듯.",
+      "audio_ko": "audio/ko/P09.mp3",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 4.02
+    },
+    {
+      "panel": 10,
+      "image": "IE_U15_P10.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "legislation"
+      ],
+      "step1": "와, 국회에서 통과된 legislation 덕분에 정보를 함부로 못 써요!",
+      "step2": "와, 국회에서 통과된 ( l__________ ) 덕분에 정보를 함부로 못 써요!",
+      "step3": "Parliament passed new legislation to protect our privacy!",
+      "tone": "이십 대 초반 여학생이 친구에게 반가운 소식을 듣고 기뻐서 말하듯.",
+      "audio_ko": "audio/ko/P10.mp3",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 3.27
+    },
+    {
+      "panel": 11,
+      "image": "IE_U15_P11.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "breach"
+      ],
+      "step1": "이제 선을 넘고 규칙을 breach하는 회사는 벌금을 왕창 내야 해!",
+      "step2": "이제 선을 넘고 규칙을 ( b_____ )하는 회사는 벌금을 왕창 내야 해!",
+      "step3": "Companies that breach the rules must pay huge fines!",
+      "tone": "이십 대 남자가 친구에게 통쾌하다는 듯 힘차게 말하듯.",
+      "audio_ko": "audio/ko/P11.mp3",
+      "audio": "audio/P11.mp3",
+      "audio_slow": "audio/P11_slow.mp3",
+      "audio_sec": 3.08
+    },
+    {
+      "panel": 12,
+      "image": "IE_U15_P12.png",
+      "speaker": "I2",
+      "speaker_position": "left",
+      "target_words": [
+        "literacy"
+      ],
+      "step1": "이제 문자도 척척 읽고 쓰시네요, 할머니 literacy가 확 느셨어요!",
+      "step2": "이제 문자도 척척 읽고 쓰시네요, 할머니 ( l_______ )가 확 느셨어요!",
+      "step3": "Now she teaches others! Her digital literacy has soared.",
+      "tone": "사십 대 여자 튜터가 할머니를 보며 감탄해서 흐뭇하게 말하듯.",
+      "audio_ko": "audio/ko/P12.mp3",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 3.97
+    }
+  ]
+}

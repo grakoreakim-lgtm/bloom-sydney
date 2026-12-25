@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 6,
+    "line": "부서진 조각들이 지구 둘레를 막 떠다녀요. 이런 조각들, 영어로는?",
+    "ask": "trash일까요? debris일까요?",
+    "answer": "debris",
+    "cards": [
+      {
+        "word": "debris",
+        "meaning": "잔해, 파편",
+        "nuance": "부서져 흩어진 조각일 때"
+      },
+      {
+        "word": "trash",
+        "meaning": "쓰레기",
+        "nuance": "쓰고 나서 버린 것일 때"
+      }
+    ],
+    "audio": {
+      "trash": "audio/W_trash.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U15",
+  "lines": [
+    {
+      "word": "access",
+      "panel": 2,
+      "skill": "Writing Task 2",
+      "en": "Rural residents often have limited access to fast and affordable internet services.",
+      "ko": "시골 주민은 빠르고 저렴한 인터넷을 이용하기 어려운 경우가 많다."
+    },
+    {
+      "word": "digital divide",
+      "panel": 2,
+      "skill": "Writing Task 2",
+      "en": "Free computer courses could help bridge the digital divide between generations.",
+      "ko": "무료 컴퓨터 강좌는 세대 간 디지털 격차를 줄이는 데 도움이 된다."
+    },
+    {
+      "word": "consent",
+      "panel": 5,
+      "skill": "Speaking Part 3",
+      "en": "I think companies should never share personal data without our consent.",
+      "ko": "회사가 우리 동의 없이 개인정보를 공유하면 절대 안 된다고 생각해요."
+    },
+    {
+      "word": "remote",
+      "panel": 1,
+      "skill": "Speaking Part 2",
+      "en": "I once stayed in a remote village where there was no phone signal.",
+      "ko": "전화 신호도 안 잡히는 외딴 마을에 묵은 적이 있어요."
+    }
+  ]
+}

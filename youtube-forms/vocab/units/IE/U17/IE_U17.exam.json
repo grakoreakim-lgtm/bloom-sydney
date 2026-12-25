@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U17",
+  "lines": [
+    {
+      "word": "allocate",
+      "panel": 4,
+      "skill": "Writing Task 2",
+      "en": "Governments should allocate more funding to healthcare than to space programmes.",
+      "ko": "정부는 우주 사업보다 의료에 더 많은 예산을 배정해야 한다."
+    },
+    {
+      "word": "justify",
+      "panel": 12,
+      "skill": "Writing Task 2",
+      "en": "It is difficult to justify such high spending while basic services remain underfunded.",
+      "ko": "기본 서비스 예산이 부족한데 그런 큰 지출을 정당화하기는 어렵다."
+    },
+    {
+      "word": "satellite",
+      "panel": 5,
+      "skill": "Writing Task 1",
+      "en": "The diagram shows how a satellite sends signals to a ground station.",
+      "ko": "이 그림은 인공위성이 지상 기지국에 신호를 보내는 과정을 보여 준다."
+    },
+    {
+      "word": "curiosity",
+      "panel": 10,
+      "skill": "Speaking Part 2",
+      "en": "My teacher's stories about the stars sparked my curiosity as a child.",
+      "ko": "어릴 때 선생님이 해 주신 별 이야기가 제 호기심을 깨웠어요."
+    }
+  ]
+}
