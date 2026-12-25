@@ -53,6 +53,12 @@ jobs:
         run: |
           set -o pipefail
           node upload/explainer-upload.js ../queue $([ -n "$ONLY" ] && echo --only "$ONLY") --config upload/config.ci.json | tee ../upload.log | tee -a $GITHUB_STEP_SUMMARY
+      # owner approved 2026-12-25 (ops OWNER-RULES §75). After the uploads, so it never takes their quota; a failure here only
+      # warns, and the next run catches up (it looks at the last 3 days)
+      - name: First comments (free test + subscribe)
+        if: always()
+        continue-on-error: true
+        run: node upload/first-comment.js --days 3 --config upload/config.ci.json | tee -a $GITHUB_STEP_SUMMARY
       - name: Remove uploaded assets
         if: always() && github.event.inputs.ops_dir == ''
         env: { GH_TOKEN: '${{ github.token }}' }

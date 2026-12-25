@@ -1,0 +1,38 @@
+# First comment (free test + subscribe link) under Wren / Mockday videos: backfill or catch-up (owner approved 2026-12-25,
+# follow-done-ops OWNER-RULES §75). New uploads get theirs at the end of explainer-upload.
+name: first-comments
+
+on:
+  workflow_dispatch:
+    inputs:
+      days: { description: 'videos of the last N days; 0 = all', required: false, default: '0' }
+      limit: { description: 'at most this many comments (50 quota units each)', required: false, default: '60' }
+      dry: { description: 'true = print only', required: false, default: 'true' }
+
+permissions:
+  contents: read
+
+concurrency: { group: explainer-upload, cancel-in-progress: false }
+
+jobs:
+  comment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults: { run: { working-directory: youtube-forms } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm install --no-audit --no-fund
+      - name: Write secrets
+        env:
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
+          YT_REFRESH_TOKEN_WREN: ${{ secrets.YT_REFRESH_TOKEN_WREN }}
+          YT_REFRESH_TOKEN_TESTHUB: ${{ secrets.YT_REFRESH_TOKEN_TESTHUB }}
+        run: node upload/secrets-from-env.js
+      - name: Comment
+        env: { DAYS: '${{ github.event.inputs.days }}', LIMIT: '${{ github.event.inputs.limit }}', DRY: '${{ github.event.inputs.dry }}' }
+        run: |
+          set -o pipefail
+          node upload/first-comment.js --days "$DAYS" --limit "$LIMIT" $([ "$DRY" = "false" ] || echo --dry) --config upload/config.ci.json | tee -a $GITHUB_STEP_SUMMARY
