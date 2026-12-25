@@ -1,0 +1,22 @@
+{
+  "E1": {
+    "text": "Some people argue that university education should be free for everyone.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 3.79
+  },
+  "E2": {
+    "text": "There is strong evidence that regular exercise improves concentration at school.",
+    "voice": "en-GB-Chirp3-HD-Vindemiatrix",
+    "sec": 4.02
+  },
+  "E3": {
+    "text": "It is difficult to justify spending so much public money on a single event.",
+    "voice": "en-GB-Chirp3-HD-Fenrir",
+    "sec": 4.05
+  },
+  "E4": {
+    "text": "I think travelling helps young people see the world from a different perspective.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 3.97
+  }
+}

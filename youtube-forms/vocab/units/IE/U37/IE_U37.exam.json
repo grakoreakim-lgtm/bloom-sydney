@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U37",
+  "lines": [
+    {
+      "word": "tendency",
+      "panel": 7,
+      "skill": "Speaking Part 1",
+      "en": "I have a tendency to leave things until the last minute.",
+      "ko": "저는 일을 마지막 순간까지 미루는 경향이 있어요."
+    },
+    {
+      "word": "predominantly",
+      "panel": 3,
+      "skill": "Writing Task 1",
+      "en": "The workforce in this sector was predominantly male throughout the period.",
+      "ko": "이 분야의 노동자는 전 기간에 걸쳐 주로 남성이었다."
+    },
+    {
+      "word": "for instance",
+      "panel": 5,
+      "skill": "Writing Task 2",
+      "en": "Some skills, for instance teamwork, are difficult to learn from books alone.",
+      "ko": "예를 들어 협동심 같은 능력은 책만으로 배우기 어렵다."
+    },
+    {
+      "word": "widespread",
+      "panel": 2,
+      "skill": "Writing Task 2",
+      "en": "The widespread use of smartphones has changed the way people communicate.",
+      "ko": "스마트폰이 널리 쓰이면서 사람들의 소통 방식이 바뀌었다."
+    }
+  ]
+}

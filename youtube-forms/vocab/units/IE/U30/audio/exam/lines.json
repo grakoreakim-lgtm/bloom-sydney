@@ -1,0 +1,22 @@
+{
+  "E1": {
+    "text": "A row of old houses was demolished and replaced by a shopping centre.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 3.84
+  },
+  "E2": {
+    "text": "The old warehouse by the river was converted into a modern museum.",
+    "voice": "en-GB-Chirp3-HD-Vindemiatrix",
+    "sec": 3.92
+  },
+  "E3": {
+    "text": "The school was relocated from the town centre to the northern outskirts.",
+    "voice": "en-GB-Chirp3-HD-Fenrir",
+    "sec": 3.76
+  },
+  "E4": {
+    "text": "A new car park was built adjacent to the railway station.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 3.16
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 3,
+    "line": "낡은 나무다리를 치우고 새 돌다리를 놓았어요. 영어로는?",
+    "ask": "repair일까요? replace일까요?",
+    "answer": "replace",
+    "cards": [
+      {
+        "word": "replace",
+        "meaning": "교체하다",
+        "nuance": "헌것을 빼고 새것을 둘 때"
+      },
+      {
+        "word": "repair",
+        "meaning": "수리하다",
+        "nuance": "고쳐서 그대로 계속 쓸 때"
+      }
+    ],
+    "audio": {
+      "repair": "audio/W_repair.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

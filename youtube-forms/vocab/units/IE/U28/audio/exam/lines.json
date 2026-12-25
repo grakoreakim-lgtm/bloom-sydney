@@ -1,0 +1,22 @@
+{
+  "E1": {
+    "text": "Housing accounted for 35% of total household spending in the first year.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 4.81
+  },
+  "E2": {
+    "text": "Only 20% of students cycled to campus, compared with 45% of staff.",
+    "voice": "en-GB-Chirp3-HD-Vindemiatrix",
+    "sec": 5.15
+  },
+  "E3": {
+    "text": "Roughly a quarter of the electricity produced came from wind power.",
+    "voice": "en-GB-Chirp3-HD-Fenrir",
+    "sec": 3.79
+  },
+  "E4": {
+    "text": "Tea and coffee sales reached 40 and 55 tonnes respectively by the final year.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 4.73
+  }
+}

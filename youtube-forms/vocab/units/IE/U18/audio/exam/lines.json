@@ -1,0 +1,22 @@
+{
+  "E1": {
+    "text": "Life expectancy rose steadily in all three countries over the period shown.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 4.49
+  },
+  "E2": {
+    "text": "Office workers with sedentary lifestyles are more likely to develop health problems.",
+    "voice": "en-GB-Chirp3-HD-Vindemiatrix",
+    "sec": 4.41
+  },
+  "E3": {
+    "text": "Investing in preventive care can reduce the long-term cost of treating illness.",
+    "voice": "en-GB-Chirp3-HD-Fenrir",
+    "sec": 3.97
+  },
+  "E4": {
+    "text": "Schools can raise awareness of healthy eating by teaching children to cook.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 3.97
+  }
+}

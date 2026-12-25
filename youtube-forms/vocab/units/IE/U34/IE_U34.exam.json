@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U34",
+  "lines": [
+    {
+      "word": "outweigh",
+      "panel": 11,
+      "skill": "Writing Task 2",
+      "en": "In my view, the benefits of working from home clearly outweigh the disadvantages.",
+      "ko": "내 생각에 재택근무의 이점은 단점보다 분명히 더 크다."
+    },
+    {
+      "word": "detrimental",
+      "panel": 7,
+      "skill": "Writing Task 2",
+      "en": "A lack of sleep can have a detrimental effect on students' performance.",
+      "ko": "수면 부족은 학생들의 성적에 해로운 영향을 줄 수 있다."
+    },
+    {
+      "word": "drawback",
+      "panel": 2,
+      "skill": "Speaking Part 3",
+      "en": "The main drawback of living in a big city is the high cost of housing.",
+      "ko": "대도시 생활의 가장 큰 단점은 비싼 집값이에요."
+    },
+    {
+      "word": "worthwhile",
+      "panel": 12,
+      "skill": "Speaking Part 2",
+      "en": "It was hard work, but volunteering there was a truly worthwhile experience.",
+      "ko": "힘들었지만 그곳에서 한 봉사는 정말 보람 있는 경험이었어요."
+    }
+  ]
+}

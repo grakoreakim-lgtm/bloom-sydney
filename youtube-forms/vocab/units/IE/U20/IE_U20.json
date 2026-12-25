@@ -1,0 +1,493 @@
+{
+  "series": "IE",
+  "unit": 20,
+  "title_ko": "비만 문제와 설탕세·건강 정책",
+  "title_en": "Obesity & Health Policy",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    },
+    {
+      "id": "male",
+      "name": "Doctor",
+      "voice": "en-US adult male, calm"
+    }
+  ],
+  "words": [
+    {
+      "word": "sedentary",
+      "pos": "adj.",
+      "meaning_ko": "늘 앉아만 있는",
+      "collocation": "a sedentary life",
+      "panel": 1,
+      "audio_sec": 1.38,
+      "audio": "audio/W_sedentary.mp3"
+    },
+    {
+      "word": "processed",
+      "pos": "adj.",
+      "meaning_ko": "가공된",
+      "collocation": "processed food",
+      "panel": 2,
+      "audio_sec": 0.76,
+      "audio": "audio/W_processed.mp3"
+    },
+    {
+      "word": "nutrition",
+      "pos": "n.",
+      "meaning_ko": "영양",
+      "collocation": "poor nutrition",
+      "panel": 2,
+      "audio_sec": 1.18,
+      "audio": "audio/W_nutrition.mp3"
+    },
+    {
+      "word": "cardiovascular",
+      "pos": "adj.",
+      "meaning_ko": "심장과 혈관의",
+      "collocation": "cardiovascular disease",
+      "panel": 3,
+      "audio_sec": 1.59,
+      "audio": "audio/W_cardiovascular.mp3"
+    },
+    {
+      "word": "obesity",
+      "pos": "n.",
+      "meaning_ko": "비만",
+      "collocation": "tackle obesity",
+      "panel": 4,
+      "audio_sec": 1.1,
+      "audio": "audio/W_obesity.mp3"
+    },
+    {
+      "word": "epidemic",
+      "pos": "n.",
+      "meaning_ko": "유행병, 급속한 확산",
+      "collocation": "a nationwide epidemic",
+      "panel": 4,
+      "audio_sec": 1.04,
+      "audio": "audio/W_epidemic.mp3"
+    },
+    {
+      "word": "advertise",
+      "pos": "v.",
+      "meaning_ko": "광고하다",
+      "collocation": "advertise junk food",
+      "panel": 5,
+      "audio_sec": 1.07,
+      "audio": "audio/W_advertise.mp3"
+    },
+    {
+      "word": "intervene",
+      "pos": "v.",
+      "meaning_ko": "개입하다",
+      "collocation": "the government intervenes",
+      "panel": 6,
+      "audio_sec": 1.1,
+      "audio": "audio/W_intervene.mp3"
+    },
+    {
+      "word": "ban",
+      "pos": "v.",
+      "meaning_ko": "금지하다",
+      "collocation": "ban fizzy drinks",
+      "panel": 7,
+      "audio_sec": 0.76,
+      "audio": "audio/W_ban.mp3"
+    },
+    {
+      "word": "sugar tax",
+      "pos": "n.",
+      "meaning_ko": "설탕세",
+      "collocation": "introduce a sugar tax",
+      "panel": 8,
+      "audio_sec": 1.31,
+      "audio": "audio/W_sugar_tax.mp3"
+    },
+    {
+      "word": "levy",
+      "pos": "v.",
+      "meaning_ko": "세금을 부과하다",
+      "collocation": "levy a tax on drinks",
+      "panel": 8,
+      "audio_sec": 0.91,
+      "audio": "audio/W_levy.mp3"
+    },
+    {
+      "word": "label",
+      "pos": "n.",
+      "meaning_ko": "상표, 성분표",
+      "collocation": "read the label",
+      "panel": 9,
+      "audio_sec": 1.07,
+      "audio": "audio/W_label.mp3"
+    },
+    {
+      "word": "incentive",
+      "pos": "n.",
+      "meaning_ko": "동기를 주는 혜택",
+      "collocation": "a great incentive",
+      "panel": 10,
+      "audio_sec": 1.2,
+      "audio": "audio/W_incentive.mp3"
+    },
+    {
+      "word": "subsidize",
+      "pos": "v.",
+      "meaning_ko": "보조금을 주다",
+      "collocation": "subsidize vegetables",
+      "panel": 10,
+      "audio_sec": 1.31,
+      "audio": "audio/W_subsidize.mp3"
+    },
+    {
+      "word": "organic",
+      "pos": "adj.",
+      "meaning_ko": "유기농의",
+      "collocation": "organic vegetables",
+      "panel": 11,
+      "audio_sec": 1.25,
+      "audio": "audio/W_organic.mp3"
+    },
+    {
+      "word": "lifestyle",
+      "pos": "n.",
+      "meaning_ko": "생활 방식",
+      "collocation": "a healthy lifestyle",
+      "panel": 12,
+      "audio_sec": 0.94,
+      "audio": "audio/W_lifestyle.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U20_P01.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "sedentary"
+      ],
+      "step1": "샘, 하루 종일 소파에만 있네요, 너무 sedentary한 거 아니에요?",
+      "step2": "샘, 하루 종일 소파에만 있네요, 너무 ( s________ )한 거 아니에요?",
+      "step3": "On the sofa all day? You lead a very sedentary life.",
+      "tone": "이십 대 초반 여학생이 소파에 붙어 있는 친구를 장난스럽게 걱정하듯.",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 3.37,
+      "audio_ko": "audio/ko/P01.mp3"
+    },
+    {
+      "panel": 2,
+      "image": "IE_U20_P02.png",
+      "speaker": [
+        "I3",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "processed",
+        "nutrition"
+      ],
+      "step1": [
+        "냉장고에 소시지랑 햄, 냉동 피자뿐이네, 다 processed 식품이잖아.",
+        "채소도 과일도 하나 없어요, 이러면 nutrition이 엉망이죠."
+      ],
+      "step2": [
+        "냉장고에 소시지랑 햄, 냉동 피자뿐이네, 다 ( p________ ) 식품이잖아.",
+        "채소도 과일도 하나 없어요, 이러면 ( n________ )이 엉망이죠."
+      ],
+      "step3": [
+        "Sausages, ham, frozen pizza! It's all processed food.",
+        "No fruit, no vegetables! That's really poor nutrition."
+      ],
+      "tone": [
+        "이십 대 남자가 자기 냉장고를 열어 보고 머쓱해서 말하듯.",
+        "이십 대 초반 여학생이 친구에게 답답하다는 듯 잔소리하듯."
+      ],
+      "audio": [
+        "audio/P02_a.mp3",
+        "audio/P02_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P02_a_slow.mp3",
+        "audio/P02_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.92,
+        3.58
+      ],
+      "audio_ko": "audio/ko/P02.mp3"
+    },
+    {
+      "panel": 3,
+      "image": "IE_U20_P03.png",
+      "speaker": "male",
+      "speaker_position": "left",
+      "target_words": [
+        "cardiovascular"
+      ],
+      "step1": "심장도 혈관도 위험해요, cardiovascular 질환이 올 수 있어요.",
+      "step2": "심장도 혈관도 위험해요, ( c_____________ ) 질환이 올 수 있어요.",
+      "step3": "Careful! You're at risk of cardiovascular disease.",
+      "tone": "오십 대 남자 의사가 환자에게 차분하지만 진지하게 알려 주듯.",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 3.16,
+      "audio_ko": "audio/ko/P03.mp3"
+    },
+    {
+      "panel": 4,
+      "image": "IE_U20_P04.png",
+      "speaker": [
+        "I2",
+        "I3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "obesity",
+        "epidemic"
+      ],
+      "step1": [
+        "체중이 너무 늘어 병까지 생기는 사람이 많아요, obesity가 심각하죠.",
+        "이 동네, 저 동네, 온 나라로 번지네! 이 정도면 epidemic이야."
+      ],
+      "step2": [
+        "체중이 너무 늘어 병까지 생기는 사람이 많아요, ( o______ )가 심각하죠.",
+        "이 동네, 저 동네, 온 나라로 번지네! 이 정도면 ( e_______ )이야."
+      ],
+      "step3": [
+        "Excess weight makes people ill. We must tackle obesity.",
+        "It's spreading everywhere, like a nationwide epidemic!"
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 학생들에게 조심스럽고 진지하게 설명하듯.",
+        "이십 대 남자가 지도를 보고 놀라서 말하듯."
+      ],
+      "audio": [
+        "audio/P04_a.mp3",
+        "audio/P04_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P04_a_slow.mp3",
+        "audio/P04_b_slow.mp3"
+      ],
+      "audio_sec": [
+        4.36,
+        2.95
+      ],
+      "audio_ko": "audio/ko/P04.mp3"
+    },
+    {
+      "panel": 5,
+      "image": "IE_U20_P05.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "advertise"
+      ],
+      "step1": "만화 한 편 보는 동안 과자랑 콜라를 다섯 번이나 advertise하네요!",
+      "step2": "만화 한 편 보는 동안 과자랑 콜라를 다섯 번이나 ( a________ )하네요!",
+      "step3": "They advertise junk food to children during cartoons!",
+      "tone": "이십 대 초반 여학생이 텔레비전을 보다가 어이없어하며 말하듯.",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 2.98,
+      "audio_ko": "audio/ko/P05.mp3"
+    },
+    {
+      "panel": 6,
+      "image": "IE_U20_P06.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "intervene"
+      ],
+      "step1": "그냥 두면 아무것도 안 바뀌어요, 이럴 땐 정부가 intervene해야죠.",
+      "step2": "그냥 두면 아무것도 안 바뀌어요, 이럴 땐 정부가 ( i________ )해야죠.",
+      "step3": "Nothing will change by itself. The state must intervene.",
+      "tone": "사십 대 여자 튜터가 학생들에게 단호하게 의견을 말하듯.",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 3.76,
+      "audio_ko": "audio/ko/P06.mp3"
+    },
+    {
+      "panel": 7,
+      "image": "IE_U20_P07.png",
+      "speaker": "I1",
+      "speaker_position": "right",
+      "target_words": [
+        "ban"
+      ],
+      "step1": "이제 학교 앞에서 탄산음료를 못 팔아요, 시에서 아예 ban했거든요.",
+      "step2": "이제 학교 앞에서 탄산음료를 못 팔아요, 시에서 아예 ( b__ )했거든요.",
+      "step3": "The city decided to ban fizzy drinks near schools.",
+      "tone": "이십 대 초반 여학생이 친구에게 새 소식을 또박또박 알려 주듯.",
+      "audio": "audio/P07.mp3",
+      "audio_slow": "audio/P07_slow.mp3",
+      "audio_sec": 2.87,
+      "audio_ko": "audio/ko/P07.mp3"
+    },
+    {
+      "panel": 8,
+      "image": "IE_U20_P08.png",
+      "speaker": [
+        "I3",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "sugar tax",
+        "levy"
+      ],
+      "step1": [
+        "콜라값이 확 올랐네? 설탕 많이 든 음료라 sugar tax가 붙었구나.",
+        "음료 회사에 세금을 levy하니까, 설탕을 줄일 수밖에 없죠."
+      ],
+      "step2": [
+        "콜라값이 확 올랐네? 설탕 많이 든 음료라 ( s____ t__ )가 붙었구나.",
+        "음료 회사에 세금을 ( l___ )하니까, 설탕을 줄일 수밖에 없죠."
+      ],
+      "step3": [
+        "Cola costs more now! That's because of the new sugar tax.",
+        "They levy a tax on sugary drinks, so firms cut the sugar."
+      ],
+      "tone": [
+        "이십 대 남자가 계산대 앞에서 놀랐다가 이유를 알아챈 듯.",
+        "사십 대 여자 튜터가 학생에게 이유를 차근차근 짚어 주듯."
+      ],
+      "audio": [
+        "audio/P08_a.mp3",
+        "audio/P08_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P08_a_slow.mp3",
+        "audio/P08_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.37,
+        3.76
+      ],
+      "audio_ko": "audio/ko/P08.mp3"
+    },
+    {
+      "panel": 9,
+      "image": "IE_U20_P09.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "label"
+      ],
+      "step1": "사기 전에 뒤에 붙은 label부터 봐요, 설탕이 얼마나 들었는지 나와요.",
+      "step2": "사기 전에 뒤에 붙은 ( l____ )부터 봐요, 설탕이 얼마나 들었는지 나와요.",
+      "step3": "Read the label before you buy. It lists all the sugar.",
+      "tone": "이십 대 초반 여학생이 장 보는 친구에게 요령을 알려 주듯.",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 3.24,
+      "audio_ko": "audio/ko/P09.mp3"
+    },
+    {
+      "panel": 10,
+      "image": "IE_U20_P10.png",
+      "speaker": [
+        "I3",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "incentive",
+        "subsidize"
+      ],
+      "step1": [
+        "만 보 걸으면 버스비를 깎아 준대! 이런 incentive면 나도 걷지.",
+        "시에서 채솟값 절반을 대신 내줘요, subsidize해 주니까 진짜 싸요."
+      ],
+      "step2": [
+        "만 보 걸으면 버스비를 깎아 준대! 이런 ( i________ )면 나도 걷지.",
+        "시에서 채솟값 절반을 대신 내줘요, ( s________ )해 주니까 진짜 싸요."
+      ],
+      "step3": [
+        "Cheaper bus fares if I walk? That's a great incentive!",
+        "The city helps subsidize fresh vegetables, so they're cheap."
+      ],
+      "tone": [
+        "이십 대 남자가 친구에게 솔깃해서 신나게 말하듯.",
+        "이십 대 초반 여학생이 장바구니를 들고 기분 좋게 말하듯."
+      ],
+      "audio": [
+        "audio/P10_a.mp3",
+        "audio/P10_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P10_a_slow.mp3",
+        "audio/P10_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.92,
+        3.6
+      ],
+      "audio_ko": "audio/ko/P10.mp3"
+    },
+    {
+      "panel": 11,
+      "image": "IE_U20_P11.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "organic"
+      ],
+      "step1": "흙만 털면 돼요, 농약을 하나도 안 친 organic 당근이거든요.",
+      "step2": "흙만 털면 돼요, 농약을 하나도 안 친 ( o______ ) 당근이거든요.",
+      "step3": "No pesticides here! I only grow organic vegetables.",
+      "tone": "사십 대 여자 튜터가 텃밭에서 당근을 뽑아 자랑스럽게 권하듯.",
+      "audio": "audio/P11.mp3",
+      "audio_slow": "audio/P11_slow.mp3",
+      "audio_sec": 3.53,
+      "audio_ko": "audio/ko/P11.mp3"
+    },
+    {
+      "panel": 12,
+      "image": "IE_U20_P12.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "lifestyle"
+      ],
+      "step1": "일찍 자고, 걷고, 집밥 먹고! lifestyle을 바꾸니까 몸이 가볍네.",
+      "step2": "일찍 자고, 걷고, 집밥 먹고! ( l________ )을 바꾸니까 몸이 가볍네.",
+      "step3": "Sleep, walks, home cooking! A healthy lifestyle feels great.",
+      "tone": "이십 대 남자가 아침 산책길에 친구들에게 상쾌하게 말하듯.",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 5.22,
+      "audio_ko": "audio/ko/P12.mp3"
+    }
+  ]
+}

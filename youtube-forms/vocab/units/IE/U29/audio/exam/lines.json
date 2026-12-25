@@ -1,0 +1,22 @@
+{
+  "E1": {
+    "text": "In the second stage, juice is extracted from the fruit using a large press.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 4.62
+  },
+  "E2": {
+    "text": "The mixture is heated to a high temperature and subsequently poured into moulds.",
+    "voice": "en-GB-Chirp3-HD-Vindemiatrix",
+    "sec": 4.21
+  },
+  "E3": {
+    "text": "Finally, the finished products are packed into boxes and distributed to shops nationwide.",
+    "voice": "en-GB-Chirp3-HD-Fenrir",
+    "sec": 4.78
+  },
+  "E4": {
+    "text": "The diagram illustrates how wind energy is converted into electricity for household use.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 5.02
+  }
+}

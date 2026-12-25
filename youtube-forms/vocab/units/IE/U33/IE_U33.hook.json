@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 10,
+    "line": "행사가 다 끝나고 세어 보니 목표의 두 배, 마지막에 나온 결과예요. 영어로는?",
+    "ask": "income일까요? outcome일까요?",
+    "answer": "outcome",
+    "cards": [
+      {
+        "word": "outcome",
+        "meaning": "최종 결과",
+        "nuance": "일이 다 끝난 뒤 나온 것"
+      },
+      {
+        "word": "income",
+        "meaning": "수입, 소득",
+        "nuance": "일해서 들어오는 돈"
+      }
+    ],
+    "audio": {
+      "income": "audio/W_income.mp3"
+    },
+    "more": "오늘 단어 15개도 이렇게 상황으로 익혀요!"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U30",
+  "lines": [
+    {
+      "word": "replace",
+      "panel": 3,
+      "skill": "Writing Task 1",
+      "en": "A row of old houses was demolished and replaced by a shopping centre.",
+      "ko": "줄지어 있던 낡은 집들이 헐리고 쇼핑센터로 바뀌었다."
+    },
+    {
+      "word": "converted",
+      "panel": 5,
+      "skill": "Writing Task 1",
+      "en": "The old warehouse by the river was converted into a modern museum.",
+      "ko": "강가의 낡은 창고는 현대적인 박물관으로 개조되었다."
+    },
+    {
+      "word": "relocate",
+      "panel": 6,
+      "skill": "Writing Task 1",
+      "en": "The school was relocated from the town centre to the northern outskirts.",
+      "ko": "학교는 시내에서 북쪽 외곽으로 이전했다."
+    },
+    {
+      "word": "adjacent to",
+      "panel": 10,
+      "skill": "Writing Task 1",
+      "en": "A new car park was built adjacent to the railway station.",
+      "ko": "기차역 바로 옆에 새 주차장이 지어졌다."
+    }
+  ]
+}

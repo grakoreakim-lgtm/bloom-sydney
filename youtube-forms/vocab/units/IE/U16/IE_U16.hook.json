@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 6,
+    "line": "한 마리를 그대로 본떠서, 얼굴까지 똑같은 양을 만들었어요. 영어로는?",
+    "ask": "copy일까요? clone일까요?",
+    "answer": "clone",
+    "cards": [
+      {
+        "word": "clone",
+        "meaning": "복제하다",
+        "nuance": "생물을 똑같이 만들 때"
+      },
+      {
+        "word": "copy",
+        "meaning": "베끼다, 복사하다",
+        "nuance": "글·파일을 옮길 때"
+      }
+    ],
+    "audio": {
+      "copy": "audio/W_copy.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

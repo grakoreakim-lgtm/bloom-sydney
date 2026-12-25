@@ -1,0 +1,488 @@
+{
+  "series": "IE",
+  "unit": 24,
+  "title_ko": "다국적 기업의 조세 회피와 윤리적 소비",
+  "title_en": "Multinationals",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    }
+  ],
+  "words": [
+    {
+      "word": "multinational",
+      "pos": "n.",
+      "meaning_ko": "다국적 기업",
+      "collocation": "a large multinational",
+      "panel": 1,
+      "audio_sec": 1.33,
+      "audio": "audio/W_multinational.mp3"
+    },
+    {
+      "word": "outsource",
+      "pos": "v.",
+      "meaning_ko": "외부에 맡기다",
+      "collocation": "outsource production",
+      "panel": 2,
+      "audio_sec": 1.02,
+      "audio": "audio/W_outsource.mp3"
+    },
+    {
+      "word": "sweatshop",
+      "pos": "n.",
+      "meaning_ko": "노동 착취 공장",
+      "collocation": "work in a sweatshop",
+      "panel": 2,
+      "audio_sec": 0.78,
+      "audio": "audio/W_sweatshop.mp3"
+    },
+    {
+      "word": "exploit",
+      "pos": "v.",
+      "meaning_ko": "착취하다",
+      "collocation": "exploit workers",
+      "panel": 3,
+      "audio_sec": 0.86,
+      "audio": "audio/W_exploit.mp3"
+    },
+    {
+      "word": "tax evasion",
+      "pos": "n.",
+      "meaning_ko": "탈세",
+      "collocation": "commit tax evasion",
+      "panel": 4,
+      "audio_sec": 1.36,
+      "audio": "audio/W_tax_evasion.mp3"
+    },
+    {
+      "word": "loophole",
+      "pos": "n.",
+      "meaning_ko": "법의 허점",
+      "collocation": "close a loophole",
+      "panel": 4,
+      "audio_sec": 1.2,
+      "audio": "audio/W_loophole.mp3"
+    },
+    {
+      "word": "monopoly",
+      "pos": "n.",
+      "meaning_ko": "독점",
+      "collocation": "have a monopoly on",
+      "panel": 5,
+      "audio_sec": 1.07,
+      "audio": "audio/W_monopoly.mp3"
+    },
+    {
+      "word": "local economy",
+      "pos": "n.",
+      "meaning_ko": "지역 경제",
+      "collocation": "support the local economy",
+      "panel": 6,
+      "audio_sec": 1.65,
+      "audio": "audio/W_local_economy.mp3"
+    },
+    {
+      "word": "boycott",
+      "pos": "n.",
+      "meaning_ko": "불매 운동",
+      "collocation": "join a boycott",
+      "panel": 7,
+      "audio_sec": 0.84,
+      "audio": "audio/W_boycott.mp3"
+    },
+    {
+      "word": "consumer",
+      "pos": "n.",
+      "meaning_ko": "소비자",
+      "collocation": "consumer demand",
+      "panel": 8,
+      "audio_sec": 0.89,
+      "audio": "audio/W_consumer.mp3"
+    },
+    {
+      "word": "conscious",
+      "pos": "adj.",
+      "meaning_ko": "의식 있는",
+      "collocation": "a conscious shopper",
+      "panel": 8,
+      "audio_sec": 1.1,
+      "audio": "audio/W_conscious.mp3"
+    },
+    {
+      "word": "regulate",
+      "pos": "v.",
+      "meaning_ko": "규제하다",
+      "collocation": "regulate big companies",
+      "panel": 9,
+      "audio_sec": 1.12,
+      "audio": "audio/W_regulate.mp3"
+    },
+    {
+      "word": "transparent",
+      "pos": "adj.",
+      "meaning_ko": "투명한",
+      "collocation": "open and transparent",
+      "panel": 10,
+      "audio_sec": 1.41,
+      "audio": "audio/W_transparent.mp3"
+    },
+    {
+      "word": "accountability",
+      "pos": "n.",
+      "meaning_ko": "책임지는 자세",
+      "collocation": "demand accountability",
+      "panel": 10,
+      "audio_sec": 1.28,
+      "audio": "audio/W_accountability.mp3"
+    },
+    {
+      "word": "fair trade",
+      "pos": "n.",
+      "meaning_ko": "공정 무역",
+      "collocation": "fair trade cotton",
+      "panel": 11,
+      "audio_sec": 1.02,
+      "audio": "audio/W_fair_trade.mp3"
+    },
+    {
+      "word": "ethical",
+      "pos": "adj.",
+      "meaning_ko": "윤리적인",
+      "collocation": "ethical fashion",
+      "panel": 12,
+      "audio_sec": 0.97,
+      "audio": "audio/W_ethical.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U24_P01.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "multinational"
+      ],
+      "step1": "와, 이 옷 회사는 나라마다 매장이 있는 multinational이래요!",
+      "step2": "와, 이 옷 회사는 나라마다 매장이 있는 ( m____________ )이래요!",
+      "step3": "Shops in every country! It's a large multinational.",
+      "tone": "이십 대 초반 여학생이 친구에게 옷 가게 벽의 세계 지도를 보고 놀라서 말하듯.",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 3.19,
+      "audio_ko": "audio/ko/P01.mp3"
+    },
+    {
+      "panel": 2,
+      "image": "IE_U24_P02.png",
+      "speaker": [
+        "I3",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "outsource",
+        "sweatshop"
+      ],
+      "step1": [
+        "헐, 옷을 직접 안 만들고 해외 공장에 다 outsource한대.",
+        "창문도 없이 하루 열네 시간씩 일해요, 이런 곳이 sweatshop이죠."
+      ],
+      "step2": [
+        "헐, 옷을 직접 안 만들고 해외 공장에 다 ( o________ )한대.",
+        "창문도 없이 하루 열네 시간씩 일해요, 이런 곳이 ( s________ )이죠."
+      ],
+      "step3": [
+        "They make nothing themselves. They outsource it all abroad.",
+        "No windows, fourteen-hour days. This is a sweatshop."
+      ],
+      "tone": [
+        "이십 대 남자가 친구에게 새로 알게 된 사실을 어이없어하며 말하듯.",
+        "사십 대 여자 튜터가 학생들에게 공장 안을 보며 무겁고 차분하게 설명하듯."
+      ],
+      "audio": [
+        "audio/P02_a.mp3",
+        "audio/P02_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P02_a_slow.mp3",
+        "audio/P02_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.74,
+        4.34
+      ],
+      "audio_ko": "audio/ko/P02.mp3"
+    },
+    {
+      "panel": 3,
+      "image": "IE_U24_P03.png",
+      "speaker": "I1",
+      "speaker_position": "right",
+      "target_words": [
+        "exploit"
+      ],
+      "step1": "종일 일하고 빵 한 봉지 값이라니, 사람을 exploit하는 거잖아요!",
+      "step2": "종일 일하고 빵 한 봉지 값이라니, 사람을 ( e______ )하는 거잖아요!",
+      "step3": "A loaf of bread for a full day's work? They exploit people!",
+      "tone": "이십 대 초반 여학생이 선생님께 화가 나서 또렷하게 따지듯.",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 3.63,
+      "audio_ko": "audio/ko/P03.mp3"
+    },
+    {
+      "panel": 4,
+      "image": "IE_U24_P04.png",
+      "speaker": [
+        "I3",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "tax evasion",
+        "loophole"
+      ],
+      "step1": [
+        "번 돈을 몰래 숨기고 세금을 안 내? 그거 tax evasion이잖아!",
+        "법의 빈틈으로 쏙 빠져나가기도 해요, 그 loophole부터 막아야죠."
+      ],
+      "step2": [
+        "번 돈을 몰래 숨기고 세금을 안 내? 그거 ( t__ e______ )이잖아!",
+        "법의 빈틈으로 쏙 빠져나가기도 해요, 그 ( l_______ )부터 막아야죠."
+      ],
+      "step3": [
+        "Hiding profits to avoid paying? That's tax evasion!",
+        "Others slip through a legal loophole. Let's close it."
+      ],
+      "tone": [
+        "이십 대 남자가 선생님께 숨긴 돈을 보고 깜짝 놀라 따지듯.",
+        "사십 대 여자 튜터가 학생에게 울타리 구멍을 가리키며 단호하게 말하듯."
+      ],
+      "audio": [
+        "audio/P04_a.mp3",
+        "audio/P04_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P04_a_slow.mp3",
+        "audio/P04_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.16,
+        3.92
+      ],
+      "audio_ko": "audio/ko/P04.mp3"
+    },
+    {
+      "panel": 5,
+      "image": "IE_U24_P05.png",
+      "speaker": "I3",
+      "speaker_position": "right",
+      "target_words": [
+        "monopoly"
+      ],
+      "step1": "동네 옷 가게는 다 문 닫고 여기 하나만 남았어, 완전 monopoly네.",
+      "step2": "동네 옷 가게는 다 문 닫고 여기 하나만 남았어, 완전 ( m_______ )네.",
+      "step3": "Every other shop has closed. They have a total monopoly.",
+      "tone": "이십 대 남자가 친구에게 텅 빈 거리를 보며 씁쓸하게 말하듯.",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 3.34,
+      "audio_ko": "audio/ko/P05.mp3"
+    },
+    {
+      "panel": 6,
+      "image": "IE_U24_P06.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "local economy"
+      ],
+      "step1": "시장도 식당도 텅 비었어요, local economy가 큰일이에요.",
+      "step2": "시장도 식당도 텅 비었어요, ( l____ e______ )가 큰일이에요.",
+      "step3": "Empty markets, empty cafés. The local economy is collapsing.",
+      "tone": "이십 대 초반 여학생이 선생님께 텅 빈 시장을 보며 걱정스럽게 말하듯.",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 4.13,
+      "audio_ko": "audio/ko/P06.mp3"
+    },
+    {
+      "panel": 7,
+      "image": "IE_U24_P07.png",
+      "speaker": "I3",
+      "speaker_position": "right",
+      "target_words": [
+        "boycott"
+      ],
+      "step1": "다들 이제 이 회사 옷은 절대 안 사겠대! 나도 boycott에 낄래.",
+      "step2": "다들 이제 이 회사 옷은 절대 안 사겠대! 나도 ( b______ )에 낄래.",
+      "step3": "Nobody's buying their clothes now! I'm joining the boycott.",
+      "tone": "이십 대 남자가 친구에게 사람들 틈에서 씩씩하게 선언하듯.",
+      "audio": "audio/P07.mp3",
+      "audio_slow": "audio/P07_slow.mp3",
+      "audio_sec": 3.55,
+      "audio_ko": "audio/ko/P07.mp3"
+    },
+    {
+      "panel": 8,
+      "image": "IE_U24_P08.png",
+      "speaker": [
+        "I2",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "consumer",
+        "conscious"
+      ],
+      "step1": [
+        "물건을 사는 우리 consumer들이 등을 돌리면, 회사도 바뀌어요.",
+        "저도 누가 만들었는지 따져 보고 사는 conscious한 사람이 될래요."
+      ],
+      "step2": [
+        "물건을 사는 우리 ( c_______ )들이 등을 돌리면, 회사도 바뀌어요.",
+        "저도 누가 만들었는지 따져 보고 사는 ( c________ )한 사람이 될래요."
+      ],
+      "step3": [
+        "When consumers walk away, companies have to change.",
+        "I'll check who made it first. I'll be a conscious shopper."
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 학생들에게 힘을 실어 주듯 따뜻하게 말하듯.",
+        "이십 대 초반 여학생이 선생님께 다짐하듯 진지하게 말하듯."
+      ],
+      "audio": [
+        "audio/P08_a.mp3",
+        "audio/P08_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P08_a_slow.mp3",
+        "audio/P08_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.5,
+        3.27
+      ],
+      "audio_ko": "audio/ko/P08.mp3"
+    },
+    {
+      "panel": 9,
+      "image": "IE_U24_P09.png",
+      "speaker": "I2",
+      "speaker_position": "right",
+      "target_words": [
+        "regulate"
+      ],
+      "step1": "새 법을 만들어서 회사가 맘대로 못 하게 regulate한대요.",
+      "step2": "새 법을 만들어서 회사가 맘대로 못 하게 ( r_______ )한대요.",
+      "step3": "There's a new law to regulate big companies more strictly.",
+      "tone": "사십 대 여자 튜터가 학생들에게 반가운 소식을 차분하게 알려 주듯.",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 3.27,
+      "audio_ko": "audio/ko/P09.mp3"
+    },
+    {
+      "panel": 10,
+      "image": "IE_U24_P10.png",
+      "speaker": [
+        "I3",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "transparent",
+        "accountability"
+      ],
+      "step1": [
+        "와, 공장도 장부도 싹 다 보여 주네, 진짜 transparent하다!",
+        "잘못을 인정하고 책임지겠대요, 저런 accountability가 중요하죠."
+      ],
+      "step2": [
+        "와, 공장도 장부도 싹 다 보여 주네, 진짜 ( t__________ )하다!",
+        "잘못을 인정하고 책임지겠대요, 저런 ( a_____________ )가 중요하죠."
+      ],
+      "step3": [
+        "They're showing us everything! That's really transparent.",
+        "He admits his mistakes. Accountability really matters."
+      ],
+      "tone": [
+        "이십 대 남자가 친구에게 유리로 바뀐 공장을 보고 감탄해서 말하듯.",
+        "사십 대 여자 튜터가 학생에게 고개를 끄덕이며 흐뭇하게 말하듯."
+      ],
+      "audio": [
+        "audio/P10_a.mp3",
+        "audio/P10_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P10_a_slow.mp3",
+        "audio/P10_b_slow.mp3"
+      ],
+      "audio_sec": [
+        2.64,
+        3.55
+      ],
+      "audio_ko": "audio/ko/P10.mp3"
+    },
+    {
+      "panel": 11,
+      "image": "IE_U24_P11.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "fair trade"
+      ],
+      "step1": "샘, 이건 목화 농부한테 제값을 주고 산 fair trade 티셔츠예요!",
+      "step2": "샘, 이건 목화 농부한테 제값을 주고 산 ( f___ t____ ) 티셔츠예요!",
+      "step3": "The farmers got a fair price. This is fair trade cotton!",
+      "tone": "이십 대 초반 여학생이 친구에게 새 티셔츠를 보여 주며 뿌듯하게 말하듯.",
+      "audio": "audio/P11.mp3",
+      "audio_slow": "audio/P11_slow.mp3",
+      "audio_sec": 3.21,
+      "audio_ko": "audio/ko/P11.mp3"
+    },
+    {
+      "panel": 12,
+      "image": "IE_U24_P12.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "ethical"
+      ],
+      "step1": "좀 비싸도, 바르고 떳떳하게 만든 ethical한 옷이 최고야!",
+      "step2": "좀 비싸도, 바르고 떳떳하게 만든 ( e______ )한 옷이 최고야!",
+      "step3": "It costs a bit more, but ethical fashion hurts no one.",
+      "tone": "이십 대 남자가 친구에게 새 옷을 입어 보며 환하게 말하듯.",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 3.34,
+      "audio_ko": "audio/ko/P12.mp3"
+    }
+  ]
+}

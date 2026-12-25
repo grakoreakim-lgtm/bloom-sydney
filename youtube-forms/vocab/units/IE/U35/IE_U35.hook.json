@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 4,
+    "line": "밤 열 시부터 오토바이 금지. 시가 새로 정한 방침이에요. 영어로는?",
+    "ask": "politics일까요? policy일까요?",
+    "answer": "policy",
+    "cards": [
+      {
+        "word": "policy",
+        "meaning": "정책, 방침",
+        "nuance": "기관이 정한 원칙"
+      },
+      {
+        "word": "politics",
+        "meaning": "정치",
+        "nuance": "권력과 선거 이야기"
+      }
+    ],
+    "audio": {
+      "politics": "audio/W_politics.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

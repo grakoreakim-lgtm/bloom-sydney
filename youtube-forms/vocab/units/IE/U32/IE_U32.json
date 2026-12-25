@@ -1,0 +1,488 @@
+{
+  "series": "IE",
+  "unit": 32,
+  "title_ko": "주장과 근거",
+  "title_en": "The Great Nap Room Debate",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    }
+  ],
+  "words": [
+    {
+      "word": "argue",
+      "pos": "v.",
+      "meaning_ko": "주장하다, 논하다",
+      "collocation": "argue that",
+      "panel": 1,
+      "audio_sec": 0.94,
+      "audio": "audio/W_argue.mp3"
+    },
+    {
+      "word": "claim",
+      "pos": "n.",
+      "meaning_ko": "주장",
+      "collocation": "a bold claim",
+      "panel": 2,
+      "audio_sec": 0.84,
+      "audio": "audio/W_claim.mp3"
+    },
+    {
+      "word": "evidence",
+      "pos": "n.",
+      "meaning_ko": "증거",
+      "collocation": "solid evidence",
+      "panel": 2,
+      "audio_sec": 1.02,
+      "audio": "audio/W_evidence.mp3"
+    },
+    {
+      "word": "proponent",
+      "pos": "n.",
+      "meaning_ko": "지지자, 찬성자",
+      "collocation": "a proponent of",
+      "panel": 3,
+      "audio_sec": 1.07,
+      "audio": "audio/W_proponent.mp3"
+    },
+    {
+      "word": "opponent",
+      "pos": "n.",
+      "meaning_ko": "반대자, 상대",
+      "collocation": "a strong opponent",
+      "panel": 3,
+      "audio_sec": 0.91,
+      "audio": "audio/W_opponent.mp3"
+    },
+    {
+      "word": "assert",
+      "pos": "v.",
+      "meaning_ko": "단언하다",
+      "collocation": "assert that",
+      "panel": 4,
+      "audio_sec": 0.86,
+      "audio": "audio/W_assert.mp3"
+    },
+    {
+      "word": "maintain",
+      "pos": "v.",
+      "meaning_ko": "고수하다",
+      "collocation": "maintain that",
+      "panel": 5,
+      "audio_sec": 1.07,
+      "audio": "audio/W_maintain.mp3"
+    },
+    {
+      "word": "rationale",
+      "pos": "n.",
+      "meaning_ko": "근거, 이유",
+      "collocation": "the rationale behind",
+      "panel": 6,
+      "audio_sec": 1.18,
+      "audio": "audio/W_rationale.mp3"
+    },
+    {
+      "word": "justify",
+      "pos": "v.",
+      "meaning_ko": "정당화하다",
+      "collocation": "justify the cost",
+      "panel": 6,
+      "audio_sec": 1.28,
+      "audio": "audio/W_justify.mp3"
+    },
+    {
+      "word": "support",
+      "pos": "v.",
+      "meaning_ko": "뒷받침하다",
+      "collocation": "support an argument",
+      "panel": 7,
+      "audio_sec": 0.94,
+      "audio": "audio/W_support.mp3"
+    },
+    {
+      "word": "critic",
+      "pos": "n.",
+      "meaning_ko": "비평가, 비판자",
+      "collocation": "a harsh critic",
+      "panel": 8,
+      "audio_sec": 0.65,
+      "audio": "audio/W_critic.mp3"
+    },
+    {
+      "word": "contend",
+      "pos": "v.",
+      "meaning_ko": "맞서 주장하다",
+      "collocation": "contend that",
+      "panel": 8,
+      "audio_sec": 0.97,
+      "audio": "audio/W_contend.mp3"
+    },
+    {
+      "word": "viewpoint",
+      "pos": "n.",
+      "meaning_ko": "관점, 의견",
+      "collocation": "a different viewpoint",
+      "panel": 9,
+      "audio_sec": 1.02,
+      "audio": "audio/W_viewpoint.mp3"
+    },
+    {
+      "word": "perspective",
+      "pos": "n.",
+      "meaning_ko": "시각, 관점",
+      "collocation": "from a different perspective",
+      "panel": 10,
+      "audio_sec": 1.93,
+      "audio": "audio/W_perspective.mp3"
+    },
+    {
+      "word": "standpoint",
+      "pos": "n.",
+      "meaning_ko": "입장",
+      "collocation": "from the standpoint of",
+      "panel": 11,
+      "audio_sec": 1.18,
+      "audio": "audio/W_standpoint.mp3"
+    },
+    {
+      "word": "convincing",
+      "pos": "adj.",
+      "meaning_ko": "설득력 있는",
+      "collocation": "a convincing argument",
+      "panel": 12,
+      "audio_sec": 1.1,
+      "audio": "audio/W_convincing.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U32_P01.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "argue"
+      ],
+      "step1": "두고 봐! 낮잠 방이 왜 필요한지, 이유를 하나씩 대며 argue할 거야!",
+      "step2": "두고 봐! 낮잠 방이 왜 필요한지, 이유를 하나씩 대며 ( a____ )할 거야!",
+      "step3": "I'm going to argue that this library needs a nap room!",
+      "tone": "이십 대 남자가 친구에게 베개를 끼고 의욕에 넘쳐 말하듯.",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 2.9,
+      "audio_ko": "audio/ko/P01.mp3"
+    },
+    {
+      "panel": 2,
+      "image": "IE_U32_P02.png",
+      "speaker": [
+        "I1",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "claim",
+        "evidence"
+      ],
+      "step1": [
+        "낮잠만 자면 천재가 된다고요? 샘, 그건 말뿐인 claim이잖아요.",
+        "말로만 하지 말고, 실험 결과 같은 확실한 evidence를 보여 줘요."
+      ],
+      "step2": [
+        "낮잠만 자면 천재가 된다고요? 샘, 그건 말뿐인 ( c____ )이잖아요.",
+        "말로만 하지 말고, 실험 결과 같은 확실한 ( e_______ )를 보여 줘요."
+      ],
+      "step3": [
+        "Naps make you a genius? That's quite a bold claim, Sam.",
+        "Words aren't enough. Show us some solid evidence."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 친구에게 어이없어하며 따지듯.",
+        "사십 대 여자 튜터가 학생에게 빈 상자를 톡톡 치며 침착하게 요구하듯."
+      ],
+      "audio": [
+        "audio/P02_a.mp3",
+        "audio/P02_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P02_a_slow.mp3",
+        "audio/P02_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.55,
+        3.0
+      ],
+      "audio_ko": "audio/ko/P02.mp3"
+    },
+    {
+      "panel": 3,
+      "image": "IE_U32_P03.png",
+      "speaker": [
+        "I3",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "proponent",
+        "opponent"
+      ],
+      "step1": [
+        "난 낮잠 방에 대찬성이니까, 당연히 proponent 자리에 앉아야지!",
+        "저는 절대 반대니까, 맞은편 opponent 자리에 앉을게요."
+      ],
+      "step2": [
+        "난 낮잠 방에 대찬성이니까, 당연히 ( p________ ) 자리에 앉아야지!",
+        "저는 절대 반대니까, 맞은편 ( o_______ ) 자리에 앉을게요."
+      ],
+      "step3": [
+        "I'm all for it! I'm a proud proponent of the nap room.",
+        "I'm totally against it, so I'm your opponent today."
+      ],
+      "tone": [
+        "이십 대 남자가 친구에게 의자에 털썩 앉으며 기세 좋게 말하듯.",
+        "이십 대 초반 여학생이 친구에게 맞은편에 앉으며 단호하게 말하듯."
+      ],
+      "audio": [
+        "audio/P03_a.mp3",
+        "audio/P03_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P03_a_slow.mp3",
+        "audio/P03_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.37,
+        2.98
+      ],
+      "audio_ko": "audio/ko/P03.mp3"
+    },
+    {
+      "panel": 4,
+      "image": "IE_U32_P04.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "assert"
+      ],
+      "step1": "우와, 하린이는 눈도 깜짝 안 하고 딱 잘라 assert하네, 무섭다!",
+      "step2": "우와, 하린이는 눈도 깜짝 안 하고 딱 잘라 ( a_____ )하네, 무섭다!",
+      "step3": "Listen to her assert that libraries are only for reading!",
+      "tone": "이십 대 남자가 혼잣말처럼 친구의 기세에 눌려 감탄하듯.",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 3.08,
+      "audio_ko": "audio/ko/P04.mp3"
+    },
+    {
+      "panel": 5,
+      "image": "IE_U32_P05.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "maintain"
+      ],
+      "step1": "몇 번을 물어도 내 생각은 똑같아, 끝까지 maintain할 거야!",
+      "step2": "몇 번을 물어도 내 생각은 똑같아, 끝까지 ( m_______ )할 거야!",
+      "step3": "Ask me again! I still maintain that naps help us learn.",
+      "tone": "이십 대 남자가 친구에게 고집스럽지만 유쾌하게 버티며 말하듯.",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 3.71,
+      "audio_ko": "audio/ko/P05.mp3"
+    },
+    {
+      "panel": 6,
+      "image": "IE_U32_P06.png",
+      "speaker": [
+        "I2",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "rationale",
+        "justify"
+      ],
+      "step1": [
+        "왜 하필 침대 열 개죠? 그렇게 정한 rationale부터 들어 볼까요?",
+        "이렇게 큰돈을 쓰는 이유, 모두가 이해하게 justify할 수 있어요?"
+      ],
+      "step2": [
+        "왜 하필 침대 열 개죠? 그렇게 정한 ( r________ )부터 들어 볼까요?",
+        "이렇게 큰돈을 쓰는 이유, 모두가 이해하게 ( j______ )할 수 있어요?"
+      ],
+      "step3": [
+        "Why ten beds? Explain the rationale behind your plan.",
+        "It costs a fortune! How can you justify the expense?"
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 학생에게 모형을 보며 차분하게 캐묻듯.",
+        "이십 대 초반 여학생이 친구에게 빈 지갑을 들고 걱정스럽게 따지듯."
+      ],
+      "audio": [
+        "audio/P06_a.mp3",
+        "audio/P06_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P06_a_slow.mp3",
+        "audio/P06_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.84,
+        3.66
+      ],
+      "audio_ko": "audio/ko/P06.mp3"
+    },
+    {
+      "panel": 7,
+      "image": "IE_U32_P07.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "support"
+      ],
+      "step1": "봐, 낮잠 실험 결과가 내 말이 맞다고 든든하게 support해 주잖아!",
+      "step2": "봐, 낮잠 실험 결과가 내 말이 맞다고 든든하게 ( s______ )해 주잖아!",
+      "step3": "See? These nap test results support my argument!",
+      "tone": "이십 대 남자가 친구에게 실험 그림을 가리키며 의기양양하게 말하듯.",
+      "audio": "audio/P07.mp3",
+      "audio_slow": "audio/P07_slow.mp3",
+      "audio_sec": 3.63,
+      "audio_ko": "audio/ko/P07.mp3"
+    },
+    {
+      "panel": 8,
+      "image": "IE_U32_P08.png",
+      "speaker": [
+        "I1",
+        "I3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "critic",
+        "contend"
+      ],
+      "step1": [
+        "저분은 칭찬은 하나도 없이 흠만 콕콕 집어내는 critic이네요.",
+        "헐, 코골이 때문에 안 된다고, 한 발도 안 물러서고 contend하네!"
+      ],
+      "step2": [
+        "저분은 칭찬은 하나도 없이 흠만 콕콕 집어내는 ( c_____ )이네요.",
+        "헐, 코골이 때문에 안 된다고, 한 발도 안 물러서고 ( c______ )하네!"
+      ],
+      "step3": [
+        "He's a harsh critic. He only ever points out the flaws.",
+        "He contends that the snoring would drive everyone mad!"
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 친구에게 까다로운 아저씨를 보며 소곤거리듯.",
+        "이십 대 남자가 친구에게 아저씨의 고집에 혀를 내두르며 말하듯."
+      ],
+      "audio": [
+        "audio/P08_a.mp3",
+        "audio/P08_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P08_a_slow.mp3",
+        "audio/P08_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.13,
+        2.82
+      ],
+      "audio_ko": "audio/ko/P08.mp3"
+    },
+    {
+      "panel": 9,
+      "image": "IE_U32_P09.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "viewpoint"
+      ],
+      "step1": "같은 침대인데 누구는 좋다, 누구는 싫다, viewpoint가 다 달라요.",
+      "step2": "같은 침대인데 누구는 좋다, 누구는 싫다, ( v________ )가 다 달라요.",
+      "step3": "It's the same bed, but everyone has a different viewpoint.",
+      "tone": "이십 대 초반 여학생이 사람들 얼굴을 둘러보며 새삼 깨달은 듯 말하듯.",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 3.08,
+      "audio_ko": "audio/ko/P09.mp3"
+    },
+    {
+      "panel": 10,
+      "image": "IE_U32_P10.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "perspective"
+      ],
+      "step1": "자리를 바꿔 앉아 봐요, 상대방 perspective로 보면 달라 보여요.",
+      "step2": "자리를 바꿔 앉아 봐요, 상대방 ( p__________ )로 보면 달라 보여요.",
+      "step3": "Swap seats! Now see it from the other person's perspective.",
+      "tone": "사십 대 여자 튜터가 학생들에게 부드럽게 제안하듯.",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 3.79,
+      "audio_ko": "audio/ko/P10.mp3"
+    },
+    {
+      "panel": 11,
+      "image": "IE_U32_P11.png",
+      "speaker": "I1",
+      "speaker_position": "right",
+      "target_words": [
+        "standpoint"
+      ],
+      "step1": "밤새 공부한 학생 standpoint에서는, 잠깐 누울 곳이 간절하겠네요.",
+      "step2": "밤새 공부한 학생 ( s_________ )에서는, 잠깐 누울 곳이 간절하겠네요.",
+      "step3": "From a tired student's standpoint, a bed is a dream.",
+      "tone": "이십 대 초반 여학생이 지친 학생을 보며 마음이 누그러져서 말하듯.",
+      "audio": "audio/P11.mp3",
+      "audio_slow": "audio/P11_slow.mp3",
+      "audio_sec": 3.24,
+      "audio_ko": "audio/ko/P11.mp3"
+    },
+    {
+      "panel": 12,
+      "image": "IE_U32_P12.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "convincing"
+      ],
+      "step1": "이유도 증거도 딱 맞아 고개가 끄덕여지는, convincing한 말이네요.",
+      "step2": "이유도 증거도 딱 맞아 고개가 끄덕여지는, ( c_________ )한 말이네요.",
+      "step3": "Clear reasons, real proof: that's a convincing argument!",
+      "tone": "사십 대 여자 튜터가 학생들에게 토론을 마무리하며 흐뭇하게 말하듯.",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 3.94,
+      "audio_ko": "audio/ko/P12.mp3"
+    }
+  ]
+}

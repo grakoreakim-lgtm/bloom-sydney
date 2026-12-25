@@ -1,0 +1,22 @@
+{
+  "E1": {
+    "text": "Gene editing raises serious ethical questions that scientists alone cannot answer.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 4.62
+  },
+  "E2": {
+    "text": "Medical breakthroughs often depend on many years of publicly funded research.",
+    "voice": "en-GB-Chirp3-HD-Vindemiatrix",
+    "sec": 4.1
+  },
+  "E3": {
+    "text": "The bar chart compares the average lifespan of five different mammals.",
+    "voice": "en-GB-Chirp3-HD-Fenrir",
+    "sec": 3.53
+  },
+  "E4": {
+    "text": "Some people worry that genetic testing could affect their job or insurance.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 3.71
+  }
+}

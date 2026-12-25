@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U35",
+  "lines": [
+    {
+      "word": "tackle",
+      "panel": 1,
+      "skill": "Writing Task 2",
+      "en": "Governments should tackle traffic congestion by investing in reliable public transport.",
+      "ko": "정부는 믿을 만한 대중교통에 투자해 교통 체증을 해결해야 한다."
+    },
+    {
+      "word": "implement",
+      "panel": 4,
+      "skill": "Writing Task 2",
+      "en": "Many cities have implemented stricter rules in order to reduce air pollution.",
+      "ko": "많은 도시가 대기 오염을 줄이려고 더 엄격한 규칙을 시행했다."
+    },
+    {
+      "word": "alleviate",
+      "panel": 8,
+      "skill": "Speaking Part 3",
+      "en": "Building more affordable homes would help to alleviate the housing shortage.",
+      "ko": "저렴한 집을 더 지으면 주택 부족을 덜 수 있을 거예요."
+    },
+    {
+      "word": "long-term",
+      "panel": 12,
+      "skill": "Speaking Part 3",
+      "en": "I think better education is the only long-term solution to this problem.",
+      "ko": "더 나은 교육만이 이 문제의 장기적인 해결책이라고 생각해요."
+    }
+  ]
+}

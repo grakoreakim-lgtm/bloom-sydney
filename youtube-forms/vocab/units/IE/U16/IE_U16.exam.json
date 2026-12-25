@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U16",
+  "lines": [
+    {
+      "word": "ethical",
+      "panel": 11,
+      "skill": "Writing Task 2",
+      "en": "Gene editing raises serious ethical questions that scientists alone cannot answer.",
+      "ko": "유전자 편집은 과학자만으로는 답할 수 없는 심각한 윤리적 문제를 낳는다."
+    },
+    {
+      "word": "breakthrough",
+      "panel": 4,
+      "skill": "Writing Task 2",
+      "en": "Medical breakthroughs often depend on many years of publicly funded research.",
+      "ko": "의학의 획기적 발전은 흔히 공적 자금을 받은 오랜 연구에 달려 있다."
+    },
+    {
+      "word": "lifespan",
+      "panel": 5,
+      "skill": "Writing Task 1",
+      "en": "The bar chart compares the average lifespan of five different mammals.",
+      "ko": "이 막대그래프는 포유류 다섯 종의 평균 수명을 비교한다."
+    },
+    {
+      "word": "genetic",
+      "panel": 2,
+      "skill": "Speaking Part 3",
+      "en": "Some people worry that genetic testing could affect their job or insurance.",
+      "ko": "유전자 검사가 직장이나 보험에 영향을 줄까 봐 걱정하는 사람도 있어요."
+    }
+  ]
+}

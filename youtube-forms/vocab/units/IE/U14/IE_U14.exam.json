@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U14",
+  "lines": [
+    {
+      "word": "misinformation",
+      "panel": 6,
+      "skill": "Writing Task 2",
+      "en": "Misinformation spreads quickly online because few users check the original source.",
+      "ko": "출처를 확인하는 사람이 적어 온라인에서 잘못된 정보가 빨리 퍼진다."
+    },
+    {
+      "word": "regulate",
+      "panel": 11,
+      "skill": "Writing Task 2",
+      "en": "Governments should regulate social media platforms without limiting free expression.",
+      "ko": "정부는 자유로운 표현을 막지 않으면서 소셜 미디어를 규제해야 한다."
+    },
+    {
+      "word": "distraction",
+      "panel": 4,
+      "skill": "Speaking Part 1",
+      "en": "My phone is a constant distraction, so I leave it in another room.",
+      "ko": "휴대폰이 자꾸 집중을 깨서 저는 다른 방에 둬요."
+    },
+    {
+      "word": "adolescent",
+      "panel": 8,
+      "skill": "Speaking Part 3",
+      "en": "Many adolescents compare themselves with influencers, which can damage their self-esteem.",
+      "ko": "많은 청소년이 인플루언서와 자신을 비교하다 자존감을 다치기도 해요."
+    }
+  ]
+}

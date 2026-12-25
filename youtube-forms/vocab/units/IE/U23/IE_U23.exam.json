@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U23",
+  "lines": [
+    {
+      "word": "disparity",
+      "panel": 1,
+      "skill": "Writing Task 2",
+      "en": "The growing disparity between rich and poor is a major concern in many cities.",
+      "ko": "커지는 빈부 격차는 많은 도시에서 큰 걱정거리다."
+    },
+    {
+      "word": "minimum wage",
+      "panel": 3,
+      "skill": "Writing Task 2",
+      "en": "Raising the minimum wage would help low-paid workers cover their basic living costs.",
+      "ko": "최저 임금을 올리면 저임금 노동자가 기본 생활비를 감당하기 쉬워진다."
+    },
+    {
+      "word": "inflation",
+      "panel": 4,
+      "skill": "Speaking Part 3",
+      "en": "Because of inflation, many young people can no longer afford to buy a home.",
+      "ko": "물가 상승 때문에 이제 집을 살 여유가 없는 젊은이가 많아요."
+    },
+    {
+      "word": "social mobility",
+      "panel": 6,
+      "skill": "Writing Task 2",
+      "en": "Access to good education is one of the most effective ways to improve social mobility.",
+      "ko": "좋은 교육을 받게 하는 것은 계층 이동을 늘리는 아주 효과적인 길이다."
+    }
+  ]
+}

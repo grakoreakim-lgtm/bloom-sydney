@@ -1,0 +1,22 @@
+{
+  "E1": {
+    "text": "I have a tendency to leave things until the last minute.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 2.74
+  },
+  "E2": {
+    "text": "The workforce in this sector was predominantly male throughout the period.",
+    "voice": "en-GB-Chirp3-HD-Vindemiatrix",
+    "sec": 3.45
+  },
+  "E3": {
+    "text": "Some skills, for instance teamwork, are difficult to learn from books alone.",
+    "voice": "en-GB-Chirp3-HD-Fenrir",
+    "sec": 4.21
+  },
+  "E4": {
+    "text": "The widespread use of smartphones has changed the way people communicate.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 3.6
+  }
+}

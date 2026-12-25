@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 5,
+    "line": "두 길의 차이가 겨우 한 걸음이라 신경 쓸 필요도 없어요. 영어로는?",
+    "ask": "small일까요? negligible일까요?",
+    "answer": "negligible",
+    "cards": [
+      {
+        "word": "negligible",
+        "meaning": "무시해도 될 만한",
+        "nuance": "너무 작아 의미가 없을 때"
+      },
+      {
+        "word": "small",
+        "meaning": "작은",
+        "nuance": "그냥 크기나 양이 작을 때"
+      }
+    ],
+    "audio": {
+      "small": "audio/W_small.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

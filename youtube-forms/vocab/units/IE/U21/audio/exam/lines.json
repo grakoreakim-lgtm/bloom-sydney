@@ -1,0 +1,22 @@
+{
+  "E1": {
+    "text": "Teenagers often give in to peer pressure because they want to fit in.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 3.4
+  },
+  "E2": {
+    "text": "Governments should tackle the root causes of youth crime rather than simply punishing offenders.",
+    "voice": "en-GB-Chirp3-HD-Vindemiatrix",
+    "sec": 5.2
+  },
+  "E3": {
+    "text": "Harsher sentences do not always deter young people from committing crimes.",
+    "voice": "en-GB-Chirp3-HD-Fenrir",
+    "sec": 4.08
+  },
+  "E4": {
+    "text": "I would like to describe a teacher who became a mentor to me.",
+    "voice": "en-US-Neural2-J",
+    "sec": 3.08
+  }
+}

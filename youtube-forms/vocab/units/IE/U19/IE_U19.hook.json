@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 1,
+    "line": "다들 일등을 기대해서 어깨가 무거워요. 이런 부담감, 영어로는?",
+    "ask": "pleasure일까요? pressure일까요?",
+    "answer": "pressure",
+    "cards": [
+      {
+        "word": "pressure",
+        "meaning": "압박, 부담",
+        "nuance": "기대나 할 일에 눌릴 때"
+      },
+      {
+        "word": "pleasure",
+        "meaning": "기쁨, 즐거움",
+        "nuance": "기분 좋고 즐거울 때"
+      }
+    ],
+    "audio": {
+      "pleasure": "audio/W_pleasure.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

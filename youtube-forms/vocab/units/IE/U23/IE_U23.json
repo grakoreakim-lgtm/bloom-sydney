@@ -1,0 +1,488 @@
+{
+  "series": "IE",
+  "unit": 23,
+  "title_ko": "빈부 격차 심화와 기본소득 논쟁",
+  "title_en": "Income Inequality",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    }
+  ],
+  "words": [
+    {
+      "word": "disparity",
+      "pos": "n.",
+      "meaning_ko": "격차, 차이",
+      "collocation": "a huge disparity",
+      "panel": 1,
+      "audio_sec": 1.15,
+      "audio": "audio/W_disparity.mp3"
+    },
+    {
+      "word": "affluent",
+      "pos": "adj.",
+      "meaning_ko": "부유한",
+      "collocation": "an affluent family",
+      "panel": 2,
+      "audio_sec": 1.1,
+      "audio": "audio/W_affluent.mp3"
+    },
+    {
+      "word": "impoverished",
+      "pos": "adj.",
+      "meaning_ko": "몹시 가난한",
+      "collocation": "an impoverished family",
+      "panel": 2,
+      "audio_sec": 1.36,
+      "audio": "audio/W_impoverished.mp3"
+    },
+    {
+      "word": "minimum wage",
+      "pos": "n.",
+      "meaning_ko": "최저 임금",
+      "collocation": "earn the minimum wage",
+      "panel": 3,
+      "audio_sec": 1.33,
+      "audio": "audio/W_minimum_wage.mp3"
+    },
+    {
+      "word": "inflation",
+      "pos": "n.",
+      "meaning_ko": "물가 상승",
+      "collocation": "rising inflation",
+      "panel": 4,
+      "audio_sec": 1.1,
+      "audio": "audio/W_inflation.mp3"
+    },
+    {
+      "word": "stagnate",
+      "pos": "v.",
+      "meaning_ko": "제자리에 머물다",
+      "collocation": "wages stagnate",
+      "panel": 4,
+      "audio_sec": 0.99,
+      "audio": "audio/W_stagnate.mp3"
+    },
+    {
+      "word": "meritocracy",
+      "pos": "n.",
+      "meaning_ko": "능력주의",
+      "collocation": "a true meritocracy",
+      "panel": 5,
+      "audio_sec": 1.25,
+      "audio": "audio/W_meritocracy.mp3"
+    },
+    {
+      "word": "social mobility",
+      "pos": "n.",
+      "meaning_ko": "계층 이동",
+      "collocation": "improve social mobility",
+      "panel": 6,
+      "audio_sec": 1.59,
+      "audio": "audio/W_social_mobility.mp3"
+    },
+    {
+      "word": "tax bracket",
+      "pos": "n.",
+      "meaning_ko": "과세 구간",
+      "collocation": "the top tax bracket",
+      "panel": 7,
+      "audio_sec": 1.38,
+      "audio": "audio/W_tax_bracket.mp3"
+    },
+    {
+      "word": "redistribute",
+      "pos": "v.",
+      "meaning_ko": "재분배하다",
+      "collocation": "redistribute wealth",
+      "panel": 7,
+      "audio_sec": 1.12,
+      "audio": "audio/W_redistribute.mp3"
+    },
+    {
+      "word": "welfare",
+      "pos": "n.",
+      "meaning_ko": "복지",
+      "collocation": "welfare benefits",
+      "panel": 8,
+      "audio_sec": 0.91,
+      "audio": "audio/W_welfare.mp3"
+    },
+    {
+      "word": "safety net",
+      "pos": "n.",
+      "meaning_ko": "안전망",
+      "collocation": "a social safety net",
+      "panel": 9,
+      "audio_sec": 1.25,
+      "audio": "audio/W_safety_net.mp3"
+    },
+    {
+      "word": "universal basic income",
+      "pos": "n.",
+      "meaning_ko": "보편적 기본소득",
+      "collocation": "introduce a universal basic income",
+      "panel": 10,
+      "audio_sec": 1.75,
+      "audio": "audio/W_universal_basic_income.mp3"
+    },
+    {
+      "word": "dependency",
+      "pos": "n.",
+      "meaning_ko": "의존",
+      "collocation": "create dependency",
+      "panel": 11,
+      "audio_sec": 1.28,
+      "audio": "audio/W_dependency.mp3"
+    },
+    {
+      "word": "incentive",
+      "pos": "n.",
+      "meaning_ko": "동기를 주는 보상",
+      "collocation": "a financial incentive",
+      "panel": 11,
+      "audio_sec": 1.04,
+      "audio": "audio/W_incentive.mp3"
+    },
+    {
+      "word": "equitable",
+      "pos": "adj.",
+      "meaning_ko": "공평한",
+      "collocation": "an equitable solution",
+      "panel": 12,
+      "audio_sec": 1.07,
+      "audio": "audio/W_equitable.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U23_P01.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "disparity"
+      ],
+      "step1": "난 동전 두 개고 넌 한 자루야? 시작부터 disparity가 너무 커!",
+      "step2": "난 동전 두 개고 넌 한 자루야? 시작부터 ( d________ )가 너무 커!",
+      "step3": "You have a sackful, I have two coins! A huge disparity!",
+      "tone": "이십 대 남자가 보드게임을 시작하자마자 억울해서 투덜대듯.",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 4.21,
+      "audio_ko": "audio/ko/P01.mp3"
+    },
+    {
+      "panel": 2,
+      "image": "IE_U23_P02.png",
+      "speaker": [
+        "I1",
+        "I3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "affluent",
+        "impoverished"
+      ],
+      "step1": [
+        "전 수영장 딸린 저택에 차도 세 대예요, 정말 affluent한 집이네요!",
+        "난 단칸방에 빵 한 조각뿐이야, 제일 impoverished한 집이네."
+      ],
+      "step2": [
+        "전 수영장 딸린 저택에 차도 세 대예요, 정말 ( a_______ )한 집이네요!",
+        "난 단칸방에 빵 한 조각뿐이야, 제일 ( i___________ )한 집이네."
+      ],
+      "step3": [
+        "A mansion and three cars! I'm from an affluent family.",
+        "One slice of bread! I'm from an impoverished family."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 게임 속 자기 집을 보고 신기하고 들떠서 말하듯.",
+        "이십 대 남자가 게임 속 자기 집을 보고 기운 빠져서 말하듯."
+      ],
+      "audio": [
+        "audio/P02_a.mp3",
+        "audio/P02_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P02_a_slow.mp3",
+        "audio/P02_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.4,
+        3.47
+      ],
+      "audio_ko": "audio/ko/P02.mp3"
+    },
+    {
+      "panel": 3,
+      "image": "IE_U23_P03.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "minimum wage"
+      ],
+      "step1": "한 시간 내내 접시 닦고 동전 하나? 딱 minimum wage만 주네.",
+      "step2": "한 시간 내내 접시 닦고 동전 하나? 딱 ( m______ w___ )만 주네.",
+      "step3": "One coin for an hour of dishes? That's the minimum wage.",
+      "tone": "이십 대 남자가 게임 속 월급을 받고 허탈해서 말하듯.",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 4.15,
+      "audio_ko": "audio/ko/P03.mp3"
+    },
+    {
+      "panel": 4,
+      "image": "IE_U23_P04.png",
+      "speaker": [
+        "I1",
+        "I3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "inflation",
+        "stagnate"
+      ],
+      "step1": [
+        "빵값이 하루 만에 세 배로 뛰었어요, inflation이 정말 심하네요.",
+        "물가는 뛰는데 내 월급만 오 년째 그대로야, 완전 stagnate했어."
+      ],
+      "step2": [
+        "빵값이 하루 만에 세 배로 뛰었어요, ( i________ )이 정말 심하네요.",
+        "물가는 뛰는데 내 월급만 오 년째 그대로야, 완전 ( s_______ )했어."
+      ],
+      "step3": [
+        "Bread cost one coin, now three! Inflation is rising fast.",
+        "Prices jump, but my wages stagnate year after year."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 빵 가게 앞에서 깜짝 놀라 말하듯.",
+        "이십 대 남자가 게임 속 월급봉투를 보며 한숨 쉬듯."
+      ],
+      "audio": [
+        "audio/P04_a.mp3",
+        "audio/P04_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P04_a_slow.mp3",
+        "audio/P04_b_slow.mp3"
+      ],
+      "audio_sec": [
+        4.6,
+        3.32
+      ],
+      "audio_ko": "audio/ko/P04.mp3"
+    },
+    {
+      "panel": 5,
+      "image": "IE_U23_P05.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "meritocracy"
+      ],
+      "step1": "실력 있고 열심히 하면 누구나 성공하죠, 그게 meritocracy잖아요.",
+      "step2": "실력 있고 열심히 하면 누구나 성공하죠, 그게 ( m__________ )잖아요.",
+      "step3": "Work hard and you'll succeed. That's a true meritocracy.",
+      "tone": "이십 대 초반 여학생이 친구에게 확신에 차서 말하듯.",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 3.74,
+      "audio_ko": "audio/ko/P05.mp3"
+    },
+    {
+      "panel": 6,
+      "image": "IE_U23_P06.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "social mobility"
+      ],
+      "step1": "아무리 올라가도 또 맨 아래야! 여긴 social mobility가 없어.",
+      "step2": "아무리 올라가도 또 맨 아래야! 여긴 ( s_____ m_______ )가 없어.",
+      "step3": "I climb and slide back down! There's no social mobility.",
+      "tone": "이십 대 남자가 사다리에서 또 미끄러져 분해서 말하듯.",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 3.27,
+      "audio_ko": "audio/ko/P06.mp3"
+    },
+    {
+      "panel": 7,
+      "image": "IE_U23_P07.png",
+      "speaker": [
+        "I1",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "tax bracket",
+        "redistribute"
+      ],
+      "step1": [
+        "많이 벌수록 세금도 많이 내네요, 제 tax bracket이 제일 높대요.",
+        "많이 가진 쪽에서 걷어서 부족한 쪽에 redistribute하는 거예요."
+      ],
+      "step2": [
+        "많이 벌수록 세금도 많이 내네요, 제 ( t__ b______ )이 제일 높대요.",
+        "많이 가진 쪽에서 걷어서 부족한 쪽에 ( r___________ )하는 거예요."
+      ],
+      "step3": [
+        "I earn the most, so I'm in the top tax bracket.",
+        "The tax helps redistribute wealth to those with less."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 줄어드는 동전 자루를 보며 놀라 말하듯.",
+        "사십 대 여자 튜터가 게임판을 움직이며 차근차근 설명하듯."
+      ],
+      "audio": [
+        "audio/P07_a.mp3",
+        "audio/P07_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P07_a_slow.mp3",
+        "audio/P07_b_slow.mp3"
+      ],
+      "audio_sec": [
+        2.3,
+        3.06
+      ],
+      "audio_ko": "audio/ko/P07.mp3"
+    },
+    {
+      "panel": 8,
+      "image": "IE_U23_P08.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "welfare"
+      ],
+      "step1": "병원비도 집세도 나라에서 도와주네! welfare 덕분에 살았다.",
+      "step2": "병원비도 집세도 나라에서 도와주네! ( w______ ) 덕분에 살았다.",
+      "step3": "Help with rent and doctors! Welfare benefits saved me.",
+      "tone": "이십 대 남자가 게임 속에서 도움을 받고 안도하며 말하듯.",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 3.42,
+      "audio_ko": "audio/ko/P08.mp3"
+    },
+    {
+      "panel": 9,
+      "image": "IE_U23_P09.png",
+      "speaker": "I2",
+      "speaker_position": "left",
+      "target_words": [
+        "safety net"
+      ],
+      "step1": "직장을 잃어도 바닥까지 안 떨어지게 받쳐 줘요, safety net이죠.",
+      "step2": "직장을 잃어도 바닥까지 안 떨어지게 받쳐 줘요, ( s_____ n__ )이죠.",
+      "step3": "If you lose your job, the social safety net catches you.",
+      "tone": "사십 대 여자 튜터가 학생들을 안심시키며 부드럽게 설명하듯.",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 3.37,
+      "audio_ko": "audio/ko/P09.mp3"
+    },
+    {
+      "panel": 10,
+      "image": "IE_U23_P10.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "universal basic income"
+      ],
+      "step1": "모두 매달 똑같이 받아요, universal basic income이죠.",
+      "step2": "모두 매달 똑같이 받아요, ( u________ b____ i_____ )이죠.",
+      "step3": "Everyone gets the same each month: universal basic income!",
+      "tone": "사십 대 여자 튜터가 새 게임 규칙을 흥미롭게 알려 주듯.",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 3.66,
+      "audio_ko": "audio/ko/P10.mp3"
+    },
+    {
+      "panel": 11,
+      "image": "IE_U23_P11.png",
+      "speaker": [
+        "I1",
+        "I3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "dependency",
+        "incentive"
+      ],
+      "step1": [
+        "공짜로 받으면 거기에만 기대지 않을까요? dependency가 걱정돼요.",
+        "일하면 더 얹어 주면 되지! 그런 incentive가 있으면 다들 일할걸."
+      ],
+      "step2": [
+        "공짜로 받으면 거기에만 기대지 않을까요? ( d_________ )가 걱정돼요.",
+        "일하면 더 얹어 주면 되지! 그런 ( i________ )가 있으면 다들 일할걸."
+      ],
+      "step3": [
+        "Free money every month? It could create dependency.",
+        "Pay extra for work! That gives people an incentive."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 토론 중에 조심스럽게 걱정을 꺼내듯.",
+        "이십 대 남자가 좋은 수가 떠올랐다는 듯 가볍게 받아치듯."
+      ],
+      "audio": [
+        "audio/P11_a.mp3",
+        "audio/P11_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P11_a_slow.mp3",
+        "audio/P11_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.19,
+        3.29
+      ],
+      "audio_ko": "audio/ko/P11.mp3"
+    },
+    {
+      "panel": 12,
+      "image": "IE_U23_P12.png",
+      "speaker": "I2",
+      "speaker_position": "left",
+      "target_words": [
+        "equitable"
+      ],
+      "step1": "키 작은 사람한테 높은 발판을 주는 거, 그게 equitable한 거죠.",
+      "step2": "키 작은 사람한테 높은 발판을 주는 거, 그게 ( e________ )한 거죠.",
+      "step3": "Everyone can see now! That's an equitable solution.",
+      "tone": "사십 대 여자 튜터가 공원에서 학생들에게 흐뭇하게 정리해 주듯.",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 3.5,
+      "audio_ko": "audio/ko/P12.mp3"
+    }
+  ]
+}

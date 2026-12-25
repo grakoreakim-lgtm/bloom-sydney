@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 10,
+    "line": "매출이 하루는 오르고 하루는 내리고, 계속 되풀이돼요. 영어로는?",
+    "ask": "change일까요? fluctuate일까요?",
+    "answer": "fluctuate",
+    "cards": [
+      {
+        "word": "fluctuate",
+        "meaning": "오르내리다",
+        "nuance": "위아래로 계속 오갈 때"
+      },
+      {
+        "word": "change",
+        "meaning": "변하다",
+        "nuance": "한 번 달라졌을 때도"
+      }
+    ],
+    "audio": {
+      "change": "audio/W_change.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

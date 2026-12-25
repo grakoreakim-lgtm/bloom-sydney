@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U32",
+  "lines": [
+    {
+      "word": "argue",
+      "panel": 1,
+      "skill": "Writing Task 2",
+      "en": "Some people argue that university education should be free for everyone.",
+      "ko": "대학 교육은 모두에게 무료여야 한다고 주장하는 사람들도 있다."
+    },
+    {
+      "word": "evidence",
+      "panel": 2,
+      "skill": "Writing Task 2",
+      "en": "There is strong evidence that regular exercise improves concentration at school.",
+      "ko": "규칙적인 운동이 학업 집중력을 높인다는 강력한 증거가 있다."
+    },
+    {
+      "word": "justify",
+      "panel": 6,
+      "skill": "Writing Task 2",
+      "en": "It is difficult to justify spending so much public money on a single event.",
+      "ko": "행사 하나에 그렇게 많은 세금을 쓰는 것은 정당화하기 어렵다."
+    },
+    {
+      "word": "perspective",
+      "panel": 10,
+      "skill": "Speaking Part 3",
+      "en": "I think travelling helps young people see the world from a different perspective.",
+      "ko": "여행은 젊은이들이 세상을 다른 시각으로 보게 해 주는 것 같아요."
+    }
+  ]
+}

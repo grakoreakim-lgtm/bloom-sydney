@@ -1,0 +1,491 @@
+{
+  "series": "IE",
+  "unit": 38,
+  "title_ko": "관광과 문화 영향",
+  "title_en": "Tourism & Cultural Impact",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    }
+  ],
+  "ko_ipa": {
+    "ecotourism": "ˈiːkoʊˌtʊrɪzəm"
+  },
+  "words": [
+    {
+      "word": "tourism",
+      "pos": "n.",
+      "meaning_ko": "관광, 관광업",
+      "collocation": "depend on tourism",
+      "panel": 1,
+      "audio_sec": 0.94,
+      "audio": "audio/W_tourism.mp3"
+    },
+    {
+      "word": "heritage site",
+      "pos": "n.",
+      "meaning_ko": "문화유산 유적지",
+      "collocation": "a protected heritage site",
+      "panel": 2,
+      "audio_sec": 1.52,
+      "audio": "audio/W_heritage_site.mp3"
+    },
+    {
+      "word": "backpacker",
+      "pos": "n.",
+      "meaning_ko": "배낭여행객",
+      "collocation": "a solo backpacker",
+      "panel": 2,
+      "audio_sec": 1.04,
+      "audio": "audio/W_backpacker.mp3"
+    },
+    {
+      "word": "mass tourism",
+      "pos": "n.",
+      "meaning_ko": "대규모 관광",
+      "collocation": "the rise of mass tourism",
+      "panel": 3,
+      "audio_sec": 1.28,
+      "audio": "audio/W_mass_tourism.mp3"
+    },
+    {
+      "word": "overcrowding",
+      "pos": "n.",
+      "meaning_ko": "과밀, 심한 혼잡",
+      "collocation": "severe overcrowding",
+      "panel": 4,
+      "audio_sec": 1.62,
+      "audio": "audio/W_overcrowding.mp3"
+    },
+    {
+      "word": "carrying capacity",
+      "pos": "n.",
+      "meaning_ko": "수용 한계",
+      "collocation": "exceed carrying capacity",
+      "panel": 4,
+      "audio_sec": 1.7,
+      "audio": "audio/W_carrying_capacity.mp3"
+    },
+    {
+      "word": "erosion",
+      "pos": "n.",
+      "meaning_ko": "침식, 닳아 없어짐",
+      "collocation": "severe erosion",
+      "panel": 5,
+      "audio_sec": 1.12,
+      "audio": "audio/W_erosion.mp3"
+    },
+    {
+      "word": "staged authenticity",
+      "pos": "n.",
+      "meaning_ko": "연출된 전통",
+      "collocation": "staged authenticity for tourists",
+      "panel": 6,
+      "audio_sec": 1.99,
+      "audio": "audio/W_staged_authenticity.mp3"
+    },
+    {
+      "word": "commercialization",
+      "pos": "n.",
+      "meaning_ko": "상업화",
+      "collocation": "the commercialization of culture",
+      "panel": 6,
+      "audio_sec": 1.65,
+      "audio": "audio/W_commercialization.mp3"
+    },
+    {
+      "word": "footprint",
+      "pos": "n.",
+      "meaning_ko": "(남긴) 흔적",
+      "collocation": "leave a footprint",
+      "panel": 7,
+      "audio_sec": 0.91,
+      "audio": "audio/W_footprint.mp3"
+    },
+    {
+      "word": "revenue",
+      "pos": "n.",
+      "meaning_ko": "수입, 수익",
+      "collocation": "ticket revenue",
+      "panel": 8,
+      "audio_sec": 0.99,
+      "audio": "audio/W_revenue.mp3"
+    },
+    {
+      "word": "preservation",
+      "pos": "n.",
+      "meaning_ko": "보존",
+      "collocation": "the preservation of buildings",
+      "panel": 8,
+      "audio_sec": 1.44,
+      "audio": "audio/W_preservation.mp3"
+    },
+    {
+      "word": "ecotourism",
+      "pos": "n.",
+      "meaning_ko": "생태 관광",
+      "collocation": "promote ecotourism",
+      "panel": 9,
+      "audio_sec": 1.2,
+      "audio": "audio/W_ecotourism.mp3"
+    },
+    {
+      "word": "seasonal",
+      "pos": "adj.",
+      "meaning_ko": "계절을 타는",
+      "collocation": "seasonal work",
+      "panel": 10,
+      "audio_sec": 1.15,
+      "audio": "audio/W_seasonal.mp3"
+    },
+    {
+      "word": "amenities",
+      "pos": "n.",
+      "meaning_ko": "편의 시설",
+      "collocation": "local amenities",
+      "panel": 11,
+      "audio_sec": 1.12,
+      "audio": "audio/W_amenities.mp3"
+    },
+    {
+      "word": "cultural exchange",
+      "pos": "n.",
+      "meaning_ko": "문화 교류",
+      "collocation": "a true cultural exchange",
+      "panel": 12,
+      "audio_sec": 1.75,
+      "audio": "audio/W_cultural_exchange.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U38_P01.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "tourism"
+      ],
+      "step1": "배도 식당도 숙소도 여행객 덕이래! tourism으로 먹고사는 마을이네.",
+      "step2": "배도 식당도 숙소도 여행객 덕이래! ( t______ )으로 먹고사는 마을이네.",
+      "step3": "Boats, inns, cafés: this whole town depends on tourism.",
+      "tone": "이십 대 남자가 친구에게 항구를 둘러보며 신나서 말하듯.",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 4.31,
+      "audio_ko": "audio/ko/P01.mp3"
+    },
+    {
+      "panel": 2,
+      "image": "IE_U38_P02.png",
+      "speaker": [
+        "I2",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "heritage site",
+        "backpacker"
+      ],
+      "step1": [
+        "천 년이나 된 곳이라 나라에서 보호하는 heritage site예요.",
+        "우와, 저분은 배낭 하나 메고 석 달째 여행 중인 backpacker래요!"
+      ],
+      "step2": [
+        "천 년이나 된 곳이라 나라에서 보호하는 ( h_______ s___ )예요.",
+        "우와, 저분은 배낭 하나 메고 석 달째 여행 중인 ( b_________ )래요!"
+      ],
+      "step3": [
+        "This is a protected heritage site, a thousand years old.",
+        "She's a backpacker. Three months with just one bag!"
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 학생들에게 옛 건물을 가리키며 경건하게 말하듯.",
+        "이십 대 초반 여학생이 선생님께 부러워하며 소곤거리듯."
+      ],
+      "audio": [
+        "audio/P02_a.mp3",
+        "audio/P02_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P02_a_slow.mp3",
+        "audio/P02_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.66,
+        3.08
+      ],
+      "audio_ko": "audio/ko/P02.mp3"
+    },
+    {
+      "panel": 3,
+      "image": "IE_U38_P03.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "mass tourism"
+      ],
+      "step1": "관광버스가 한꺼번에 서른 대나! 말로만 듣던 mass tourism이구나.",
+      "step2": "관광버스가 한꺼번에 서른 대나! 말로만 듣던 ( m___ t______ )이구나.",
+      "step3": "Thirty coaches at once! So this is mass tourism.",
+      "tone": "이십 대 남자가 친구에게 끝없는 버스 줄을 보고 입이 벌어져 말하듯.",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 3.4,
+      "audio_ko": "audio/ko/P03.mp3"
+    },
+    {
+      "panel": 4,
+      "image": "IE_U38_P04.png",
+      "speaker": [
+        "I1",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "overcrowding",
+        "carrying capacity"
+      ],
+      "step1": [
+        "발 디딜 틈도 없어서 숨이 막혀요, overcrowding이 너무 심해요!",
+        "하루 삼백 명이 한계인데, carrying capacity를 넘었네요."
+      ],
+      "step2": [
+        "발 디딜 틈도 없어서 숨이 막혀요, ( o___________ )이 너무 심해요!",
+        "하루 삼백 명이 한계인데, ( c_______ c_______ )를 넘었네요."
+      ],
+      "step3": [
+        "I can't even move! The overcrowding is unbearable.",
+        "It's far beyond its carrying capacity of 300 a day."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 사람들 틈에 끼여 답답해하며 말하듯.",
+        "사십 대 여자 튜터가 넘치는 항아리를 보며 걱정스럽게 말하듯."
+      ],
+      "audio": [
+        "audio/P04_a.mp3",
+        "audio/P04_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P04_a_slow.mp3",
+        "audio/P04_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.76,
+        3.32
+      ],
+      "audio_ko": "audio/ko/P04.mp3"
+    },
+    {
+      "panel": 5,
+      "image": "IE_U38_P05.png",
+      "speaker": "I2",
+      "speaker_position": "right",
+      "target_words": [
+        "erosion"
+      ],
+      "step1": "수많은 발길에 돌계단이 닳아서 움푹 파였어요, erosion이 심하죠.",
+      "step2": "수많은 발길에 돌계단이 닳아서 움푹 파였어요, ( e______ )이 심하죠.",
+      "step3": "Millions of feet wore these steps down. Severe erosion.",
+      "tone": "사십 대 여자 튜터가 학생에게 닳은 계단을 보며 안타깝게 말하듯.",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 3.63,
+      "audio_ko": "audio/ko/P05.mp3"
+    },
+    {
+      "panel": 6,
+      "image": "IE_U38_P06.png",
+      "speaker": [
+        "I3",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "staged authenticity",
+        "commercialization"
+      ],
+      "step1": [
+        "진짜인 척 꾸민 쇼였어? 이런 게 staged authenticity구나.",
+        "소원 돌까지 포장해서 파네요, commercialization이 심해요."
+      ],
+      "step2": [
+        "진짜인 척 꾸민 쇼였어? 이런 게 ( s_____ a___________ )구나.",
+        "소원 돌까지 포장해서 파네요, ( c________________ )이 심해요."
+      ],
+      "step3": [
+        "It's just a show for tourists. That's staged authenticity.",
+        "Even wishing stones for sale! It's pure commercialization."
+      ],
+      "tone": [
+        "이십 대 남자가 무대 뒤를 보고 친구에게 김이 빠져 말하듯.",
+        "이십 대 초반 여학생이 선생님께 씁쓸해하며 말하듯."
+      ],
+      "audio": [
+        "audio/P06_a.mp3",
+        "audio/P06_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P06_a_slow.mp3",
+        "audio/P06_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.55,
+        3.76
+      ],
+      "audio_ko": "audio/ko/P06.mp3"
+    },
+    {
+      "panel": 7,
+      "image": "IE_U38_P07.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "footprint"
+      ],
+      "step1": "비행기에 빨대에 생수병까지, 내가 남긴 footprint가 이렇게 커?",
+      "step2": "비행기에 빨대에 생수병까지, 내가 남긴 ( f________ )가 이렇게 커?",
+      "step3": "Flights, straws, plastic bottles. My footprint is huge!",
+      "tone": "이십 대 남자가 바닷가에서 뜨끔해서 혼잣말하듯.",
+      "audio": "audio/P07.mp3",
+      "audio_slow": "audio/P07_slow.mp3",
+      "audio_sec": 4.26,
+      "audio_ko": "audio/ko/P07.mp3"
+    },
+    {
+      "panel": 8,
+      "image": "IE_U38_P08.png",
+      "speaker": [
+        "I3",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "revenue",
+        "preservation"
+      ],
+      "step1": [
+        "와, 입장료로 벌어들인 revenue가 이렇게 많아? 다 어디에 쓴대?",
+        "옛 벽화를 원래 모습대로 지켜야죠, 다 preservation에 쓴대요."
+      ],
+      "step2": [
+        "와, 입장료로 벌어들인 ( r______ )가 이렇게 많아? 다 어디에 쓴대?",
+        "옛 벽화를 원래 모습대로 지켜야죠, 다 ( p___________ )에 쓴대요."
+      ],
+      "step3": [
+        "Ticket sales bring in this much revenue? Where does it go?",
+        "It pays for the preservation of these old wall paintings."
+      ],
+      "tone": [
+        "이십 대 남자가 선생님께 깜짝 놀라 궁금해서 물어보듯.",
+        "사십 대 여자 튜터가 학생에게 흐뭇하게 대답해 주듯."
+      ],
+      "audio": [
+        "audio/P08_a.mp3",
+        "audio/P08_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P08_a_slow.mp3",
+        "audio/P08_b_slow.mp3"
+      ],
+      "audio_sec": [
+        2.66,
+        3.47
+      ],
+      "audio_ko": "audio/ko/P08.mp3"
+    },
+    {
+      "panel": 9,
+      "image": "IE_U38_P09.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "ecotourism"
+      ],
+      "step1": "숲도 안 다치고 쓰레기도 되가져가고, 이런 ecotourism이 좋아요!",
+      "step2": "숲도 안 다치고 쓰레기도 되가져가고, 이런 ( e_________ )이 좋아요!",
+      "step3": "No litter, no harm to the forest. I love ecotourism!",
+      "tone": "이십 대 초반 여학생이 숲길에서 소곤소곤 기뻐하며 말하듯.",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 4.39,
+      "audio_ko": "audio/ko/P09.mp3"
+    },
+    {
+      "panel": 10,
+      "image": "IE_U38_P10.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "seasonal"
+      ],
+      "step1": "여름엔 북적이는데 겨울엔 텅 비네요, 장사가 너무 seasonal해요.",
+      "step2": "여름엔 북적이는데 겨울엔 텅 비네요, 장사가 너무 ( s_______ )해요.",
+      "step3": "Full in summer, empty in winter. Business is so seasonal.",
+      "tone": "이십 대 초반 여학생이 눈 내리는 텅 빈 거리를 보며 안쓰럽게 말하듯.",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 4.02,
+      "audio_ko": "audio/ko/P10.mp3"
+    },
+    {
+      "panel": 11,
+      "image": "IE_U38_P11.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "amenities"
+      ],
+      "step1": "화장실에 샤워실, 쉼터까지 생겼어! amenities가 제대로인데?",
+      "step2": "화장실에 샤워실, 쉼터까지 생겼어! ( a________ )가 제대로인데?",
+      "step3": "Clean toilets, showers, a rest area! Great local amenities.",
+      "tone": "이십 대 남자가 친구에게 새로 생긴 쉼터를 보고 감탄하듯.",
+      "audio": "audio/P11.mp3",
+      "audio_slow": "audio/P11_slow.mp3",
+      "audio_sec": 3.97,
+      "audio_ko": "audio/ko/P11.mp3"
+    },
+    {
+      "panel": 12,
+      "image": "IE_U38_P12.png",
+      "speaker": "I2",
+      "speaker_position": "right",
+      "target_words": [
+        "cultural exchange"
+      ],
+      "step1": "노래와 베 짜기를 서로 배우네요, 이게 cultural exchange죠.",
+      "step2": "노래와 베 짜기를 서로 배우네요, 이게 ( c_______ e_______ )죠.",
+      "step3": "They share songs and weaving. A true cultural exchange.",
+      "tone": "사십 대 여자 튜터가 학생들에게 하루를 마무리하며 흐뭇하게 말하듯.",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 4.21,
+      "audio_ko": "audio/ko/P12.mp3"
+    }
+  ]
+}

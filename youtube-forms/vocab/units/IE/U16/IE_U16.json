@@ -1,0 +1,488 @@
+{
+  "series": "IE",
+  "unit": 16,
+  "title_ko": "생명공학 윤리와 유전자 편집 기술",
+  "title_en": "Bioethics & Genetics",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    }
+  ],
+  "words": [
+    {
+      "word": "hereditary",
+      "pos": "adj.",
+      "meaning_ko": "유전되는, 물려받은",
+      "collocation": "hereditary hair loss",
+      "panel": 1,
+      "audio_sec": 1.23,
+      "audio": "audio/W_hereditary.mp3"
+    },
+    {
+      "word": "genetic",
+      "pos": "adj.",
+      "meaning_ko": "유전자의",
+      "collocation": "genetic code",
+      "panel": 2,
+      "audio_sec": 0.81,
+      "audio": "audio/W_genetic.mp3"
+    },
+    {
+      "word": "mutation",
+      "pos": "n.",
+      "meaning_ko": "돌연변이",
+      "collocation": "a genetic mutation",
+      "panel": 3,
+      "audio_sec": 1.28,
+      "audio": "audio/W_mutation.mp3"
+    },
+    {
+      "word": "modification",
+      "pos": "n.",
+      "meaning_ko": "변형, 수정",
+      "collocation": "genetic modification",
+      "panel": 3,
+      "audio_sec": 1.38,
+      "audio": "audio/W_modification.mp3"
+    },
+    {
+      "word": "breakthrough",
+      "pos": "n.",
+      "meaning_ko": "획기적인 발전",
+      "collocation": "a medical breakthrough",
+      "panel": 4,
+      "audio_sec": 1.18,
+      "audio": "audio/W_breakthrough.mp3"
+    },
+    {
+      "word": "eradicate",
+      "pos": "v.",
+      "meaning_ko": "완전히 없애다",
+      "collocation": "eradicate a disease",
+      "panel": 5,
+      "audio_sec": 1.15,
+      "audio": "audio/W_eradicate.mp3"
+    },
+    {
+      "word": "lifespan",
+      "pos": "n.",
+      "meaning_ko": "수명",
+      "collocation": "human lifespan",
+      "panel": 5,
+      "audio_sec": 1.18,
+      "audio": "audio/W_lifespan.mp3"
+    },
+    {
+      "word": "clone",
+      "pos": "v.",
+      "meaning_ko": "복제하다",
+      "collocation": "clone a sheep",
+      "panel": 6,
+      "audio_sec": 0.99,
+      "audio": "audio/W_clone.mp3"
+    },
+    {
+      "word": "embryo",
+      "pos": "n.",
+      "meaning_ko": "배아",
+      "collocation": "a human embryo",
+      "panel": 7,
+      "audio_sec": 1.07,
+      "audio": "audio/W_embryo.mp3"
+    },
+    {
+      "word": "tamper",
+      "pos": "v.",
+      "meaning_ko": "함부로 손대다",
+      "collocation": "tamper with genes",
+      "panel": 7,
+      "audio_sec": 0.94,
+      "audio": "audio/W_tamper.mp3"
+    },
+    {
+      "word": "consent",
+      "pos": "n.",
+      "meaning_ko": "동의",
+      "collocation": "give consent",
+      "panel": 8,
+      "audio_sec": 1.07,
+      "audio": "audio/W_consent.mp3"
+    },
+    {
+      "word": "unforeseen",
+      "pos": "adj.",
+      "meaning_ko": "뜻밖의",
+      "collocation": "unforeseen consequences",
+      "panel": 9,
+      "audio_sec": 1.33,
+      "audio": "audio/W_unforeseen.mp3"
+    },
+    {
+      "word": "patent",
+      "pos": "n.",
+      "meaning_ko": "특허",
+      "collocation": "hold a patent",
+      "panel": 10,
+      "audio_sec": 0.84,
+      "audio": "audio/W_patent.mp3"
+    },
+    {
+      "word": "controversy",
+      "pos": "n.",
+      "meaning_ko": "논란",
+      "collocation": "cause controversy",
+      "panel": 11,
+      "audio_sec": 1.54,
+      "audio": "audio/W_controversy.mp3"
+    },
+    {
+      "word": "ethical",
+      "pos": "adj.",
+      "meaning_ko": "윤리적인",
+      "collocation": "an ethical question",
+      "panel": 11,
+      "audio_sec": 1.12,
+      "audio": "audio/W_ethical.mp3"
+    },
+    {
+      "word": "regulation",
+      "pos": "n.",
+      "meaning_ko": "규제",
+      "collocation": "strict regulation",
+      "panel": 12,
+      "audio_sec": 1.33,
+      "audio": "audio/W_regulation.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U16_P01.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "hereditary"
+      ],
+      "step1": "할아버지도 아빠도 대머리야, 혹시 나도 hereditary한 탈모일까?",
+      "step2": "할아버지도 아빠도 대머리야, 혹시 나도 ( h_________ )한 탈모일까?",
+      "step3": "Grandad and Dad are bald! Is this hereditary hair loss?",
+      "tone": "이십 대 남자가 친구에게 가족사진과 빗을 번갈아 보며 걱정스럽게 묻듯.",
+      "audio_ko": "audio/ko/P01.mp3",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 2.98
+    },
+    {
+      "panel": 2,
+      "image": "IE_U16_P02.png",
+      "speaker": "I2",
+      "speaker_position": "right",
+      "target_words": [
+        "genetic"
+      ],
+      "step1": "눈 색도 키도, 세포 속 genetic 정보에 설계도처럼 적혀 있어요.",
+      "step2": "눈 색도 키도, 세포 속 ( g______ ) 정보에 설계도처럼 적혀 있어요.",
+      "step3": "Eye colour, height: it's all in your genetic code.",
+      "tone": "사십 대 여자 튜터가 학생들에게 커다란 모형을 가리키며 흥미롭게 설명하듯.",
+      "audio_ko": "audio/ko/P02.mp3",
+      "audio": "audio/P02.mp3",
+      "audio_slow": "audio/P02_slow.mp3",
+      "audio_sec": 3.89
+    },
+    {
+      "panel": 3,
+      "image": "IE_U16_P03.png",
+      "speaker": [
+        "I2",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "mutation",
+        "modification"
+      ],
+      "step1": [
+        "세포가 설계도를 베끼다가 실수하면, 없던 mutation이 생기기도 해요.",
+        "그럼 틀린 곳만 콕 집어 바꾸는 유전자 modification도 되나요?"
+      ],
+      "step2": [
+        "세포가 설계도를 베끼다가 실수하면, 없던 ( m_______ )이 생기기도 해요.",
+        "그럼 틀린 곳만 콕 집어 바꾸는 유전자 ( m___________ )도 되나요?"
+      ],
+      "step3": [
+        "A copying mistake can cause a genetic mutation.",
+        "So could we fix that part? By genetic modification?"
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 학생들에게 화면을 가리키며 차분하게 설명하듯.",
+        "이십 대 초반 여학생이 선생님께 번뜩 떠오른 생각을 신나서 묻듯."
+      ],
+      "audio_ko": "audio/ko/P03.mp3",
+      "audio": [
+        "audio/P03_a.mp3",
+        "audio/P03_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P03_a_slow.mp3",
+        "audio/P03_b_slow.mp3"
+      ],
+      "audio_sec": [
+        2.95,
+        3.32
+      ]
+    },
+    {
+      "panel": 4,
+      "image": "IE_U16_P04.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "breakthrough"
+      ],
+      "step1": "와, 수십 년 못 고치던 병을 고쳤대! 엄청난 breakthrough야.",
+      "step2": "와, 수십 년 못 고치던 병을 고쳤대! 엄청난 ( b___________ )야.",
+      "step3": "They can finally treat it! What a medical breakthrough!",
+      "tone": "이십 대 남자가 친구에게 병원 창 너머를 보며 감격해서 말하듯.",
+      "audio_ko": "audio/ko/P04.mp3",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 3.42
+    },
+    {
+      "panel": 5,
+      "image": "IE_U16_P05.png",
+      "speaker": [
+        "I1",
+        "I3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "eradicate",
+        "lifespan"
+      ],
+      "step1": [
+        "그 병을 뿌리까지 뽑아서, 아예 세상에서 eradicate할 수도 있대요!",
+        "그럼 우리도 백 살 넘게 사는 거야? lifespan이 확 길어지겠다!"
+      ],
+      "step2": [
+        "그 병을 뿌리까지 뽑아서, 아예 세상에서 ( e________ )할 수도 있대요!",
+        "그럼 우리도 백 살 넘게 사는 거야? ( l_______ )이 확 길어지겠다!"
+      ],
+      "step3": [
+        "One day we may eradicate the disease completely!",
+        "Then we'd live past a hundred! A longer human lifespan!"
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 친구에게 희망찬 소식을 들려주듯 들떠서 말하듯.",
+        "이십 대 남자가 친구에게 눈을 반짝이며 기대에 차서 말하듯."
+      ],
+      "audio_ko": "audio/ko/P05.mp3",
+      "audio": [
+        "audio/P05_a.mp3",
+        "audio/P05_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P05_a_slow.mp3",
+        "audio/P05_b_slow.mp3"
+      ],
+      "audio_sec": [
+        2.77,
+        3.42
+      ]
+    },
+    {
+      "panel": 6,
+      "image": "IE_U16_P06.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "clone"
+      ],
+      "step1": "우와, 얼굴까지 똑같은 양이 셋이야! 한 마리를 그대로 clone한 거래.",
+      "step2": "우와, 얼굴까지 똑같은 양이 셋이야! 한 마리를 그대로 ( c____ )한 거래.",
+      "step3": "Three identical faces! They managed to clone a sheep.",
+      "tone": "이십 대 남자가 친구에게 목장 울타리 앞에서 눈을 비비며 신기해서 말하듯.",
+      "audio_ko": "audio/ko/P06.mp3",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 3.19
+    },
+    {
+      "panel": 7,
+      "image": "IE_U16_P07.png",
+      "speaker": [
+        "I2",
+        "I1"
+      ],
+      "speaker_position": [
+        "right",
+        "left"
+      ],
+      "target_words": [
+        "embryo",
+        "tamper"
+      ],
+      "step1": [
+        "아기가 되기 한참 전, 세포 몇 개뿐인 embryo도 편집할 수 있어요.",
+        "그렇다고 눈 색까지 고르려고, 유전자를 함부로 tamper해도 될까요?"
+      ],
+      "step2": [
+        "아기가 되기 한참 전, 세포 몇 개뿐인 ( e_____ )도 편집할 수 있어요.",
+        "그렇다고 눈 색까지 고르려고, 유전자를 함부로 ( t_____ )해도 될까요?"
+      ],
+      "step3": [
+        "Genes can be edited even in an early human embryo.",
+        "But should we tamper with genes just to pick eye colour?"
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 학생들에게 화면을 보며 조심스럽고 진지하게 설명하듯.",
+        "이십 대 초반 여학생이 선생님께 마음이 불편한 듯 조심스럽게 묻듯."
+      ],
+      "audio_ko": "audio/ko/P07.mp3",
+      "audio": [
+        "audio/P07_a.mp3",
+        "audio/P07_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P07_a_slow.mp3",
+        "audio/P07_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.19,
+        2.69
+      ]
+    },
+    {
+      "panel": 8,
+      "image": "IE_U16_P08.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "consent"
+      ],
+      "step1": "안 태어난 아이한테는 괜찮냐고 못 묻잖아요, consent가 없는 거죠.",
+      "step2": "안 태어난 아이한테는 괜찮냐고 못 묻잖아요, ( c______ )가 없는 거죠.",
+      "step3": "We can't ask an unborn child to give consent.",
+      "tone": "이십 대 초반 여학생이 친구에게 곰곰이 생각하다가 차분하게 말하듯.",
+      "audio_ko": "audio/ko/P08.mp3",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 2.61
+    },
+    {
+      "panel": 9,
+      "image": "IE_U16_P09.png",
+      "speaker": "I2",
+      "speaker_position": "left",
+      "target_words": [
+        "unforeseen"
+      ],
+      "step1": "아무도 예상 못 했어요, 온실을 뚫다니 참 unforeseen한 일이네요.",
+      "step2": "아무도 예상 못 했어요, 온실을 뚫다니 참 ( u_________ )한 일이네요.",
+      "step3": "Nobody expected this! Unforeseen consequences, I'm afraid.",
+      "tone": "사십 대 여자 튜터가 학생들에게 온실을 보며 난처한 웃음을 섞어 말하듯.",
+      "audio_ko": "audio/ko/P09.mp3",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 4.15
+    },
+    {
+      "panel": 10,
+      "image": "IE_U16_P10.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "patent"
+      ],
+      "step1": "헐, 한 회사가 patent를 따내서 이제 딴 사람은 이 기술을 못 쓴대.",
+      "step2": "헐, 한 회사가 ( p_____ )를 따내서 이제 딴 사람은 이 기술을 못 쓴대.",
+      "step3": "One company holds the patent, so nobody else can use it.",
+      "tone": "이십 대 남자가 친구에게 철창 앞에서 황당하고 답답해서 말하듯.",
+      "audio_ko": "audio/ko/P10.mp3",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 3.4
+    },
+    {
+      "panel": 11,
+      "image": "IE_U16_P11.png",
+      "speaker": [
+        "I1",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "controversy",
+        "ethical"
+      ],
+      "step1": [
+        "찬성과 반대가 팽팽하게 맞서서, 도시가 controversy로 시끄러워요.",
+        "할 수 있다고 다 옳은 건 아니죠, 그런 ethical한 고민이 먼저예요."
+      ],
+      "step2": [
+        "찬성과 반대가 팽팽하게 맞서서, 도시가 ( c__________ )로 시끄러워요.",
+        "할 수 있다고 다 옳은 건 아니죠, 그런 ( e______ )한 고민이 먼저예요."
+      ],
+      "step3": [
+        "For or against? Gene editing has caused controversy.",
+        "Just because we can, should we? It's an ethical question."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 선생님께 광장을 내려다보며 놀란 듯 말하듯.",
+        "사십 대 여자 튜터가 학생에게 차분하지만 무게 있게 말하듯."
+      ],
+      "audio_ko": "audio/ko/P11.mp3",
+      "audio": [
+        "audio/P11_a.mp3",
+        "audio/P11_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P11_a_slow.mp3",
+        "audio/P11_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.37,
+        2.87
+      ]
+    },
+    {
+      "panel": 12,
+      "image": "IE_U16_P12.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "regulation"
+      ],
+      "step1": "그래, 선을 딱 긋는 regulation이 먼저야. 난 그냥 모자 쓸래!",
+      "step2": "그래, 선을 딱 긋는 ( r_________ )이 먼저야. 난 그냥 모자 쓸래!",
+      "step3": "Strict regulation first! As for me, I'll just buy a hat.",
+      "tone": "이십 대 남자가 친구에게 고개를 끄덕이다가 장난스럽게 웃으며 말하듯.",
+      "audio_ko": "audio/ko/P12.mp3",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 4.1
+    }
+  ]
+}

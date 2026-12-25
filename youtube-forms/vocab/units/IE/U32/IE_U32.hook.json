@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 2,
+    "line": "증거도 없이 낮잠만 자면 천재가 된다고 내세워요. 이런 말, 영어로는?",
+    "ask": "complaint일까요? claim일까요?",
+    "answer": "claim",
+    "cards": [
+      {
+        "word": "claim",
+        "meaning": "주장",
+        "nuance": "사실이라고 내세울 때"
+      },
+      {
+        "word": "complaint",
+        "meaning": "항의, 불평",
+        "nuance": "마음에 안 들어 따질 때"
+      }
+    ],
+    "audio": {
+      "complaint": "audio/W_complaint.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

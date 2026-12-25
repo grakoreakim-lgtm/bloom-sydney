@@ -1,0 +1,451 @@
+{
+  "series": "IE",
+  "unit": 33,
+  "title_ko": "원인과 결과",
+  "title_en": "The Day the Goat Got Out",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    }
+  ],
+  "words": [
+    {
+      "word": "trigger",
+      "pos": "v.",
+      "meaning_ko": "촉발하다",
+      "collocation": "trigger a reaction",
+      "panel": 1,
+      "audio_sec": 0.89,
+      "audio": "audio/W_trigger.mp3"
+    },
+    {
+      "word": "cause",
+      "pos": "n.",
+      "meaning_ko": "원인",
+      "collocation": "the main cause",
+      "panel": 2,
+      "audio_sec": 0.94,
+      "audio": "audio/W_cause.mp3"
+    },
+    {
+      "word": "effect",
+      "pos": "n.",
+      "meaning_ko": "결과, 영향",
+      "collocation": "cause and effect",
+      "panel": 2,
+      "audio_sec": 0.99,
+      "audio": "audio/W_effect.mp3"
+    },
+    {
+      "word": "ripple effect",
+      "pos": "n.",
+      "meaning_ko": "파급 효과",
+      "collocation": "have a ripple effect",
+      "panel": 3,
+      "audio_sec": 1.1,
+      "audio": "audio/W_ripple_effect.mp3"
+    },
+    {
+      "word": "result in",
+      "pos": "phr. v.",
+      "meaning_ko": "결과를 낳다",
+      "collocation": "result in damage",
+      "panel": 4,
+      "audio_sec": 1.23,
+      "audio": "audio/W_result_in.mp3"
+    },
+    {
+      "word": "consequence",
+      "pos": "n.",
+      "meaning_ko": "결과, 대가",
+      "collocation": "face the consequences",
+      "panel": 5,
+      "audio_sec": 1.2,
+      "audio": "audio/W_consequence.mp3"
+    },
+    {
+      "word": "factor",
+      "pos": "n.",
+      "meaning_ko": "요인",
+      "collocation": "a key factor",
+      "panel": 6,
+      "audio_sec": 0.86,
+      "audio": "audio/W_factor.mp3"
+    },
+    {
+      "word": "contribute to",
+      "pos": "phr. v.",
+      "meaning_ko": "한몫하다, 기여하다",
+      "collocation": "contribute to a problem",
+      "panel": 6,
+      "audio_sec": 1.59,
+      "audio": "audio/W_contribute_to.mp3"
+    },
+    {
+      "word": "underlying",
+      "pos": "adj.",
+      "meaning_ko": "근본적인, 숨은",
+      "collocation": "the underlying problem",
+      "panel": 7,
+      "audio_sec": 1.15,
+      "audio": "audio/W_underlying.mp3"
+    },
+    {
+      "word": "stem from",
+      "pos": "phr. v.",
+      "meaning_ko": "비롯되다",
+      "collocation": "stem from a problem",
+      "panel": 7,
+      "audio_sec": 1.2,
+      "audio": "audio/W_stem_from.mp3"
+    },
+    {
+      "word": "impact",
+      "pos": "n.",
+      "meaning_ko": "큰 영향",
+      "collocation": "have a huge impact",
+      "panel": 8,
+      "audio_sec": 0.86,
+      "audio": "audio/W_impact.mp3"
+    },
+    {
+      "word": "lead to",
+      "pos": "phr. v.",
+      "meaning_ko": "이어지다",
+      "collocation": "lead to success",
+      "panel": 9,
+      "audio_sec": 1.2,
+      "audio": "audio/W_lead_to.mp3"
+    },
+    {
+      "word": "outcome",
+      "pos": "n.",
+      "meaning_ko": "최종 결과",
+      "collocation": "a positive outcome",
+      "panel": 10,
+      "audio_sec": 0.86,
+      "audio": "audio/W_outcome.mp3"
+    },
+    {
+      "word": "attribute to",
+      "pos": "phr. v.",
+      "meaning_ko": "덕분으로 돌리다",
+      "collocation": "attribute success to",
+      "panel": 11,
+      "audio_sec": 1.49,
+      "audio": "audio/W_attribute_to.mp3"
+    },
+    {
+      "word": "bring about",
+      "pos": "phr. v.",
+      "meaning_ko": "가져오다, 일으키다",
+      "collocation": "bring about change",
+      "panel": 12,
+      "audio_sec": 0.84,
+      "audio": "audio/W_bring_about.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U33_P01.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "trigger"
+      ],
+      "step1": "앗, 내가 안 닫은 문 하나가 방아쇠가 돼서 이 난리를 trigger했어!",
+      "step2": "앗, 내가 안 닫은 문 하나가 방아쇠가 돼서 이 난리를 ( t______ )했어!",
+      "step3": "I left one gate open, and it triggered total chaos!",
+      "tone": "이십 대 남자가 친구에게 뛰쳐나가는 염소를 보고 당황해서 말하듯.",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 2.87,
+      "audio_ko": "audio/ko/P01.mp3"
+    },
+    {
+      "panel": 2,
+      "image": "IE_U33_P02.png",
+      "speaker": [
+        "I1",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "cause",
+        "effect"
+      ],
+      "step1": [
+        "왜 이렇게 됐나 했더니, 저 열린 문이 사고의 cause였네요!",
+        "맞아요, 그 문 때문에 케이크가 엎어진 게 바로 effect죠."
+      ],
+      "step2": [
+        "왜 이렇게 됐나 했더니, 저 열린 문이 사고의 ( c____ )였네요!",
+        "맞아요, 그 문 때문에 케이크가 엎어진 게 바로 ( e_____ )죠."
+      ],
+      "step3": [
+        "So that open gate was the main cause of the accident!",
+        "And the ruined cake is the effect. Simple cause and effect!"
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 선생님께 발자국을 따라 이유를 찾아내고 말하듯.",
+        "사십 대 여자 튜터가 학생에게 엎어진 케이크를 가리키며 차분하게 설명하듯."
+      ],
+      "audio": [
+        "audio/P02_a.mp3",
+        "audio/P02_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P02_a_slow.mp3",
+        "audio/P02_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.19,
+        3.68
+      ],
+      "audio_ko": "audio/ko/P02.mp3"
+    },
+    {
+      "panel": 3,
+      "image": "IE_U33_P03.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "ripple effect"
+      ],
+      "step1": "헐, 물결 번지듯 옆 가게, 또 옆 가게까지! ripple effect야!",
+      "step2": "헐, 물결 번지듯 옆 가게, 또 옆 가게까지! ( r_____ e_____ )야!",
+      "step3": "One table fell, then the next! What a ripple effect!",
+      "tone": "이십 대 남자가 친구에게 줄줄이 넘어지는 탁자를 보고 소리치듯.",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 3.89,
+      "audio_ko": "audio/ko/P03.mp3"
+    },
+    {
+      "panel": 4,
+      "image": "IE_U33_P04.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "result in"
+      ],
+      "step1": "샘, 작은 실수가 결국 큰 난장판이 됐을 땐 result in이 맞죠?",
+      "step2": "샘, 작은 실수가 결국 큰 난장판이 됐을 땐 ( r_____ i_ )이 맞죠?",
+      "step3": "One small mistake can result in a huge mess. Noted!",
+      "tone": "이십 대 초반 여학생이 친구에게 보고서를 쓰다가 고개를 들고 확인하듯.",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 4.02,
+      "audio_ko": "audio/ko/P04.mp3"
+    },
+    {
+      "panel": 5,
+      "image": "IE_U33_P05.png",
+      "speaker": "I2",
+      "speaker_position": "right",
+      "target_words": [
+        "consequence"
+      ],
+      "step1": "문을 안 닫았으니 케이크값은 물어야죠, 그게 consequence예요.",
+      "step2": "문을 안 닫았으니 케이크값은 물어야죠, 그게 ( c__________ )예요.",
+      "step3": "You left it open, so you pay. That's the consequence, Sam.",
+      "tone": "사십 대 여자 튜터가 학생에게 엄하지만 다정하게 타이르듯.",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 4.21,
+      "audio_ko": "audio/ko/P05.mp3"
+    },
+    {
+      "panel": 6,
+      "image": "IE_U33_P06.png",
+      "speaker": [
+        "I1",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "factor",
+        "contribute to"
+      ],
+      "step1": [
+        "열린 문에, 바람에, 케이크 냄새까지, 사고를 키운 factor가 많네요.",
+        "다 냄새 탓은 아니고 한몫한 거니까, contribute to로 고쳐요."
+      ],
+      "step2": [
+        "열린 문에, 바람에, 케이크 냄새까지, 사고를 키운 ( f_____ )가 많네요.",
+        "다 냄새 탓은 아니고 한몫한 거니까, ( c_________ t_ )로 고쳐요."
+      ],
+      "step3": [
+        "The gate, the wind, the smell! There's more than one factor.",
+        "Yes, even a nice smell can contribute to an accident."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 선생님께 손가락으로 꼽으며 놀라서 말하듯.",
+        "사십 대 여자 튜터가 학생의 수첩을 보고 친절하게 고쳐 주듯."
+      ],
+      "audio": [
+        "audio/P06_a.mp3",
+        "audio/P06_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P06_a_slow.mp3",
+        "audio/P06_b_slow.mp3"
+      ],
+      "audio_sec": [
+        4.1,
+        3.19
+      ],
+      "audio_ko": "audio/ko/P06.mp3"
+    },
+    {
+      "panel": 7,
+      "image": "IE_U33_P07.png",
+      "speaker": [
+        "I1",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "underlying",
+        "stem from"
+      ],
+      "step1": [
+        "문만 탓했는데, 속에 숨어 있던 underlying한 문제는 자물쇠네요!",
+        "다 이 녹슨 자물쇠에서 시작됐으니, stem from이라고 적어요."
+      ],
+      "step2": [
+        "문만 탓했는데, 속에 숨어 있던 ( u_________ )한 문제는 자물쇠네요!",
+        "다 이 녹슨 자물쇠에서 시작됐으니, ( s___ f___ )이라고 적어요."
+      ],
+      "step3": [
+        "Look inside! The underlying problem is this rusty lock.",
+        "Right. All these troubles stem from one broken lock."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 선생님께 녹슨 자물쇠를 발견하고 말하듯.",
+        "사십 대 여자 튜터가 학생에게 자물쇠를 가리키며 차분하게 정리해 주듯."
+      ],
+      "audio": [
+        "audio/P07_a.mp3",
+        "audio/P07_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P07_a_slow.mp3",
+        "audio/P07_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.68,
+        2.82
+      ],
+      "audio_ko": "audio/ko/P07.mp3"
+    },
+    {
+      "panel": 8,
+      "image": "IE_U33_P08.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "impact"
+      ],
+      "step1": "우와, 사진 한 장의 impact가 엄청나! 하루 만에 손님이 몰려왔어!",
+      "step2": "우와, 사진 한 장의 ( i_____ )가 엄청나! 하루 만에 손님이 몰려왔어!",
+      "step3": "One photo had such a huge impact! Look at that queue!",
+      "tone": "이십 대 남자가 친구에게 끝없는 줄을 보고 흥분해서 말하듯.",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 3.4,
+      "audio_ko": "audio/ko/P08.mp3"
+    },
+    {
+      "panel": 9,
+      "image": "IE_U33_P09.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "lead to"
+      ],
+      "step1": "사진 보고 손님이 오고 모금도 늘고! 화살표 대신 lead to를 쓸래요.",
+      "step2": "사진 보고 손님이 오고 모금도 늘고! 화살표 대신 ( l___ t_ )를 쓸래요.",
+      "step3": "One funny photo can lead to a big crowd. How amazing!",
+      "tone": "이십 대 초반 여학생이 친구에게 하나씩 짚으며 신나게 말하듯.",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 3.68,
+      "audio_ko": "audio/ko/P09.mp3"
+    },
+    {
+      "panel": 10,
+      "image": "IE_U33_P10.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "outcome"
+      ],
+      "step1": "다 끝나고 세어 보니 목표의 두 배야! 이보다 좋은 outcome은 없어!",
+      "step2": "다 끝나고 세어 보니 목표의 두 배야! 이보다 좋은 ( o______ )은 없어!",
+      "step3": "We doubled our target! I couldn't ask for a better outcome.",
+      "tone": "이십 대 남자가 친구에게 모금함을 끌어안고 감격해서 말하듯.",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 3.58,
+      "audio_ko": "audio/ko/P10.mp3"
+    },
+    {
+      "panel": 11,
+      "image": "IE_U33_P11.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "attribute to"
+      ],
+      "step1": "다 염소 덕분이니까, attribute to 다음엔 염소 이름을 쓸래요!",
+      "step2": "다 염소 덕분이니까, ( a________ t_ ) 다음엔 염소 이름을 쓸래요!",
+      "step3": "How much of our success do you attribute to the goat?",
+      "tone": "이십 대 초반 여학생이 선생님께 고마운 마음으로 활짝 웃으며 말하듯.",
+      "audio": "audio/P11.mp3",
+      "audio_slow": "audio/P11_slow.mp3",
+      "audio_sec": 2.64,
+      "audio_ko": "audio/ko/P11.mp3"
+    },
+    {
+      "panel": 12,
+      "image": "IE_U33_P12.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "bring about"
+      ],
+      "step1": "염소 한 마리가 학교를 확 바꿔 놨네요, 이게 bring about이죠.",
+      "step2": "염소 한 마리가 학교를 확 바꿔 놨네요, 이게 ( b____ a____ )이죠.",
+      "step3": "Who knew one goat could bring about such a big change?",
+      "tone": "사십 대 여자 튜터가 학생들에게 새 농장을 바라보며 흐뭇하게 말하듯.",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 3.03,
+      "audio_ko": "audio/ko/P12.mp3"
+    }
+  ]
+}

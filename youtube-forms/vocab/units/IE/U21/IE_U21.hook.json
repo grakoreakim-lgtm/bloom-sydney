@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 4,
+    "line": "밥을 먹는지 굶는지 아무도 돌봐 주지 않았어요. 영어로는?",
+    "ask": "reject일까요? neglect일까요?",
+    "answer": "neglect",
+    "cards": [
+      {
+        "word": "neglect",
+        "meaning": "방치, 돌보지 않음",
+        "nuance": "챙겨야 할 걸 내버려 둘 때"
+      },
+      {
+        "word": "reject",
+        "meaning": "거절하다",
+        "nuance": "받지 않고 퇴짜 놓을 때"
+      }
+    ],
+    "audio": {
+      "reject": "audio/W_reject.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

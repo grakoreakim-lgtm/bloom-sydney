@@ -1,0 +1,22 @@
+{
+  "E1": {
+    "text": "The stigma attached to mental illness prevents many people from seeking help.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 3.97
+  },
+  "E2": {
+    "text": "I usually cope with stress by going for a long walk after work.",
+    "voice": "en-GB-Chirp3-HD-Vindemiatrix",
+    "sec": 3.63
+  },
+  "E3": {
+    "text": "Employers should do more to prevent burnout among their overworked staff.",
+    "voice": "en-GB-Chirp3-HD-Fenrir",
+    "sec": 3.81
+  },
+  "E4": {
+    "text": "Regular exercise has a positive effect on both physical and mental well-being.",
+    "voice": "en-US-Chirp3-HD-Despina",
+    "sec": 4.62
+  }
+}

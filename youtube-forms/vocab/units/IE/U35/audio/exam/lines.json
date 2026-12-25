@@ -1,0 +1,22 @@
+{
+  "E1": {
+    "text": "Governments should tackle traffic congestion by investing in reliable public transport.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 4.31
+  },
+  "E2": {
+    "text": "Many cities have implemented stricter rules in order to reduce air pollution.",
+    "voice": "en-GB-Chirp3-HD-Vindemiatrix",
+    "sec": 4.49
+  },
+  "E3": {
+    "text": "Building more affordable homes would help to alleviate the housing shortage.",
+    "voice": "en-GB-Chirp3-HD-Fenrir",
+    "sec": 3.68
+  },
+  "E4": {
+    "text": "I think better education is the only long-term solution to this problem.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 3.71
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 2,
+    "line": "야간 직원은 밥도 교통비도 공짜로 받아요. 영어로는?",
+    "ask": "profit일까요? benefit일까요?",
+    "answer": "benefit",
+    "cards": [
+      {
+        "word": "benefit",
+        "meaning": "혜택, 이점",
+        "nuance": "나에게 도움이 될 때"
+      },
+      {
+        "word": "profit",
+        "meaning": "이윤, 수익",
+        "nuance": "장사해서 돈이 남을 때"
+      }
+    ],
+    "audio": {
+      "profit": "audio/W_profit.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

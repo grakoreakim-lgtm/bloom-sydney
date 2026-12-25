@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U27",
+  "lines": [
+    {
+      "word": "gradually",
+      "panel": 1,
+      "skill": "Writing Task 1",
+      "en": "The share of people cycling to work gradually rose from 10% to 18%.",
+      "ko": "자전거로 출근하는 사람의 비율은 10%에서 18%로 서서히 올랐다."
+    },
+    {
+      "word": "significantly",
+      "panel": 9,
+      "skill": "Writing Task 1",
+      "en": "Car ownership was significantly higher in the suburbs than in the city centre.",
+      "ko": "자동차 보유율은 도심보다 교외에서 훨씬 더 높았다."
+    },
+    {
+      "word": "slightly",
+      "panel": 4,
+      "skill": "Writing Task 1",
+      "en": "Spending on clothing fell slightly, from 12% to 11% of the total.",
+      "ko": "의류 지출은 전체의 12%에서 11%로 약간 줄었다."
+    },
+    {
+      "word": "overall",
+      "panel": 12,
+      "skill": "Writing Task 1",
+      "en": "Overall, online sales grew while shop sales fell over the period shown.",
+      "ko": "전체적으로 이 기간에 온라인 매출은 늘고 매장 매출은 줄었다."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U20",
+  "lines": [
+    {
+      "word": "sedentary",
+      "panel": 1,
+      "skill": "Writing Task 2",
+      "en": "A sedentary lifestyle increases the risk of obesity and heart disease.",
+      "ko": "주로 앉아서 지내는 생활은 비만과 심장병의 위험을 높인다."
+    },
+    {
+      "word": "processed",
+      "panel": 2,
+      "skill": "Speaking Part 1",
+      "en": "I try to avoid processed food and cook at home most evenings.",
+      "ko": "저는 가공식품을 피하고 저녁은 대부분 집에서 해 먹으려고 해요."
+    },
+    {
+      "word": "ban",
+      "panel": 7,
+      "skill": "Writing Task 2",
+      "en": "Some people argue that governments should ban junk food advertising aimed at children.",
+      "ko": "정부가 어린이 대상 정크푸드 광고를 금지해야 한다는 의견도 있다."
+    },
+    {
+      "word": "nutrition",
+      "panel": 2,
+      "skill": "Speaking Part 3",
+      "en": "Schools could teach children about nutrition through simple, practical cooking lessons.",
+      "ko": "학교에서 간단한 요리 수업으로 아이들에게 영양을 가르칠 수 있어요."
+    }
+  ]
+}

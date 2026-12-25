@@ -1,0 +1,491 @@
+{
+  "series": "IE",
+  "unit": 25,
+  "title_ko": "국제 원조의 효과와 개발도상국 지원",
+  "title_en": "Foreign Aid",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    }
+  ],
+  "words": [
+    {
+      "word": "charity",
+      "pos": "n.",
+      "meaning_ko": "자선 단체",
+      "collocation": "donate to charity",
+      "panel": 1,
+      "audio_sec": 0.94,
+      "audio": "audio/W_charity.mp3"
+    },
+    {
+      "word": "famine",
+      "pos": "n.",
+      "meaning_ko": "기근",
+      "collocation": "a severe famine",
+      "panel": 2,
+      "audio_sec": 0.84,
+      "audio": "audio/W_famine.mp3"
+    },
+    {
+      "word": "relief",
+      "pos": "n.",
+      "meaning_ko": "구호",
+      "collocation": "relief supplies",
+      "panel": 2,
+      "audio_sec": 0.73,
+      "audio": "audio/W_relief.mp3"
+    },
+    {
+      "word": "humanitarian",
+      "pos": "adj.",
+      "meaning_ko": "인도주의적인",
+      "collocation": "humanitarian work",
+      "panel": 3,
+      "audio_sec": 1.15,
+      "audio": "audio/W_humanitarian.mp3"
+    },
+    {
+      "word": "corruption",
+      "pos": "n.",
+      "meaning_ko": "부패, 비리",
+      "collocation": "tackle corruption",
+      "panel": 4,
+      "audio_sec": 1.18,
+      "audio": "audio/W_corruption.mp3"
+    },
+    {
+      "word": "dependency",
+      "pos": "n.",
+      "meaning_ko": "의존",
+      "collocation": "dependency on aid",
+      "panel": 5,
+      "audio_sec": 1.28,
+      "audio": "audio/W_dependency.mp3"
+    },
+    {
+      "word": "microfinance",
+      "pos": "n.",
+      "meaning_ko": "소액 대출",
+      "collocation": "a microfinance scheme",
+      "panel": 6,
+      "audio_sec": 1.44,
+      "audio": "audio/W_microfinance.mp3"
+    },
+    {
+      "word": "empower",
+      "pos": "v.",
+      "meaning_ko": "힘을 실어 주다",
+      "collocation": "empower women",
+      "panel": 6,
+      "audio_sec": 1.25,
+      "audio": "audio/W_empower.mp3"
+    },
+    {
+      "word": "infrastructure",
+      "pos": "n.",
+      "meaning_ko": "기반 시설",
+      "collocation": "improve infrastructure",
+      "panel": 7,
+      "audio_sec": 1.12,
+      "audio": "audio/W_infrastructure.mp3"
+    },
+    {
+      "word": "bilateral",
+      "pos": "adj.",
+      "meaning_ko": "양자 간의",
+      "collocation": "a bilateral agreement",
+      "panel": 8,
+      "audio_sec": 1.04,
+      "audio": "audio/W_bilateral.mp3"
+    },
+    {
+      "word": "developing",
+      "pos": "adj.",
+      "meaning_ko": "개발 도상의",
+      "collocation": "a developing country",
+      "panel": 8,
+      "audio_sec": 1.07,
+      "audio": "audio/W_developing.mp3"
+    },
+    {
+      "word": "hygiene",
+      "pos": "n.",
+      "meaning_ko": "위생",
+      "collocation": "good hygiene",
+      "panel": 9,
+      "audio_sec": 1.07,
+      "audio": "audio/W_hygiene.mp3"
+    },
+    {
+      "word": "eradicate",
+      "pos": "v.",
+      "meaning_ko": "뿌리 뽑다, 퇴치하다",
+      "collocation": "eradicate a disease",
+      "panel": 9,
+      "audio_sec": 1.15,
+      "audio": "audio/W_eradicate.mp3"
+    },
+    {
+      "word": "governance",
+      "pos": "n.",
+      "meaning_ko": "운영 방식, 통치",
+      "collocation": "good governance",
+      "panel": 10,
+      "audio_sec": 0.99,
+      "audio": "audio/W_governance.mp3"
+    },
+    {
+      "word": "sustainable",
+      "pos": "adj.",
+      "meaning_ko": "지속 가능한",
+      "collocation": "a sustainable solution",
+      "panel": 11,
+      "audio_sec": 1.28,
+      "audio": "audio/W_sustainable.mp3"
+    },
+    {
+      "word": "self-reliance",
+      "pos": "n.",
+      "meaning_ko": "자립",
+      "collocation": "achieve self-reliance",
+      "panel": 12,
+      "audio_sec": 1.38,
+      "audio": "audio/W_self-reliance.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U25_P01.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "charity"
+      ],
+      "step1": "빵 판 돈은 전부 어려운 사람들을 돕는 charity에 보낼 거야!",
+      "step2": "빵 판 돈은 전부 어려운 사람들을 돕는 ( c______ )에 보낼 거야!",
+      "step3": "All the cake money is going to charity. Every last coin!",
+      "tone": "이십 대 남자가 친구에게 모금함을 들고 신나서 말하듯.",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 3.47,
+      "audio_ko": "audio/ko/P01.mp3"
+    },
+    {
+      "panel": 2,
+      "image": "IE_U25_P02.png",
+      "speaker": [
+        "I2",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "famine",
+        "relief"
+      ],
+      "step1": [
+        "비가 안 와 농사를 망쳤어요, 먹을 게 하나도 없는 famine이에요.",
+        "그래서 쌀이랑 물, 담요 같은 relief 물품부터 급히 보내는군요."
+      ],
+      "step2": [
+        "비가 안 와 농사를 망쳤어요, 먹을 게 하나도 없는 ( f_____ )이에요.",
+        "그래서 쌀이랑 물, 담요 같은 ( r_____ ) 물품부터 급히 보내는군요."
+      ],
+      "step3": [
+        "No rain, no harvest, no food. This is a severe famine.",
+        "So rice, water and blankets go first as relief supplies."
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 학생들에게 갈라진 밭을 보며 무겁게 설명하듯.",
+        "이십 대 초반 여학생이 선생님께 상자를 보며 이제 알겠다는 듯 말하듯."
+      ],
+      "audio": [
+        "audio/P02_a.mp3",
+        "audio/P02_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P02_a_slow.mp3",
+        "audio/P02_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.79,
+        3.6
+      ],
+      "audio_ko": "audio/ko/P02.mp3"
+    },
+    {
+      "panel": 3,
+      "image": "IE_U25_P03.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "humanitarian"
+      ],
+      "step1": "네 편 내 편 없이 다 살리네, 정말 humanitarian한 일이야.",
+      "step2": "네 편 내 편 없이 다 살리네, 정말 ( h___________ )한 일이야.",
+      "step3": "They treat everyone, on every side. True humanitarian work.",
+      "tone": "이십 대 남자가 친구에게 의료 천막을 보며 뭉클해서 말하듯.",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 4.83,
+      "audio_ko": "audio/ko/P03.mp3"
+    },
+    {
+      "panel": 4,
+      "image": "IE_U25_P04.png",
+      "speaker": "I1",
+      "speaker_position": "right",
+      "target_words": [
+        "corruption"
+      ],
+      "step1": "어머, 구호품을 빼돌려 자기가 다 챙겨요, 이건 corruption이에요!",
+      "step2": "어머, 구호품을 빼돌려 자기가 다 챙겨요, 이건 ( c_________ )이에요!",
+      "step3": "He's stealing the aid for himself! That's corruption!",
+      "tone": "이십 대 초반 여학생이 선생님께 창고를 보고 화가 나서 말하듯.",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 3.11,
+      "audio_ko": "audio/ko/P04.mp3"
+    },
+    {
+      "panel": 5,
+      "image": "IE_U25_P05.png",
+      "speaker": "I2",
+      "speaker_position": "left",
+      "target_words": [
+        "dependency"
+      ],
+      "step1": "트럭이 안 오면 굶어요, 도움에만 기대는 dependency가 문제예요.",
+      "step2": "트럭이 안 오면 굶어요, 도움에만 기대는 ( d_________ )가 문제예요.",
+      "step3": "No truck, no dinner. Dependency on aid is a real problem.",
+      "tone": "사십 대 여자 튜터가 학생들에게 빈 길을 보며 걱정스럽게 설명하듯.",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 4.0,
+      "audio_ko": "audio/ko/P05.mp3"
+    },
+    {
+      "panel": 6,
+      "image": "IE_U25_P06.png",
+      "speaker": [
+        "I1",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "microfinance",
+        "empower"
+      ],
+      "step1": [
+        "은행 대신 적은 돈을 빌려주는 microfinance로 재봉틀을 샀대요!",
+        "돈도 벌고 뭐든 스스로 결정해요, 재봉틀이 저분을 empower했네요."
+      ],
+      "step2": [
+        "은행 대신 적은 돈을 빌려주는 ( m___________ )로 재봉틀을 샀대요!",
+        "돈도 벌고 뭐든 스스로 결정해요, 재봉틀이 저분을 ( e______ )했네요."
+      ],
+      "step3": [
+        "A small loan bought her this machine. Microfinance works!",
+        "She earns and decides for herself. Loans can empower women."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 선생님께 새 재봉틀을 보며 반갑게 말하듯.",
+        "사십 대 여자 튜터가 학생에게 가게를 보며 흐뭇하게 말하듯."
+      ],
+      "audio": [
+        "audio/P06_a.mp3",
+        "audio/P06_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P06_a_slow.mp3",
+        "audio/P06_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.71,
+        4.57
+      ],
+      "audio_ko": "audio/ko/P06.mp3"
+    },
+    {
+      "panel": 7,
+      "image": "IE_U25_P07.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "infrastructure"
+      ],
+      "step1": "와, 도로랑 다리랑 전기까지! infrastructure가 확 좋아졌네!",
+      "step2": "와, 도로랑 다리랑 전기까지! ( i_____________ )가 확 좋아졌네!",
+      "step3": "Roads, a bridge, power! The infrastructure is far better.",
+      "tone": "이십 대 남자가 친구에게 새 다리 위에서 신나서 말하듯.",
+      "audio": "audio/P07.mp3",
+      "audio_slow": "audio/P07_slow.mp3",
+      "audio_sec": 3.92,
+      "audio_ko": "audio/ko/P07.mp3"
+    },
+    {
+      "panel": 8,
+      "image": "IE_U25_P08.png",
+      "speaker": [
+        "I2",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "bilateral",
+        "developing"
+      ],
+      "step1": [
+        "딱 두 나라끼리 마주 앉아 맺은 bilateral 협정이에요.",
+        "이제 막 공장과 학교를 짓는 developing 국가엔 큰 힘이겠어요."
+      ],
+      "step2": [
+        "딱 두 나라끼리 마주 앉아 맺은 ( b________ ) 협정이에요.",
+        "이제 막 공장과 학교를 짓는 ( d_________ ) 국가엔 큰 힘이겠어요."
+      ],
+      "step3": [
+        "Just two countries at the table: a bilateral agreement.",
+        "It will really help a developing country build its future."
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 학생들에게 회의장을 가리키며 차분하게 설명하듯.",
+        "이십 대 초반 여학생이 선생님께 고개를 끄덕이며 희망차게 말하듯."
+      ],
+      "audio": [
+        "audio/P08_a.mp3",
+        "audio/P08_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P08_a_slow.mp3",
+        "audio/P08_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.4,
+        3.11
+      ],
+      "audio_ko": "audio/ko/P08.mp3"
+    },
+    {
+      "panel": 9,
+      "image": "IE_U25_P09.png",
+      "speaker": [
+        "I3",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "hygiene",
+        "eradicate"
+      ],
+      "step1": [
+        "밥 먹기 전에 다들 비누로 손을 씻네, hygiene이 정말 좋아졌어.",
+        "이제 환자가 한 명도 없어요, 무서운 병을 완전히 eradicate했어요."
+      ],
+      "step2": [
+        "밥 먹기 전에 다들 비누로 손을 씻네, ( h______ )이 정말 좋아졌어.",
+        "이제 환자가 한 명도 없어요, 무서운 병을 완전히 ( e________ )했어요."
+      ],
+      "step3": [
+        "Everyone washes with soap now. That's good hygiene!",
+        "Not one patient left. They managed to eradicate the disease."
+      ],
+      "tone": [
+        "이십 대 남자가 친구에게 손 씻는 아이들을 보며 기분 좋게 말하듯.",
+        "사십 대 여자 튜터가 학생에게 빈 병상을 보며 감격해서 말하듯."
+      ],
+      "audio": [
+        "audio/P09_a.mp3",
+        "audio/P09_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P09_a_slow.mp3",
+        "audio/P09_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.42,
+        4.08
+      ],
+      "audio_ko": "audio/ko/P09.mp3"
+    },
+    {
+      "panel": 10,
+      "image": "IE_U25_P10.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "governance"
+      ],
+      "step1": "마을 일을 다 같이 정하고 공개하니까, governance가 나아졌네요.",
+      "step2": "마을 일을 다 같이 정하고 공개하니까, ( g_________ )가 나아졌네요.",
+      "step3": "They decide together, in the open. Good governance at last!",
+      "tone": "이십 대 초반 여학생이 선생님께 마을 회의를 보며 감탄해서 말하듯.",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 4.21,
+      "audio_ko": "audio/ko/P10.mp3"
+    },
+    {
+      "panel": 11,
+      "image": "IE_U25_P11.png",
+      "speaker": "I2",
+      "speaker_position": "right",
+      "target_words": [
+        "sustainable"
+      ],
+      "step1": "우리가 떠나도 직접 고쳐서 계속 쓸 sustainable한 우물이죠.",
+      "step2": "우리가 떠나도 직접 고쳐서 계속 쓸 ( s__________ )한 우물이죠.",
+      "step3": "They can repair it themselves. It's a sustainable solution.",
+      "tone": "사십 대 여자 튜터가 학생들에게 우물을 가리키며 뿌듯하게 말하듯.",
+      "audio": "audio/P11.mp3",
+      "audio_slow": "audio/P11_slow.mp3",
+      "audio_sec": 3.97,
+      "audio_ko": "audio/ko/P11.mp3"
+    },
+    {
+      "panel": 12,
+      "image": "IE_U25_P12.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "self-reliance"
+      ],
+      "step1": "이젠 도움 없이 자기 힘으로 다 해, 이런 게 self-reliance지!",
+      "step2": "이젠 도움 없이 자기 힘으로 다 해, 이런 게 ( s____________ )지!",
+      "step3": "They do it all themselves now. This is true self-reliance!",
+      "tone": "이십 대 남자가 친구에게 푸른 밭을 보며 벅차게 말하듯.",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 3.32,
+      "audio_ko": "audio/ko/P12.mp3"
+    }
+  ],
+  "ko_ipa": {
+    "microfinance": "ˈmaɪkroʊˌfaɪnæns"
+  }
+}

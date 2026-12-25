@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 12,
+    "line": "똑같이 주는 게 아니라, 키 작은 사람에게 더 높은 발판을 줘요. 영어로는?",
+    "ask": "equal일까요? equitable일까요?",
+    "answer": "equitable",
+    "cards": [
+      {
+        "word": "equitable",
+        "meaning": "공평한",
+        "nuance": "사정에 맞게 나눌 때"
+      },
+      {
+        "word": "equal",
+        "meaning": "똑같은, 동등한",
+        "nuance": "누구나 양이 같을 때"
+      }
+    ],
+    "audio": {
+      "equal": "audio/W_equal.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

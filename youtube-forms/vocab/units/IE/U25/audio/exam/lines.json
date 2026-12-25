@@ -1,0 +1,22 @@
+{
+  "E1": {
+    "text": "Foreign aid is most effective when it is spent on basic infrastructure.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 3.81
+  },
+  "E2": {
+    "text": "Unfortunately, corruption can prevent aid from reaching the people who need it most.",
+    "voice": "en-GB-Chirp3-HD-Vindemiatrix",
+    "sec": 4.62
+  },
+  "E3": {
+    "text": "I give a small amount of money to a local charity every month.",
+    "voice": "en-GB-Chirp3-HD-Fenrir",
+    "sec": 3.03
+  },
+  "E4": {
+    "text": "Training local teachers is a more sustainable solution than sending volunteers from abroad.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 4.75
+  }
+}

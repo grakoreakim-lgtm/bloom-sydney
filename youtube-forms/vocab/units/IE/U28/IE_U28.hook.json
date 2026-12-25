@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 7,
+    "line": "백 명 중 예순 명이면 아주 높은 비율이에요. 이 비율, 영어로는?",
+    "ask": "percent일까요? percentage일까요?",
+    "answer": "percentage",
+    "cards": [
+      {
+        "word": "percentage",
+        "meaning": "백분율, 비율",
+        "nuance": "숫자 없이 비율을 말할 때"
+      },
+      {
+        "word": "percent",
+        "meaning": "퍼센트",
+        "nuance": "숫자 바로 뒤에 붙일 때"
+      }
+    ],
+    "audio": {
+      "percent": "audio/W_percent.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

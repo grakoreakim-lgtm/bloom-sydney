@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U31",
+  "lines": [
+    {
+      "word": "compare",
+      "panel": 4,
+      "skill": "Writing Task 1",
+      "en": "The bar chart compares the amount of time that four age groups spent reading.",
+      "ko": "이 막대그래프는 네 연령대가 독서에 쓴 시간을 비교한다."
+    },
+    {
+      "word": "period",
+      "panel": 1,
+      "skill": "Writing Task 1",
+      "en": "Over the period shown, car ownership rose steadily in all three countries.",
+      "ko": "제시된 기간 동안 세 나라 모두 자동차 보유가 꾸준히 늘었다."
+    },
+    {
+      "word": "trend",
+      "panel": 6,
+      "skill": "Writing Task 1",
+      "en": "The number of bus passengers followed a similar upward trend until 2015.",
+      "ko": "버스 승객 수도 2015년까지 비슷한 상승 추세를 보였다."
+    },
+    {
+      "word": "respectively",
+      "panel": 11,
+      "skill": "Writing Task 1",
+      "en": "Tea and coffee accounted for 40% and 25% of total sales respectively.",
+      "ko": "차와 커피는 전체 매출의 40%와 25%를 각각 차지했다."
+    }
+  ]
+}

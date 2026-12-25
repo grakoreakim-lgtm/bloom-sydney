@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 3,
+    "line": "힘없는 사람을 부려 먹으면서 제 욕심만 채우는 거예요. 영어로는?",
+    "ask": "use일까요? exploit일까요?",
+    "answer": "exploit",
+    "cards": [
+      {
+        "word": "exploit",
+        "meaning": "착취하다",
+        "nuance": "부당하게 이용해 먹을 때"
+      },
+      {
+        "word": "use",
+        "meaning": "쓰다, 사용하다",
+        "nuance": "물건이나 방법을 그냥 쓸 때"
+      }
+    ],
+    "audio": {
+      "use": "audio/W_use.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U33",
+  "lines": [
+    {
+      "word": "lead to",
+      "panel": 9,
+      "skill": "Writing Task 2",
+      "en": "A lack of affordable housing can lead to overcrowding in large cities.",
+      "ko": "저렴한 주택이 부족하면 대도시의 과밀로 이어질 수 있다."
+    },
+    {
+      "word": "contribute to",
+      "panel": 6,
+      "skill": "Writing Task 2",
+      "en": "Heavy traffic contributes to poor air quality in many urban areas.",
+      "ko": "극심한 교통량은 많은 도시의 공기를 나쁘게 하는 데 한몫한다."
+    },
+    {
+      "word": "consequence",
+      "panel": 5,
+      "skill": "Writing Task 2",
+      "en": "One serious consequence of sleeping too little is a lack of concentration.",
+      "ko": "잠이 부족할 때 생기는 심각한 결과 중 하나는 집중력 저하다."
+    },
+    {
+      "word": "impact",
+      "panel": 8,
+      "skill": "Speaking Part 3",
+      "en": "I'd say social media has had a huge impact on how we communicate.",
+      "ko": "소셜 미디어는 우리가 소통하는 방식에 큰 영향을 준 것 같아요."
+    }
+  ]
+}

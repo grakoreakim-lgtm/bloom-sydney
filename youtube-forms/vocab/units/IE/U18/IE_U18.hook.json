@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 2,
+    "line": "석 달째 안 낫고 계속되는 허리 통증이에요. 이런 통증, 영어로는?",
+    "ask": "serious일까요? chronic일까요?",
+    "answer": "chronic",
+    "cards": [
+      {
+        "word": "chronic",
+        "meaning": "만성적인",
+        "nuance": "오래 계속될 때"
+      },
+      {
+        "word": "serious",
+        "meaning": "심각한",
+        "nuance": "정도가 심할 때"
+      }
+    ],
+    "audio": {
+      "serious": "audio/W_serious.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

@@ -1,0 +1,491 @@
+{
+  "series": "IE",
+  "unit": 30,
+  "title_ko": "지도 변화 묘사",
+  "title_en": "My Town, Then and Now",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    }
+  ],
+  "words": [
+    {
+      "word": "redevelop",
+      "pos": "v.",
+      "meaning_ko": "재개발하다",
+      "collocation": "redevelop an area",
+      "panel": 1,
+      "audio_sec": 1.18,
+      "audio": "audio/W_redevelop.mp3"
+    },
+    {
+      "word": "industrial zone",
+      "pos": "n.",
+      "meaning_ko": "공업 지대",
+      "collocation": "a former industrial zone",
+      "panel": 2,
+      "audio_sec": 1.28,
+      "audio": "audio/W_industrial_zone.mp3"
+    },
+    {
+      "word": "residential area",
+      "pos": "n.",
+      "meaning_ko": "주거 지역",
+      "collocation": "a quiet residential area",
+      "panel": 2,
+      "audio_sec": 1.62,
+      "audio": "audio/W_residential_area.mp3"
+    },
+    {
+      "word": "replace",
+      "pos": "v.",
+      "meaning_ko": "교체하다",
+      "collocation": "replace A with B",
+      "panel": 3,
+      "audio_sec": 1.04,
+      "audio": "audio/W_replace.mp3"
+    },
+    {
+      "word": "roundabout",
+      "pos": "n.",
+      "meaning_ko": "회전 교차로",
+      "collocation": "at the roundabout",
+      "panel": 4,
+      "audio_sec": 0.99,
+      "audio": "audio/W_roundabout.mp3"
+    },
+    {
+      "word": "pedestrianized",
+      "pos": "adj.",
+      "meaning_ko": "보행자 전용의",
+      "collocation": "a pedestrianized street",
+      "panel": 4,
+      "audio_sec": 1.33,
+      "audio": "audio/W_pedestrianized.mp3"
+    },
+    {
+      "word": "converted",
+      "pos": "adj.",
+      "meaning_ko": "개조된, 바뀐",
+      "collocation": "be converted into",
+      "panel": 5,
+      "audio_sec": 0.89,
+      "audio": "audio/W_converted.mp3"
+    },
+    {
+      "word": "relocate",
+      "pos": "v.",
+      "meaning_ko": "이전하다",
+      "collocation": "relocate to",
+      "panel": 6,
+      "audio_sec": 1.02,
+      "audio": "audio/W_relocate.mp3"
+    },
+    {
+      "word": "expand",
+      "pos": "v.",
+      "meaning_ko": "넓히다, 확장하다",
+      "collocation": "expand rapidly",
+      "panel": 6,
+      "audio_sec": 1.18,
+      "audio": "audio/W_expand.mp3"
+    },
+    {
+      "word": "extend",
+      "pos": "v.",
+      "meaning_ko": "연장하다",
+      "collocation": "extend the railway",
+      "panel": 7,
+      "audio_sec": 1.02,
+      "audio": "audio/W_extend.mp3"
+    },
+    {
+      "word": "developed into",
+      "pos": "phr.",
+      "meaning_ko": "발전해서 변했다",
+      "collocation": "has developed into",
+      "panel": 8,
+      "audio_sec": 1.67,
+      "audio": "audio/W_developed_into.mp3"
+    },
+    {
+      "word": "cleared",
+      "pos": "adj.",
+      "meaning_ko": "말끔히 치워진",
+      "collocation": "cleared land",
+      "panel": 9,
+      "audio_sec": 0.84,
+      "audio": "audio/W_cleared.mp3"
+    },
+    {
+      "word": "opposite",
+      "pos": "adj.",
+      "meaning_ko": "맞은편의",
+      "collocation": "on the opposite side",
+      "panel": 10,
+      "audio_sec": 0.99,
+      "audio": "audio/W_opposite.mp3"
+    },
+    {
+      "word": "adjacent to",
+      "pos": "phr.",
+      "meaning_ko": "바로 옆에 붙은",
+      "collocation": "adjacent to the wall",
+      "panel": 10,
+      "audio_sec": 1.75,
+      "audio": "audio/W_adjacent_to.mp3"
+    },
+    {
+      "word": "footpath",
+      "pos": "n.",
+      "meaning_ko": "오솔길, 보행로",
+      "collocation": "a public footpath",
+      "panel": 11,
+      "audio_sec": 0.81,
+      "audio": "audio/W_footpath.mp3"
+    },
+    {
+      "word": "surrounded by",
+      "pos": "phr.",
+      "meaning_ko": "둘러싸인",
+      "collocation": "surrounded by flowers",
+      "panel": 12,
+      "audio_sec": 1.49,
+      "audio": "audio/W_surrounded_by.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U30_P01.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "redevelop"
+      ],
+      "step1": "헐, 옛날 건물을 싹 허물고 redevelop했나 봐, 못 알아보겠어!",
+      "step2": "헐, 옛날 건물을 싹 허물고 ( r________ )했나 봐, 못 알아보겠어!",
+      "step3": "Did they redevelop the whole area? I don't recognise it!",
+      "tone": "이십 대 남자가 친구에게 달라진 고향을 보고 어리둥절해서 말하듯.",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 3.34,
+      "audio_ko": "audio/ko/P01.mp3"
+    },
+    {
+      "panel": 2,
+      "image": "IE_U30_P02.png",
+      "speaker": [
+        "I1",
+        "I3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "industrial zone",
+        "residential area"
+      ],
+      "step1": [
+        "옛 지도엔 공장이랑 굴뚝만 빽빽한 industrial zone이었네요.",
+        "지금은 집이랑 놀이터뿐이야, 조용한 residential area가 됐어."
+      ],
+      "step2": [
+        "옛 지도엔 공장이랑 굴뚝만 빽빽한 ( i_________ z___ )이었네요.",
+        "지금은 집이랑 놀이터뿐이야, 조용한 ( r__________ a___ )가 됐어."
+      ],
+      "step3": [
+        "On the old map, this was an industrial zone. Just factories!",
+        "Now it's all homes and gardens. A quiet residential area!"
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 친구에게 옛 지도를 짚으며 놀라서 말하듯.",
+        "이십 대 남자가 친구에게 새 집들을 가리키며 신기해서 말하듯."
+      ],
+      "audio": [
+        "audio/P02_a.mp3",
+        "audio/P02_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P02_a_slow.mp3",
+        "audio/P02_b_slow.mp3"
+      ],
+      "audio_sec": [
+        4.26,
+        3.71
+      ],
+      "audio_ko": "audio/ko/P02.mp3"
+    },
+    {
+      "panel": 3,
+      "image": "IE_U30_P03.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "replace"
+      ],
+      "step1": "어머, 삐걱대던 나무다리를 치우고 돌다리로 replace했네요!",
+      "step2": "어머, 삐걱대던 나무다리를 치우고 돌다리로 ( r______ )했네요!",
+      "step3": "They had to replace the old wooden bridge with a stone one.",
+      "tone": "이십 대 초반 여학생이 친구에게 새 다리 위에서 반가워서 말하듯.",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 2.9,
+      "audio_ko": "audio/ko/P03.mp3"
+    },
+    {
+      "panel": 4,
+      "image": "IE_U30_P04.png",
+      "speaker": [
+        "I3",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "roundabout",
+        "pedestrianized"
+      ],
+      "step1": [
+        "신호등은 없고 차들이 빙 돌아서 나가네! roundabout이 생겼어!",
+        "이쪽은 차를 막고 사람만 걷게 한 pedestrianized 거리예요."
+      ],
+      "step2": [
+        "신호등은 없고 차들이 빙 돌아서 나가네! ( r_________ )이 생겼어!",
+        "이쪽은 차를 막고 사람만 걷게 한 ( p_____________ ) 거리예요."
+      ],
+      "step3": [
+        "No lights! Cars just go round. That's a new roundabout.",
+        "This is a pedestrianized street. No cars, just walkers."
+      ],
+      "tone": [
+        "이십 대 남자가 친구에게 빙빙 도는 차들을 보며 재미있어하듯.",
+        "사십 대 여자 튜터가 학생들에게 걷는 사람들을 가리키며 차분하게 설명하듯."
+      ],
+      "audio": [
+        "audio/P04_a.mp3",
+        "audio/P04_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P04_a_slow.mp3",
+        "audio/P04_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.4,
+        3.97
+      ],
+      "audio_ko": "audio/ko/P04.mp3"
+    },
+    {
+      "panel": 5,
+      "image": "IE_U30_P05.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "converted"
+      ],
+      "step1": "와, 연기를 뿜던 공장이 책 읽는 도서관으로 converted됐네요!",
+      "step2": "와, 연기를 뿜던 공장이 책 읽는 도서관으로 ( c________ )됐네요!",
+      "step3": "The old factory's been converted into a lovely library!",
+      "tone": "이십 대 초반 여학생이 선생님께 창문 안을 들여다보며 감탄해서 말하듯.",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 2.77,
+      "audio_ko": "audio/ko/P05.mp3"
+    },
+    {
+      "panel": 6,
+      "image": "IE_U30_P06.png",
+      "speaker": [
+        "I3",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "relocate",
+        "expand"
+      ],
+      "step1": [
+        "내가 다니던 학교는 여기를 떠나 강 건너로 relocate했대.",
+        "학생이 늘어서 운동장도 두 배로 넓게 expand했대요."
+      ],
+      "step2": [
+        "내가 다니던 학교는 여기를 떠나 강 건너로 ( r_______ )했대.",
+        "학생이 늘어서 운동장도 두 배로 넓게 ( e_____ )했대요."
+      ],
+      "step3": [
+        "My school's gone! They had to relocate it across the river.",
+        "More pupils came, so they had to expand the playground."
+      ],
+      "tone": [
+        "이십 대 남자가 친구에게 빈터를 보며 조금 아쉬워서 말하듯.",
+        "이십 대 초반 여학생이 친구에게 두 팔을 벌리며 놀라워서 말하듯."
+      ],
+      "audio": [
+        "audio/P06_a.mp3",
+        "audio/P06_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P06_a_slow.mp3",
+        "audio/P06_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.6,
+        3.47
+      ],
+      "audio_ko": "audio/ko/P06.mp3"
+    },
+    {
+      "panel": 7,
+      "image": "IE_U30_P07.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "extend"
+      ],
+      "step1": "마을에서 끊기던 기찻길을 바닷가까지 더 길게 extend했어요.",
+      "step2": "마을에서 끊기던 기찻길을 바닷가까지 더 길게 ( e_____ )했어요.",
+      "step3": "The line used to stop here. They extended it to the coast.",
+      "tone": "사십 대 여자 튜터가 학생들에게 멀리 바다를 가리키며 차분하게 설명하듯.",
+      "audio": "audio/P07.mp3",
+      "audio_slow": "audio/P07_slow.mp3",
+      "audio_sec": 3.63,
+      "audio_ko": "audio/ko/P07.mp3"
+    },
+    {
+      "panel": 8,
+      "image": "IE_U30_P08.png",
+      "speaker": "I2",
+      "speaker_position": "right",
+      "target_words": [
+        "developed into"
+      ],
+      "step1": "작은 어촌이 이렇게 큰 도시가 됐죠? developed into라고 써요.",
+      "step2": "작은 어촌이 이렇게 큰 도시가 됐죠? ( d________ i___ )라고 써요.",
+      "step3": "A tiny fishing village has developed into a big city.",
+      "tone": "사십 대 여자 튜터가 받아 적는 학생에게 지도를 들어 보이며 다정하게 알려 주듯.",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 3.16,
+      "audio_ko": "audio/ko/P08.mp3"
+    },
+    {
+      "panel": 9,
+      "image": "IE_U30_P09.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "cleared"
+      ],
+      "step1": "안 돼! 나무를 몽땅 베어 버려서 cleared된 빈 땅만 남았어!",
+      "step2": "안 돼! 나무를 몽땅 베어 버려서 ( c______ )된 빈 땅만 남았어!",
+      "step3": "Oh no! The whole forest has been cleared. My oak's gone!",
+      "tone": "이십 대 남자가 친구에게 사라진 숲을 보고 절망해서 말하듯.",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 3.37,
+      "audio_ko": "audio/ko/P09.mp3"
+    },
+    {
+      "panel": 10,
+      "image": "IE_U30_P10.png",
+      "speaker": [
+        "I3",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "opposite",
+        "adjacent to"
+      ],
+      "step1": [
+        "기억났다! 우리 집은 빵집이랑 마주 보는 opposite 쪽이었어!",
+        "그럼 나무는 담장 바로 옆이네요, adjacent to라고 적을게요."
+      ],
+      "step2": [
+        "기억났다! 우리 집은 빵집이랑 마주 보는 ( o_______ ) 쪽이었어!",
+        "그럼 나무는 담장 바로 옆이네요, ( a_______ t_ )라고 적을게요."
+      ],
+      "step3": [
+        "The bakery! Our house was on the opposite side of the road.",
+        "So the oak was adjacent to your garden wall. Got it!"
+      ],
+      "tone": [
+        "이십 대 남자가 친구에게 옛집을 떠올리고 들떠서 말하듯.",
+        "이십 대 초반 여학생이 친구에게 수첩에 받아 적으며 신나서 말하듯."
+      ],
+      "audio": [
+        "audio/P10_a.mp3",
+        "audio/P10_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P10_a_slow.mp3",
+        "audio/P10_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.76,
+        3.45
+      ],
+      "audio_ko": "audio/ko/P10.mp3"
+    },
+    {
+      "panel": 11,
+      "image": "IE_U30_P11.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "footpath"
+      ],
+      "step1": "샘, 찻길 말고 여기요! 사람만 다니는 좁은 footpath가 있어요!",
+      "step2": "샘, 찻길 말고 여기요! 사람만 다니는 좁은 ( f_______ )가 있어요!",
+      "step3": "Not the road, Sam! There's a narrow footpath over here.",
+      "tone": "이십 대 초반 여학생이 친구에게 숨은 길을 찾고 반가워서 부르듯.",
+      "audio": "audio/P11.mp3",
+      "audio_slow": "audio/P11_slow.mp3",
+      "audio_sec": 3.27,
+      "audio_ko": "audio/ko/P11.mp3"
+    },
+    {
+      "panel": 12,
+      "image": "IE_U30_P12.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "surrounded by"
+      ],
+      "step1": "나무 사방이 다 꽃이에요! 이럴 때 surrounded by를 쓰죠?",
+      "step2": "나무 사방이 다 꽃이에요! 이럴 때 ( s_________ b_ )를 쓰죠?",
+      "step3": "Found it! The oak is surrounded by flowers on all sides.",
+      "tone": "이십 대 초반 여학생이 선생님께 나무를 찾아 기뻐하며 확인하듯.",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 3.66,
+      "audio_ko": "audio/ko/P12.mp3"
+    }
+  ],
+  "ko_ipa": {
+    "pedestrianized": "pəˈdɛstriəˌnaɪzd"
+  }
+}

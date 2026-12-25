@@ -1,0 +1,492 @@
+{
+  "series": "IE",
+  "unit": 36,
+  "title_ko": "양보와 반박",
+  "title_en": "Conceding & Rebutting",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    }
+  ],
+  "ko_ipa": {
+    "counterargument": "ˈkaʊntərˌɑːrɡjəmənt",
+    "refuse": "rɪˈfjuːz"
+  },
+  "words": [
+    {
+      "word": "despite",
+      "pos": "prep.",
+      "meaning_ko": "~에도 불구하고",
+      "collocation": "despite the storm",
+      "panel": 1,
+      "audio_sec": 1.1,
+      "audio": "audio/W_despite.mp3"
+    },
+    {
+      "word": "whereas",
+      "pos": "conj.",
+      "meaning_ko": "반면에",
+      "collocation": "whereas others do not",
+      "panel": 2,
+      "audio_sec": 0.78,
+      "audio": "audio/W_whereas.mp3"
+    },
+    {
+      "word": "counterargument",
+      "pos": "n.",
+      "meaning_ko": "반론",
+      "collocation": "prepare a counterargument",
+      "panel": 2,
+      "audio_sec": 1.18,
+      "audio": "audio/W_counterargument.mp3"
+    },
+    {
+      "word": "it could be argued",
+      "pos": "phr.",
+      "meaning_ko": "~라고 볼 수도 있다",
+      "collocation": "it could be argued that",
+      "panel": 3,
+      "audio_sec": 1.33,
+      "audio": "audio/W_it_could_be_argued.mp3"
+    },
+    {
+      "word": "while",
+      "pos": "conj.",
+      "meaning_ko": "~이긴 하지만",
+      "collocation": "while this is true",
+      "panel": 4,
+      "audio_sec": 0.86,
+      "audio": "audio/W_while.mp3"
+    },
+    {
+      "word": "flawed",
+      "pos": "adj.",
+      "meaning_ko": "결함이 있는",
+      "collocation": "a flawed study",
+      "panel": 5,
+      "audio_sec": 1.02,
+      "audio": "audio/W_flawed.mp3"
+    },
+    {
+      "word": "overlook",
+      "pos": "v.",
+      "meaning_ko": "못 보고 넘어가다",
+      "collocation": "overlook the fact that",
+      "panel": 5,
+      "audio_sec": 0.97,
+      "audio": "audio/W_overlook.mp3"
+    },
+    {
+      "word": "refute",
+      "pos": "v.",
+      "meaning_ko": "틀렸음을 증명하다",
+      "collocation": "refute a claim",
+      "panel": 6,
+      "audio_sec": 1.25,
+      "audio": "audio/W_refute.mp3"
+    },
+    {
+      "word": "conversely",
+      "pos": "adv.",
+      "meaning_ko": "반대로",
+      "collocation": "or, conversely",
+      "panel": 7,
+      "audio_sec": 0.84,
+      "audio": "audio/W_conversely.mp3"
+    },
+    {
+      "word": "rebut",
+      "pos": "v.",
+      "meaning_ko": "반박하다, 맞받아치다",
+      "collocation": "rebut an argument",
+      "panel": 8,
+      "audio_sec": 0.68,
+      "audio": "audio/W_rebut.mp3"
+    },
+    {
+      "word": "undermine",
+      "pos": "v.",
+      "meaning_ko": "약하게 만들다",
+      "collocation": "undermine an argument",
+      "panel": 8,
+      "audio_sec": 0.99,
+      "audio": "audio/W_undermine.mp3"
+    },
+    {
+      "word": "nonetheless",
+      "pos": "adv.",
+      "meaning_ko": "그래도, 그럼에도",
+      "collocation": "but nonetheless",
+      "panel": 9,
+      "audio_sec": 1.18,
+      "audio": "audio/W_nonetheless.mp3"
+    },
+    {
+      "word": "admittedly",
+      "pos": "adv.",
+      "meaning_ko": "솔직히, 인정하건대",
+      "collocation": "admittedly true",
+      "panel": 10,
+      "audio_sec": 1.18,
+      "audio": "audio/W_admittedly.mp3"
+    },
+    {
+      "word": "granted",
+      "pos": "adv.",
+      "meaning_ko": "물론, 맞는 말이지만",
+      "collocation": "granted, but",
+      "panel": 10,
+      "audio_sec": 0.94,
+      "audio": "audio/W_granted.mp3"
+    },
+    {
+      "word": "although",
+      "pos": "conj.",
+      "meaning_ko": "비록 ~이지만",
+      "collocation": "although it was close",
+      "panel": 11,
+      "audio_sec": 0.78,
+      "audio": "audio/W_although.mp3"
+    },
+    {
+      "word": "on the contrary",
+      "pos": "phr.",
+      "meaning_ko": "오히려, 그 반대로",
+      "collocation": "quite on the contrary",
+      "panel": 12,
+      "audio_sec": 1.28,
+      "audio": "audio/W_on_the_contrary.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U36_P01.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "despite"
+      ],
+      "step1": "비바람이 이렇게 치는데도 만석이야! 인사말에 despite를 꼭 넣자.",
+      "step2": "비바람이 이렇게 치는데도 만석이야! 인사말에 ( d______ )를 꼭 넣자.",
+      "step3": "Wow, a full house, despite this terrible storm!",
+      "tone": "이십 대 남자가 같은 팀 친구에게 꽉 찬 관객석을 보고 들떠서 제안하듯.",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 2.72,
+      "audio_ko": "audio/ko/P01.mp3"
+    },
+    {
+      "panel": 2,
+      "image": "IE_U36_P02.png",
+      "speaker": [
+        "I1",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "whereas",
+        "counterargument"
+      ],
+      "step1": [
+        "상대는 우승 팀, 우리는 초보예요. 소개부터 whereas가 들어가겠네요.",
+        "상대가 뭐라고 받아칠지, counterargument도 생각해 둬요."
+      ],
+      "step2": [
+        "상대는 우승 팀, 우리는 초보예요. 소개부터 ( w______ )가 들어가겠네요.",
+        "상대가 뭐라고 받아칠지, ( c______________ )도 생각해 둬요."
+      ],
+      "step3": [
+        "They have four experts, whereas we're just two beginners.",
+        "Think ahead and prepare for every counterargument."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 선생님께 긴장해서 쓴웃음을 지으며 말하듯.",
+        "사십 대 여자 코치가 학생들에게 차분하게 요령을 알려 주듯."
+      ],
+      "audio": [
+        "audio/P02_a.mp3",
+        "audio/P02_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P02_a_slow.mp3",
+        "audio/P02_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.03,
+        3.11
+      ],
+      "audio_ko": "audio/ko/P02.mp3"
+    },
+    {
+      "panel": 3,
+      "image": "IE_U36_P03.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "it could be argued"
+      ],
+      "step1": "단정하지 말고, it could be argued처럼 부드럽게 말해 봐요.",
+      "step2": "단정하지 말고, ( i_ c____ b_ a_____ )처럼 부드럽게 말해 봐요.",
+      "step3": "Be gentle: \"It could be argued that homework steals sleep.\"",
+      "tone": "사십 대 여자 코치가 학생들에게 부드럽게 비결을 알려 주듯.",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 4.0,
+      "audio_ko": "audio/ko/P03.mp3"
+    },
+    {
+      "panel": 4,
+      "image": "IE_U36_P04.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "while"
+      ],
+      "step1": "숙제가 도움은 되지만 너무 많잖아요, 그래서 while로 시작할래요.",
+      "step2": "숙제가 도움은 되지만 너무 많잖아요, 그래서 ( w____ )로 시작할래요.",
+      "step3": "While homework can help, students have far too much of it.",
+      "tone": "이십 대 초반 여학생이 무대에서 같은 팀 오빠에게 침착하게 속삭이듯.",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 3.24,
+      "audio_ko": "audio/ko/P04.mp3"
+    },
+    {
+      "panel": 5,
+      "image": "IE_U36_P05.png",
+      "speaker": [
+        "I3",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "center"
+      ],
+      "target_words": [
+        "flawed",
+        "overlook"
+      ],
+      "step1": [
+        "겨우 세 명한테 물어봤다고? 구멍이 숭숭, 완전 flawed한 조사네!",
+        "맞아요, 밤새우는 학생들은 보지도 않고 그냥 overlook했어요."
+      ],
+      "step2": [
+        "겨우 세 명한테 물어봤다고? 구멍이 숭숭, 완전 ( f_____ )한 조사네!",
+        "맞아요, 밤새우는 학생들은 보지도 않고 그냥 ( o_______ )했어요."
+      ],
+      "step3": [
+        "They only asked three people? What a flawed study!",
+        "And they overlooked the students who never get to sleep."
+      ],
+      "tone": [
+        "이십 대 남자가 친구에게 어이없다는 듯 속삭이듯.",
+        "이십 대 초반 여학생이 친한 오빠에게 안타까워하며 대답하듯."
+      ],
+      "audio": [
+        "audio/P05_a.mp3",
+        "audio/P05_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P05_a_slow.mp3",
+        "audio/P05_b_slow.mp3"
+      ],
+      "audio_sec": [
+        4.36,
+        2.43
+      ],
+      "audio_ko": "audio/ko/P05.mp3"
+    },
+    {
+      "panel": 6,
+      "image": "IE_U36_P06.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "refute"
+      ],
+      "step1": "하린이가 증거를 딱 내밀어서 저쪽 말이 틀렸다고 refute했어!",
+      "step2": "하린이가 증거를 딱 내밀어서 저쪽 말이 틀렸다고 ( r_____ )했어!",
+      "step3": "She showed the evidence and refuted their claim!",
+      "tone": "이십 대 남자가 무대 옆에서 친구가 자랑스러워 들떠 말하듯.",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 2.48,
+      "audio_ko": "audio/ko/P06.mp3"
+    },
+    {
+      "panel": 7,
+      "image": "IE_U36_P07.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "conversely"
+      ],
+      "step1": "푹 자면 성적이 오르고 못 자면 떨어져요, conversely로 이었죠.",
+      "step2": "푹 자면 성적이 오르고 못 자면 떨어져요, ( c_________ )로 이었죠.",
+      "step3": "Good sleep lifts grades. Conversely, poor sleep hurts them.",
+      "tone": "이십 대 초반 여학생이 자기가 쓴 연설문을 뿌듯하게 소개하듯.",
+      "audio": "audio/P07.mp3",
+      "audio_slow": "audio/P07_slow.mp3",
+      "audio_sec": 3.66,
+      "audio_ko": "audio/ko/P07.mp3"
+    },
+    {
+      "panel": 8,
+      "image": "IE_U36_P08.png",
+      "speaker": [
+        "I3",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "rebut",
+        "undermine"
+      ],
+      "step1": [
+        "상대가 공격하자마자 바로 rebut하네! 말로는 못 이기겠다.",
+        "저렇게 소리만 지르면 설득력이 떨어져서 자기 주장만 undermine해요."
+      ],
+      "step2": [
+        "상대가 공격하자마자 바로 ( r____ )하네! 말로는 못 이기겠다.",
+        "저렇게 소리만 지르면 설득력이 떨어져서 자기 주장만 ( u________ )해요."
+      ],
+      "step3": [
+        "They attack, and she rebuts the argument at once!",
+        "Shouting like that only undermines his own argument."
+      ],
+      "tone": [
+        "이십 대 남자가 친구의 말솜씨에 혀를 내두르며 말하듯.",
+        "사십 대 여자 코치가 학생에게 안타까워하며 조용히 짚어 주듯."
+      ],
+      "audio": [
+        "audio/P08_a.mp3",
+        "audio/P08_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P08_a_slow.mp3",
+        "audio/P08_b_slow.mp3"
+      ],
+      "audio_sec": [
+        2.82,
+        3.19
+      ],
+      "audio_ko": "audio/ko/P08.mp3"
+    },
+    {
+      "panel": 9,
+      "image": "IE_U36_P09.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "nonetheless"
+      ],
+      "step1": "목은 쉬었어도 끝까지 할래요! 제 마지막 카드는 nonetheless예요.",
+      "step2": "목은 쉬었어도 끝까지 할래요! 제 마지막 카드는 ( n__________ )예요.",
+      "step3": "I've lost my voice. Nonetheless, I'll finish my speech!",
+      "tone": "이십 대 초반 여학생이 지쳤지만 같은 팀 오빠에게 굳은 마음으로 말하듯.",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 3.37,
+      "audio_ko": "audio/ko/P09.mp3"
+    },
+    {
+      "panel": 10,
+      "image": "IE_U36_P10.png",
+      "speaker": [
+        "I1",
+        "I3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "admittedly",
+        "granted"
+      ],
+      "step1": [
+        "자료는 우리가 밀렸잖아요, 깨끗이 인정하고 admittedly라고 썼어요.",
+        "자료에서 진 건 맞아. 근데 granted 뒤엔 꼭 하지만이 오잖아!"
+      ],
+      "step2": [
+        "자료는 우리가 밀렸잖아요, 깨끗이 인정하고 ( a_________ )라고 썼어요.",
+        "자료에서 진 건 맞아. 근데 ( g______ ) 뒤엔 꼭 하지만이 오잖아!"
+      ],
+      "step3": [
+        "Admittedly, their evidence was better than ours.",
+        "Granted, we lost on data. But we won their hearts!"
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 친한 오빠에게 솔직하게 털어놓듯.",
+        "이십 대 남자가 풀 죽은 친구를 따뜻하게 북돋아 주듯."
+      ],
+      "audio": [
+        "audio/P10_a.mp3",
+        "audio/P10_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P10_a_slow.mp3",
+        "audio/P10_b_slow.mp3"
+      ],
+      "audio_sec": [
+        2.61,
+        3.34
+      ],
+      "audio_ko": "audio/ko/P10.mp3"
+    },
+    {
+      "panel": 11,
+      "image": "IE_U36_P11.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "although"
+      ],
+      "step1": "이겼어! 겨우 한 표 차이지만, 소감에 although는 넣지 말자!",
+      "step2": "이겼어! 겨우 한 표 차이지만, 소감에 ( a_______ )는 넣지 말자!",
+      "step3": "We won, although it was only by a single vote!",
+      "tone": "이십 대 남자가 친구에게 기뻐서 펄쩍 뛰며 장난스럽게 말하듯.",
+      "audio": "audio/P11.mp3",
+      "audio_slow": "audio/P11_slow.mp3",
+      "audio_sec": 2.87,
+      "audio_ko": "audio/ko/P11.mp3"
+    },
+    {
+      "panel": 12,
+      "image": "IE_U36_P12.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "on the contrary"
+      ],
+      "step1": "토론이 싫냐고요? 완전 on the contrary예요, 더 하고 싶어요!",
+      "step2": "토론이 싫냐고요? 완전 ( o_ t__ c_______ )예요, 더 하고 싶어요!",
+      "step3": "Tired of debating? On the contrary, I want to do more!",
+      "tone": "이십 대 초반 여학생이 선생님께 눈을 반짝이며 신나서 말하듯.",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 3.27,
+      "audio_ko": "audio/ko/P12.mp3"
+    }
+  ]
+}

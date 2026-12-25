@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 8,
+    "line": "옛 벽화를 원래 모습 그대로 지키고 있어요. 영어로는?",
+    "ask": "reservation일까요? preservation일까요?",
+    "answer": "preservation",
+    "cards": [
+      {
+        "word": "preservation",
+        "meaning": "보존",
+        "nuance": "옛것을 그대로 지킬 때"
+      },
+      {
+        "word": "reservation",
+        "meaning": "예약",
+        "nuance": "자리를 미리 잡을 때"
+      }
+    ],
+    "audio": {
+      "reservation": "audio/W_reservation.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

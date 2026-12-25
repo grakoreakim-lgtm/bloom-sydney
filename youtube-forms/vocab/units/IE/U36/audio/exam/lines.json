@@ -1,0 +1,22 @@
+{
+  "E1": {
+    "text": "It could be argued that social media does more harm than good.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 3.32
+  },
+  "E2": {
+    "text": "Sales of tea rose steadily, whereas sales of coffee fell slightly.",
+    "voice": "en-GB-Chirp3-HD-Vindemiatrix",
+    "sec": 4.6
+  },
+  "E3": {
+    "text": "Despite the heavy rain, we had a wonderful time at the festival.",
+    "voice": "en-GB-Chirp3-HD-Fenrir",
+    "sec": 3.32
+  },
+  "E4": {
+    "text": "People often overlook the importance of getting enough rest during the week.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 3.58
+  }
+}

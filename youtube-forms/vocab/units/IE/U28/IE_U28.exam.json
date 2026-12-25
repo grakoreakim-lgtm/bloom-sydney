@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U28",
+  "lines": [
+    {
+      "word": "account for",
+      "panel": 3,
+      "skill": "Writing Task 1",
+      "en": "Housing accounted for 35% of total household spending in the first year.",
+      "ko": "첫해에 주거비는 전체 가계 지출의 35%를 차지했다."
+    },
+    {
+      "word": "compared with",
+      "panel": 8,
+      "skill": "Writing Task 1",
+      "en": "Only 20% of students cycled to campus, compared with 45% of staff.",
+      "ko": "학생은 20%만 자전거로 통학한 데 비해, 교직원은 45%였다."
+    },
+    {
+      "word": "a quarter",
+      "panel": 6,
+      "skill": "Writing Task 1",
+      "en": "Roughly a quarter of the electricity produced came from wind power.",
+      "ko": "생산된 전기의 약 4분의 1이 풍력에서 나왔다."
+    },
+    {
+      "word": "respectively",
+      "panel": 11,
+      "skill": "Writing Task 1",
+      "en": "Tea and coffee sales reached 40 and 55 tonnes respectively by the final year.",
+      "ko": "마지막 해에 차와 커피 판매량은 각각 40톤과 55톤에 이르렀다."
+    }
+  ]
+}

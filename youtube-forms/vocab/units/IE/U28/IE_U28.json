@@ -1,0 +1,488 @@
+{
+  "series": "IE",
+  "unit": 28,
+  "title_ko": "비교와 비율",
+  "title_en": "Comparison & Proportion",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    }
+  ],
+  "words": [
+    {
+      "word": "outnumber",
+      "pos": "v.",
+      "meaning_ko": "수가 더 많다",
+      "collocation": "heavily outnumber",
+      "panel": 1,
+      "audio_sec": 1.04,
+      "audio": "audio/W_outnumber.mp3"
+    },
+    {
+      "word": "majority",
+      "pos": "n.",
+      "meaning_ko": "대다수",
+      "collocation": "the vast majority of",
+      "panel": 2,
+      "audio_sec": 1.33,
+      "audio": "audio/W_majority.mp3"
+    },
+    {
+      "word": "fraction",
+      "pos": "n.",
+      "meaning_ko": "작은 일부",
+      "collocation": "a small fraction of",
+      "panel": 2,
+      "audio_sec": 0.94,
+      "audio": "audio/W_fraction.mp3"
+    },
+    {
+      "word": "account for",
+      "pos": "phr. v.",
+      "meaning_ko": "차지하다",
+      "collocation": "account for half of",
+      "panel": 3,
+      "audio_sec": 1.25,
+      "audio": "audio/W_account_for.mp3"
+    },
+    {
+      "word": "make up",
+      "pos": "phr. v.",
+      "meaning_ko": "이루다, 구성하다",
+      "collocation": "make up a group",
+      "panel": 4,
+      "audio_sec": 0.78,
+      "audio": "audio/W_make_up.mp3"
+    },
+    {
+      "word": "constitute",
+      "pos": "v.",
+      "meaning_ko": "구성하다",
+      "collocation": "constitute a team",
+      "panel": 4,
+      "audio_sec": 1.2,
+      "audio": "audio/W_constitute.mp3"
+    },
+    {
+      "word": "double",
+      "pos": "v.",
+      "meaning_ko": "두 배가 되다",
+      "collocation": "double in number",
+      "panel": 5,
+      "audio_sec": 0.99,
+      "audio": "audio/W_double.mp3"
+    },
+    {
+      "word": "triple",
+      "pos": "v.",
+      "meaning_ko": "세 배가 되다",
+      "collocation": "nearly triple",
+      "panel": 5,
+      "audio_sec": 0.73,
+      "audio": "audio/W_triple.mp3"
+    },
+    {
+      "word": "a quarter",
+      "pos": "n.",
+      "meaning_ko": "사분의 일",
+      "collocation": "a quarter of",
+      "panel": 6,
+      "audio_sec": 1.02,
+      "audio": "audio/W_a_quarter.mp3"
+    },
+    {
+      "word": "proportion",
+      "pos": "n.",
+      "meaning_ko": "비율",
+      "collocation": "a large proportion of",
+      "panel": 7,
+      "audio_sec": 1.12,
+      "audio": "audio/W_proportion.mp3"
+    },
+    {
+      "word": "percentage",
+      "pos": "n.",
+      "meaning_ko": "백분율, 비율",
+      "collocation": "a high percentage of",
+      "panel": 7,
+      "audio_sec": 0.94,
+      "audio": "audio/W_percentage.mp3"
+    },
+    {
+      "word": "compared with",
+      "pos": "phr.",
+      "meaning_ko": "비교해서, 비교하면",
+      "collocation": "compared with last year",
+      "panel": 8,
+      "audio_sec": 0.94,
+      "audio": "audio/W_compared_with.mp3"
+    },
+    {
+      "word": "in comparison",
+      "pos": "phr.",
+      "meaning_ko": "그에 비해",
+      "collocation": "small in comparison",
+      "panel": 9,
+      "audio_sec": 1.38,
+      "audio": "audio/W_in_comparison.mp3"
+    },
+    {
+      "word": "by contrast",
+      "pos": "phr.",
+      "meaning_ko": "반대로",
+      "collocation": "by contrast, the other",
+      "panel": 10,
+      "audio_sec": 1.25,
+      "audio": "audio/W_by_contrast.mp3"
+    },
+    {
+      "word": "respectively",
+      "pos": "adv.",
+      "meaning_ko": "각각, 순서대로",
+      "collocation": "three and five respectively",
+      "panel": 11,
+      "audio_sec": 1.2,
+      "audio": "audio/W_respectively.mp3"
+    },
+    {
+      "word": "equivalent",
+      "pos": "adj.",
+      "meaning_ko": "맞먹는, 동등한",
+      "collocation": "equivalent to",
+      "panel": 12,
+      "audio_sec": 1.07,
+      "audio": "audio/W_equivalent.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U28_P01.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "outnumber"
+      ],
+      "step1": "헐, 고양이 서른에 강아지 셋? 고양이가 강아지를 outnumber하네!",
+      "step2": "헐, 고양이 서른에 강아지 셋? 고양이가 강아지를 ( o________ )하네!",
+      "step3": "Thirty cats, three dogs? The cats outnumber the dogs!",
+      "tone": "이십 대 남자가 친구에게 고양이로 가득한 방을 보고 놀라서 말하듯.",
+      "audio_ko": "audio/ko/P01.mp3",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 3.81
+    },
+    {
+      "panel": 2,
+      "image": "IE_U28_P02.png",
+      "speaker": [
+        "I1",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "majority",
+        "fraction"
+      ],
+      "step1": [
+        "식구 열에 아홉이 고양이니까, 여기선 고양이가 majority네요!",
+        "강아지는 겨우 세 마리, 전체에서 아주 작은 fraction이에요."
+      ],
+      "step2": [
+        "식구 열에 아홉이 고양이니까, 여기선 고양이가 ( m_______ )네요!",
+        "강아지는 겨우 세 마리, 전체에서 아주 작은 ( f_______ )이에요."
+      ],
+      "step3": [
+        "Nine in ten here are cats. They are the vast majority!",
+        "Just three dogs. They're only a small fraction of the total."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 선생님께 수를 세어 보며 재미있어서 말하듯.",
+        "사십 대 여자 튜터가 학생에게 강아지들을 보며 차분하게 설명하듯."
+      ],
+      "audio_ko": "audio/ko/P02.mp3",
+      "audio": [
+        "audio/P02_a.mp3",
+        "audio/P02_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P02_a_slow.mp3",
+        "audio/P02_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.29,
+        3.21
+      ]
+    },
+    {
+      "panel": 3,
+      "image": "IE_U28_P03.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "account for"
+      ],
+      "step1": "사료 값이 지출의 절반을 먹네! 보고서엔 account for라고 쓰자.",
+      "step2": "사료 값이 지출의 절반을 먹네! 보고서엔 ( a______ f__ )라고 쓰자.",
+      "step3": "Unbelievable! Food costs account for half of all spending!",
+      "tone": "이십 대 남자가 친구에게 산처럼 쌓인 사료를 보고 놀라서 말하듯.",
+      "audio_ko": "audio/ko/P03.mp3",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 3.66
+    },
+    {
+      "panel": 4,
+      "image": "IE_U28_P04.png",
+      "speaker": [
+        "I1",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "make up",
+        "constitute"
+      ],
+      "step1": [
+        "샘, 화장 말고요! 셋이 모여 한 가족이 된다는 make up이에요.",
+        "돌보는 분, 치료하는 분, 청소하는 분이 이 팀을 constitute하죠."
+      ],
+      "step2": [
+        "샘, 화장 말고요! 셋이 모여 한 가족이 된다는 ( m___ u_ )이에요.",
+        "돌보는 분, 치료하는 분, 청소하는 분이 이 팀을 ( c_________ )하죠."
+      ],
+      "step3": [
+        "No, Sam! Not cosmetics! Three cats make up one family!",
+        "Carers, vets and cleaners constitute the shelter team."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 엉뚱하게 알아들은 친구를 웃으며 바로잡듯.",
+        "사십 대 여자 튜터가 학생에게 직원들을 소개하며 존경스럽게 말하듯."
+      ],
+      "audio_ko": "audio/ko/P04.mp3",
+      "audio": [
+        "audio/P04_a.mp3",
+        "audio/P04_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P04_a_slow.mp3",
+        "audio/P04_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.63,
+        3.32
+      ]
+    },
+    {
+      "panel": 5,
+      "image": "IE_U28_P05.png",
+      "speaker": [
+        "I3",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "double",
+        "triple"
+      ],
+      "step1": [
+        "아기 고양이가 다섯에서 열 마리가 됐어, 딱 double이 된 거야!",
+        "어머, 그래서 빨래도 한 통에서 세 통으로 triple이 됐군요!"
+      ],
+      "step2": [
+        "아기 고양이가 다섯에서 열 마리가 됐어, 딱 ( d_____ )이 된 거야!",
+        "어머, 그래서 빨래도 한 통에서 세 통으로 ( t_____ )이 됐군요!"
+      ],
+      "step3": [
+        "From five kittens to ten! The number has doubled!",
+        "So one load of washing is now three. It has tripled!"
+      ],
+      "tone": [
+        "이십 대 남자가 친구에게 새끼 고양이들을 보며 신나서 말하듯.",
+        "이십 대 초반 여학생이 친구에게 쌓인 빨래를 보고 웃으며 말하듯."
+      ],
+      "audio_ko": "audio/ko/P05.mp3",
+      "audio": [
+        "audio/P05_a.mp3",
+        "audio/P05_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P05_a_slow.mp3",
+        "audio/P05_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.03,
+        3.42
+      ]
+    },
+    {
+      "panel": 6,
+      "image": "IE_U28_P06.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "a quarter"
+      ],
+      "step1": "피자를 똑같이 넷으로 나눴으니까, 샘은 a quarter만 먹어요.",
+      "step2": "피자를 똑같이 넷으로 나눴으니까, 샘은 ( a q______ )만 먹어요.",
+      "step3": "Four equal slices, Sam, so you get a quarter of the pizza.",
+      "tone": "사십 대 여자 튜터가 학생에게 피자를 나눠 주며 장난스럽게 말하듯.",
+      "audio_ko": "audio/ko/P06.mp3",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 3.03
+    },
+    {
+      "panel": 7,
+      "image": "IE_U28_P07.png",
+      "speaker": [
+        "I1",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "proportion",
+        "percentage"
+      ],
+      "step1": [
+        "오늘은 손님 중에서 가족이 차지하는 proportion이 꽤 크네요.",
+        "백 명 중 예순 명이 입양을 원해요, 아주 높은 percentage네요."
+      ],
+      "step2": [
+        "오늘은 손님 중에서 가족이 차지하는 ( p_________ )이 꽤 크네요.",
+        "백 명 중 예순 명이 입양을 원해요, 아주 높은 ( p_________ )네요."
+      ],
+      "step3": [
+        "Families are a large proportion of today's visitors.",
+        "Sixty in a hundred want to adopt. A very high percentage!"
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 선생님께 손님들을 둘러보며 새로 알아낸 듯 말하듯.",
+        "사십 대 여자 튜터가 학생에게 기뻐하며 차분하게 말하듯."
+      ],
+      "audio_ko": "audio/ko/P07.mp3",
+      "audio": [
+        "audio/P07_a.mp3",
+        "audio/P07_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P07_a_slow.mp3",
+        "audio/P07_b_slow.mp3"
+      ],
+      "audio_sec": [
+        2.95,
+        4.47
+      ]
+    },
+    {
+      "panel": 8,
+      "image": "IE_U28_P08.png",
+      "speaker": "I1",
+      "speaker_position": "right",
+      "target_words": [
+        "compared with"
+      ],
+      "step1": "작년보다 줄이 훨씬 길죠? 작년 앞에 compared with를 붙여요.",
+      "step2": "작년보다 줄이 훨씬 길죠? 작년 앞에 ( c_______ w___ )를 붙여요.",
+      "step3": "Compared with last year, the queue is so much longer!",
+      "tone": "이십 대 초반 여학생이 친구에게 보고서 문장을 고쳐 주며 들떠서 말하듯.",
+      "audio_ko": "audio/ko/P08.mp3",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 2.82
+    },
+    {
+      "panel": 9,
+      "image": "IE_U28_P09.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "in comparison"
+      ],
+      "step1": "옆 동네는 텅 비고 우린 꽉 찼네, 이럴 때 in comparison이지!",
+      "step2": "옆 동네는 텅 비고 우린 꽉 찼네, 이럴 때 ( i_ c_________ )이지!",
+      "step3": "The other event was empty. We're packed in comparison!",
+      "tone": "이십 대 남자가 친구에게 사람들 틈에서 의기양양하게 말하듯.",
+      "audio_ko": "audio/ko/P09.mp3",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 2.93
+    },
+    {
+      "panel": 10,
+      "image": "IE_U28_P10.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "by contrast"
+      ],
+      "step1": "까망이는 숨고 하양이는 달려와요, 사이에 by contrast를 넣죠.",
+      "step2": "까망이는 숨고 하양이는 달려와요, 사이에 ( b_ c_______ )를 넣죠.",
+      "step3": "Inky hides from people. Snowy, by contrast, runs to them.",
+      "tone": "사십 대 여자 튜터가 학생들에게 두 고양이를 번갈아 보며 재미있게 말하듯.",
+      "audio_ko": "audio/ko/P10.mp3",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 4.83
+    },
+    {
+      "panel": 11,
+      "image": "IE_U28_P11.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "respectively"
+      ],
+      "step1": "까망이랑 하양이는 나이가 respectively 세 살, 다섯 살이래요.",
+      "step2": "까망이랑 하양이는 나이가 ( r___________ ) 세 살, 다섯 살이래요.",
+      "step3": "Inky and Snowy are three and five years old respectively.",
+      "tone": "이십 대 초반 여학생이 친구에게 고양이 두 마리를 소개하며 상냥하게 말하듯.",
+      "audio_ko": "audio/ko/P11.mp3",
+      "audio": "audio/P11.mp3",
+      "audio_slow": "audio/P11_slow.mp3",
+      "audio_sec": 3.27
+    },
+    {
+      "panel": 12,
+      "image": "IE_U28_P12.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "equivalent"
+      ],
+      "step1": "이 고양이, 사람 나이로 일흔이랑 equivalent하대, 내가 모실게!",
+      "step2": "이 고양이, 사람 나이로 일흔이랑 ( e_________ )하대, 내가 모실게!",
+      "step3": "She's equivalent to seventy in human years. I'll take her!",
+      "tone": "이십 대 남자가 친구에게 늙은 고양이를 안쓰럽고 다정하게 바라보며 말하듯.",
+      "audio_ko": "audio/ko/P12.mp3",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 3.4
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 1,
+    "line": "하룻밤 새 백만 명이 퍼 나른 영상이에요. 이런 영상, 영어로는?",
+    "ask": "popular일까요? viral일까요?",
+    "answer": "viral",
+    "cards": [
+      {
+        "word": "viral",
+        "meaning": "입소문으로 확 퍼진",
+        "nuance": "온라인에서 순식간에 퍼질 때"
+      },
+      {
+        "word": "popular",
+        "meaning": "인기 있는",
+        "nuance": "많은 사람이 좋아할 때"
+      }
+    ],
+    "audio": {
+      "popular": "audio/W_popular.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

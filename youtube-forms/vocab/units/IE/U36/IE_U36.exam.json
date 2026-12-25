@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U36",
+  "lines": [
+    {
+      "word": "it could be argued",
+      "panel": 3,
+      "skill": "Writing Task 2",
+      "en": "It could be argued that social media does more harm than good.",
+      "ko": "소셜 미디어는 득보다 실이 더 많다고 볼 수도 있다."
+    },
+    {
+      "word": "whereas",
+      "panel": 2,
+      "skill": "Writing Task 1",
+      "en": "Sales of tea rose steadily, whereas sales of coffee fell slightly.",
+      "ko": "차 판매량은 꾸준히 늘어난 반면, 커피 판매량은 조금 줄었다."
+    },
+    {
+      "word": "despite",
+      "panel": 1,
+      "skill": "Speaking Part 2",
+      "en": "Despite the heavy rain, we had a wonderful time at the festival.",
+      "ko": "비가 많이 왔는데도 우리는 축제에서 정말 즐거웠어요."
+    },
+    {
+      "word": "overlook",
+      "panel": 5,
+      "skill": "Speaking Part 3",
+      "en": "People often overlook the importance of getting enough rest during the week.",
+      "ko": "사람들은 평일에 충분히 쉬는 게 얼마나 중요한지 자주 놓쳐요."
+    }
+  ]
+}

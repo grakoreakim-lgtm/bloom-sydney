@@ -1,0 +1,488 @@
+{
+  "series": "IE",
+  "unit": 29,
+  "title_ko": "과정 묘사",
+  "title_en": "From Hive to Jar",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    }
+  ],
+  "words": [
+    {
+      "word": "demolish",
+      "pos": "v.",
+      "meaning_ko": "철거하다, 헐다",
+      "collocation": "demolish a building",
+      "panel": 1,
+      "audio_sec": 1.38,
+      "audio": "audio/W_demolish.mp3"
+    },
+    {
+      "word": "construct",
+      "pos": "v.",
+      "meaning_ko": "짓다, 건설하다",
+      "collocation": "construct a building",
+      "panel": 2,
+      "audio_sec": 1.02,
+      "audio": "audio/W_construct.mp3"
+    },
+    {
+      "word": "process",
+      "pos": "n.",
+      "meaning_ko": "과정",
+      "collocation": "the production process",
+      "panel": 3,
+      "audio_sec": 0.94,
+      "audio": "audio/W_process.mp3"
+    },
+    {
+      "word": "stage",
+      "pos": "n.",
+      "meaning_ko": "단계",
+      "collocation": "the first stage",
+      "panel": 3,
+      "audio_sec": 0.94,
+      "audio": "audio/W_stage.mp3"
+    },
+    {
+      "word": "initially",
+      "pos": "adv.",
+      "meaning_ko": "처음에는",
+      "collocation": "initially appear",
+      "panel": 4,
+      "audio_sec": 1.12,
+      "audio": "audio/W_initially.mp3"
+    },
+    {
+      "word": "transport",
+      "pos": "v.",
+      "meaning_ko": "운반하다, 나르다",
+      "collocation": "transport goods",
+      "panel": 5,
+      "audio_sec": 1.23,
+      "audio": "audio/W_transport.mp3"
+    },
+    {
+      "word": "subsequently",
+      "pos": "adv.",
+      "meaning_ko": "그 뒤에, 이어서",
+      "collocation": "subsequently added",
+      "panel": 6,
+      "audio_sec": 1.18,
+      "audio": "audio/W_subsequently.mp3"
+    },
+    {
+      "word": "extract",
+      "pos": "v.",
+      "meaning_ko": "뽑아내다, 추출하다",
+      "collocation": "extract honey",
+      "panel": 6,
+      "audio_sec": 1.02,
+      "audio": "audio/W_extract.mp3"
+    },
+    {
+      "word": "filter",
+      "pos": "v.",
+      "meaning_ko": "거르다, 여과하다",
+      "collocation": "filter out impurities",
+      "panel": 7,
+      "audio_sec": 0.76,
+      "audio": "audio/W_filter.mp3"
+    },
+    {
+      "word": "heat",
+      "pos": "v.",
+      "meaning_ko": "가열하다, 데우다",
+      "collocation": "heat gently",
+      "panel": 8,
+      "audio_sec": 0.84,
+      "audio": "audio/W_heat.mp3"
+    },
+    {
+      "word": "cool",
+      "pos": "v.",
+      "meaning_ko": "식히다",
+      "collocation": "cool rapidly",
+      "panel": 8,
+      "audio_sec": 0.84,
+      "audio": "audio/W_cool.mp3"
+    },
+    {
+      "word": "package",
+      "pos": "v.",
+      "meaning_ko": "포장하다",
+      "collocation": "package the product",
+      "panel": 9,
+      "audio_sec": 1.1,
+      "audio": "audio/W_package.mp3"
+    },
+    {
+      "word": "finally",
+      "pos": "adv.",
+      "meaning_ko": "마지막으로",
+      "collocation": "and finally",
+      "panel": 9,
+      "audio_sec": 0.86,
+      "audio": "audio/W_finally.mp3"
+    },
+    {
+      "word": "distribute",
+      "pos": "v.",
+      "meaning_ko": "나눠 주다, 유통하다",
+      "collocation": "distribute goods",
+      "panel": 10,
+      "audio_sec": 1.04,
+      "audio": "audio/W_distribute.mp3"
+    },
+    {
+      "word": "convert",
+      "pos": "v.",
+      "meaning_ko": "바꾸다, 전환하다",
+      "collocation": "convert A into B",
+      "panel": 11,
+      "audio_sec": 0.84,
+      "audio": "audio/W_convert.mp3"
+    },
+    {
+      "word": "cycle",
+      "pos": "n.",
+      "meaning_ko": "순환, 주기",
+      "collocation": "a natural cycle",
+      "panel": 12,
+      "audio_sec": 0.81,
+      "audio": "audio/W_cycle.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U29_P01.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "demolish"
+      ],
+      "step1": "우와, 쾅쾅! 삼촌네 낡은 창고를 다 부숴서 demolish했어!",
+      "step2": "우와, 쾅쾅! 삼촌네 낡은 창고를 다 부숴서 ( d_______ )했어!",
+      "step3": "Bang! They had to demolish the old shed. It's just rubble.",
+      "tone": "이십 대 남자가 친구에게 무너지는 창고를 보며 신나서 말하듯.",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 3.63,
+      "audio_ko": "audio/ko/P01.mp3"
+    },
+    {
+      "panel": 2,
+      "image": "IE_U29_P02.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "construct"
+      ],
+      "step1": "어머, 빈터에 벽돌을 쌓아서 새 공방을 construct하고 있네요!",
+      "step2": "어머, 빈터에 벽돌을 쌓아서 새 공방을 ( c________ )하고 있네요!",
+      "step3": "Brick by brick! They're going to construct a new workshop.",
+      "tone": "이십 대 초반 여학생이 선생님께 올라가는 벽을 보며 반가워서 말하듯.",
+      "audio": "audio/P02.mp3",
+      "audio_slow": "audio/P02_slow.mp3",
+      "audio_sec": 3.11,
+      "audio_ko": "audio/ko/P02.mp3"
+    },
+    {
+      "panel": 3,
+      "image": "IE_U29_P03.png",
+      "speaker": [
+        "I2",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "process",
+        "stage"
+      ],
+      "step1": [
+        "벌집에서 꿀병까지, 꿀이 만들어지는 process를 다 보여 줄게요.",
+        "네! 하나씩 차례로 적을게요, 맨 첫 번째 stage가 뭐예요?"
+      ],
+      "step2": [
+        "벌집에서 꿀병까지, 꿀이 만들어지는 ( p______ )를 다 보여 줄게요.",
+        "네! 하나씩 차례로 적을게요, 맨 첫 번째 ( s____ )가 뭐예요?"
+      ],
+      "step3": [
+        "From hive to jar, I'll show you the whole process.",
+        "I'll note every step. What happens in the first stage?"
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 학생들에게 긴 작업대를 가리키며 다정하게 설명하듯.",
+        "이십 대 초반 여학생이 선생님께 수첩을 펴 들고 의욕 있게 묻듯."
+      ],
+      "audio": [
+        "audio/P03_a.mp3",
+        "audio/P03_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P03_a_slow.mp3",
+        "audio/P03_b_slow.mp3"
+      ],
+      "audio_sec": [
+        2.53,
+        3.08
+      ],
+      "audio_ko": "audio/ko/P03.mp3"
+    },
+    {
+      "panel": 4,
+      "image": "IE_U29_P04.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "initially"
+      ],
+      "step1": "꿀은 initially 물처럼 묽어요, 시간이 지나야 걸쭉해지죠.",
+      "step2": "꿀은 ( i________ ) 물처럼 묽어요, 시간이 지나야 걸쭉해지죠.",
+      "step3": "Initially, it's as thin as water. It thickens over time.",
+      "tone": "사십 대 여자 튜터가 학생들에게 숟가락을 들어 보이며 차분하게 설명하듯.",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 3.66,
+      "audio_ko": "audio/ko/P04.mp3"
+    },
+    {
+      "panel": 5,
+      "image": "IE_U29_P05.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "transport"
+      ],
+      "step1": "벌집이 꽉 찼어! 수레에 실어서 공방까지 transport하자!",
+      "step2": "벌집이 꽉 찼어! 수레에 실어서 공방까지 ( t________ )하자!",
+      "step3": "The combs are full! Let's transport them to the workshop.",
+      "tone": "이십 대 남자가 친구에게 수레를 밀며 기운차게 말하듯.",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 3.21,
+      "audio_ko": "audio/ko/P05.mp3"
+    },
+    {
+      "panel": 6,
+      "image": "IE_U29_P06.png",
+      "speaker": [
+        "I2",
+        "I3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "subsequently",
+        "extract"
+      ],
+      "step1": [
+        "벌집을 먼저 옮겨 놓고, subsequently 이 통에 넣어 돌려요.",
+        "와, 빙빙 돌려서 벌집에서 꿀만 쏙 extract했어!"
+      ],
+      "step2": [
+        "벌집을 먼저 옮겨 놓고, ( s___________ ) 이 통에 넣어 돌려요.",
+        "와, 빙빙 돌려서 벌집에서 꿀만 쏙 ( e______ )했어!"
+      ],
+      "step3": [
+        "The combs are moved in and subsequently spun in this drum.",
+        "Round and round! We extract honey from the comb like this."
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 학생들에게 다음 순서를 차근차근 알려 주듯.",
+        "이십 대 남자가 친구에게 쏟아지는 꿀을 보고 감탄해서 말하듯."
+      ],
+      "audio": [
+        "audio/P06_a.mp3",
+        "audio/P06_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P06_a_slow.mp3",
+        "audio/P06_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.68,
+        3.34
+      ],
+      "audio_ko": "audio/ko/P06.mp3"
+    },
+    {
+      "panel": 7,
+      "image": "IE_U29_P07.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "filter"
+      ],
+      "step1": "촘촘한 망에 filter했더니, 찌꺼기는 걸리고 맑은 꿀만 나와요!",
+      "step2": "촘촘한 망에 ( f_____ )했더니, 찌꺼기는 걸리고 맑은 꿀만 나와요!",
+      "step3": "We filter the honey through a mesh to remove bits of wax.",
+      "tone": "이십 대 초반 여학생이 선생님께 맑아진 꿀을 보고 뿌듯하게 말하듯.",
+      "audio": "audio/P07.mp3",
+      "audio_slow": "audio/P07_slow.mp3",
+      "audio_sec": 2.93,
+      "audio_ko": "audio/ko/P07.mp3"
+    },
+    {
+      "panel": 8,
+      "image": "IE_U29_P08.png",
+      "speaker": [
+        "I2",
+        "I3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "heat",
+        "cool"
+      ],
+      "step1": [
+        "딱딱하게 굳은 꿀은 약한 불에 살살 heat해서 녹여요.",
+        "앗, 뜨거워! 병에 담기 전에 얼음물로 cool부터 하자."
+      ],
+      "step2": [
+        "딱딱하게 굳은 꿀은 약한 불에 살살 ( h___ )해서 녹여요.",
+        "앗, 뜨거워! 병에 담기 전에 얼음물로 ( c___ )부터 하자."
+      ],
+      "step3": [
+        "The honey has set, so we heat it gently until it melts.",
+        "Ouch, hot! Let's cool it in iced water before we jar it."
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 학생들에게 냄비를 저으며 침착하게 알려 주듯.",
+        "이십 대 남자가 친구에게 뜨거운 냄비에 놀라서 말하듯."
+      ],
+      "audio": [
+        "audio/P08_a.mp3",
+        "audio/P08_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P08_a_slow.mp3",
+        "audio/P08_b_slow.mp3"
+      ],
+      "audio_sec": [
+        4.05,
+        3.55
+      ],
+      "audio_ko": "audio/ko/P08.mp3"
+    },
+    {
+      "panel": 9,
+      "image": "IE_U29_P09.png",
+      "speaker": [
+        "I1",
+        "I3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "package",
+        "finally"
+      ],
+      "step1": [
+        "깨지지 않게 짚을 깔고 상자에 담아서 예쁘게 package했어요.",
+        "뽑고, 거르고, 담고, finally 리본만 묶으면 끝이야!"
+      ],
+      "step2": [
+        "깨지지 않게 짚을 깔고 상자에 담아서 예쁘게 ( p______ )했어요.",
+        "뽑고, 거르고, 담고, ( f______ ) 리본만 묶으면 끝이야!"
+      ],
+      "step3": [
+        "We package the jars in boxes with straw, so they're safe.",
+        "Spin it, filter it, jar it and, finally, tie the ribbon!"
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 친구에게 완성된 상자를 보이며 뿌듯하게 말하듯.",
+        "이십 대 남자가 친구에게 마지막 상자를 앞에 두고 홀가분하게 말하듯."
+      ],
+      "audio": [
+        "audio/P09_a.mp3",
+        "audio/P09_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P09_a_slow.mp3",
+        "audio/P09_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.47,
+        4.21
+      ],
+      "audio_ko": "audio/ko/P09.mp3"
+    },
+    {
+      "panel": 10,
+      "image": "IE_U29_P10.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "distribute"
+      ],
+      "step1": "시장에도, 빵집에도, 학교에도! 꿀을 골고루 distribute하자!",
+      "step2": "시장에도, 빵집에도, 학교에도! 꿀을 골고루 ( d_________ )하자!",
+      "step3": "The market, bakery and school! Let's distribute the jars.",
+      "tone": "이십 대 남자가 친구에게 상자를 들고 신나서 외치듯.",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 3.27,
+      "audio_ko": "audio/ko/P10.mp3"
+    },
+    {
+      "panel": 11,
+      "image": "IE_U29_P11.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "convert"
+      ],
+      "step1": "어머, 버릴 뻔한 밀랍 찌꺼기를 양초로 싹 convert했어요!",
+      "step2": "어머, 버릴 뻔한 밀랍 찌꺼기를 양초로 싹 ( c______ )했어요!",
+      "step3": "We can convert leftover wax into candles. Nothing's wasted!",
+      "tone": "이십 대 초반 여학생이 선생님께 완성된 양초를 들고 신기해서 말하듯.",
+      "audio": "audio/P11.mp3",
+      "audio_slow": "audio/P11_slow.mp3",
+      "audio_sec": 4.02,
+      "audio_ko": "audio/ko/P11.mp3"
+    },
+    {
+      "panel": 12,
+      "image": "IE_U29_P12.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "cycle"
+      ],
+      "step1": "벌은 꽃을 피우고 꽃은 벌을 먹이고, 끝없이 도는 cycle이에요.",
+      "step2": "벌은 꽃을 피우고 꽃은 벌을 먹이고, 끝없이 도는 ( c____ )이에요.",
+      "step3": "Bees help flowers, flowers feed bees: a natural cycle.",
+      "tone": "사십 대 여자 튜터가 학생들에게 들판을 바라보며 따뜻하게 말하듯.",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 4.6,
+      "audio_ko": "audio/ko/P12.mp3"
+    }
+  ]
+}

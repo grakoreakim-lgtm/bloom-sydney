@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 12,
+    "line": "착실하게 지내서 형기를 다 안 채우고 일찍 나왔어요. 영어로는?",
+    "ask": "patrol일까요? parole일까요?",
+    "answer": "parole",
+    "cards": [
+      {
+        "word": "parole",
+        "meaning": "가석방",
+        "nuance": "형기 전에 조건부로 풀려날 때"
+      },
+      {
+        "word": "patrol",
+        "meaning": "순찰, 순찰하다",
+        "nuance": "동네를 돌며 살필 때"
+      }
+    ],
+    "audio": {
+      "patrol": "audio/W_patrol.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

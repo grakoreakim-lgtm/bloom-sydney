@@ -1,0 +1,491 @@
+{
+  "series": "IE",
+  "unit": 22,
+  "title_ko": "엄격한 처벌 vs. 범죄 원인 해결",
+  "title_en": "Justice & Punishment",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    }
+  ],
+  "ko_ipa": {
+    "cybercrime": "ˈsaɪbərˌkraɪm"
+  },
+  "words": [
+    {
+      "word": "deterrent",
+      "pos": "n.",
+      "meaning_ko": "억제책, 막는 힘",
+      "collocation": "a strong deterrent",
+      "panel": 1,
+      "audio_sec": 1.02,
+      "audio": "audio/W_deterrent.mp3"
+    },
+    {
+      "word": "cybercrime",
+      "pos": "n.",
+      "meaning_ko": "사이버 범죄",
+      "collocation": "fight cybercrime",
+      "panel": 2,
+      "audio_sec": 1.18,
+      "audio": "audio/W_cybercrime.mp3"
+    },
+    {
+      "word": "white-collar",
+      "pos": "adj.",
+      "meaning_ko": "화이트칼라의, 사무직의",
+      "collocation": "white-collar crime",
+      "panel": 2,
+      "audio_sec": 1.04,
+      "audio": "audio/W_white-collar.mp3"
+    },
+    {
+      "word": "surveillance",
+      "pos": "n.",
+      "meaning_ko": "감시",
+      "collocation": "increase surveillance",
+      "panel": 3,
+      "audio_sec": 1.28,
+      "audio": "audio/W_surveillance.mp3"
+    },
+    {
+      "word": "enforce",
+      "pos": "v.",
+      "meaning_ko": "집행하다, 지키게 하다",
+      "collocation": "enforce the law",
+      "panel": 4,
+      "audio_sec": 1.15,
+      "audio": "audio/W_enforce.mp3"
+    },
+    {
+      "word": "judiciary",
+      "pos": "n.",
+      "meaning_ko": "사법부",
+      "collocation": "an independent judiciary",
+      "panel": 5,
+      "audio_sec": 1.28,
+      "audio": "audio/W_judiciary.mp3"
+    },
+    {
+      "word": "verdict",
+      "pos": "n.",
+      "meaning_ko": "평결, 판결",
+      "collocation": "reach a verdict",
+      "panel": 5,
+      "audio_sec": 0.89,
+      "audio": "audio/W_verdict.mp3"
+    },
+    {
+      "word": "incarceration",
+      "pos": "n.",
+      "meaning_ko": "수감, 감금",
+      "collocation": "long-term incarceration",
+      "panel": 6,
+      "audio_sec": 1.49,
+      "audio": "audio/W_incarceration.mp3"
+    },
+    {
+      "word": "capital punishment",
+      "pos": "n.",
+      "meaning_ko": "사형",
+      "collocation": "debate capital punishment",
+      "panel": 7,
+      "audio_sec": 1.36,
+      "audio": "audio/W_capital_punishment.mp3"
+    },
+    {
+      "word": "punitive",
+      "pos": "adj.",
+      "meaning_ko": "처벌 위주의",
+      "collocation": "a punitive approach",
+      "panel": 7,
+      "audio_sec": 1.07,
+      "audio": "audio/W_punitive.mp3"
+    },
+    {
+      "word": "reoffend",
+      "pos": "v.",
+      "meaning_ko": "다시 죄를 짓다",
+      "collocation": "likely to reoffend",
+      "panel": 8,
+      "audio_sec": 1.2,
+      "audio": "audio/W_reoffend.mp3"
+    },
+    {
+      "word": "poverty",
+      "pos": "n.",
+      "meaning_ko": "가난, 빈곤",
+      "collocation": "live in poverty",
+      "panel": 9,
+      "audio_sec": 0.94,
+      "audio": "audio/W_poverty.mp3"
+    },
+    {
+      "word": "inequality",
+      "pos": "n.",
+      "meaning_ko": "불평등",
+      "collocation": "income inequality",
+      "panel": 9,
+      "audio_sec": 1.23,
+      "audio": "audio/W_inequality.mp3"
+    },
+    {
+      "word": "root cause",
+      "pos": "n.",
+      "meaning_ko": "근본 원인",
+      "collocation": "tackle the root cause",
+      "panel": 10,
+      "audio_sec": 1.38,
+      "audio": "audio/W_root_cause.mp3"
+    },
+    {
+      "word": "rehabilitate",
+      "pos": "v.",
+      "meaning_ko": "교화하다, 재활시키다",
+      "collocation": "rehabilitate prisoners",
+      "panel": 11,
+      "audio_sec": 1.28,
+      "audio": "audio/W_rehabilitate.mp3"
+    },
+    {
+      "word": "parole",
+      "pos": "n.",
+      "meaning_ko": "가석방",
+      "collocation": "released on parole",
+      "panel": 12,
+      "audio_sec": 0.99,
+      "audio": "audio/W_parole.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U22_P01.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "deterrent"
+      ],
+      "step1": "벌이 무서워야 나쁜 짓을 안 하지! 센 벌이 최고의 deterrent야.",
+      "step2": "벌이 무서워야 나쁜 짓을 안 하지! 센 벌이 최고의 ( d________ )야.",
+      "step3": "Tough sentences scare people. They're a strong deterrent.",
+      "tone": "이십 대 남자가 토론 무대에서 자신만만하게 주장하듯.",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 3.32,
+      "audio_ko": "audio/ko/P01.mp3"
+    },
+    {
+      "panel": 2,
+      "image": "IE_U22_P02.png",
+      "speaker": [
+        "I1",
+        "I3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "cybercrime",
+        "white-collar"
+      ],
+      "step1": [
+        "칼 든 강도만 있나요? 컴퓨터로 돈을 빼 가는 cybercrime도 있죠.",
+        "양복 입고 사무실에서 회삿돈 빼돌리는 white-collar 범죄도 있고!"
+      ],
+      "step2": [
+        "칼 든 강도만 있나요? 컴퓨터로 돈을 빼 가는 ( c_________ )도 있죠.",
+        "양복 입고 사무실에서 회삿돈 빼돌리는 ( w___________ ) 범죄도 있고!"
+      ],
+      "step3": [
+        "Not all thieves carry knives. Cybercrime is rising fast.",
+        "And office workers steal too. That's white-collar crime!"
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 토론에서 또박또박 되받아치듯.",
+        "이십 대 남자가 토론에서 화를 내며 맞장구치듯."
+      ],
+      "audio": [
+        "audio/P02_a.mp3",
+        "audio/P02_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P02_a_slow.mp3",
+        "audio/P02_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.76,
+        3.45
+      ],
+      "audio_ko": "audio/ko/P02.mp3"
+    },
+    {
+      "panel": 3,
+      "image": "IE_U22_P03.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "surveillance"
+      ],
+      "step1": "골목마다 카메라를 달아서 지켜보자! surveillance를 늘리는 거야.",
+      "step2": "골목마다 카메라를 달아서 지켜보자! ( s___________ )를 늘리는 거야.",
+      "step3": "Put cameras on every corner! Let's increase surveillance.",
+      "tone": "이십 대 남자가 좋은 생각이 났다는 듯 신나게 말하듯.",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 3.13,
+      "audio_ko": "audio/ko/P03.mp3"
+    },
+    {
+      "panel": 4,
+      "image": "IE_U22_P04.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "enforce"
+      ],
+      "step1": "규칙만 만들면 뭐 해요, 아무도 안 지키는데. 제대로 enforce해야죠.",
+      "step2": "규칙만 만들면 뭐 해요, 아무도 안 지키는데. 제대로 ( e______ )해야죠.",
+      "step3": "Laws are useless if nobody follows them. Enforce the law!",
+      "tone": "이십 대 초반 여학생이 답답해하며 따지듯.",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 3.79,
+      "audio_ko": "audio/ko/P04.mp3"
+    },
+    {
+      "panel": 5,
+      "image": "IE_U22_P05.png",
+      "speaker": [
+        "I2",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "judiciary",
+        "verdict"
+      ],
+      "step1": [
+        "대통령도 판사한테 이래라저래라 못 해요, judiciary는 독립돼 있죠.",
+        "쉿! 유죄일까요, 무죄일까요? 이제 곧 verdict가 나와요."
+      ],
+      "step2": [
+        "대통령도 판사한테 이래라저래라 못 해요, ( j________ )는 독립돼 있죠.",
+        "쉿! 유죄일까요, 무죄일까요? 이제 곧 ( v______ )가 나와요."
+      ],
+      "step3": [
+        "Judges obey no politician. It's an independent judiciary.",
+        "Guilty or not guilty? The jury will reach a verdict soon."
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 법정에서 학생에게 나직하게 설명하듯.",
+        "이십 대 초반 여학생이 법정에서 숨죽이고 속삭이듯."
+      ],
+      "audio": [
+        "audio/P05_a.mp3",
+        "audio/P05_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P05_a_slow.mp3",
+        "audio/P05_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.89,
+        3.45
+      ],
+      "audio_ko": "audio/ko/P05.mp3"
+    },
+    {
+      "panel": 6,
+      "image": "IE_U22_P06.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "incarceration"
+      ],
+      "step1": "좁은 방에 갇혀서 십 년이라니, 이런 incarceration이 답일까요?",
+      "step2": "좁은 방에 갇혀서 십 년이라니, 이런 ( i____________ )이 답일까요?",
+      "step3": "Ten years in here? Is long-term incarceration the answer?",
+      "tone": "이십 대 초반 여학생이 감방 앞에서 무거운 마음으로 묻듯.",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 3.74,
+      "audio_ko": "audio/ko/P06.mp3"
+    },
+    {
+      "panel": 7,
+      "image": "IE_U22_P07.png",
+      "speaker": [
+        "I2",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "capital punishment",
+        "punitive"
+      ],
+      "step1": [
+        "목숨을 빼앗는 capital punishment는 지금도 찬반이 팽팽해요.",
+        "가르치는 건 없고 혼내기만 하네요, 너무 punitive한 방식이에요."
+      ],
+      "step2": [
+        "목숨을 빼앗는 ( c______ p_________ )는 지금도 찬반이 팽팽해요.",
+        "가르치는 건 없고 혼내기만 하네요, 너무 ( p_______ )한 방식이에요."
+      ],
+      "step3": [
+        "People still debate capital punishment, the death penalty.",
+        "It teaches nothing. It's a purely punitive approach."
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 전시실에서 학생에게 조용하고 진지하게 말하듯.",
+        "이십 대 초반 여학생이 옛 물건을 보며 못마땅해하며 말하듯."
+      ],
+      "audio": [
+        "audio/P07_a.mp3",
+        "audio/P07_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P07_a_slow.mp3",
+        "audio/P07_b_slow.mp3"
+      ],
+      "audio_sec": [
+        2.93,
+        3.19
+      ],
+      "audio_ko": "audio/ko/P07.mp3"
+    },
+    {
+      "panel": 8,
+      "image": "IE_U22_P08.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "reoffend"
+      ],
+      "step1": "나온 지 한 달 만에 또 훔치다 잡혔대! 벌을 줘도 reoffend하네.",
+      "step2": "나온 지 한 달 만에 또 훔치다 잡혔대! 벌을 줘도 ( r_______ )하네.",
+      "step3": "Out for a month, and caught again! Many people reoffend.",
+      "tone": "이십 대 남자가 소식을 듣고 어이없고 당황해서 말하듯.",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 3.5,
+      "audio_ko": "audio/ko/P08.mp3"
+    },
+    {
+      "panel": 9,
+      "image": "IE_U22_P09.png",
+      "speaker": [
+        "I1",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "poverty",
+        "inequality"
+      ],
+      "step1": [
+        "사흘을 굶다가 빵을 훔쳤대요, 결국 poverty가 문제였네요.",
+        "길 이쪽은 저택, 저쪽은 판잣집이에요, inequality가 정말 심하죠."
+      ],
+      "step2": [
+        "사흘을 굶다가 빵을 훔쳤대요, 결국 ( p______ )가 문제였네요.",
+        "길 이쪽은 저택, 저쪽은 판잣집이에요, ( i_________ )가 정말 심하죠."
+      ],
+      "step3": [
+        "He hadn't eaten for days. Many families live in poverty.",
+        "Mansions here, shacks there. Income inequality is severe."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 사정을 알고 안타까워하며 말하듯.",
+        "사십 대 여자 튜터가 길 양쪽을 가리키며 차분하게 설명하듯."
+      ],
+      "audio": [
+        "audio/P09_a.mp3",
+        "audio/P09_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P09_a_slow.mp3",
+        "audio/P09_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.66,
+        4.15
+      ],
+      "audio_ko": "audio/ko/P09.mp3"
+    },
+    {
+      "panel": 10,
+      "image": "IE_U22_P10.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "root cause"
+      ],
+      "step1": "잎만 뜯으니까 잡초가 또 나네! 범죄도 root cause를 뽑아야 해.",
+      "step2": "잎만 뜯으니까 잡초가 또 나네! 범죄도 ( r___ c____ )를 뽑아야 해.",
+      "step3": "Weeds grow back! We have to tackle the root cause of crime.",
+      "tone": "이십 대 남자가 잡초를 뽑다가 문득 깨달은 듯.",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 3.53,
+      "audio_ko": "audio/ko/P10.mp3"
+    },
+    {
+      "panel": 11,
+      "image": "IE_U22_P11.png",
+      "speaker": "I2",
+      "speaker_position": "left",
+      "target_words": [
+        "rehabilitate"
+      ],
+      "step1": "벌만 주지 않고 빵 굽는 법도 가르쳐요, rehabilitate하는 거죠.",
+      "step2": "벌만 주지 않고 빵 굽는 법도 가르쳐요, ( r___________ )하는 거죠.",
+      "step3": "Teach them a trade! That's how to rehabilitate prisoners.",
+      "tone": "사십 대 여자 튜터가 작업장을 보여 주며 따뜻하게 설명하듯.",
+      "audio": "audio/P11.mp3",
+      "audio_slow": "audio/P11_slow.mp3",
+      "audio_sec": 3.76,
+      "audio_ko": "audio/ko/P11.mp3"
+    },
+    {
+      "panel": 12,
+      "image": "IE_U22_P12.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "parole"
+      ],
+      "step1": "착실하게 지내서 이 년 일찍 나왔대! parole 받고 빵집을 열었네.",
+      "step2": "착실하게 지내서 이 년 일찍 나왔대! ( p_____ ) 받고 빵집을 열었네.",
+      "step3": "He was released on parole two years early. Now he bakes!",
+      "tone": "이십 대 남자가 친구에게 반가운 소식을 전하듯 밝게.",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 3.19,
+      "audio_ko": "audio/ko/P12.mp3"
+    }
+  ]
+}

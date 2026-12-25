@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U18",
+  "lines": [
+    {
+      "word": "life expectancy",
+      "panel": 7,
+      "skill": "Writing Task 1",
+      "en": "Life expectancy rose steadily in all three countries over the period shown.",
+      "ko": "표시된 기간에 세 나라 모두 기대 수명이 꾸준히 늘었다."
+    },
+    {
+      "word": "sedentary",
+      "panel": 1,
+      "skill": "Writing Task 2",
+      "en": "Office workers with sedentary lifestyles are more likely to develop health problems.",
+      "ko": "주로 앉아서 지내는 사무직은 건강 문제가 생길 가능성이 더 크다."
+    },
+    {
+      "word": "preventive",
+      "panel": 8,
+      "skill": "Writing Task 2",
+      "en": "Investing in preventive care can reduce the long-term cost of treating illness.",
+      "ko": "예방 진료에 투자하면 장기적으로 병을 치료하는 비용을 줄일 수 있다."
+    },
+    {
+      "word": "awareness",
+      "panel": 12,
+      "skill": "Speaking Part 3",
+      "en": "Schools can raise awareness of healthy eating by teaching children to cook.",
+      "ko": "학교는 요리를 가르쳐서 건강한 식습관에 대한 인식을 높일 수 있어요."
+    }
+  ]
+}

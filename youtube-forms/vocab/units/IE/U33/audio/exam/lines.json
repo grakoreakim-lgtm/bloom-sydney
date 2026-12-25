@@ -1,0 +1,22 @@
+{
+  "E1": {
+    "text": "A lack of affordable housing can lead to overcrowding in large cities.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 4.05
+  },
+  "E2": {
+    "text": "Heavy traffic contributes to poor air quality in many urban areas.",
+    "voice": "en-GB-Chirp3-HD-Vindemiatrix",
+    "sec": 4.05
+  },
+  "E3": {
+    "text": "One serious consequence of sleeping too little is a lack of concentration.",
+    "voice": "en-GB-Chirp3-HD-Fenrir",
+    "sec": 4.44
+  },
+  "E4": {
+    "text": "I'd say social media has had a huge impact on how we communicate.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 3.71
+  }
+}

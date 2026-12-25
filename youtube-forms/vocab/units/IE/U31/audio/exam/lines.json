@@ -1,0 +1,22 @@
+{
+  "E1": {
+    "text": "The bar chart compares the amount of time that four age groups spent reading.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 3.89
+  },
+  "E2": {
+    "text": "Over the period shown, car ownership rose steadily in all three countries.",
+    "voice": "en-GB-Chirp3-HD-Vindemiatrix",
+    "sec": 4.44
+  },
+  "E3": {
+    "text": "The number of bus passengers followed a similar upward trend until 2015.",
+    "voice": "en-GB-Chirp3-HD-Fenrir",
+    "sec": 4.68
+  },
+  "E4": {
+    "text": "Tea and coffee accounted for 40% and 25% of total sales respectively.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 5.28
+  }
+}

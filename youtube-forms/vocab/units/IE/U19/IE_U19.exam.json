@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U19",
+  "lines": [
+    {
+      "word": "stigma",
+      "panel": 5,
+      "skill": "Writing Task 2",
+      "en": "The stigma attached to mental illness prevents many people from seeking help.",
+      "ko": "정신 질환에 대한 낙인 때문에 많은 사람이 도움을 청하지 못한다."
+    },
+    {
+      "word": "cope",
+      "panel": 11,
+      "skill": "Speaking Part 1",
+      "en": "I usually cope with stress by going for a long walk after work.",
+      "ko": "저는 보통 퇴근 후에 오래 걸으면서 스트레스를 다스려요."
+    },
+    {
+      "word": "burnout",
+      "panel": 3,
+      "skill": "Speaking Part 3",
+      "en": "Employers should do more to prevent burnout among their overworked staff.",
+      "ko": "회사는 과로하는 직원들이 번아웃을 겪지 않게 더 노력해야 해요."
+    },
+    {
+      "word": "well-being",
+      "panel": 12,
+      "skill": "Writing Task 2",
+      "en": "Regular exercise has a positive effect on both physical and mental well-being.",
+      "ko": "규칙적인 운동은 몸과 마음의 건강 모두에 좋은 영향을 준다."
+    }
+  ]
+}

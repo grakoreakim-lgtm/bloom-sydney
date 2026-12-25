@@ -1,0 +1,498 @@
+{
+  "series": "IE",
+  "unit": 21,
+  "title_ko": "청소년 범죄 예방과 교화 시스템",
+  "title_en": "Juvenile Crime",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    },
+    {
+      "id": "boy",
+      "name": "Teen boy",
+      "voice": "en-US teenage male, shy"
+    },
+    {
+      "id": "female",
+      "name": "Judge",
+      "voice": "en-US adult female, firm"
+    }
+  ],
+  "words": [
+    {
+      "word": "offender",
+      "pos": "n.",
+      "meaning_ko": "범법자, 위반자",
+      "collocation": "a young offender",
+      "panel": 1,
+      "audio_sec": 1.07,
+      "audio": "audio/W_offender.mp3"
+    },
+    {
+      "word": "peer pressure",
+      "pos": "n.",
+      "meaning_ko": "또래 압력",
+      "collocation": "give in to peer pressure",
+      "panel": 2,
+      "audio_sec": 1.28,
+      "audio": "audio/W_peer_pressure.mp3"
+    },
+    {
+      "word": "delinquency",
+      "pos": "n.",
+      "meaning_ko": "비행, 탈선",
+      "collocation": "youth delinquency",
+      "panel": 2,
+      "audio_sec": 1.2,
+      "audio": "audio/W_delinquency.mp3"
+    },
+    {
+      "word": "juvenile",
+      "pos": "adj.",
+      "meaning_ko": "청소년의",
+      "collocation": "a juvenile court",
+      "panel": 3,
+      "audio_sec": 1.28,
+      "audio": "audio/W_juvenile.mp3"
+    },
+    {
+      "word": "neglect",
+      "pos": "n.",
+      "meaning_ko": "방치, 돌보지 않음",
+      "collocation": "child neglect",
+      "panel": 4,
+      "audio_sec": 0.97,
+      "audio": "audio/W_neglect.mp3"
+    },
+    {
+      "word": "upbringing",
+      "pos": "n.",
+      "meaning_ko": "성장 환경, 양육",
+      "collocation": "a difficult upbringing",
+      "panel": 4,
+      "audio_sec": 0.94,
+      "audio": "audio/W_upbringing.mp3"
+    },
+    {
+      "word": "community service",
+      "pos": "n.",
+      "meaning_ko": "사회봉사",
+      "collocation": "do community service",
+      "panel": 5,
+      "audio_sec": 1.25,
+      "audio": "audio/W_community_service.mp3"
+    },
+    {
+      "word": "lenient",
+      "pos": "adj.",
+      "meaning_ko": "관대한",
+      "collocation": "a lenient sentence",
+      "panel": 6,
+      "audio_sec": 1.12,
+      "audio": "audio/W_lenient.mp3"
+    },
+    {
+      "word": "deter",
+      "pos": "v.",
+      "meaning_ko": "단념하게 하다, 막다",
+      "collocation": "deter others",
+      "panel": 6,
+      "audio_sec": 1.18,
+      "audio": "audio/W_deter.mp3"
+    },
+    {
+      "word": "root cause",
+      "pos": "n.",
+      "meaning_ko": "근본 원인",
+      "collocation": "address the root cause",
+      "panel": 7,
+      "audio_sec": 1.2,
+      "audio": "audio/W_root_cause.mp3"
+    },
+    {
+      "word": "counseling",
+      "pos": "n.",
+      "meaning_ko": "상담",
+      "collocation": "counseling sessions",
+      "panel": 8,
+      "audio_sec": 0.99,
+      "audio": "audio/W_counseling.mp3"
+    },
+    {
+      "word": "rehabilitate",
+      "pos": "v.",
+      "meaning_ko": "교화하다, 재활시키다",
+      "collocation": "rehabilitate young people",
+      "panel": 9,
+      "audio_sec": 1.33,
+      "audio": "audio/W_rehabilitate.mp3"
+    },
+    {
+      "word": "recidivism",
+      "pos": "n.",
+      "meaning_ko": "재범",
+      "collocation": "reduce recidivism",
+      "panel": 10,
+      "audio_sec": 1.12,
+      "audio": "audio/W_recidivism.mp3"
+    },
+    {
+      "word": "reform",
+      "pos": "n.",
+      "meaning_ko": "개혁",
+      "collocation": "justice reform",
+      "panel": 10,
+      "audio_sec": 1.15,
+      "audio": "audio/W_reform.mp3"
+    },
+    {
+      "word": "reintegrate",
+      "pos": "v.",
+      "meaning_ko": "다시 어울리다, 복귀하다",
+      "collocation": "reintegrate into school",
+      "panel": 11,
+      "audio_sec": 1.18,
+      "audio": "audio/W_reintegrate.mp3"
+    },
+    {
+      "word": "mentor",
+      "pos": "n.",
+      "meaning_ko": "멘토, 조언자",
+      "collocation": "become a mentor",
+      "panel": 12,
+      "audio_sec": 1.15,
+      "audio": "audio/W_mentor.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U21_P01.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "offender"
+      ],
+      "step1": "가게 유리창을 깬 offender를 잡았대, 겨우 열다섯 살이래!",
+      "step2": "가게 유리창을 깬 ( o_______ )를 잡았대, 겨우 열다섯 살이래!",
+      "step3": "They caught the young offender. He's only fifteen!",
+      "tone": "이십 대 남자가 친구에게 놀라운 소식을 전하듯.",
+      "audio_ko": "audio/ko/P01.mp3",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 3.0
+    },
+    {
+      "panel": 2,
+      "image": "IE_U21_P02.png",
+      "speaker": [
+        "boy",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "peer pressure",
+        "delinquency"
+      ],
+      "step1": [
+        "친구들이 다 하니까 저도 했어요, peer pressure 때문에요.",
+        "가벼운 장난이 훔치고 부수는 짓이 됐네요, 그게 delinquency죠."
+      ],
+      "step2": [
+        "친구들이 다 하니까 저도 했어요, ( p___ p_______ ) 때문에요.",
+        "가벼운 장난이 훔치고 부수는 짓이 됐네요, 그게 ( d__________ )죠."
+      ],
+      "step3": [
+        "All my friends were doing it. I gave in to peer pressure.",
+        "Small pranks grew into theft. That's youth delinquency."
+      ],
+      "tone": [
+        "열다섯 살 남학생이 어른 앞에서 후회하며 작게 털어놓듯.",
+        "사십 대 여자 튜터가 학생에게 안타깝지만 차분하게 짚어 주듯."
+      ],
+      "audio_ko": "audio/ko/P02.mp3",
+      "audio": [
+        "audio/P02_a.mp3",
+        "audio/P02_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P02_a_slow.mp3",
+        "audio/P02_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.47,
+        3.92
+      ]
+    },
+    {
+      "panel": 3,
+      "image": "IE_U21_P03.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "juvenile"
+      ],
+      "step1": "아직 어른이 아니라서 어른 법정 말고 juvenile 법정으로 가는구나.",
+      "step2": "아직 어른이 아니라서 어른 법정 말고 ( j_______ ) 법정으로 가는구나.",
+      "step3": "He's too young for adult court, so it's juvenile court.",
+      "tone": "이십 대 남자가 법원 복도에서 이제 알겠다는 듯 말하듯.",
+      "audio_ko": "audio/ko/P03.mp3",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 2.9
+    },
+    {
+      "panel": 4,
+      "image": "IE_U21_P04.png",
+      "speaker": [
+        "I1",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "neglect",
+        "upbringing"
+      ],
+      "step1": [
+        "밥을 먹는지 굶는지 아무도 몰랐대요, neglect가 심했네요.",
+        "어떤 집에서 어떻게 컸는지, 그런 upbringing이 참 중요해요."
+      ],
+      "step2": [
+        "밥을 먹는지 굶는지 아무도 몰랐대요, ( n______ )가 심했네요.",
+        "어떤 집에서 어떻게 컸는지, 그런 ( u_________ )이 참 중요해요."
+      ],
+      "step3": [
+        "Nobody fed him or checked on him. It's child neglect.",
+        "How you're raised matters. He had a difficult upbringing."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 사정을 듣고 마음 아파하며 말하듯.",
+        "사십 대 여자 튜터가 학생에게 따뜻하고 진지하게 이야기하듯."
+      ],
+      "audio_ko": "audio/ko/P04.mp3",
+      "audio": [
+        "audio/P04_a.mp3",
+        "audio/P04_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P04_a_slow.mp3",
+        "audio/P04_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.19,
+        2.8
+      ]
+    },
+    {
+      "panel": 5,
+      "image": "IE_U21_P05.png",
+      "speaker": "female",
+      "speaker_position": "center",
+      "target_words": [
+        "community service"
+      ],
+      "step1": "백 시간 동안 동네를 청소하세요, community service입니다.",
+      "step2": "백 시간 동안 동네를 청소하세요, ( c________ s______ )입니다.",
+      "step3": "I order you to do one hundred hours of community service.",
+      "tone": "오십 대 여자 판사가 법정에서 소년에게 엄하지만 침착하게 선고하듯.",
+      "audio_ko": "audio/ko/P05.mp3",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 3.24
+    },
+    {
+      "panel": 6,
+      "image": "IE_U21_P06.png",
+      "speaker": [
+        "I3",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "lenient",
+        "deter"
+      ],
+      "step1": [
+        "유리창을 열 장이나 깼는데 청소만 하래? 판사님 너무 lenient하시네.",
+        "벌이 너무 약하면 따라 하는 애들을 deter할 수가 없잖아요."
+      ],
+      "step2": [
+        "유리창을 열 장이나 깼는데 청소만 하래? 판사님 너무 ( l______ )하시네.",
+        "벌이 너무 약하면 따라 하는 애들을 ( d____ )할 수가 없잖아요."
+      ],
+      "step3": [
+        "Just cleaning? That's a very lenient sentence!",
+        "A weak penalty won't deter others from doing the same."
+      ],
+      "tone": [
+        "이십 대 남자가 판결을 듣고 고개를 갸웃하며 말하듯.",
+        "이십 대 초반 여학생이 친구에게 걱정스럽게 의견을 말하듯."
+      ],
+      "audio_ko": "audio/ko/P06.mp3",
+      "audio": [
+        "audio/P06_a.mp3",
+        "audio/P06_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P06_a_slow.mp3",
+        "audio/P06_b_slow.mp3"
+      ],
+      "audio_sec": [
+        2.64,
+        3.19
+      ]
+    },
+    {
+      "panel": 7,
+      "image": "IE_U21_P07.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "root cause"
+      ],
+      "step1": "벌부터 줄 게 아니라 왜 그랬는지, 그 root cause를 찾아야 해요.",
+      "step2": "벌부터 줄 게 아니라 왜 그랬는지, 그 ( r___ c____ )를 찾아야 해요.",
+      "step3": "Before punishing him, we must address the root cause.",
+      "tone": "사십 대 여자 튜터가 학생들에게 중요한 점을 차분하게 짚어 주듯.",
+      "audio_ko": "audio/ko/P07.mp3",
+      "audio": "audio/P07.mp3",
+      "audio_slow": "audio/P07_slow.mp3",
+      "audio_sec": 3.16
+    },
+    {
+      "panel": 8,
+      "image": "IE_U21_P08.png",
+      "speaker": "boy",
+      "speaker_position": "left",
+      "target_words": [
+        "counseling"
+      ],
+      "step1": "화날 때마다 선생님이랑 얘기해요, 이 counseling이 꽤 좋아요.",
+      "step2": "화날 때마다 선생님이랑 얘기해요, 이 ( c_________ )이 꽤 좋아요.",
+      "step3": "I talk about my anger here. Counseling sessions really help.",
+      "tone": "열다섯 살 남학생이 쑥스러워하면서도 솔직하게 말하듯.",
+      "audio_ko": "audio/ko/P08.mp3",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 3.76
+    },
+    {
+      "panel": 9,
+      "image": "IE_U21_P09.png",
+      "speaker": "I2",
+      "speaker_position": "left",
+      "target_words": [
+        "rehabilitate"
+      ],
+      "step1": "실수한 아이가 새사람이 되게 도와요, rehabilitate하는 거죠.",
+      "step2": "실수한 아이가 새사람이 되게 도와요, ( r___________ )하는 거죠.",
+      "step3": "We don't just lock them up. We rehabilitate young people.",
+      "tone": "사십 대 여자 튜터가 소년을 바라보며 흐뭇하게 설명하듯.",
+      "audio_ko": "audio/ko/P09.mp3",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 3.27
+    },
+    {
+      "panel": 10,
+      "image": "IE_U21_P10.png",
+      "speaker": [
+        "I1",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "recidivism",
+        "reform"
+      ],
+      "step1": [
+        "또 사고 치는 애들이 거의 없대요, recidivism이 확 줄었네요!",
+        "벌만 주던 낡은 제도를 싹 바꿨거든요, 그 reform이 효과가 있었죠."
+      ],
+      "step2": [
+        "또 사고 치는 애들이 거의 없대요, ( r_________ )이 확 줄었네요!",
+        "벌만 주던 낡은 제도를 싹 바꿨거든요, 그 ( r_____ )이 효과가 있었죠."
+      ],
+      "step3": [
+        "Hardly anyone comes back here. Recidivism rates are down!",
+        "They changed the old rules. Justice reform is working."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 선생님께 반가운 소식을 전하듯.",
+        "사십 대 여자 튜터가 학생에게 뿌듯하게 이유를 알려 주듯."
+      ],
+      "audio_ko": "audio/ko/P10.mp3",
+      "audio": [
+        "audio/P10_a.mp3",
+        "audio/P10_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P10_a_slow.mp3",
+        "audio/P10_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.47,
+        3.47
+      ]
+    },
+    {
+      "panel": 11,
+      "image": "IE_U21_P11.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "reintegrate"
+      ],
+      "step1": "학교에서 친구들이랑 다시 잘 어울려요, 완전히 reintegrate했네요!",
+      "step2": "학교에서 친구들이랑 다시 잘 어울려요, 완전히 ( r__________ )했네요!",
+      "step3": "He's back with friends, ready to reintegrate into school.",
+      "tone": "이십 대 초반 여학생이 교실을 들여다보며 기뻐서 말하듯.",
+      "audio_ko": "audio/ko/P11.mp3",
+      "audio": "audio/P11.mp3",
+      "audio_slow": "audio/P11_slow.mp3",
+      "audio_sec": 3.11
+    },
+    {
+      "panel": 12,
+      "image": "IE_U21_P12.png",
+      "speaker": "boy",
+      "speaker_position": "right",
+      "target_words": [
+        "mentor"
+      ],
+      "step1": "저도 형처럼 동생들 고민을 들어 주는 mentor가 될래요!",
+      "step2": "저도 형처럼 동생들 고민을 들어 주는 ( m_____ )가 될래요!",
+      "step3": "Sam helped me. Now I want to be a mentor to younger kids.",
+      "tone": "열다섯 살 남학생이 고마운 형에게 밝고 씩씩하게 다짐하듯.",
+      "audio_ko": "audio/ko/P12.mp3",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 3.71
+    }
+  ]
+}

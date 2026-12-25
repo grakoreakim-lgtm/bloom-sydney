@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U25",
+  "lines": [
+    {
+      "word": "infrastructure",
+      "panel": 7,
+      "skill": "Writing Task 2",
+      "en": "Foreign aid is most effective when it is spent on basic infrastructure.",
+      "ko": "해외 원조는 기본적인 기반 시설에 쓰일 때 가장 효과적이다."
+    },
+    {
+      "word": "corruption",
+      "panel": 4,
+      "skill": "Writing Task 2",
+      "en": "Unfortunately, corruption can prevent aid from reaching the people who need it most.",
+      "ko": "안타깝게도 부패 때문에 원조가 가장 필요한 사람에게 닿지 못할 수 있다."
+    },
+    {
+      "word": "charity",
+      "panel": 1,
+      "skill": "Speaking Part 1",
+      "en": "I give a small amount of money to a local charity every month.",
+      "ko": "저는 매달 동네 자선 단체에 조금씩 기부해요."
+    },
+    {
+      "word": "sustainable",
+      "panel": 11,
+      "skill": "Writing Task 2",
+      "en": "Training local teachers is a more sustainable solution than sending volunteers from abroad.",
+      "ko": "현지 교사를 기르는 것이 해외 봉사자를 보내는 것보다 더 지속 가능하다."
+    }
+  ]
+}

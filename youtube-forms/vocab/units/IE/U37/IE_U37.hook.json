@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 2,
+    "line": "열 집에 아홉 집이 키울 만큼 어디서나 볼 수 있어요. 영어로는?",
+    "ask": "relevant일까요? prevalent일까요?",
+    "answer": "prevalent",
+    "cards": [
+      {
+        "word": "prevalent",
+        "meaning": "아주 흔한",
+        "nuance": "한곳에 널리 있을 때"
+      },
+      {
+        "word": "relevant",
+        "meaning": "관련 있는",
+        "nuance": "주제와 이어질 때"
+      }
+    ],
+    "audio": {
+      "relevant": "audio/W_relevant.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

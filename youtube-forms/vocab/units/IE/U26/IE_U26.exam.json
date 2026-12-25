@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U26",
+  "lines": [
+    {
+      "word": "increase",
+      "panel": 1,
+      "skill": "Writing Task 1",
+      "en": "The number of visitors increased from 200 to 350 over the period.",
+      "ko": "방문객 수는 이 기간에 200명에서 350명으로 증가했다."
+    },
+    {
+      "word": "peak",
+      "panel": 5,
+      "skill": "Writing Task 1",
+      "en": "Electricity use peaked in July before falling again in the autumn.",
+      "ko": "전기 사용량은 7월에 정점을 찍은 뒤 가을에 다시 줄었다."
+    },
+    {
+      "word": "fluctuate",
+      "panel": 10,
+      "skill": "Writing Task 1",
+      "en": "Monthly sales fluctuated between 40 and 60 units throughout the year.",
+      "ko": "월 판매량은 일 년 내내 40개에서 60개 사이를 오르내렸다."
+    },
+    {
+      "word": "level off",
+      "panel": 12,
+      "skill": "Writing Task 1",
+      "en": "The figure rose steadily for five years and then levelled off.",
+      "ko": "그 수치는 5년 동안 꾸준히 오르다가 그 뒤로 일정하게 유지되었다."
+    }
+  ]
+}

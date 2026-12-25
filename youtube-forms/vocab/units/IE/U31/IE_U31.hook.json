@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 9,
+    "line": "상자를 확 열었더니 숨어 있던 범인이 드러났어요. 영어로는?",
+    "ask": "show일까요? reveal일까요?",
+    "answer": "reveal",
+    "cards": [
+      {
+        "word": "reveal",
+        "meaning": "드러내다, 밝히다",
+        "nuance": "숨어 있던 것을 밝힐 때"
+      },
+      {
+        "word": "show",
+        "meaning": "보여 주다",
+        "nuance": "숨긴 것 없이 그냥 보일 때"
+      }
+    ],
+    "audio": {
+      "show": "audio/W_show.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

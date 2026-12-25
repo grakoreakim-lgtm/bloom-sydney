@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 9,
+    "line": "사기 전에 봉지 뒤에서 설탕이 얼마나 들었는지 봐요. 이 표시, 영어로는?",
+    "ask": "level일까요? label일까요?",
+    "answer": "label",
+    "cards": [
+      {
+        "word": "label",
+        "meaning": "상표, 성분표",
+        "nuance": "제품에 붙은 정보를 볼 때"
+      },
+      {
+        "word": "level",
+        "meaning": "수준, 단계",
+        "nuance": "높고 낮은 정도를 말할 때"
+      }
+    ],
+    "audio": {
+      "level": "audio/W_level.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

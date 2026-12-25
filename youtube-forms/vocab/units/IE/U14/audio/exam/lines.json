@@ -1,0 +1,22 @@
+{
+  "E1": {
+    "text": "Misinformation spreads quickly online because few users check the original source.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 4.94
+  },
+  "E2": {
+    "text": "Governments should regulate social media platforms without limiting free expression.",
+    "voice": "en-GB-Chirp3-HD-Vindemiatrix",
+    "sec": 4.36
+  },
+  "E3": {
+    "text": "My phone is a constant distraction, so I leave it in another room.",
+    "voice": "en-GB-Chirp3-HD-Fenrir",
+    "sec": 3.94
+  },
+  "E4": {
+    "text": "Many adolescents compare themselves with influencers, which can damage their self-esteem.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 4.94
+  }
+}

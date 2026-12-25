@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U29",
+  "lines": [
+    {
+      "word": "extract",
+      "panel": 6,
+      "skill": "Writing Task 1",
+      "en": "In the second stage, juice is extracted from the fruit using a large press.",
+      "ko": "두 번째 단계에서는 큰 압착기로 과일에서 즙을 짜낸다."
+    },
+    {
+      "word": "subsequently",
+      "panel": 6,
+      "skill": "Writing Task 1",
+      "en": "The mixture is heated to a high temperature and subsequently poured into moulds.",
+      "ko": "혼합물은 높은 온도로 가열된 뒤, 이어서 틀에 부어진다."
+    },
+    {
+      "word": "distribute",
+      "panel": 10,
+      "skill": "Writing Task 1",
+      "en": "Finally, the finished products are packed into boxes and distributed to shops nationwide.",
+      "ko": "마지막으로 완제품은 상자에 담겨 전국 매장으로 유통된다."
+    },
+    {
+      "word": "convert",
+      "panel": 11,
+      "skill": "Writing Task 1",
+      "en": "The diagram illustrates how wind energy is converted into electricity for household use.",
+      "ko": "이 그림은 풍력이 가정용 전기로 바뀌는 과정을 보여 준다."
+    }
+  ]
+}

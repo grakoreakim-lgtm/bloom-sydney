@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U24",
+  "lines": [
+    {
+      "word": "multinational",
+      "panel": 1,
+      "skill": "Writing Task 2",
+      "en": "Some multinationals move their profits abroad in order to pay less tax.",
+      "ko": "일부 다국적 기업은 세금을 덜 내려고 이익을 해외로 옮긴다."
+    },
+    {
+      "word": "loophole",
+      "panel": 4,
+      "skill": "Writing Task 2",
+      "en": "Governments should work together to close the loopholes that large companies use.",
+      "ko": "각국 정부는 대기업이 이용하는 법의 허점을 함께 막아야 한다."
+    },
+    {
+      "word": "consumer",
+      "panel": 8,
+      "skill": "Speaking Part 3",
+      "en": "I think consumers have more power than they realise when they shop.",
+      "ko": "물건을 살 때 소비자는 생각보다 더 큰 힘을 가진 것 같아요."
+    },
+    {
+      "word": "local economy",
+      "panel": 6,
+      "skill": "Speaking Part 3",
+      "en": "Buying from small shops is a simple way to support the local economy.",
+      "ko": "작은 가게에서 사는 건 지역 경제를 돕는 쉬운 방법이에요."
+    }
+  ]
+}

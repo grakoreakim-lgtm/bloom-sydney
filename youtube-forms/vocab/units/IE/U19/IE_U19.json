@@ -1,0 +1,496 @@
+{
+  "series": "IE",
+  "unit": 19,
+  "title_ko": "현대인의 정신 건강과 스트레스 관리",
+  "title_en": "Mental Health",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    },
+    {
+      "id": "female",
+      "name": "Doctor",
+      "voice": "en-US adult female, calm"
+    }
+  ],
+  "ko_ipa": {
+    "mindfulness": "ˈmaɪndfəlnəs"
+  },
+  "words": [
+    {
+      "word": "pressure",
+      "pos": "n.",
+      "meaning_ko": "압박, 부담",
+      "collocation": "under pressure",
+      "panel": 1,
+      "audio_sec": 0.81,
+      "audio": "audio/W_pressure.mp3"
+    },
+    {
+      "word": "anxiety",
+      "pos": "n.",
+      "meaning_ko": "불안",
+      "collocation": "suffer from anxiety",
+      "panel": 2,
+      "audio_sec": 1.23,
+      "audio": "audio/W_anxiety.mp3"
+    },
+    {
+      "word": "isolation",
+      "pos": "n.",
+      "meaning_ko": "고립, 외톨이 상태",
+      "collocation": "social isolation",
+      "panel": 3,
+      "audio_sec": 1.23,
+      "audio": "audio/W_isolation.mp3"
+    },
+    {
+      "word": "burnout",
+      "pos": "n.",
+      "meaning_ko": "번아웃, 탈진",
+      "collocation": "complete burnout",
+      "panel": 3,
+      "audio_sec": 0.94,
+      "audio": "audio/W_burnout.mp3"
+    },
+    {
+      "word": "depression",
+      "pos": "n.",
+      "meaning_ko": "우울증",
+      "collocation": "a sign of depression",
+      "panel": 4,
+      "audio_sec": 0.97,
+      "audio": "audio/W_depression.mp3"
+    },
+    {
+      "word": "stigma",
+      "pos": "n.",
+      "meaning_ko": "낙인, 나쁜 시선",
+      "collocation": "social stigma",
+      "panel": 5,
+      "audio_sec": 0.99,
+      "audio": "audio/W_stigma.mp3"
+    },
+    {
+      "word": "counseling",
+      "pos": "n.",
+      "meaning_ko": "상담",
+      "collocation": "offer counseling",
+      "panel": 6,
+      "audio_sec": 0.99,
+      "audio": "audio/W_counseling.mp3"
+    },
+    {
+      "word": "diagnose",
+      "pos": "v.",
+      "meaning_ko": "진단하다",
+      "collocation": "diagnose a patient with anxiety",
+      "panel": 7,
+      "audio_sec": 1.18,
+      "audio": "audio/W_diagnose.mp3"
+    },
+    {
+      "word": "medication",
+      "pos": "n.",
+      "meaning_ko": "약, 약물",
+      "collocation": "take medication",
+      "panel": 7,
+      "audio_sec": 1.04,
+      "audio": "audio/W_medication.mp3"
+    },
+    {
+      "word": "therapy",
+      "pos": "n.",
+      "meaning_ko": "심리 치료",
+      "collocation": "go to therapy",
+      "panel": 8,
+      "audio_sec": 0.89,
+      "audio": "audio/W_therapy.mp3"
+    },
+    {
+      "word": "mindfulness",
+      "pos": "n.",
+      "meaning_ko": "마음챙김",
+      "collocation": "practise mindfulness",
+      "panel": 9,
+      "audio_sec": 1.23,
+      "audio": "audio/W_mindfulness.mp3"
+    },
+    {
+      "word": "holistic",
+      "pos": "adj.",
+      "meaning_ko": "전인적인, 전체를 보는",
+      "collocation": "a holistic approach",
+      "panel": 10,
+      "audio_sec": 0.89,
+      "audio": "audio/W_holistic.mp3"
+    },
+    {
+      "word": "support network",
+      "pos": "n.",
+      "meaning_ko": "힘이 되는 사람들",
+      "collocation": "a strong support network",
+      "panel": 11,
+      "audio_sec": 1.33,
+      "audio": "audio/W_support_network.mp3"
+    },
+    {
+      "word": "cope",
+      "pos": "v.",
+      "meaning_ko": "잘 대처하다",
+      "collocation": "cope with stress",
+      "panel": 11,
+      "audio_sec": 0.78,
+      "audio": "audio/W_cope.mp3"
+    },
+    {
+      "word": "resilience",
+      "pos": "n.",
+      "meaning_ko": "회복하는 힘",
+      "collocation": "show resilience",
+      "panel": 12,
+      "audio_sec": 1.25,
+      "audio": "audio/W_resilience.mp3"
+    },
+    {
+      "word": "well-being",
+      "pos": "n.",
+      "meaning_ko": "몸과 마음의 건강",
+      "collocation": "mental well-being",
+      "panel": 12,
+      "audio_sec": 1.2,
+      "audio": "audio/W_well-being.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U19_P01.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "pressure"
+      ],
+      "step1": "다들 제가 꼭 일등 할 거래요, pressure 때문에 어깨가 무거워요.",
+      "step2": "다들 제가 꼭 일등 할 거래요, ( p_______ ) 때문에 어깨가 무거워요.",
+      "step3": "Everyone expects me to win. I'm under so much pressure.",
+      "tone": "이십 대 초반 여학생이 친구에게 지친 목소리로 속마음을 털어놓듯.",
+      "audio_ko": "audio/ko/P01.mp3",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 2.87
+    },
+    {
+      "panel": 2,
+      "image": "IE_U19_P02.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "anxiety"
+      ],
+      "step1": "발표 생각만 해도 손이 떨리고 심장이 뛰어요, anxiety가 심해요.",
+      "step2": "발표 생각만 해도 손이 떨리고 심장이 뛰어요, ( a______ )가 심해요.",
+      "step3": "My hands shake and my heart races. I suffer from anxiety.",
+      "tone": "이십 대 초반 여학생이 밤에 혼자 떨리는 마음을 조용히 털어놓듯.",
+      "audio_ko": "audio/ko/P02.mp3",
+      "audio": "audio/P02.mp3",
+      "audio_slow": "audio/P02_slow.mp3",
+      "audio_sec": 3.76
+    },
+    {
+      "panel": 3,
+      "image": "IE_U19_P03.png",
+      "speaker": [
+        "I3",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "isolation",
+        "burnout"
+      ],
+      "step1": [
+        "하린아, 일주일째 혼자 있었어? 이런 isolation은 진짜 안 좋아.",
+        "쉬지도 않고 달렸더니 이제 아무 힘도 안 나요, burnout인가 봐요."
+      ],
+      "step2": [
+        "하린아, 일주일째 혼자 있었어? 이런 ( i________ )은 진짜 안 좋아.",
+        "쉬지도 않고 달렸더니 이제 아무 힘도 안 나요, ( b______ )인가 봐요."
+      ],
+      "step3": [
+        "A whole week alone? Social isolation makes things worse.",
+        "I never stopped to rest. This must be complete burnout."
+      ],
+      "tone": [
+        "이십 대 남자가 방문 앞에서 친구를 걱정하며 다정하게 말하듯.",
+        "이십 대 초반 여학생이 친구에게 기운이 다 빠져서 힘없이 말하듯."
+      ],
+      "audio_ko": "audio/ko/P03.mp3",
+      "audio": [
+        "audio/P03_a.mp3",
+        "audio/P03_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P03_a_slow.mp3",
+        "audio/P03_b_slow.mp3"
+      ],
+      "audio_sec": [
+        4.02,
+        3.4
+      ]
+    },
+    {
+      "panel": 4,
+      "image": "IE_U19_P04.png",
+      "speaker": "I2",
+      "speaker_position": "left",
+      "target_words": [
+        "depression"
+      ],
+      "step1": "하루 이틀이 아니라 몇 주째 우울하면, depression일 수 있어요.",
+      "step2": "하루 이틀이 아니라 몇 주째 우울하면, ( d_________ )일 수 있어요.",
+      "step3": "Feeling low for weeks could be a sign of depression.",
+      "tone": "사십 대 여자 튜터가 학생에게 조심스럽고 따뜻하게 알려 주듯.",
+      "audio_ko": "audio/ko/P04.mp3",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 2.87
+    },
+    {
+      "panel": 5,
+      "image": "IE_U19_P05.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "stigma"
+      ],
+      "step1": "정신과에 간다고 하면 다들 이상하게 볼까 봐, 그 stigma가 무서워요.",
+      "step2": "정신과에 간다고 하면 다들 이상하게 볼까 봐, 그 ( s_____ )가 무서워요.",
+      "step3": "What if they judge me? There's still a social stigma.",
+      "tone": "이십 대 초반 여학생이 병원 앞에서 망설이며 작은 목소리로 말하듯.",
+      "audio_ko": "audio/ko/P05.mp3",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 3.03
+    },
+    {
+      "panel": 6,
+      "image": "IE_U19_P06.png",
+      "speaker": "I2",
+      "speaker_position": "left",
+      "target_words": [
+        "counseling"
+      ],
+      "step1": "혼자 앓지 말고 고민을 털어놔요, 학교 counseling은 무료예요.",
+      "step2": "혼자 앓지 말고 고민을 털어놔요, 학교 ( c_________ )은 무료예요.",
+      "step3": "Don't suffer alone. The university offers free counseling.",
+      "tone": "사십 대 여자 튜터가 힘들어하는 학생에게 부드럽게 권하듯.",
+      "audio_ko": "audio/ko/P06.mp3",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 3.58
+    },
+    {
+      "panel": 7,
+      "image": "IE_U19_P07.png",
+      "speaker": [
+        "I1",
+        "female"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "diagnose",
+        "medication"
+      ],
+      "step1": [
+        "그럼 검사 결과를 다 보시고 불안 장애라고 diagnose하신 거예요?",
+        "네, 하루에 한 알씩, 저녁 드시고 이 medication을 챙겨 드세요."
+      ],
+      "step2": [
+        "그럼 검사 결과를 다 보시고 불안 장애라고 ( d_______ )하신 거예요?",
+        "네, 하루에 한 알씩, 저녁 드시고 이 ( m_________ )을 챙겨 드세요."
+      ],
+      "step3": [
+        "So did you diagnose me with anxiety after those tests?",
+        "Yes. Take this medication once a day, after dinner."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 의사 선생님께 조심스럽게 되묻듯.",
+        "오십 대 여자 의사가 환자에게 차분하고 친절하게 안내하듯."
+      ],
+      "audio_ko": "audio/ko/P07.mp3",
+      "audio": [
+        "audio/P07_a.mp3",
+        "audio/P07_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P07_a_slow.mp3",
+        "audio/P07_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.27,
+        4.02
+      ]
+    },
+    {
+      "panel": 8,
+      "image": "IE_U19_P08.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "therapy"
+      ],
+      "step1": "매주 한 번씩 마음을 치료받아요, 오늘이 네 번째 therapy예요.",
+      "step2": "매주 한 번씩 마음을 치료받아요, 오늘이 네 번째 ( t______ )예요.",
+      "step3": "I go to therapy every week. This is my fourth session.",
+      "tone": "이십 대 초반 여학생이 친구에게 한결 편안해진 목소리로 말하듯.",
+      "audio_ko": "audio/ko/P08.mp3",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 3.0
+    },
+    {
+      "panel": 9,
+      "image": "IE_U19_P09.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "mindfulness"
+      ],
+      "step1": "딴생각은 내려놓고 숨소리만 들어 봐요, 이게 mindfulness예요.",
+      "step2": "딴생각은 내려놓고 숨소리만 들어 봐요, 이게 ( m__________ )예요.",
+      "step3": "Let your thoughts go and breathe. Practise mindfulness.",
+      "tone": "사십 대 여자 튜터가 학생들과 명상하며 나직하고 편안하게 이끌듯.",
+      "audio_ko": "audio/ko/P09.mp3",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 3.68
+    },
+    {
+      "panel": 10,
+      "image": "IE_U19_P10.png",
+      "speaker": "I2",
+      "speaker_position": "right",
+      "target_words": [
+        "holistic"
+      ],
+      "step1": "약뿐 아니라 잠, 밥, 운동도 다 챙기는 holistic한 방법이죠.",
+      "step2": "약뿐 아니라 잠, 밥, 운동도 다 챙기는 ( h_______ )한 방법이죠.",
+      "step3": "Sleep, food, exercise and medicine: a holistic approach.",
+      "tone": "사십 대 여자 튜터가 학생에게 하나하나 짚어 주며 친절하게 설명하듯.",
+      "audio_ko": "audio/ko/P10.mp3",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 4.1
+    },
+    {
+      "panel": 11,
+      "image": "IE_U19_P11.png",
+      "speaker": [
+        "I3",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "support network",
+        "cope"
+      ],
+      "step1": [
+        "힘들면 전화해! 가족도 친구도 다 네 support network잖아.",
+        "이젠 떨려도 숨부터 천천히 쉬어요, 저 잘 cope하고 있죠?"
+      ],
+      "step2": [
+        "힘들면 전화해! 가족도 친구도 다 네 ( s______ n______ )잖아.",
+        "이젠 떨려도 숨부터 천천히 쉬어요, 저 잘 ( c___ )하고 있죠?"
+      ],
+      "step3": [
+        "Call any time! You have a strong support network.",
+        "When I get nervous, I breathe. I can cope with stress now."
+      ],
+      "tone": [
+        "이십 대 남자가 친구에게 든든하게 힘을 실어 주듯.",
+        "이십 대 초반 여학생이 친구에게 조금 뿌듯해하며 묻듯."
+      ],
+      "audio_ko": "audio/ko/P11.mp3",
+      "audio": [
+        "audio/P11_a.mp3",
+        "audio/P11_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P11_a_slow.mp3",
+        "audio/P11_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.13,
+        3.32
+      ]
+    },
+    {
+      "panel": 12,
+      "image": "IE_U19_P12.png",
+      "speaker": [
+        "I2",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "resilience",
+        "well-being"
+      ],
+      "step1": [
+        "그렇게 힘들었는데도 다시 일어났네요, resilience가 정말 대단해요.",
+        "이젠 일등보다 제 well-being이 먼저예요, 잘 자고 잘 웃을래요!"
+      ],
+      "step2": [
+        "그렇게 힘들었는데도 다시 일어났네요, ( r_________ )가 정말 대단해요.",
+        "이젠 일등보다 제 ( w_________ )이 먼저예요, 잘 자고 잘 웃을래요!"
+      ],
+      "step3": [
+        "You fell and got back up. You've shown real resilience.",
+        "Winning can wait. My mental well-being comes first now!"
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 학생을 진심으로 대견해하며 칭찬하듯.",
+        "이십 대 초반 여학생이 선생님께 홀가분하고 밝게 다짐하듯."
+      ],
+      "audio_ko": "audio/ko/P12.mp3",
+      "audio": [
+        "audio/P12_a.mp3",
+        "audio/P12_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P12_a_slow.mp3",
+        "audio/P12_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.66,
+        3.24
+      ]
+    }
+  ]
+}

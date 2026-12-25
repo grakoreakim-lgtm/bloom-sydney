@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U22",
+  "lines": [
+    {
+      "word": "deterrent",
+      "panel": 1,
+      "skill": "Writing Task 2",
+      "en": "Long prison sentences are often seen as an effective deterrent to serious crime.",
+      "ko": "긴 징역형은 중범죄를 막는 효과적인 억제책으로 자주 여겨진다."
+    },
+    {
+      "word": "reoffend",
+      "panel": 8,
+      "skill": "Writing Task 2",
+      "en": "Prisoners who receive job training are less likely to reoffend after their release.",
+      "ko": "직업 훈련을 받은 수감자는 출소 후 다시 죄를 지을 가능성이 낮다."
+    },
+    {
+      "word": "poverty",
+      "panel": 9,
+      "skill": "Writing Task 2",
+      "en": "Reducing poverty may do more to prevent crime than building new prisons.",
+      "ko": "가난을 줄이는 편이 새 교도소를 짓기보다 범죄를 더 잘 막을 수 있다."
+    },
+    {
+      "word": "cybercrime",
+      "panel": 2,
+      "skill": "Speaking Part 3",
+      "en": "As more people bank online, cybercrime is becoming a serious threat.",
+      "ko": "온라인 금융을 쓰는 사람이 늘면서 사이버 범죄가 큰 위협이 되고 있어요."
+    }
+  ]
+}

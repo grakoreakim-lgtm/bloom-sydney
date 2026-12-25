@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 10,
+    "line": "시장, 빵집, 학교까지 여러 곳에 꿀을 골고루 나눠요. 영어로는?",
+    "ask": "deliver일까요? distribute일까요?",
+    "answer": "distribute",
+    "cards": [
+      {
+        "word": "distribute",
+        "meaning": "나눠 주다, 유통하다",
+        "nuance": "여러 곳에 골고루 나눌 때"
+      },
+      {
+        "word": "deliver",
+        "meaning": "배달하다",
+        "nuance": "정해진 한 곳에 갖다줄 때"
+      }
+    ],
+    "audio": {
+      "deliver": "audio/W_deliver.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}
