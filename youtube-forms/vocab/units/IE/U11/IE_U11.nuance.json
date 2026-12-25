@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U11",
+ "quiz": [
+  {
+   "panel": 9,
+   "answer": "accessible",
+   "other": "available",
+   "shared": "이용할 수 있는",
+   "ask": "휠체어도 턱 없이 바로 들어갈 수 있는 역이에요.",
+   "answer_use": "누구나 막힘없이 드나들 때",
+   "other_use": "비어 있거나 구할 수 있을 때"
+  },
+  {
+   "panel": 6,
+   "answer": "toll",
+   "other": "fare",
+   "shared": "요금",
+   "ask": "차로 도심에 들어올 때마다 길목에서 돈을 내요.",
+   "answer_use": "도로나 다리를 지나며 낼 때",
+   "other_use": "버스나 택시를 타며 낼 때"
+  },
+  {
+   "panel": 8,
+   "answer": "punctual",
+   "other": "accurate",
+   "shared": "정확한",
+   "ask": "열차가 일 분도 안 늦고 딱 맞춰 들어왔어요.",
+   "answer_use": "약속한 시각에 딱 맞출 때",
+   "other_use": "정보나 숫자가 틀림없을 때"
+  }
+ ],
+ "again": {
+  "en": "The flat will be ____ to rent from June.",
+  "answer": "available",
+  "base": "available",
+  "ko": "그 아파트는 6월부터 빌릴 수 있다."
+ },
+ "uses": {
+  "commute": "매일 학교나 직장을 오갈 때",
+  "congestion": "차가 많아 느릿느릿 갈 때",
+  "gridlock": "사방이 막혀 꼼짝 못 할 때",
+  "pedestrian": "차와 구별해 걷는 사람일 때",
+  "cyclist": "자전거로 길을 달릴 때",
+  "lane": "도로를 줄로 나눠 놓았을 때",
+  "emission": "차나 공장이 가스를 뿜을 때",
+  "toll": "도로나 다리를 지나며 낼 때",
+  "incentive": "하고 싶게 만드는 이득일 때",
+  "subsidize": "나라나 시가 돈을 보탤 때",
+  "network": "여러 길이 그물처럼 이어질 때",
+  "punctual": "약속한 시각에 딱 맞출 때",
+  "accessible": "누구나 막힘없이 드나들 때",
+  "car-free": "차를 막고 사람에게 내줄 때",
+  "sustainable": "환경을 안 해치고 오래갈 때",
+  "urban planner": "도시의 모습을 설계할 때"
+ }
+}

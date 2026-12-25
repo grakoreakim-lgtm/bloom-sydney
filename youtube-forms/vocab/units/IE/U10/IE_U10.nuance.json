@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U10",
+ "quiz": [
+  {
+   "panel": 8,
+   "answer": "affordable",
+   "other": "cheap",
+   "shared": "저렴한",
+   "ask": "보통 월급으로도 무리 없이 월세를 낼 수 있는 집이에요.",
+   "answer_use": "내 형편에 무리 없을 때",
+   "other_use": "값이 낮거나 싸구려일 때"
+  },
+  {
+   "panel": 6,
+   "answer": "sanitation",
+   "other": "hygiene",
+   "shared": "위생",
+   "ask": "화장실 하나를 오십 명이 쓰고 하수도도 없어요.",
+   "answer_use": "화장실·하수도를 말할 때",
+   "other_use": "손 씻기 같은 습관을 말할 때"
+  },
+  {
+   "panel": 1,
+   "answer": "metropolis",
+   "other": "town",
+   "shared": "도시",
+   "ask": "빌딩이 끝도 없고 인구가 천만을 넘어요.",
+   "answer_use": "수백만이 사는 큰 도시일 때",
+   "other_use": "규모가 작은 도시일 때"
+  }
+ ],
+ "again": {
+  "en": "The plastic chair felt ____ and broke within a week.",
+  "answer": "cheap",
+  "base": "cheap",
+  "ko": "그 플라스틱 의자는 싸구려 같더니 일주일 만에 부서졌다."
+ },
+ "uses": {
+  "metropolis": "수백만이 사는 큰 도시일 때",
+  "urbanization": "시골이 도시로 바뀌어 갈 때",
+  "influx": "한꺼번에 많이 몰려들 때",
+  "overpopulation": "땅에 비해 사람이 너무 많을 때",
+  "congestion": "길이 차로 꽉 막힐 때",
+  "commute": "매일 집과 직장을 오갈 때",
+  "sprawl": "도시가 마구 번져 나갈 때",
+  "slum": "가난한 사람들이 몰려 살 때",
+  "sanitation": "화장실·하수도를 말할 때",
+  "gentrification": "동네가 뜨고 월세가 오를 때",
+  "affordable": "내 형편에 무리 없을 때",
+  "infrastructure": "도로·수도·전기를 묶어 말할 때",
+  "zoning": "땅마다 쓸 곳을 정해 둘 때",
+  "high-rise": "층수가 아주 많은 건물일 때",
+  "density": "얼마나 빽빽한지 말할 때",
+  "liveable": "공원·교통이 두루 편할 때"
+ }
+}

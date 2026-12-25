@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U05",
+ "quiz": [
+  {
+   "panel": 6,
+   "answer": "custom",
+   "other": "habit",
+   "shared": "습관",
+   "ask": "할머니의 할머니 때부터 온 마을이 지켜 온 일이에요.",
+   "answer_use": "한 사회가 대대로 지켜 올 때",
+   "other_use": "한 사람이 버릇처럼 자꾸 할 때"
+  },
+  {
+   "panel": 9,
+   "answer": "authentic",
+   "other": "original",
+   "shared": "본래의",
+   "ask": "해녀가 섬에서 먹던 방식 그대로 구워 준 밥상이에요.",
+   "answer_use": "본고장 방식 그대로일 때",
+   "other_use": "바뀌기 전 맨 처음 것일 때"
+  },
+  {
+   "panel": 11,
+   "answer": "preserve",
+   "other": "keep",
+   "shared": "지키다",
+   "ask": "사라져 가는 해녀 문화를 찍고 전시해서 후대에 남겨요.",
+   "answer_use": "사라지지 않게 지켜 낼 때",
+   "other_use": "버리지 않고 갖고 있을 때"
+  }
+ ],
+ "again": {
+  "en": "Checking my phone in bed is a bad ____ of mine.",
+  "answer": "habit",
+  "base": "habit",
+  "ko": "침대에서 휴대폰을 보는 건 내 나쁜 버릇이다."
+ },
+ "uses": {
+  "influx": "한꺼번에 많이 몰려들 때",
+  "cosmopolitan": "온 세계 사람이 어울려 살 때",
+  "Westernization": "서양식 생활이 퍼질 때",
+  "homogenize": "다른 것들을 다 똑같이 만들 때",
+  "indigenous": "그 땅에 원래부터 있던 것일 때",
+  "ritual": "정해진 순서대로 정성껏 치를 때",
+  "custom": "한 사회가 대대로 지켜 올 때",
+  "dialect": "지역마다 말이 조금씩 다를 때",
+  "vanish": "흔적도 없이 없어질 때",
+  "commercialize": "돈을 벌려고 시장에 내놓을 때",
+  "authentic": "본고장 방식 그대로일 때",
+  "identity": "남과 구별되는 나다움일 때",
+  "heritage": "조상에게 물려받은 문화일 때",
+  "preserve": "사라지지 않게 지켜 낼 때",
+  "adapt": "달라진 환경에 맞춰 갈 때",
+  "legacy": "앞 세대가 뒤에 남긴 것일 때"
+ }
+}

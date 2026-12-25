@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U07",
+ "quiz": [
+  {
+   "panel": 9,
+   "answer": "deplete",
+   "other": "reduce",
+   "shared": "줄이다",
+   "ask": "석유를 자꾸 퍼 써서 이제 바닥이 보여요.",
+   "answer_use": "거의 바닥날 만큼 써 버릴 때",
+   "other_use": "양이나 크기를 낮출 때"
+  },
+  {
+   "panel": 12,
+   "answer": "mitigate",
+   "other": "relieve",
+   "shared": "완화하다",
+   "ask": "다 막을 순 없어도 기후 피해가 덜하게 미리 손써요.",
+   "answer_use": "피해나 위험을 덜하게 할 때",
+   "other_use": "아픔이나 부담을 덜어 줄 때"
+  },
+  {
+   "panel": 8,
+   "answer": "regulate",
+   "other": "adjust",
+   "shared": "조절하다",
+   "ask": "공장이 연기를 맘대로 못 뿜게 정부가 법으로 정했어요.",
+   "answer_use": "법과 규칙으로 관리할 때",
+   "other_use": "딱 맞게 조금씩 고칠 때"
+  }
+ ],
+ "again": {
+  "en": "Cities must ____ car use to improve air quality.",
+  "answer": "reduce",
+  "base": "reduce",
+  "ko": "공기를 맑게 하려면 도시는 차 이용을 줄여야 한다."
+ },
+ "uses": {
+  "emission": "가스나 열이 밖으로 나올 때",
+  "fossil fuel": "석탄·석유·가스를 묶어 말할 때",
+  "greenhouse": "유리 안에서 식물을 키울 때",
+  "global warming": "지구 평균 기온이 오를 때",
+  "glacier": "산이나 땅을 덮은 얼음일 때",
+  "sea level": "바닷물 높이를 잴 때",
+  "catastrophe": "피해가 엄청나게 클 때",
+  "threshold": "넘으면 상황이 확 바뀔 때",
+  "irreversible": "손쓰기엔 이미 늦었을 때",
+  "consensus": "여럿의 생각이 하나로 모일 때",
+  "protocol": "나라끼리 공식으로 약속할 때",
+  "regulate": "법과 규칙으로 관리할 때",
+  "deplete": "거의 바닥날 만큼 써 버릴 때",
+  "carbon footprint": "내가 내놓은 탄소를 셀 때",
+  "offset": "나쁜 영향을 다른 걸로 메울 때",
+  "mitigate": "피해나 위험을 덜하게 할 때"
+ }
+}

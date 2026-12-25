@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U06",
+ "quiz": [
+  {
+   "panel": 9,
+   "answer": "boundary",
+   "other": "border",
+   "shared": "경계",
+   "ask": "침대에서도 일하니 일과 휴식을 나누는 선이 없어졌어요.",
+   "answer_use": "어디까지인지 선을 그을 때",
+   "other_use": "나라와 나라가 맞닿을 때"
+  },
+  {
+   "panel": 12,
+   "answer": "well-being",
+   "other": "happiness",
+   "shared": "행복",
+   "ask": "운동하고 푹 쉬니 몸도 마음도 두루 건강해졌어요.",
+   "answer_use": "몸과 마음이 두루 건강할 때",
+   "other_use": "기쁘고 즐거운 마음일 때"
+  },
+  {
+   "panel": 3,
+   "answer": "burnout",
+   "other": "tiredness",
+   "shared": "피로",
+   "ask": "쉬지 않고 일만 하다 몸도 의욕도 다 타 버렸어요.",
+   "answer_use": "일에 지쳐 의욕까지 잃을 때",
+   "other_use": "그냥 몸이 피곤할 때"
+  }
+ ],
+ "again": {
+  "en": "The ____ guards checked our passports before we entered France.",
+  "answer": "border",
+  "base": "border",
+  "ko": "프랑스에 들어가기 전에 국경 경비대가 여권을 확인했다."
+ },
+ "uses": {
+  "commute": "매일 집과 직장을 오갈 때",
+  "overtime": "정해진 시간 넘게 일할 때",
+  "burnout": "일에 지쳐 의욕까지 잃을 때",
+  "leisure": "일 안 하고 자유롭게 보낼 때",
+  "telecommute": "출근 대신 인터넷으로 일할 때",
+  "flexibility": "상황에 맞춰 바꿀 수 있을 때",
+  "autonomy": "허락 없이 스스로 정할 때",
+  "productivity": "같은 시간에 더 많이 해낼 때",
+  "sedentary": "온종일 몸을 거의 안 움직일 때",
+  "isolation": "남들과 뚝 떨어져 있을 때",
+  "boundary": "어디까지인지 선을 그을 때",
+  "hybrid": "두 방식을 하나로 합칠 때",
+  "morale": "팀 전체의 기운을 말할 때",
+  "retention": "직원이 안 떠나고 남을 때",
+  "prioritize": "여럿 중에서 먼저 챙길 때",
+  "well-being": "몸과 마음이 두루 건강할 때"
+ }
+}

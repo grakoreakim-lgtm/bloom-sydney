@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U08",
+ "quiz": [
+  {
+   "panel": 1,
+   "answer": "exhaust",
+   "other": "spend",
+   "shared": "써 버리다",
+   "ask": "석유를 펑펑 퍼내다가 한 방울도 안 남게 생겼어요.",
+   "answer_use": "남김없이 바닥까지 쓸 때",
+   "other_use": "돈이나 시간을 쓸 때"
+  },
+  {
+   "panel": 9,
+   "answer": "viable",
+   "other": "possible",
+   "shared": "가능한",
+   "ask": "정부가 절반을 보태 주니 손해 없이 굴러갈 사업이에요.",
+   "answer_use": "해 보면 잘 굴러갈 만할 때",
+   "other_use": "일어날 수도 있을 때"
+  },
+  {
+   "panel": 8,
+   "answer": "infrastructure",
+   "other": "facility",
+   "shared": "시설",
+   "ask": "송전탑에 변전소까지, 온 나라가 쓸 뼈대를 새로 깔아요.",
+   "answer_use": "사회가 돌아갈 뼈대일 때",
+   "other_use": "특정한 일을 하는 건물일 때"
+  }
+ ],
+ "again": {
+  "en": "Many people ____ two hours a day travelling to work.",
+  "answer": "spend",
+  "base": "spend",
+  "ko": "많은 사람이 출퇴근에 하루 두 시간을 쓴다."
+ },
+ "uses": {
+  "finite": "쓰다 보면 끝이 있을 때",
+  "exhaust": "남김없이 바닥까지 쓸 때",
+  "transition": "다른 상태로 차츰 넘어갈 때",
+  "solar": "햇빛에서 힘을 얻을 때",
+  "renewable": "써도 자연이 다시 채워 줄 때",
+  "wind turbine": "바람으로 전기를 만들 때",
+  "hydro": "흐르는 물로 전기를 만들 때",
+  "nuclear": "원자 속 힘을 꺼내 쓸 때",
+  "radioactive": "위험한 방사선을 내뿜을 때",
+  "grid": "집집마다 전기를 보낼 때",
+  "infrastructure": "사회가 돌아갈 뼈대일 때",
+  "subsidy": "정부가 비용을 보태 줄 때",
+  "viable": "해 보면 잘 굴러갈 만할 때",
+  "efficiency": "적게 들여 많이 얻을 때",
+  "harness": "자연의 힘을 붙잡아 쓸 때",
+  "self-sufficient": "필요한 걸 스스로 다 만들 때"
+ }
+}

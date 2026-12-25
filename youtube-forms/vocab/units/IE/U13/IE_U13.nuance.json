@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U13",
+ "quiz": [
+  {
+   "panel": 3,
+   "answer": "redundant",
+   "other": "unnecessary",
+   "shared": "불필요한",
+   "ask": "로봇이 일을 다 맡아서 아저씨가 회사를 떠나게 됐어요.",
+   "answer_use": "일자리가 없어져 해고될 때",
+   "other_use": "굳이 안 해도 될 때"
+  },
+  {
+   "panel": 8,
+   "answer": "surveillance",
+   "other": "observation",
+   "shared": "감시",
+   "ask": "회사가 딴짓을 못 하게 카메라로 종일 지켜봐요.",
+   "answer_use": "통제하려고 계속 지켜볼 때",
+   "other_use": "알아보려고 자세히 살필 때"
+  },
+  {
+   "panel": 4,
+   "answer": "ubiquitous",
+   "other": "common",
+   "shared": "흔한",
+   "ask": "카페에도 버스에도 집에도, 로봇이 없는 곳이 없어요.",
+   "answer_use": "어디를 가도 꼭 보일 때",
+   "other_use": "자주 볼 수 있을 때"
+  }
+ ],
+ "again": {
+  "en": "Good drivers never take ____ risks on wet roads.",
+  "answer": "unnecessary",
+  "base": "unnecessary",
+  "ko": "좋은 운전자는 젖은 길에서 불필요한 위험을 무릅쓰지 않는다."
+ },
+ "uses": {
+  "automation": "기계가 사람 일을 알아서 할 때",
+  "manual": "기계 대신 몸을 써서 할 때",
+  "efficiency": "시간·돈을 아껴 많이 해낼 때",
+  "displace": "있던 사람을 자리에서 내몰 때",
+  "redundant": "일자리가 없어져 해고될 때",
+  "ubiquitous": "어디를 가도 꼭 보일 때",
+  "cognitive": "머리로 생각하고 판단할 때",
+  "unprecedented": "역사상 처음 있는 일일 때",
+  "algorithm": "컴퓨터가 순서대로 계산할 때",
+  "bias": "한쪽 편만 들 때",
+  "surveillance": "통제하려고 계속 지켜볼 때",
+  "autonomy": "허락 없이 스스로 정할 때",
+  "ethical": "옳고 그름을 따질 때",
+  "reskill": "새 일자리를 위해 다시 배울 때",
+  "adapt": "달라진 환경에 맞춰 갈 때",
+  "coexist": "서로 다른 둘이 함께 살 때"
+ }
+}

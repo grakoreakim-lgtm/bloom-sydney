@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U12",
+ "quiz": [
+  {
+   "panel": 9,
+   "answer": "recycle",
+   "other": "reuse",
+   "shared": "다시 이용하다",
+   "ask": "빈 캔을 불에 녹여서 새 캔으로 만들어요.",
+   "answer_use": "녹이거나 부숴 새로 만들 때",
+   "other_use": "모양 그대로 또 쓸 때"
+  },
+  {
+   "panel": 5,
+   "answer": "contaminate",
+   "other": "pollute",
+   "shared": "오염시키다",
+   "ask": "잘게 부서진 플라스틱이 물고기 몸속까지 들어가요.",
+   "answer_use": "음식·물에 나쁜 게 섞일 때",
+   "other_use": "공기·강·바다를 더럽힐 때"
+  },
+  {
+   "panel": 1,
+   "answer": "disposable",
+   "other": "one-time",
+   "shared": "일회용의",
+   "ask": "한 번 쓰고 버린 컵이 쓰레기통에 넘쳐요.",
+   "answer_use": "한 번 쓰고 버리는 물건일 때",
+   "other_use": "딱 한 번만 있는 일일 때"
+  }
+ ],
+ "again": {
+  "en": "You can wash this jar and ____ it to store rice.",
+  "answer": "reuse",
+  "base": "reuse",
+  "ko": "이 병은 씻어서 쌀 담는 데 다시 쓸 수 있다."
+ },
+ "uses": {
+  "disposable": "한 번 쓰고 버리는 물건일 때",
+  "packaging": "물건을 싼 상자나 비닐일 때",
+  "consumerism": "필요 없어도 자꾸 살 때",
+  "landfill": "쓰레기를 땅에 묻을 때",
+  "non-biodegradable": "땅에 묻어도 안 썩을 때",
+  "microplastic": "플라스틱이 잘게 부서졌을 때",
+  "contaminate": "음식·물에 나쁜 게 섞일 때",
+  "incinerate": "큰 시설에서 완전히 태울 때",
+  "toxic": "마시거나 닿으면 해로울 때",
+  "ban": "법으로 아예 못 하게 할 때",
+  "reuse": "모양 그대로 또 쓸 때",
+  "minimize": "할 수 있는 한 적게 할 때",
+  "recycle": "녹이거나 부숴 새로 만들 때",
+  "compost": "음식물을 썩혀 거름으로 쓸 때",
+  "upcycle": "헌것을 더 멋지게 바꿀 때",
+  "circular economy": "버릴 것 없이 계속 돌려 쓸 때"
+ }
+}
