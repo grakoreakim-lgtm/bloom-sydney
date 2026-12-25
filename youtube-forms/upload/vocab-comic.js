@@ -442,7 +442,7 @@ async function uploadShorts(files, mainId) {
   const { upload } = require('./upload');
   const sub = cfg.channelIds?.[CHANNEL] ? `🔔 ${T('subWord')}: https://www.youtube.com/channel/${cfg.channelIds[CHANNEL]}?sub_confirmation=1` : null;
   for (const [i, { file, w, q, si = i }] of files.entries()) { try { const ask = q ? NU.shortTitle(q, wordOf, T) : T('hookAsk', { word: w.word });
-    const main0 = Date.parse(PUBAT) - 30 * 60e3, at = PUBAT ? new Date(main0 + require('../vocab/schedule').shortHours(main0)[si] * 3600e3).toISOString() : undefined;   // PUBAT = main video + 30 min; hours in vocab/schedule.js
+    const at = !PUBAT ? undefined : U.series === 'IE' ? require('../vocab/schedule').shortAt(Number(U.unit), si) : new Date(Date.parse(PUBAT) + si * 2 * 3600e3).toISOString();   // scheduled: IELTS from vocab/schedule.js, others 2 hours apart
     const sTitle = require('./vocab-series').seriesTitleFor(cfg, { channel: CHANNEL, series: U.series, lang: LANG, n: Number(U.unit), short: true, vars: { title: ask } })
       || `${ask} | ${S.series[U.series] || T('badge')} #shorts`.slice(0, 100);
     const sDesc = [mainId ? `▶ ${T('shortMore', { n: U.words.length })}: https://youtu.be/${mainId}` : sub, '', q ? NU.shortText(q, wordOf) : `${w.word} — ${w.meaning}`, '', T('aiNote'), '', [...S.hashtags, 'shorts'].map((h) => `#${h}`).join(' ')].filter((x) => x !== null).join('\n');

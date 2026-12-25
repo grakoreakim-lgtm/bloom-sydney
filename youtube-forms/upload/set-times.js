@@ -1,8 +1,8 @@
 // Move IELTS units still waiting to the times of vocab/schedule.js. node upload/set-times.js mdko "videoId=IE6,videoId=IE7,…" [--apply]
-// Changes only publishAt: the main video, and every waiting Short whose description links to it, moved with it (hours after the main video: vocab/schedule.js). Refuses another channel,
+// Changes only publishAt: the main video, and every waiting Short whose description links to it, both to vocab/schedule.js. Refuses another channel,
 // a wrong title, a video that is not private + scheduled, and a time less than 20 minutes away. Reads everything back. Safe to run twice.
 const { google } = require('googleapis'); const { authorize } = require('./auth');
-const cfg = require('./config.ci.json'), STD = require('./vocab-standard'), { at, shortHours } = require('../vocab/schedule');
+const cfg = require('./config.ci.json'), STD = require('./vocab-standard'), { at, shortAt, base, shortHours } = require('../vocab/schedule');
 const [ch, list] = process.argv.slice(2), APPLY = process.argv.includes('--apply'), H = 3600e3, OLD = [0.5, 2.5, 4.5];
 const iso = (t) => new Date(t).toISOString().replace('.000', ''), my = (t) => new Date(Date.parse(t) + 8 * H).toISOString().slice(5, 16).replace('T', ' ');
 (async () => {
@@ -16,18 +16,19 @@ const iso = (t) => new Date(t).toISOString().replace('.000', ''), my = (t) => ne
     const v = all.get(w.id), to = Date.parse(at(w.n));
     if (!v || v.snippet.channelId !== me || v.snippet.title !== w.title) { console.log(`✖ U${w.n} ${w.id}: not found, another channel or another title (${v?.snippet.title || '-'})`); bad++; continue; }
     if (v.status.privacyStatus !== 'private' || !v.status.publishAt) { console.log(`✖ U${w.n} ${w.id}: ${v.status.privacyStatus}, not scheduled — left alone`); bad++; continue; }
-    const from = Date.parse(v.status.publishAt), old = Date.UTC(2026, 11, 26 + w.n - 5, 9, 30), sh = [...all.values()].filter((s) => s.id !== w.id && s.snippet.channelId === me && s.snippet.description.includes(w.id) && /#shorts/i.test(`${s.snippet.title} ${s.snippet.description}`));
+    const old = Date.UTC(2026, 11, 26 + w.n - 5, 9, 30), sh = [...all.values()].filter((s) => s.id !== w.id && s.snippet.channelId === me && s.snippet.description.includes(w.id) && /#shorts/i.test(`${s.snippet.title} ${s.snippet.description}`));
     todo.push({ v, to, label: `U${w.n} main` });
     for (const s of sh) {
       if (s.status.privacyStatus !== 'private' || !s.status.publishAt) { console.log(`· U${w.n} Short ${s.id} ${s.status.privacyStatus} ${s.status.publishAt || 'no time'} — left alone: ${s.snippet.title}`); continue; }
-      const p = Date.parse(s.status.publishAt), k = [[to, shortHours(to)], [from, shortHours(from)], [from, OLD], [old, OLD]].map(([b, h]) => h.indexOf((p - b) / H)).find((x) => x >= 0), off = shortHours(to)[k];
-      if (off === undefined) { console.log(`✖ U${w.n} Short ${s.id} at ${s.status.publishAt}: not at one of the three Short times of its main video — left alone`); bad++; continue; }
-      todo.push({ v: s, to: to + off * H, label: `U${w.n} Short +${off}h` });
+      const p = Date.parse(s.status.publishAt), near = shortHours(w.n).findIndex((h) => Math.abs(p - base(w.n) - h * H) <= H / 2), k = near >= 0 ? near : OLD.findIndex((h) => p === old + h * H);
+      if (k < 0) { console.log(`✖ U${w.n} Short ${s.id} at ${s.status.publishAt}: not at one of the three Short times of its main video — left alone`); bad++; continue; }
+      todo.push({ v: s, to: Date.parse(shortAt(w.n, k)), label: `U${w.n} Short ${k + 1}` });
     }
   }
   const move = todo.filter((t) => Date.parse(t.v.status.publishAt) !== t.to), sent = [];
   for (const t of todo) console.log(`${move.includes(t) ? (APPLY ? '→' : 'would') : 'same'} ${t.label} ${t.v.id} ${my(t.v.status.publishAt)} → ${my(iso(t.to))} MYT  ${t.v.snippet.title}`);
-  const slots = new Map(); for (const t of todo) { const k = `${t.to}|${t.label}`; if (slots.has(k)) { console.log(`! same slot twice: ${t.label} ${slots.get(k)} ${t.v.id}`); } slots.set(k, t.v.id); }
+  const slots = new Map(); for (const t of todo) { const k = `${t.to}|${t.label}`; if (slots.has(k)) { bad++; console.log(`! same slot twice: ${t.label} ${slots.get(k)} ${t.v.id}`); } slots.set(k, t.v.id); }
+  if (APPLY && slots.size !== todo.length) throw new Error('two videos for one slot — nothing written');
   if (APPLY) {
     for (const t of move) {
       if (t.to < Date.now() + 20 * 60e3) { console.log(`✖ ${t.label} ${t.v.id}: new time is too close`); bad++; continue; }
