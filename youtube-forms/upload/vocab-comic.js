@@ -45,7 +45,10 @@ const arr = (x) => (Array.isArray(x) ? x : [x]);
 const FONT = { ko: "'Noto Sans CJK KR','Pretendard','Noto Sans KR'", ja: "'Noto Sans CJK JP'", zh: "'Noto Sans CJK TC'", en: "'Noto Sans','Noto Sans CJK KR'" }[LANG] + ',system-ui,sans-serif';
 const S = require('../vocab/strings.json')[LANG];   // every on-screen and metadata phrase, per language
 const T = (k, v = {}) => String(S[k] ?? '').replace(/\{(\w+)\}/g, (m, a) => v[a] ?? m);
-const forms = (w) => [w, w.replace(/e$/, '') + 'ed', w + 'ed', w + 'd', w + 's', w.replace(/y$/, 'ied'), w.replace(/([^aeiou])y$/, '$1ies'), w + 'es', w + w.slice(-1) + 'ing', w + w.slice(-1) + 'ed', w.replace(/e$/, '') + 'ing', w + 'ing'];
+const forms1 = (w) => [w, w.replace(/e$/, '') + 'ed', w + 'ed', w + 'd', w + 's', w.replace(/y$/, 'ied'), w.replace(/([^aeiou])y$/, '$1ies'), w + 'es', w + w.slice(-1) + 'ing', w + w.slice(-1) + 'ed', w.replace(/e$/, '') + 'ing', w + 'ing'];
+// phrases inflect on their first word: "level off" → "levelled off", "account for" → "accounted for", "lead to" → "led to"
+const PAST = { lead: 'led', make: 'made', bring: 'brought', take: 'took', give: 'gave', get: 'got', go: 'went', come: 'came', keep: 'kept', break: 'broke', set: 'set', cut: 'cut', put: 'put' };
+const forms = (w) => { const m = w.match(/^(\S+)( .+)$/); return m ? [...new Set([...forms1(w), ...[...forms1(m[1]), PAST[m[1].toLowerCase()] || m[1]].map((x) => x + m[2])])] : forms1(w); };
 const reOf = (w) => new RegExp(`\\b(${forms(w).sort((a, b) => b.length - a.length).map((v) => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\b`, 'i');
 const gap = (m) => `( ${m.split(' ').map((x) => x[0] + '_'.repeat(x.length - 1)).join(' ')} )`;
 // localize the unit: other languages replace title, meanings and the mixed sentence; the blank line is always derived from it
