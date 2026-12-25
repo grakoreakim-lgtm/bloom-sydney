@@ -315,7 +315,7 @@ if (opt('series-link')) seriesLink(opt('series-link')).catch((e) => { console.er
 // the opening quiz's picture and word, big "word = ?", the series name in its own fixed colour (one look per series), the topic small.
 const SERIES_COLOR = { JR: '#FFD400', AD: '#3DDC84', TC: '#4FA3FF', IE: '#B98CFF', TF: '#FF9F43' };
 async function renderThumb() {
-  if (SFLOW || LANG === 'ko') return SHORTFLOW.thumb({ EXAM, U, T, S, INK, SERIES_COLOR, FONT, esc, pic, panelOf, chromium, out: path.join(OUT, `${ID}.thumb.png`) });
+  if (SFLOW || LANG === 'ko') return require('./vocab-short-flow').thumb({ EXAM, U, T, S, INK, SERIES_COLOR, FONT, esc, pic, panelOf, chromium, out: path.join(OUT, `${ID}.thumb.png`) });
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 1280, height: 720 } });
   const thumb = path.join(OUT, `${ID}.thumb.png`), th = thumb.replace('.png', '.html'), col = SERIES_COLOR[U.series] || YEL;
   const w = HOOKW.word, fsz = w.length > 11 ? 112 : w.length > 8 ? 136 : 160;
