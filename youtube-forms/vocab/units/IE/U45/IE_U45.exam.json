@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U45",
+  "lines": [
+    {
+      "word": "face-to-face",
+      "panel": 8,
+      "skill": "Writing Task 2",
+      "en": "Online courses can support face-to-face teaching, but they cannot fully replace it.",
+      "ko": "온라인 강의는 대면 수업을 도울 수는 있어도 완전히 대신할 수는 없다."
+    },
+    {
+      "word": "motivation",
+      "panel": 7,
+      "skill": "Speaking Part 3",
+      "en": "Many students lose motivation when they study alone for long periods.",
+      "ko": "오랫동안 혼자 공부하면 의욕을 잃는 학생이 많아요."
+    },
+    {
+      "word": "screen time",
+      "panel": 6,
+      "skill": "Speaking Part 1",
+      "en": "I try to limit my screen time in the evening so that I sleep better.",
+      "ko": "잠을 더 잘 자려고 저녁에는 화면 보는 시간을 줄이려고 해요."
+    },
+    {
+      "word": "social skills",
+      "panel": 9,
+      "skill": "Writing Task 2",
+      "en": "Working in groups helps children develop the social skills they need later in life.",
+      "ko": "모둠 활동은 아이들이 훗날 필요한 사회성을 기르는 데 도움이 된다."
+    }
+  ]
+}

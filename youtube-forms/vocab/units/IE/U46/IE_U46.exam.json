@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U46",
+  "lines": [
+    {
+      "word": "tuition fees",
+      "panel": 2,
+      "skill": "Writing Task 2",
+      "en": "High tuition fees may discourage students from poorer families from applying to university.",
+      "ko": "비싼 등록금은 형편이 어려운 학생의 대학 지원을 망설이게 할 수 있다."
+    },
+    {
+      "word": "job market",
+      "panel": 4,
+      "skill": "Speaking Part 3",
+      "en": "A degree alone is often not enough in such a competitive job market.",
+      "ko": "이렇게 경쟁이 심한 취업 시장에서는 학위만으로 부족할 때가 많아요."
+    },
+    {
+      "word": "practical",
+      "panel": 5,
+      "skill": "Writing Task 2",
+      "en": "Universities should offer more practical training alongside traditional academic courses.",
+      "ko": "대학은 기존 학문 수업과 함께 실습 교육을 더 많이 제공해야 한다."
+    },
+    {
+      "word": "graduate",
+      "panel": 1,
+      "skill": "Speaking Part 2",
+      "en": "After I graduated from university, I spent a year working abroad.",
+      "ko": "대학을 졸업한 뒤에 1년 동안 해외에서 일했어요."
+    }
+  ]
+}

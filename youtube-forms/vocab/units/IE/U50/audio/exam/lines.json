@@ -1,0 +1,22 @@
+{
+  "E1": {
+    "text": "Smart devices raise serious privacy concerns because they collect large amounts of personal data.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 5.43
+  },
+  "E2": {
+    "text": "Our growing dependence on technology may weaken basic skills such as map reading.",
+    "voice": "en-GB-Chirp3-HD-Vindemiatrix",
+    "sec": 4.44
+  },
+  "E3": {
+    "text": "People are often willing to give up some privacy for the sake of convenience.",
+    "voice": "en-GB-Chirp3-HD-Fenrir",
+    "sec": 3.6
+  },
+  "E4": {
+    "text": "I try to do a digital detox at least one weekend a month.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 3.32
+  }
+}

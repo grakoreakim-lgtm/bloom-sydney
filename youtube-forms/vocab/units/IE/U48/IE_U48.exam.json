@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U48",
+  "lines": [
+    {
+      "word": "animal testing",
+      "panel": 4,
+      "skill": "Writing Task 2",
+      "en": "Some people argue that animal testing is justified only when human lives are at stake.",
+      "ko": "사람 목숨이 걸린 경우에만 동물 실험이 정당하다는 의견도 있다."
+    },
+    {
+      "word": "welfare",
+      "panel": 11,
+      "skill": "Writing Task 2",
+      "en": "Stricter laws are needed to improve the welfare of farm animals.",
+      "ko": "농장 동물의 복지를 개선하려면 더 엄격한 법이 필요하다."
+    },
+    {
+      "word": "captivity",
+      "panel": 6,
+      "skill": "Speaking Part 3",
+      "en": "Animals kept in captivity often have far less space than they would in the wild.",
+      "ko": "갇혀 사는 동물은 야생에서보다 훨씬 좁은 곳에서 지낼 때가 많아요."
+    },
+    {
+      "word": "wildlife",
+      "panel": 7,
+      "skill": "Speaking Part 2",
+      "en": "I would like to talk about a documentary that changed how I see wildlife.",
+      "ko": "야생동물을 보는 제 시각을 바꾼 다큐멘터리를 이야기할게요."
+    }
+  ]
+}

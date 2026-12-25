@@ -1,0 +1,491 @@
+{
+  "series": "IE",
+  "unit": 50,
+  "title_ko": "미래 기술과 일상생활",
+  "title_en": "Future Tech & Daily Life",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    }
+  ],
+  "words": [
+    {
+      "word": "smart home",
+      "pos": "n. phr.",
+      "meaning_ko": "스마트홈",
+      "collocation": "live in a smart home",
+      "panel": 1,
+      "audio_sec": 1.33,
+      "audio": "audio/W_smart_home.mp3"
+    },
+    {
+      "word": "Internet of Things",
+      "pos": "n. phr.",
+      "meaning_ko": "사물 인터넷",
+      "collocation": "the Internet of Things",
+      "panel": 1,
+      "audio_sec": 1.54,
+      "audio": "audio/W_Internet_of_Things.mp3"
+    },
+    {
+      "word": "wearable",
+      "pos": "n.",
+      "meaning_ko": "몸에 차는 기기",
+      "collocation": "a fitness wearable",
+      "panel": 2,
+      "audio_sec": 0.99,
+      "audio": "audio/W_wearable.mp3"
+    },
+    {
+      "word": "virtual reality",
+      "pos": "n. phr.",
+      "meaning_ko": "가상 현실",
+      "collocation": "a virtual reality headset",
+      "panel": 3,
+      "audio_sec": 1.72,
+      "audio": "audio/W_virtual_reality.mp3"
+    },
+    {
+      "word": "augmented reality",
+      "pos": "n. phr.",
+      "meaning_ko": "증강 현실",
+      "collocation": "an augmented reality app",
+      "panel": 3,
+      "audio_sec": 1.7,
+      "audio": "audio/W_augmented_reality.mp3"
+    },
+    {
+      "word": "drone",
+      "pos": "n.",
+      "meaning_ko": "드론, 무인기",
+      "collocation": "a delivery drone",
+      "panel": 4,
+      "audio_sec": 0.99,
+      "audio": "audio/W_drone.mp3"
+    },
+    {
+      "word": "convenience",
+      "pos": "n.",
+      "meaning_ko": "편리함",
+      "collocation": "for the sake of convenience",
+      "panel": 4,
+      "audio_sec": 1.65,
+      "audio": "audio/W_convenience.mp3"
+    },
+    {
+      "word": "3D printing",
+      "pos": "n. phr.",
+      "meaning_ko": "3D 프린팅",
+      "collocation": "3D printing technology",
+      "panel": 5,
+      "audio_sec": 1.52,
+      "audio": "audio/W_3D_printing.mp3"
+    },
+    {
+      "word": "driverless car",
+      "pos": "n. phr.",
+      "meaning_ko": "자율주행차",
+      "collocation": "ride in a driverless car",
+      "panel": 6,
+      "audio_sec": 1.33,
+      "audio": "audio/W_driverless_car.mp3"
+    },
+    {
+      "word": "robotics",
+      "pos": "n.",
+      "meaning_ko": "로봇 공학",
+      "collocation": "a robotics lab",
+      "panel": 7,
+      "audio_sec": 1.12,
+      "audio": "audio/W_robotics.mp3"
+    },
+    {
+      "word": "cutting-edge",
+      "pos": "adj.",
+      "meaning_ko": "최첨단의",
+      "collocation": "cutting-edge technology",
+      "panel": 7,
+      "audio_sec": 1.2,
+      "audio": "audio/W_cutting-edge.mp3"
+    },
+    {
+      "word": "innovation",
+      "pos": "n.",
+      "meaning_ko": "혁신",
+      "collocation": "technological innovation",
+      "panel": 8,
+      "audio_sec": 1.1,
+      "audio": "audio/W_innovation.mp3"
+    },
+    {
+      "word": "obsolete",
+      "pos": "adj.",
+      "meaning_ko": "구식이 된",
+      "collocation": "become obsolete",
+      "panel": 9,
+      "audio_sec": 0.99,
+      "audio": "audio/W_obsolete.mp3"
+    },
+    {
+      "word": "privacy concerns",
+      "pos": "n. phr.",
+      "meaning_ko": "사생활 침해 우려",
+      "collocation": "raise privacy concerns",
+      "panel": 10,
+      "audio_sec": 1.67,
+      "audio": "audio/W_privacy_concerns.mp3"
+    },
+    {
+      "word": "dependence",
+      "pos": "n.",
+      "meaning_ko": "의존",
+      "collocation": "dependence on technology",
+      "panel": 11,
+      "audio_sec": 1.23,
+      "audio": "audio/W_dependence.mp3"
+    },
+    {
+      "word": "digital detox",
+      "pos": "n. phr.",
+      "meaning_ko": "디지털 디톡스",
+      "collocation": "go on a digital detox",
+      "panel": 12,
+      "audio_sec": 1.59,
+      "audio": "audio/W_digital_detox.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U50_P01.png",
+      "speaker": [
+        "I3",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "smart home",
+        "Internet of Things"
+      ],
+      "step1": [
+        "어서 와! 말만 하면 불도 켜지고 커튼도 열리는 smart home이야!",
+        "우와, 냉장고랑 시계가 연결됐네요! Internet of Things군요."
+      ],
+      "step2": [
+        "어서 와! 말만 하면 불도 켜지고 커튼도 열리는 ( s____ h___ )이야!",
+        "우와, 냉장고랑 시계가 연결됐네요! ( I_______ o_ T_____ )군요."
+      ],
+      "step3": [
+        "Just say the word! My new smart home does everything.",
+        "All linked together through the Internet of Things!"
+      ],
+      "tone": [
+        "이십 대 남자가 집들이에 온 친구에게 새집을 자랑하며 들떠서 말하듯.",
+        "이십 대 초반 여학생이 친구에게 신기해서 감탄하며 말하듯."
+      ],
+      "audio": [
+        "audio/P01_a.mp3",
+        "audio/P01_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P01_a_slow.mp3",
+        "audio/P01_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.08,
+        2.61
+      ],
+      "audio_ko": "audio/ko/P01.mp3"
+    },
+    {
+      "panel": 2,
+      "image": "IE_U50_P02.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "wearable"
+      ],
+      "step1": "손목에 찬 이 wearable이 내 맥박이랑 잠든 시간까지 다 재 줘!",
+      "step2": "손목에 찬 이 ( w_______ )이 내 맥박이랑 잠든 시간까지 다 재 줘!",
+      "step3": "This wearable on my wrist tracks my pulse and my sleep.",
+      "tone": "이십 대 남자가 친구에게 손목을 내밀며 자랑하듯.",
+      "audio": "audio/P02.mp3",
+      "audio_slow": "audio/P02_slow.mp3",
+      "audio_sec": 3.47,
+      "audio_ko": "audio/ko/P02.mp3"
+    },
+    {
+      "panel": 3,
+      "image": "IE_U50_P03.png",
+      "speaker": [
+        "I1",
+        "I3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "virtual reality",
+        "augmented reality"
+      ],
+      "step1": [
+        "안경을 쓰니 방이 바닷속이 됐어요! 이게 virtual reality군요.",
+        "봐, 소파에 공룡이 겹쳐 보여! 이게 augmented reality야."
+      ],
+      "step2": [
+        "안경을 쓰니 방이 바닷속이 됐어요! 이게 ( v______ r______ )군요.",
+        "봐, 소파에 공룡이 겹쳐 보여! 이게 ( a________ r______ )야."
+      ],
+      "step3": [
+        "I'm under the sea in my own room! I love virtual reality.",
+        "A dinosaur on my real sofa! That is augmented reality."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 친구에게 깜짝 놀라 신기해하며 말하듯.",
+        "이십 대 남자가 친구에게 태블릿을 들여다보며 신나서 말하듯."
+      ],
+      "audio": [
+        "audio/P03_a.mp3",
+        "audio/P03_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P03_a_slow.mp3",
+        "audio/P03_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.74,
+        3.68
+      ],
+      "audio_ko": "audio/ko/P03.mp3"
+    },
+    {
+      "panel": 4,
+      "image": "IE_U50_P04.png",
+      "speaker": [
+        "I1",
+        "I3"
+      ],
+      "speaker_position": [
+        "right",
+        "left"
+      ],
+      "target_words": [
+        "drone",
+        "convenience"
+      ],
+      "step1": [
+        "어머, 하늘에서 drone이 윙윙 날아와서 피자를 내려놓고 갔어요!",
+        "소파에 누워서 다 되잖아! 이런 convenience를 어떻게 포기해?"
+      ],
+      "step2": [
+        "어머, 하늘에서 ( d____ )이 윙윙 날아와서 피자를 내려놓고 갔어요!",
+        "소파에 누워서 다 되잖아! 이런 ( c__________ )를 어떻게 포기해?"
+      ],
+      "step3": [
+        "Look up! A delivery drone just dropped off our pizza.",
+        "All from my sofa! I could never give up this convenience."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 친구에게 발코니에서 놀라서 말하듯.",
+        "이십 대 남자가 친구에게 느긋하게 만족해서 말하듯."
+      ],
+      "audio": [
+        "audio/P04_a.mp3",
+        "audio/P04_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P04_a_slow.mp3",
+        "audio/P04_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.11,
+        3.32
+      ],
+      "audio_ko": "audio/ko/P04.mp3"
+    },
+    {
+      "panel": 5,
+      "image": "IE_U50_P05.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "3D printing"
+      ],
+      "step1": "의자 다리를 한 층씩 쌓아서 만들었어요, 3D printing으로요!",
+      "step2": "의자 다리를 한 층씩 쌓아서 만들었어요, ( 3_ p_______ )으로요!",
+      "step3": "Layer by layer! We fixed the chair with 3D printing.",
+      "tone": "이십 대 초반 여학생이 선생님께 직접 만든 것을 보여 주며 뿌듯하게 말하듯.",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 3.79,
+      "audio_ko": "audio/ko/P05.mp3"
+    },
+    {
+      "panel": 6,
+      "image": "IE_U50_P06.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "driverless car"
+      ],
+      "step1": "봐, 운전석이 비었는데 알아서 가! 이게 driverless car야.",
+      "step2": "봐, 운전석이 비었는데 알아서 가! 이게 ( d_________ c__ )야.",
+      "step3": "Nobody at the wheel! This driverless car drives itself.",
+      "tone": "이십 대 남자가 친구에게 차 안에서 신기해서 말하듯.",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 3.42,
+      "audio_ko": "audio/ko/P06.mp3"
+    },
+    {
+      "panel": 7,
+      "image": "IE_U50_P07.png",
+      "speaker": [
+        "I2",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "robotics",
+        "cutting-edge"
+      ],
+      "step1": [
+        "로봇 다리를 직접 설계하고 만들어요, 여기가 robotics 연구실이죠.",
+        "세상에서 제일 앞섰대요! 이런 cutting-edge 기술은 처음 봐요."
+      ],
+      "step2": [
+        "로봇 다리를 직접 설계하고 만들어요, 여기가 ( r_______ ) 연구실이죠.",
+        "세상에서 제일 앞섰대요! 이런 ( c___________ ) 기술은 처음 봐요."
+      ],
+      "step3": [
+        "They design and build robot legs in this robotics lab.",
+        "Nothing is this advanced! It's cutting-edge technology."
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 학생들에게 연구실을 안내하며 차분하게 설명하듯.",
+        "이십 대 초반 여학생이 선생님께 눈을 반짝이며 감탄해서 말하듯."
+      ],
+      "audio": [
+        "audio/P07_a.mp3",
+        "audio/P07_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P07_a_slow.mp3",
+        "audio/P07_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.76,
+        3.42
+      ],
+      "audio_ko": "audio/ko/P07.mp3"
+    },
+    {
+      "panel": 8,
+      "image": "IE_U50_P08.png",
+      "speaker": "I2",
+      "speaker_position": "right",
+      "target_words": [
+        "innovation"
+      ],
+      "step1": "못 걷던 분이 로봇 다리로 걷다니, 세상을 바꿀 innovation이네요.",
+      "step2": "못 걷던 분이 로봇 다리로 걷다니, 세상을 바꿀 ( i_________ )이네요.",
+      "step3": "He can walk again! This innovation will change lives.",
+      "tone": "사십 대 여자 튜터가 학생들에게 감격해서 나지막이 말하듯.",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 3.76,
+      "audio_ko": "audio/ko/P08.mp3"
+    },
+    {
+      "panel": 9,
+      "image": "IE_U50_P09.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "obsolete"
+      ],
+      "step1": "헐, 새 모델 나왔다고 부품도 안 판대! 벌써 obsolete해졌어.",
+      "step2": "헐, 새 모델 나왔다고 부품도 안 판대! 벌써 ( o_______ )해졌어.",
+      "step3": "No spare parts any more! My robot is already obsolete.",
+      "tone": "이십 대 남자가 친구에게 고장 난 로봇을 안고 억울해서 말하듯.",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 3.45,
+      "audio_ko": "audio/ko/P09.mp3"
+    },
+    {
+      "panel": 10,
+      "image": "IE_U50_P10.png",
+      "speaker": "I2",
+      "speaker_position": "right",
+      "target_words": [
+        "privacy concerns"
+      ],
+      "step1": "집에서 한 말을 기계가 듣잖아요, privacy concerns가 크죠.",
+      "step2": "집에서 한 말을 기계가 듣잖아요, ( p______ c_______ )가 크죠.",
+      "step3": "What if it hears everything? That raises privacy concerns.",
+      "tone": "사십 대 여자 튜터가 학생들에게 목소리를 낮춰 조심스럽게 말하듯.",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 3.74,
+      "audio_ko": "audio/ko/P10.mp3"
+    },
+    {
+      "panel": 11,
+      "image": "IE_U50_P11.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "dependence"
+      ],
+      "step1": "정전되니 문도 못 열고 밥도 못 해! 기계 dependence가 심했어.",
+      "step2": "정전되니 문도 못 열고 밥도 못 해! 기계 ( d_________ )가 심했어.",
+      "step3": "No power, no dinner! I must cut my dependence on machines.",
+      "tone": "이십 대 남자가 친구에게 캄캄한 집에서 당황해 후회하며 말하듯.",
+      "audio": "audio/P11.mp3",
+      "audio_slow": "audio/P11_slow.mp3",
+      "audio_sec": 4.1,
+      "audio_ko": "audio/ko/P11.mp3"
+    },
+    {
+      "panel": 12,
+      "image": "IE_U50_P12.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "digital detox"
+      ],
+      "step1": "이번 주말엔 전화기도 노트북도 끄고 우리 digital detox 해요!",
+      "step2": "이번 주말엔 전화기도 노트북도 끄고 우리 ( d______ d____ ) 해요!",
+      "step3": "Phones off this weekend! Let's all go on a digital detox.",
+      "tone": "이십 대 초반 여학생이 친구들에게 별빛 아래에서 홀가분하게 제안하듯.",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 3.32,
+      "audio_ko": "audio/ko/P12.mp3"
+    }
+  ],
+  "ko_ipa": {
+    "3d": "ˌθriːˈdiː"
+  }
+}

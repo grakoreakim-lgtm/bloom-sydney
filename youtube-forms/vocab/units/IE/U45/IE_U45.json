@@ -1,0 +1,495 @@
+{
+  "series": "IE",
+  "unit": 45,
+  "title_ko": "원격교육과 온라인 학습",
+  "title_en": "Distance & Online Learning",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    }
+  ],
+  "ko_ipa": {
+    "mooc": "muːk",
+    "tech-savvy": "ˈtɛkˌsævi",
+    "e-learning": "ˈiːˌlɜrnɪŋ",
+    "self-paced": "ˌsɛlfˈpeɪst",
+    "face-to-face": "ˌfeɪstəˈfeɪs"
+  },
+  "words": [
+    {
+      "word": "distance education",
+      "pos": "n. phr.",
+      "meaning_ko": "원격 교육",
+      "collocation": "distance education courses",
+      "panel": 1,
+      "audio_sec": 1.59,
+      "audio": "audio/W_distance_education.mp3"
+    },
+    {
+      "word": "online learning",
+      "pos": "n. phr.",
+      "meaning_ko": "온라인 학습",
+      "collocation": "the rise of online learning",
+      "panel": 2,
+      "audio_sec": 1.33,
+      "audio": "audio/W_online_learning.mp3"
+    },
+    {
+      "word": "platform",
+      "pos": "n.",
+      "meaning_ko": "플랫폼, 학습 사이트",
+      "collocation": "a learning platform",
+      "panel": 2,
+      "audio_sec": 1.04,
+      "audio": "audio/W_platform.mp3"
+    },
+    {
+      "word": "MOOC",
+      "pos": "n.",
+      "meaning_ko": "무크, 온라인 공개 강좌",
+      "collocation": "enrol on a MOOC",
+      "panel": 3,
+      "audio_sec": 1.78,
+      "audio": "audio/W_MOOC.mp3"
+    },
+    {
+      "word": "self-paced",
+      "pos": "adj.",
+      "meaning_ko": "자기 속도로 하는",
+      "collocation": "a self-paced course",
+      "panel": 4,
+      "audio_sec": 1.2,
+      "audio": "audio/W_self-paced.mp3"
+    },
+    {
+      "word": "convenience",
+      "pos": "n.",
+      "meaning_ko": "편리함",
+      "collocation": "the convenience of studying online",
+      "panel": 4,
+      "audio_sec": 1.31,
+      "audio": "audio/W_convenience.mp3"
+    },
+    {
+      "word": "discipline",
+      "pos": "n.",
+      "meaning_ko": "자제력, 절제",
+      "collocation": "require self-discipline",
+      "panel": 5,
+      "audio_sec": 1.04,
+      "audio": "audio/W_discipline.mp3"
+    },
+    {
+      "word": "screen time",
+      "pos": "n.",
+      "meaning_ko": "화면 보는 시간",
+      "collocation": "limit screen time",
+      "panel": 6,
+      "audio_sec": 1.28,
+      "audio": "audio/W_screen_time.mp3"
+    },
+    {
+      "word": "motivation",
+      "pos": "n.",
+      "meaning_ko": "의욕, 동기",
+      "collocation": "lose motivation",
+      "panel": 7,
+      "audio_sec": 1.33,
+      "audio": "audio/W_motivation.mp3"
+    },
+    {
+      "word": "interaction",
+      "pos": "n.",
+      "meaning_ko": "상호 작용, 소통",
+      "collocation": "interaction with classmates",
+      "panel": 7,
+      "audio_sec": 1.18,
+      "audio": "audio/W_interaction.mp3"
+    },
+    {
+      "word": "face-to-face",
+      "pos": "adj.",
+      "meaning_ko": "얼굴을 마주 보는",
+      "collocation": "face-to-face lessons",
+      "panel": 8,
+      "audio_sec": 1.23,
+      "audio": "audio/W_face-to-face.mp3"
+    },
+    {
+      "word": "social skills",
+      "pos": "n.",
+      "meaning_ko": "사회성, 대인 기술",
+      "collocation": "develop social skills",
+      "panel": 9,
+      "audio_sec": 1.23,
+      "audio": "audio/W_social_skills.mp3"
+    },
+    {
+      "word": "blended learning",
+      "pos": "n. phr.",
+      "meaning_ko": "혼합형 학습",
+      "collocation": "a blended learning model",
+      "panel": 10,
+      "audio_sec": 1.23,
+      "audio": "audio/W_blended_learning.mp3"
+    },
+    {
+      "word": "tech-savvy",
+      "pos": "adj.",
+      "meaning_ko": "기계를 잘 다루는",
+      "collocation": "a tech-savvy user",
+      "panel": 11,
+      "audio_sec": 1.2,
+      "audio": "audio/W_tech-savvy.mp3"
+    },
+    {
+      "word": "e-learning",
+      "pos": "n.",
+      "meaning_ko": "이러닝, 전자 학습",
+      "collocation": "an e-learning course",
+      "panel": 11,
+      "audio_sec": 1.38,
+      "audio": "audio/W_e-learning.mp3"
+    },
+    {
+      "word": "accreditation",
+      "pos": "n.",
+      "meaning_ko": "공식 인증",
+      "collocation": "receive accreditation",
+      "panel": 12,
+      "audio_sec": 1.33,
+      "audio": "audio/W_accreditation.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U45_P01.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "distance education"
+      ],
+      "step1": "학교가 멀어도 섬에서 듣는 distance education이 있대!",
+      "step2": "학교가 멀어도 섬에서 듣는 ( d_______ e________ )이 있대!",
+      "step3": "Campus is four hours away? I'll try distance education!",
+      "tone": "이십 대 남자가 친구에게 반가운 소식을 발견하고 들떠서 말하듯.",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 3.92,
+      "audio_ko": "audio/ko/P01.mp3"
+    },
+    {
+      "panel": 2,
+      "image": "IE_U45_P02.png",
+      "speaker": [
+        "I1",
+        "I3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "online learning",
+        "platform"
+      ],
+      "step1": [
+        "교실 대신 인터넷으로 수업을 듣는 online learning이 대세예요.",
+        "와, 이 platform 하나에 강의도 숙제도 시험도 다 모여 있네!"
+      ],
+      "step2": [
+        "교실 대신 인터넷으로 수업을 듣는 ( o_____ l_______ )이 대세예요.",
+        "와, 이 ( p_______ ) 하나에 강의도 숙제도 시험도 다 모여 있네!"
+      ],
+      "step3": [
+        "No classroom needed! Online learning is really taking off.",
+        "Lectures, homework, tests, all on one learning platform!"
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 친구에게 요즘 이야기를 알려 주듯 밝게 말하듯.",
+        "이십 대 남자가 친구에게 노트북을 보며 편리함에 감탄해서 말하듯."
+      ],
+      "audio": [
+        "audio/P02_a.mp3",
+        "audio/P02_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P02_a_slow.mp3",
+        "audio/P02_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.71,
+        3.87
+      ],
+      "audio_ko": "audio/ko/P02.mp3"
+    },
+    {
+      "panel": 3,
+      "image": "IE_U45_P03.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "MOOC"
+      ],
+      "step1": "대박, 전 세계 사람이 공짜로 같이 듣는 강의라니, 이게 MOOC구나!",
+      "step2": "대박, 전 세계 사람이 공짜로 같이 듣는 강의라니, 이게 ( M___ )구나!",
+      "step3": "It's free, and thousands worldwide have joined this MOOC!",
+      "tone": "이십 대 남자가 친구에게 화면 속 수많은 사람들을 보고 놀라서 말하듯.",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 3.21,
+      "audio_ko": "audio/ko/P03.mp3"
+    },
+    {
+      "panel": 4,
+      "image": "IE_U45_P04.png",
+      "speaker": [
+        "I3",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "self-paced",
+        "convenience"
+      ],
+      "step1": [
+        "어려우면 멈추고 다시 봐도 되는 self-paced 수업이라 마음이 편해!",
+        "해먹에 누워서 아무 때나 듣다니, convenience 하나는 최고네요!"
+      ],
+      "step2": [
+        "어려우면 멈추고 다시 봐도 되는 ( s_________ ) 수업이라 마음이 편해!",
+        "해먹에 누워서 아무 때나 듣다니, ( c__________ ) 하나는 최고네요!"
+      ],
+      "step3": [
+        "I can pause and replay. This self-paced course is perfect!",
+        "Studying in a hammock! You can't beat the convenience."
+      ],
+      "tone": [
+        "이십 대 남자가 친구에게 느긋하게 자랑하듯.",
+        "이십 대 초반 여학생이 친구에게 부러워서 웃으며 말하듯."
+      ],
+      "audio": [
+        "audio/P04_a.mp3",
+        "audio/P04_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P04_a_slow.mp3",
+        "audio/P04_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.6,
+        3.29
+      ],
+      "audio_ko": "audio/ko/P04.mp3"
+    },
+    {
+      "panel": 5,
+      "image": "IE_U45_P05.png",
+      "speaker": "I1",
+      "speaker_position": "right",
+      "target_words": [
+        "discipline"
+      ],
+      "step1": "또 낚시요? 혼자 공부하려면 딴짓을 참는 discipline이 필요해요.",
+      "step2": "또 낚시요? 혼자 공부하려면 딴짓을 참는 ( d_________ )이 필요해요.",
+      "step3": "Fishing again? Studying alone takes real discipline.",
+      "tone": "이십 대 초반 여학생이 친구에게 살짝 어이없지만 걱정하며 말하듯.",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 3.4,
+      "audio_ko": "audio/ko/P05.mp3"
+    },
+    {
+      "panel": 6,
+      "image": "IE_U45_P06.png",
+      "speaker": "I2",
+      "speaker_position": "right",
+      "target_words": [
+        "screen time"
+      ],
+      "step1": "하루 종일 화면만 보니까 눈이 빨갛죠, screen time을 좀 줄여요.",
+      "step2": "하루 종일 화면만 보니까 눈이 빨갛죠, ( s_____ t___ )을 좀 줄여요.",
+      "step3": "Your eyes are red! You need to limit your screen time.",
+      "tone": "사십 대 여자 튜터가 학생에게 엄마처럼 다정하게 타이르듯.",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 3.06,
+      "audio_ko": "audio/ko/P06.mp3"
+    },
+    {
+      "panel": 7,
+      "image": "IE_U45_P07.png",
+      "speaker": [
+        "I3",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "motivation",
+        "interaction"
+      ],
+      "step1": [
+        "혼자 하니까 재미도 없고 하기 싫어, 요즘 motivation이 바닥이야.",
+        "친구들이랑 서로 묻고 답하는 interaction이 없어서 그래요."
+      ],
+      "step2": [
+        "혼자 하니까 재미도 없고 하기 싫어, 요즘 ( m_________ )이 바닥이야.",
+        "친구들이랑 서로 묻고 답하는 ( i__________ )이 없어서 그래요."
+      ],
+      "step3": [
+        "Studying alone is dull. I'm losing all my motivation.",
+        "That's because there's no interaction with classmates."
+      ],
+      "tone": [
+        "이십 대 남자가 친구에게 축 처져서 한숨 쉬듯.",
+        "이십 대 초반 여학생이 친구에게 이유를 알겠다는 듯 다정하게 말하듯."
+      ],
+      "audio": [
+        "audio/P07_a.mp3",
+        "audio/P07_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P07_a_slow.mp3",
+        "audio/P07_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.32,
+        2.69
+      ],
+      "audio_ko": "audio/ko/P07.mp3"
+    },
+    {
+      "panel": 8,
+      "image": "IE_U45_P08.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "face-to-face"
+      ],
+      "step1": "화면 말고 이렇게 직접 마주 앉는 face-to-face 수업도 필요해요.",
+      "step2": "화면 말고 이렇게 직접 마주 앉는 ( f___________ ) 수업도 필요해요.",
+      "step3": "We still need face-to-face lessons, not just screens.",
+      "tone": "사십 대 여자 튜터가 학생들에게 둘러앉은 자리에서 반갑게 말하듯.",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 3.55,
+      "audio_ko": "audio/ko/P08.mp3"
+    },
+    {
+      "panel": 9,
+      "image": "IE_U45_P09.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "social skills"
+      ],
+      "step1": "같이 만들고 양보하다 보면, social skills도 쑥쑥 늘어요.",
+      "step2": "같이 만들고 양보하다 보면, ( s_____ s_____ )도 쑥쑥 늘어요.",
+      "step3": "Sharing and taking turns builds your social skills.",
+      "tone": "이십 대 초반 여학생이 친구에게 함께 만든 배를 보며 흐뭇하게 말하듯.",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 3.27,
+      "audio_ko": "audio/ko/P09.mp3"
+    },
+    {
+      "panel": 10,
+      "image": "IE_U45_P10.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "blended learning"
+      ],
+      "step1": "반은 교실에서, 반은 화면으로 배우는 blended learning이에요.",
+      "step2": "반은 교실에서, 반은 화면으로 배우는 ( b______ l_______ )이에요.",
+      "step3": "Half in class, half online: blended learning suits everyone.",
+      "tone": "사십 대 여자 튜터가 학생들에게 좋은 방법을 정리해 주듯 차분하게.",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 4.02,
+      "audio_ko": "audio/ko/P10.mp3"
+    },
+    {
+      "panel": 11,
+      "image": "IE_U45_P11.png",
+      "speaker": [
+        "I1",
+        "I3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "tech-savvy",
+        "e-learning"
+      ],
+      "step1": [
+        "어머, 여든 살 할머니가 앱도 척척, 저보다 tech-savvy하시네요!",
+        "그러게, 컴퓨터로 퀴즈 풀고 영상 보는 e-learning에 푹 빠지셨어!"
+      ],
+      "step2": [
+        "어머, 여든 살 할머니가 앱도 척척, 저보다 ( t_________ )하시네요!",
+        "그러게, 컴퓨터로 퀴즈 풀고 영상 보는 ( e_________ )에 푹 빠지셨어!"
+      ],
+      "step3": [
+        "She's eighty and more tech-savvy than me! Look at her go!",
+        "Quizzes, videos! She just loves her e-learning course."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 친구에게 할머니의 솜씨에 깜짝 놀라 말하듯.",
+        "이십 대 남자가 친구에게 할머니를 보며 재미있어하듯."
+      ],
+      "audio": [
+        "audio/P11_a.mp3",
+        "audio/P11_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P11_a_slow.mp3",
+        "audio/P11_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.42,
+        3.63
+      ],
+      "audio_ko": "audio/ko/P11.mp3"
+    },
+    {
+      "panel": 12,
+      "image": "IE_U45_P12.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "accreditation"
+      ],
+      "step1": "걱정 마요, 정부 심사를 거쳐 accreditation을 받은 과정이에요.",
+      "step2": "걱정 마요, 정부 심사를 거쳐 ( a____________ )을 받은 과정이에요.",
+      "step3": "This course has full accreditation, so your diploma counts.",
+      "tone": "사십 대 여자 튜터가 학생에게 축하하며 믿음직스럽게 안심시키듯.",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 3.74,
+      "audio_ko": "audio/ko/P12.mp3"
+    }
+  ]
+}

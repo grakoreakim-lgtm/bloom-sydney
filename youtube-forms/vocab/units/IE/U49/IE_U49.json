@@ -1,0 +1,488 @@
+{
+  "series": "IE",
+  "unit": 49,
+  "title_ko": "이민과 다문화 사회",
+  "title_en": "Immigration & Multicultural Life",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    }
+  ],
+  "words": [
+    {
+      "word": "emigrate",
+      "pos": "v.",
+      "meaning_ko": "이민을 떠나다",
+      "collocation": "emigrate from your homeland",
+      "panel": 1,
+      "audio_sec": 0.99,
+      "audio": "audio/W_emigrate.mp3"
+    },
+    {
+      "word": "host country",
+      "pos": "n. phr.",
+      "meaning_ko": "이민자를 받아 준 나라",
+      "collocation": "adapt to the host country",
+      "panel": 2,
+      "audio_sec": 1.25,
+      "audio": "audio/W_host_country.mp3"
+    },
+    {
+      "word": "immigrant",
+      "pos": "n.",
+      "meaning_ko": "이민자",
+      "collocation": "a first-generation immigrant",
+      "panel": 2,
+      "audio_sec": 0.99,
+      "audio": "audio/W_immigrant.mp3"
+    },
+    {
+      "word": "labour shortage",
+      "pos": "n. phr.",
+      "meaning_ko": "인력 부족",
+      "collocation": "a severe labour shortage",
+      "panel": 3,
+      "audio_sec": 1.31,
+      "audio": "audio/W_labour_shortage.mp3"
+    },
+    {
+      "word": "skilled worker",
+      "pos": "n. phr.",
+      "meaning_ko": "숙련 인력",
+      "collocation": "attract skilled workers",
+      "panel": 3,
+      "audio_sec": 1.04,
+      "audio": "audio/W_skilled_worker.mp3"
+    },
+    {
+      "word": "brain drain",
+      "pos": "n. phr.",
+      "meaning_ko": "인재 유출",
+      "collocation": "suffer a brain drain",
+      "panel": 4,
+      "audio_sec": 1.36,
+      "audio": "audio/W_brain_drain.mp3"
+    },
+    {
+      "word": "remittance",
+      "pos": "n.",
+      "meaning_ko": "(해외) 송금",
+      "collocation": "send remittances home",
+      "panel": 5,
+      "audio_sec": 1.07,
+      "audio": "audio/W_remittance.mp3"
+    },
+    {
+      "word": "xenophobia",
+      "pos": "n.",
+      "meaning_ko": "외국인 혐오",
+      "collocation": "face xenophobia",
+      "panel": 6,
+      "audio_sec": 1.25,
+      "audio": "audio/W_xenophobia.mp3"
+    },
+    {
+      "word": "refugee",
+      "pos": "n.",
+      "meaning_ko": "난민",
+      "collocation": "a refugee family",
+      "panel": 7,
+      "audio_sec": 1.28,
+      "audio": "audio/W_refugee.mp3"
+    },
+    {
+      "word": "asylum",
+      "pos": "n.",
+      "meaning_ko": "망명",
+      "collocation": "seek asylum",
+      "panel": 7,
+      "audio_sec": 1.1,
+      "audio": "audio/W_asylum.mp3"
+    },
+    {
+      "word": "integration",
+      "pos": "n.",
+      "meaning_ko": "통합, 어우러짐",
+      "collocation": "social integration",
+      "panel": 8,
+      "audio_sec": 1.2,
+      "audio": "audio/W_integration.mp3"
+    },
+    {
+      "word": "cultural identity",
+      "pos": "n. phr.",
+      "meaning_ko": "문화 정체성",
+      "collocation": "keep your cultural identity",
+      "panel": 9,
+      "audio_sec": 1.59,
+      "audio": "audio/W_cultural_identity.mp3"
+    },
+    {
+      "word": "multicultural",
+      "pos": "adj.",
+      "meaning_ko": "다문화의",
+      "collocation": "a multicultural society",
+      "panel": 10,
+      "audio_sec": 1.54,
+      "audio": "audio/W_multicultural.mp3"
+    },
+    {
+      "word": "cultural mosaic",
+      "pos": "n. phr.",
+      "meaning_ko": "문화 모자이크",
+      "collocation": "a rich cultural mosaic",
+      "panel": 10,
+      "audio_sec": 1.44,
+      "audio": "audio/W_cultural_mosaic.mp3"
+    },
+    {
+      "word": "citizenship",
+      "pos": "n.",
+      "meaning_ko": "시민권",
+      "collocation": "apply for citizenship",
+      "panel": 11,
+      "audio_sec": 1.07,
+      "audio": "audio/W_citizenship.mp3"
+    },
+    {
+      "word": "immigration",
+      "pos": "n.",
+      "meaning_ko": "이민",
+      "collocation": "immigration policy",
+      "panel": 12,
+      "audio_sec": 1.2,
+      "audio": "audio/W_immigration.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U49_P01.png",
+      "speaker": "I2",
+      "speaker_position": "left",
+      "target_words": [
+        "emigrate"
+      ],
+      "step1": "부모님은 가방 하나 들고 고향을 떠나 먼 나라로 emigrate하셨어요.",
+      "step2": "부모님은 가방 하나 들고 고향을 떠나 먼 나라로 ( e_______ )하셨어요.",
+      "step3": "My parents chose to emigrate with just one suitcase.",
+      "tone": "사십 대 여자 튜터가 학생들에게 낡은 가방을 보여 주며 추억에 잠겨 말하듯.",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 2.85,
+      "audio_ko": "audio/ko/P01.mp3"
+    },
+    {
+      "panel": 2,
+      "image": "IE_U49_P02.png",
+      "speaker": [
+        "I2",
+        "I3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "host country",
+        "immigrant"
+      ],
+      "step1": [
+        "두 분을 받아 준 host country에서 말이 하나도 안 통했대요.",
+        "맞아, 낯선 나라에 새로 자리 잡는 immigrant들은 다 고생하더라."
+      ],
+      "step2": [
+        "두 분을 받아 준 ( h___ c______ )에서 말이 하나도 안 통했대요.",
+        "맞아, 낯선 나라에 새로 자리 잡는 ( i________ )들은 다 고생하더라."
+      ],
+      "step3": [
+        "They could not speak the language of their host country.",
+        "Every immigrant has to start again in a strange land."
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 학생들에게 부모님의 고생담을 담담하게 들려주듯.",
+        "이십 대 남자가 선생님 말씀에 깊이 공감하며 말하듯."
+      ],
+      "audio": [
+        "audio/P02_a.mp3",
+        "audio/P02_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P02_a_slow.mp3",
+        "audio/P02_b_slow.mp3"
+      ],
+      "audio_sec": [
+        2.66,
+        3.27
+      ],
+      "audio_ko": "audio/ko/P02.mp3"
+    },
+    {
+      "panel": 3,
+      "image": "IE_U49_P03.png",
+      "speaker": [
+        "I2",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "labour shortage",
+        "skilled worker"
+      ],
+      "step1": [
+        "그때 병원마다 일할 사람이 없었어요, labour shortage였죠.",
+        "어머니는 경력 많은 간호사라 skilled worker로 오셨군요."
+      ],
+      "step2": [
+        "그때 병원마다 일할 사람이 없었어요, ( l_____ s_______ )였죠.",
+        "어머니는 경력 많은 간호사라 ( s______ w_____ )로 오셨군요."
+      ],
+      "step3": [
+        "Hospitals had no staff. It was a severe labour shortage.",
+        "Your mum was a nurse, so she came as a skilled worker."
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 학생에게 그 시절을 떠올리며 설명하듯.",
+        "이십 대 초반 여학생이 선생님께 이제 알겠다는 듯 반갑게 말하듯."
+      ],
+      "audio": [
+        "audio/P03_a.mp3",
+        "audio/P03_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P03_a_slow.mp3",
+        "audio/P03_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.68,
+        2.77
+      ],
+      "audio_ko": "audio/ko/P03.mp3"
+    },
+    {
+      "panel": 4,
+      "image": "IE_U49_P04.png",
+      "speaker": "I3",
+      "speaker_position": "right",
+      "target_words": [
+        "brain drain"
+      ],
+      "step1": "근데 의사도 기술자도 떠나면, 고향은 brain drain으로 힘들겠다.",
+      "step2": "근데 의사도 기술자도 떠나면, 고향은 ( b____ d____ )으로 힘들겠다.",
+      "step3": "If doctors and engineers all leave, that is a brain drain.",
+      "tone": "이십 대 남자가 선생님께 문득 걱정이 되어 묻듯.",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 3.16,
+      "audio_ko": "audio/ko/P04.mp3"
+    },
+    {
+      "panel": 5,
+      "image": "IE_U49_P05.png",
+      "speaker": "I2",
+      "speaker_position": "left",
+      "target_words": [
+        "remittance"
+      ],
+      "step1": "아버지는 매달 월급을 떼어 고향에 remittance를 하셨어요.",
+      "step2": "아버지는 매달 월급을 떼어 고향에 ( r_________ )를 하셨어요.",
+      "step3": "Every payday, Father sent a remittance back home.",
+      "tone": "사십 대 여자 튜터가 학생들에게 아버지를 자랑스러워하며 말하듯.",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 2.82,
+      "audio_ko": "audio/ko/P05.mp3"
+    },
+    {
+      "panel": 6,
+      "image": "IE_U49_P06.png",
+      "speaker": "I1",
+      "speaker_position": "right",
+      "target_words": [
+        "xenophobia"
+      ],
+      "step1": "외국인이라고 무작정 미워하다니, 그런 xenophobia가 있었다고요?",
+      "step2": "외국인이라고 무작정 미워하다니, 그런 ( x_________ )가 있었다고요?",
+      "step3": "Hated just for being foreign? That is pure xenophobia!",
+      "tone": "이십 대 초반 여학생이 선생님께 믿기지 않는다는 듯 속상해서 묻듯.",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 3.53,
+      "audio_ko": "audio/ko/P06.mp3"
+    },
+    {
+      "panel": 7,
+      "image": "IE_U49_P07.png",
+      "speaker": [
+        "I1",
+        "I3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "refugee",
+        "asylum"
+      ],
+      "step1": [
+        "전쟁을 피해 도망쳐 온 refugee 가족이 아랫집에 왔대요.",
+        "돌아가면 위험하니까, 여기서 지켜 달라고 asylum을 신청했대."
+      ],
+      "step2": [
+        "전쟁을 피해 도망쳐 온 ( r______ ) 가족이 아랫집에 왔대요.",
+        "돌아가면 위험하니까, 여기서 지켜 달라고 ( a_____ )을 신청했대."
+      ],
+      "step3": [
+        "They fled a war. A refugee family now lives downstairs.",
+        "Going home is dangerous, so they are seeking asylum here."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 친구에게 안타까운 이웃 소식을 조용히 전하듯.",
+        "이십 대 남자가 친구에게 진지하게 걱정하며 말하듯."
+      ],
+      "audio": [
+        "audio/P07_a.mp3",
+        "audio/P07_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P07_a_slow.mp3",
+        "audio/P07_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.6,
+        3.08
+      ],
+      "audio_ko": "audio/ko/P07.mp3"
+    },
+    {
+      "panel": 8,
+      "image": "IE_U49_P08.png",
+      "speaker": "I2",
+      "speaker_position": "right",
+      "target_words": [
+        "integration"
+      ],
+      "step1": "말도 배우고 이웃이랑 축구도 하고, 이런 게 integration이죠.",
+      "step2": "말도 배우고 이웃이랑 축구도 하고, 이런 게 ( i__________ )이죠.",
+      "step3": "They learn, talk and play together. That is integration.",
+      "tone": "사십 대 여자 튜터가 학생들에게 어울려 노는 모습을 보며 흐뭇하게 말하듯.",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 3.37,
+      "audio_ko": "audio/ko/P08.mp3"
+    },
+    {
+      "panel": 9,
+      "image": "IE_U49_P09.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "cultural identity"
+      ],
+      "step1": "외국에서도 설엔 떡국을 끓여요, 제 cultural identity니까요.",
+      "step2": "외국에서도 설엔 떡국을 끓여요, 제 ( c_______ i_______ )니까요.",
+      "step3": "I still make rice cake soup. It is my cultural identity.",
+      "tone": "이십 대 초반 여학생이 친구에게 떡국을 내밀며 뿌듯하게 말하듯.",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 4.26,
+      "audio_ko": "audio/ko/P09.mp3"
+    },
+    {
+      "panel": 10,
+      "image": "IE_U49_P10.png",
+      "speaker": [
+        "I3",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "multicultural",
+        "cultural mosaic"
+      ],
+      "step1": [
+        "우와, 일곱 나라 음식이 있네! 진짜 multicultural한 동네야.",
+        "색은 달라도 모이니 한 그림, 꼭 cultural mosaic 같아요."
+      ],
+      "step2": [
+        "우와, 일곱 나라 음식이 있네! 진짜 ( m____________ )한 동네야.",
+        "색은 달라도 모이니 한 그림, 꼭 ( c_______ m_____ ) 같아요."
+      ],
+      "step3": [
+        "Food from seven countries! What a multicultural street.",
+        "Many colours, one picture! It is a cultural mosaic."
+      ],
+      "tone": [
+        "이십 대 남자가 친구에게 축제 골목에서 배고프고 신나서 말하듯.",
+        "사십 대 여자 튜터가 학생들에게 벽화를 보며 감탄해서 말하듯."
+      ],
+      "audio": [
+        "audio/P10_a.mp3",
+        "audio/P10_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P10_a_slow.mp3",
+        "audio/P10_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.27,
+        3.74
+      ],
+      "audio_ko": "audio/ko/P10.mp3"
+    },
+    {
+      "panel": 11,
+      "image": "IE_U49_P11.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "citizenship"
+      ],
+      "step1": "빵집 아저씨가 드디어 투표할 수 있대! citizenship을 받았거든.",
+      "step2": "빵집 아저씨가 드디어 투표할 수 있대! ( c__________ )을 받았거든.",
+      "step3": "He can finally vote! The baker was granted citizenship.",
+      "tone": "이십 대 남자가 친구에게 기쁜 소식을 자랑하듯 신나서 전하듯.",
+      "audio": "audio/P11.mp3",
+      "audio_slow": "audio/P11_slow.mp3",
+      "audio_sec": 3.94,
+      "audio_ko": "audio/ko/P11.mp3"
+    },
+    {
+      "panel": 12,
+      "image": "IE_U49_P12.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "immigration"
+      ],
+      "step1": "먼 나라에서 사람들이 옮겨 왔죠, immigration이 거리를 바꿨어요.",
+      "step2": "먼 나라에서 사람들이 옮겨 왔죠, ( i__________ )이 거리를 바꿨어요.",
+      "step3": "People came from all over. Immigration shaped this street.",
+      "tone": "사십 대 여자 튜터가 학생들에게 거리를 바라보며 차분하고 따뜻하게 마무리하듯.",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 3.97,
+      "audio_ko": "audio/ko/P12.mp3"
+    }
+  ]
+}

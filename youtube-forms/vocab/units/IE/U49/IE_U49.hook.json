@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 1,
+    "line": "고향을 떠나 다른 나라로 살러 나갔어요. 떠나는 쪽, 영어로는?",
+    "ask": "immigrate일까요? emigrate일까요?",
+    "answer": "emigrate",
+    "cards": [
+      {
+        "word": "emigrate",
+        "meaning": "이민을 떠나다",
+        "nuance": "살던 나라를 떠날 때"
+      },
+      {
+        "word": "immigrate",
+        "meaning": "이민을 오다",
+        "nuance": "새 나라로 들어올 때"
+      }
+    ],
+    "audio": {
+      "immigrate": "audio/W_immigrate.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

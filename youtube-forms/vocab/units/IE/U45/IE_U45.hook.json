@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 4,
+    "line": "해먹에 누워서 아무 때나 수업을 들어요. 이런 편리함, 영어로는?",
+    "ask": "comfort일까요? convenience일까요?",
+    "answer": "convenience",
+    "cards": [
+      {
+        "word": "convenience",
+        "meaning": "편리함",
+        "nuance": "시간, 수고를 덜어 줄 때"
+      },
+      {
+        "word": "comfort",
+        "meaning": "편안함, 안락함",
+        "nuance": "몸과 마음이 편안할 때"
+      }
+    ],
+    "audio": {
+      "comfort": "audio/W_comfort.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

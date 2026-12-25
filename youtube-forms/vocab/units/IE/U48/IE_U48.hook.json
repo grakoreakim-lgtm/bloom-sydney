@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 10,
+    "line": "다치는 동물이 하나도 없는, 배려하는 실험 방법이에요. 영어로는?",
+    "ask": "human일까요? humane일까요?",
+    "answer": "humane",
+    "cards": [
+      {
+        "word": "humane",
+        "meaning": "인도적인",
+        "nuance": "고통 없이 배려할 때"
+      },
+      {
+        "word": "human",
+        "meaning": "인간의, 사람",
+        "nuance": "사람에 대해 말할 때"
+      }
+    ],
+    "audio": {
+      "human": "audio/W_human.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

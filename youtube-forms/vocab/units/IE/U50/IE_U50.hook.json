@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 9,
+    "line": "새 모델이 나와서 이제 부품도 안 팔아요, 구식이 됐죠. 영어로는?",
+    "ask": "old일까요? obsolete일까요?",
+    "answer": "obsolete",
+    "cards": [
+      {
+        "word": "obsolete",
+        "meaning": "구식이 된",
+        "nuance": "새것에 밀려 안 쓸 때"
+      },
+      {
+        "word": "old",
+        "meaning": "오래된, 늙은",
+        "nuance": "그냥 오래됐을 때"
+      }
+    ],
+    "audio": {
+      "old": "audio/W_old.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

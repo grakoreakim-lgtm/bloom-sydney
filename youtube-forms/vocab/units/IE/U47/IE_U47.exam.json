@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U47",
+  "lines": [
+    {
+      "word": "strain",
+      "panel": 4,
+      "skill": "Writing Task 2",
+      "en": "An ageing population puts considerable strain on healthcare services in many countries.",
+      "ko": "인구 고령화는 많은 나라의 의료 서비스에 큰 부담을 준다."
+    },
+    {
+      "word": "retirement age",
+      "panel": 1,
+      "skill": "Writing Task 2",
+      "en": "Raising the retirement age could ease the pressure on public pension systems.",
+      "ko": "은퇴 연령을 올리면 공적 연금의 부담을 덜 수 있다."
+    },
+    {
+      "word": "independence",
+      "panel": 7,
+      "skill": "Speaking Part 3",
+      "en": "Many elderly people want to maintain their independence for as long as possible.",
+      "ko": "많은 어르신이 되도록 오래 자립해서 살고 싶어 해요."
+    },
+    {
+      "word": "loneliness",
+      "panel": 8,
+      "skill": "Speaking Part 3",
+      "en": "Loneliness among older people is often overlooked, especially in large cities.",
+      "ko": "특히 대도시에서는 노인의 외로움을 놓치기 쉬워요."
+    }
+  ]
+}

@@ -1,0 +1,491 @@
+{
+  "series": "IE",
+  "unit": 48,
+  "title_ko": "동물 권리와 실험",
+  "title_en": "Animal Rights & Testing",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    }
+  ],
+  "words": [
+    {
+      "word": "vegetarianism",
+      "pos": "n.",
+      "meaning_ko": "채식주의",
+      "collocation": "turn to vegetarianism",
+      "panel": 1,
+      "audio_sec": 1.59,
+      "audio": "audio/W_vegetarianism.mp3"
+    },
+    {
+      "word": "factory farming",
+      "pos": "n. phr.",
+      "meaning_ko": "공장식 축산",
+      "collocation": "ban factory farming",
+      "panel": 2,
+      "audio_sec": 1.2,
+      "audio": "audio/W_factory_farming.mp3"
+    },
+    {
+      "word": "cruelty",
+      "pos": "n.",
+      "meaning_ko": "학대, 잔인함",
+      "collocation": "cruelty to animals",
+      "panel": 3,
+      "audio_sec": 1.07,
+      "audio": "audio/W_cruelty.mp3"
+    },
+    {
+      "word": "sentient",
+      "pos": "adj.",
+      "meaning_ko": "지각이 있는",
+      "collocation": "sentient beings",
+      "panel": 3,
+      "audio_sec": 1.1,
+      "audio": "audio/W_sentient.mp3"
+    },
+    {
+      "word": "cosmetics",
+      "pos": "n.",
+      "meaning_ko": "화장품",
+      "collocation": "buy cosmetics",
+      "panel": 4,
+      "audio_sec": 1.31,
+      "audio": "audio/W_cosmetics.mp3"
+    },
+    {
+      "word": "animal testing",
+      "pos": "n. phr.",
+      "meaning_ko": "동물 실험",
+      "collocation": "oppose animal testing",
+      "panel": 4,
+      "audio_sec": 1.41,
+      "audio": "audio/W_animal_testing.mp3"
+    },
+    {
+      "word": "exploitation",
+      "pos": "n.",
+      "meaning_ko": "착취",
+      "collocation": "the exploitation of animals",
+      "panel": 5,
+      "audio_sec": 1.2,
+      "audio": "audio/W_exploitation.mp3"
+    },
+    {
+      "word": "zoo",
+      "pos": "n.",
+      "meaning_ko": "동물원",
+      "collocation": "visit the zoo",
+      "panel": 6,
+      "audio_sec": 0.84,
+      "audio": "audio/W_zoo.mp3"
+    },
+    {
+      "word": "captivity",
+      "pos": "n.",
+      "meaning_ko": "갇혀 사는 상태",
+      "collocation": "live in captivity",
+      "panel": 6,
+      "audio_sec": 0.91,
+      "audio": "audio/W_captivity.mp3"
+    },
+    {
+      "word": "wildlife",
+      "pos": "n.",
+      "meaning_ko": "야생동물",
+      "collocation": "protect wildlife",
+      "panel": 7,
+      "audio_sec": 1.1,
+      "audio": "audio/W_wildlife.mp3"
+    },
+    {
+      "word": "species",
+      "pos": "n.",
+      "meaning_ko": "(생물의) 종",
+      "collocation": "a rare species",
+      "panel": 8,
+      "audio_sec": 0.99,
+      "audio": "audio/W_species.mp3"
+    },
+    {
+      "word": "moral",
+      "pos": "adj.",
+      "meaning_ko": "도덕적인",
+      "collocation": "a moral question",
+      "panel": 9,
+      "audio_sec": 0.94,
+      "audio": "audio/W_moral.mp3"
+    },
+    {
+      "word": "alternative methods",
+      "pos": "n. phr.",
+      "meaning_ko": "대체 방법",
+      "collocation": "use alternative methods",
+      "panel": 10,
+      "audio_sec": 1.57,
+      "audio": "audio/W_alternative_methods.mp3"
+    },
+    {
+      "word": "humane",
+      "pos": "adj.",
+      "meaning_ko": "인도적인",
+      "collocation": "a humane approach",
+      "panel": 10,
+      "audio_sec": 1.02,
+      "audio": "audio/W_humane.mp3"
+    },
+    {
+      "word": "welfare",
+      "pos": "n.",
+      "meaning_ko": "복지",
+      "collocation": "animal welfare",
+      "panel": 11,
+      "audio_sec": 0.94,
+      "audio": "audio/W_welfare.mp3"
+    },
+    {
+      "word": "animal rights",
+      "pos": "n. phr.",
+      "meaning_ko": "동물권",
+      "collocation": "support animal rights",
+      "panel": 12,
+      "audio_sec": 1.23,
+      "audio": "audio/W_animal_rights.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U48_P01.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "vegetarianism"
+      ],
+      "step1": "하린아, 나 이제 고기 안 먹어! 오늘부터 vegetarianism이야!",
+      "step2": "하린아, 나 이제 고기 안 먹어! 오늘부터 ( v____________ )이야!",
+      "step3": "No more meat for me! I'm turning to vegetarianism.",
+      "tone": "이십 대 남자가 친구에게 아침 식탁에서 큰 결심을 자랑하듯.",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 3.24,
+      "audio_ko": "audio/ko/P01.mp3"
+    },
+    {
+      "panel": 2,
+      "image": "IE_U48_P02.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "factory farming"
+      ],
+      "step1": "닭 수만 마리를 빽빽이 가둬 키우는 factory farming을 봤거든.",
+      "step2": "닭 수만 마리를 빽빽이 가둬 키우는 ( f______ f______ )을 봤거든.",
+      "step3": "Thousands of hens in tiny cages! I hate factory farming.",
+      "tone": "이십 대 남자가 친구에게 영상을 보여 주며 속상해서 말하듯.",
+      "audio": "audio/P02.mp3",
+      "audio_slow": "audio/P02_slow.mp3",
+      "audio_sec": 4.83,
+      "audio_ko": "audio/ko/P02.mp3"
+    },
+    {
+      "panel": 3,
+      "image": "IE_U48_P03.png",
+      "speaker": [
+        "I1",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "cruelty",
+        "sentient"
+      ],
+      "step1": [
+        "전 주인이 때리고 굶겼대요, 이런 cruelty는 절대 안 돼요!",
+        "강아지도 아픔이랑 기쁨을 다 느껴요, sentient한 존재니까요."
+      ],
+      "step2": [
+        "전 주인이 때리고 굶겼대요, 이런 ( c______ )는 절대 안 돼요!",
+        "강아지도 아픔이랑 기쁨을 다 느껴요, ( s_______ )한 존재니까요."
+      ],
+      "step3": [
+        "He was beaten and starved. We must stop such cruelty!",
+        "Dogs feel pain and joy. They are sentient beings."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 선생님께 다친 강아지를 보고 속상하고 화나서 말하듯.",
+        "사십 대 여자 튜터가 학생에게 강아지를 바라보며 다정하게 설명하듯."
+      ],
+      "audio": [
+        "audio/P03_a.mp3",
+        "audio/P03_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P03_a_slow.mp3",
+        "audio/P03_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.58,
+        3.87
+      ],
+      "audio_ko": "audio/ko/P03.mp3"
+    },
+    {
+      "panel": 4,
+      "image": "IE_U48_P04.png",
+      "speaker": [
+        "I1",
+        "I3"
+      ],
+      "speaker_position": [
+        "right",
+        "left"
+      ],
+      "target_words": [
+        "cosmetics",
+        "animal testing"
+      ],
+      "step1": [
+        "샘, 립스틱이랑 크림 좀 봐요! 여기 cosmetics가 전부 반값이래요.",
+        "잠깐, 토끼한테 발라 보는 animal testing 한 거 아니야?"
+      ],
+      "step2": [
+        "샘, 립스틱이랑 크림 좀 봐요! 여기 ( c________ )가 전부 반값이래요.",
+        "잠깐, 토끼한테 발라 보는 ( a_____ t______ ) 한 거 아니야?"
+      ],
+      "step3": [
+        "Lipstick, cream, all half price! I love these cosmetics.",
+        "Wait! Did they try it on rabbits? I hate animal testing."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 친구에게 가게에서 신나서 말하듯.",
+        "이십 대 남자가 친구에게 의심스러운 듯 급하게 말리며 말하듯."
+      ],
+      "audio": [
+        "audio/P04_a.mp3",
+        "audio/P04_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P04_a_slow.mp3",
+        "audio/P04_b_slow.mp3"
+      ],
+      "audio_sec": [
+        4.44,
+        4.0
+      ],
+      "audio_ko": "audio/ko/P04.mp3"
+    },
+    {
+      "panel": 5,
+      "image": "IE_U48_P05.png",
+      "speaker": "I2",
+      "speaker_position": "right",
+      "target_words": [
+        "exploitation"
+      ],
+      "step1": "쉬지도 못하게 부려서 돈만 챙기면, 그건 exploitation이에요.",
+      "step2": "쉬지도 못하게 부려서 돈만 챙기면, 그건 ( e___________ )이에요.",
+      "step3": "He overworks it just for profit. That's exploitation.",
+      "tone": "사십 대 여자 튜터가 학생들에게 지친 당나귀를 보며 단호하게 말하듯.",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 3.66,
+      "audio_ko": "audio/ko/P05.mp3"
+    },
+    {
+      "panel": 6,
+      "image": "IE_U48_P06.png",
+      "speaker": [
+        "I3",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "zoo",
+        "captivity"
+      ],
+      "step1": [
+        "와, 사자도 기린도 펭귄도 한자리에 다 있네! 역시 zoo는 재밌어.",
+        "저 사자는 평생 우리에 갇혀 살잖아요, captivity가 안쓰러워요."
+      ],
+      "step2": [
+        "와, 사자도 기린도 펭귄도 한자리에 다 있네! 역시 ( z__ )는 재밌어.",
+        "저 사자는 평생 우리에 갇혀 살잖아요, ( c________ )가 안쓰러워요."
+      ],
+      "step3": [
+        "Lions, giraffes, penguins! It is always fun at the zoo.",
+        "That lion never leaves its cage. Life in captivity is sad."
+      ],
+      "tone": [
+        "이십 대 남자가 친구에게 어린아이처럼 들떠서 말하듯.",
+        "이십 대 초반 여학생이 친구에게 사자를 보며 안쓰러워서 말하듯."
+      ],
+      "audio": [
+        "audio/P06_a.mp3",
+        "audio/P06_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P06_a_slow.mp3",
+        "audio/P06_b_slow.mp3"
+      ],
+      "audio_sec": [
+        4.15,
+        4.28
+      ],
+      "audio_ko": "audio/ko/P06.mp3"
+    },
+    {
+      "panel": 7,
+      "image": "IE_U48_P07.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "wildlife"
+      ],
+      "step1": "울타리도 없이 초원을 마음껏 달려요, 역시 wildlife는 다르네요.",
+      "step2": "울타리도 없이 초원을 마음껏 달려요, 역시 ( w_______ )는 다르네요.",
+      "step3": "No fences at all! Just look at this amazing wildlife.",
+      "tone": "사십 대 여자 튜터가 학생들에게 큰 화면을 보며 감탄해서 말하듯.",
+      "audio": "audio/P07.mp3",
+      "audio_slow": "audio/P07_slow.mp3",
+      "audio_sec": 4.08,
+      "audio_ko": "audio/ko/P07.mp3"
+    },
+    {
+      "panel": 8,
+      "image": "IE_U48_P08.png",
+      "speaker": "I2",
+      "speaker_position": "left",
+      "target_words": [
+        "species"
+      ],
+      "step1": "동물원 덕분에 멸종을 피한 species도 있어요, 이 개구리처럼요.",
+      "step2": "동물원 덕분에 멸종을 피한 ( s______ )도 있어요, 이 개구리처럼요.",
+      "step3": "The zoo saved this rare species of frog from extinction.",
+      "tone": "사십 대 여자 튜터가 학생들에게 뜻밖의 사실을 차분하게 알려 주듯.",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 3.24,
+      "audio_ko": "audio/ko/P08.mp3"
+    },
+    {
+      "panel": 9,
+      "image": "IE_U48_P09.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "moral"
+      ],
+      "step1": "사람 살리자고 동물을 아프게 해도 될까요? 참 어려운 moral 문제네요.",
+      "step2": "사람 살리자고 동물을 아프게 해도 될까요? 참 어려운 ( m____ ) 문제네요.",
+      "step3": "Hurt animals to save people? It's a hard moral question.",
+      "tone": "이십 대 초반 여학생이 선생님께 깊이 고민하며 조용히 묻듯.",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 4.05,
+      "audio_ko": "audio/ko/P09.mp3"
+    },
+    {
+      "panel": 10,
+      "image": "IE_U48_P10.png",
+      "speaker": [
+        "I2",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "alternative methods",
+        "humane"
+      ],
+      "step1": [
+        "동물 대신 인공 피부를 써요, alternative methods가 있죠.",
+        "다치는 동물이 하나도 없으니까, 훨씬 humane한 방법이네요!"
+      ],
+      "step2": [
+        "동물 대신 인공 피부를 써요, ( a__________ m______ )가 있죠.",
+        "다치는 동물이 하나도 없으니까, 훨씬 ( h_____ )한 방법이네요!"
+      ],
+      "step3": [
+        "We use artificial skin now. There are alternative methods.",
+        "No animal gets hurt. This is a far more humane approach!"
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 학생에게 실험실을 보여 주며 반가운 소식을 알려 주듯.",
+        "이십 대 초반 여학생이 선생님께 마음이 놓여서 밝게 말하듯."
+      ],
+      "audio": [
+        "audio/P10_a.mp3",
+        "audio/P10_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P10_a_slow.mp3",
+        "audio/P10_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.47,
+        3.97
+      ],
+      "audio_ko": "audio/ko/P10.mp3"
+    },
+    {
+      "panel": 11,
+      "image": "IE_U48_P11.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "welfare"
+      ],
+      "step1": "넓은 풀밭에 깨끗한 물까지, 여긴 닭들 welfare를 제대로 챙기네!",
+      "step2": "넓은 풀밭에 깨끗한 물까지, 여긴 닭들 ( w______ )를 제대로 챙기네!",
+      "step3": "Fresh grass, clean water! They care about animal welfare.",
+      "tone": "이십 대 남자가 친구에게 넓은 농장을 둘러보며 마음에 들어서 말하듯.",
+      "audio": "audio/P11.mp3",
+      "audio_slow": "audio/P11_slow.mp3",
+      "audio_sec": 3.68,
+      "audio_ko": "audio/ko/P11.mp3"
+    },
+    {
+      "panel": 12,
+      "image": "IE_U48_P12.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "animal rights"
+      ],
+      "step1": "동물도 편히 살 자격이 있어요! 저는 animal rights를 지지해요.",
+      "step2": "동물도 편히 살 자격이 있어요! 저는 ( a_____ r_____ )를 지지해요.",
+      "step3": "Animals deserve safe lives! I stand up for animal rights.",
+      "tone": "이십 대 초반 여학생이 토론장에서 청중에게 진심을 담아 또렷하게 말하듯.",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 3.66,
+      "audio_ko": "audio/ko/P12.mp3"
+    }
+  ],
+  "ko_ipa": {
+    "sentient": "ˈsɛnʃənt"
+  }
+}

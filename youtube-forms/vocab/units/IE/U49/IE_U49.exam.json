@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U49",
+  "lines": [
+    {
+      "word": "immigration",
+      "panel": 12,
+      "skill": "Writing Task 2",
+      "en": "Immigration can help to fill gaps in the workforce, particularly in healthcare.",
+      "ko": "이민은 특히 의료 분야의 부족한 인력을 채우는 데 도움이 된다."
+    },
+    {
+      "word": "labour shortage",
+      "panel": 3,
+      "skill": "Writing Task 2",
+      "en": "Countries facing a labour shortage often try to attract workers from overseas.",
+      "ko": "인력난을 겪는 나라는 흔히 해외 인력을 끌어들이려 한다."
+    },
+    {
+      "word": "multicultural",
+      "panel": 10,
+      "skill": "Speaking Part 1",
+      "en": "I grew up in a multicultural neighbourhood, so I tried many kinds of food.",
+      "ko": "다문화 동네에서 자라서 여러 나라 음식을 먹어 봤어요."
+    },
+    {
+      "word": "cultural identity",
+      "panel": 9,
+      "skill": "Speaking Part 3",
+      "en": "Speaking your first language at home helps to preserve your cultural identity.",
+      "ko": "집에서 모국어를 쓰면 문화 정체성을 지키는 데 도움이 돼요."
+    }
+  ]
+}

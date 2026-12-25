@@ -1,0 +1,491 @@
+{
+  "series": "IE",
+  "unit": 47,
+  "title_ko": "노인 돌봄과 복지",
+  "title_en": "Ageing & Elderly Care",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    }
+  ],
+  "words": [
+    {
+      "word": "retirement age",
+      "pos": "n. phr.",
+      "meaning_ko": "정년, 은퇴 연령",
+      "collocation": "reach retirement age",
+      "panel": 1,
+      "audio_sec": 1.36,
+      "audio": "audio/W_retirement_age.mp3"
+    },
+    {
+      "word": "superannuation",
+      "pos": "n.",
+      "meaning_ko": "퇴직 연금",
+      "collocation": "pay into superannuation",
+      "panel": 2,
+      "audio_sec": 1.65,
+      "audio": "audio/W_superannuation.mp3"
+    },
+    {
+      "word": "social security",
+      "pos": "n. phr.",
+      "meaning_ko": "사회 보장 제도",
+      "collocation": "rely on social security",
+      "panel": 2,
+      "audio_sec": 1.54,
+      "audio": "audio/W_social_security.mp3"
+    },
+    {
+      "word": "life span",
+      "pos": "n. phr.",
+      "meaning_ko": "수명",
+      "collocation": "the average life span",
+      "panel": 3,
+      "audio_sec": 1.28,
+      "audio": "audio/W_life_span.mp3"
+    },
+    {
+      "word": "caregiver",
+      "pos": "n.",
+      "meaning_ko": "돌보는 사람",
+      "collocation": "a full-time caregiver",
+      "panel": 4,
+      "audio_sec": 0.94,
+      "audio": "audio/W_caregiver.mp3"
+    },
+    {
+      "word": "strain",
+      "pos": "n.",
+      "meaning_ko": "부담, 압박",
+      "collocation": "put a strain on",
+      "panel": 4,
+      "audio_sec": 1.02,
+      "audio": "audio/W_strain.mp3"
+    },
+    {
+      "word": "healthcare cost",
+      "pos": "n. phr.",
+      "meaning_ko": "의료비",
+      "collocation": "rising healthcare costs",
+      "panel": 5,
+      "audio_sec": 1.33,
+      "audio": "audio/W_healthcare_cost.mp3"
+    },
+    {
+      "word": "nursing home",
+      "pos": "n. phr.",
+      "meaning_ko": "요양원",
+      "collocation": "move into a nursing home",
+      "panel": 6,
+      "audio_sec": 1.38,
+      "audio": "audio/W_nursing_home.mp3"
+    },
+    {
+      "word": "independence",
+      "pos": "n.",
+      "meaning_ko": "자립, 독립성",
+      "collocation": "keep your independence",
+      "panel": 7,
+      "audio_sec": 1.15,
+      "audio": "audio/W_independence.mp3"
+    },
+    {
+      "word": "assisted living",
+      "pos": "n. phr.",
+      "meaning_ko": "생활 지원 주거",
+      "collocation": "an assisted living flat",
+      "panel": 7,
+      "audio_sec": 1.46,
+      "audio": "audio/W_assisted_living.mp3"
+    },
+    {
+      "word": "loneliness",
+      "pos": "n.",
+      "meaning_ko": "외로움",
+      "collocation": "suffer from loneliness",
+      "panel": 8,
+      "audio_sec": 1.36,
+      "audio": "audio/W_loneliness.mp3"
+    },
+    {
+      "word": "community centre",
+      "pos": "n. phr.",
+      "meaning_ko": "주민 센터",
+      "collocation": "a local community centre",
+      "panel": 9,
+      "audio_sec": 1.23,
+      "audio": "audio/W_community_centre.mp3"
+    },
+    {
+      "word": "volunteer",
+      "pos": "n.",
+      "meaning_ko": "자원봉사자",
+      "collocation": "work as a volunteer",
+      "panel": 9,
+      "audio_sec": 1.15,
+      "audio": "audio/W_volunteer.mp3"
+    },
+    {
+      "word": "intergenerational",
+      "pos": "adj.",
+      "meaning_ko": "세대를 아우르는",
+      "collocation": "an intergenerational class",
+      "panel": 10,
+      "audio_sec": 1.8,
+      "audio": "audio/W_intergenerational.mp3"
+    },
+    {
+      "word": "respect for elders",
+      "pos": "n. phr.",
+      "meaning_ko": "어른 공경",
+      "collocation": "show respect for elders",
+      "panel": 11,
+      "audio_sec": 1.99,
+      "audio": "audio/W_respect_for_elders.mp3"
+    },
+    {
+      "word": "aged care",
+      "pos": "n. phr.",
+      "meaning_ko": "노인 돌봄",
+      "collocation": "quality aged care",
+      "panel": 12,
+      "audio_sec": 1.33,
+      "audio": "audio/W_aged_care.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U47_P01.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "retirement age"
+      ],
+      "step1": "우리 할아버지, 오늘이 마지막 출근이셔. retirement age거든!",
+      "step2": "우리 할아버지, 오늘이 마지막 출근이셔. ( r_________ a__ )거든!",
+      "step3": "His last day at work! Grandad has reached retirement age.",
+      "tone": "이십 대 남자가 친구에게 할아버지의 마지막 출근 날을 뿌듯해하며 알려 주듯.",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 3.81,
+      "audio_ko": "audio/ko/P01.mp3"
+    },
+    {
+      "panel": 2,
+      "image": "IE_U47_P02.png",
+      "speaker": [
+        "I2",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "superannuation",
+        "social security"
+      ],
+      "step1": [
+        "일하면서 조금씩 쌓아 둔 superannuation을 이제 받으시겠네요.",
+        "생활비가 모자라면 나라에서 도와주는 social security도 있네요."
+      ],
+      "step2": [
+        "일하면서 조금씩 쌓아 둔 ( s_____________ )을 이제 받으시겠네요.",
+        "생활비가 모자라면 나라에서 도와주는 ( s_____ s_______ )도 있네요."
+      ],
+      "step3": [
+        "He paid into his superannuation for forty years.",
+        "If that's not enough, social security can support him."
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 학생들에게 흐뭇하게 설명하듯.",
+        "이십 대 초반 여학생이 선생님께 안심하며 말하듯."
+      ],
+      "audio": [
+        "audio/P02_a.mp3",
+        "audio/P02_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P02_a_slow.mp3",
+        "audio/P02_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.06,
+        3.11
+      ],
+      "audio_ko": "audio/ko/P02.mp3"
+    },
+    {
+      "panel": 3,
+      "image": "IE_U47_P03.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "life span"
+      ],
+      "step1": "와, 증조할머니가 아흔다섯이시라고요? life span이 정말 길어졌네요!",
+      "step2": "와, 증조할머니가 아흔다섯이시라고요? ( l___ s___ )이 정말 길어졌네요!",
+      "step3": "Ninety-five! The average life span keeps getting longer.",
+      "tone": "이십 대 초반 여학생이 친구 할머니의 나이를 듣고 깜짝 놀라 감탄하듯.",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 3.37,
+      "audio_ko": "audio/ko/P03.mp3"
+    },
+    {
+      "panel": 4,
+      "image": "IE_U47_P04.png",
+      "speaker": [
+        "I3",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "caregiver",
+        "strain"
+      ],
+      "step1": [
+        "할아버지가 밥도 약도 챙기면서 혼자 caregiver 노릇을 하셔.",
+        "밤에도 못 주무시니 몸도 마음도 지치시죠, strain이 너무 커요."
+      ],
+      "step2": [
+        "할아버지가 밥도 약도 챙기면서 혼자 ( c________ ) 노릇을 하셔.",
+        "밤에도 못 주무시니 몸도 마음도 지치시죠, ( s_____ )이 너무 커요."
+      ],
+      "step3": [
+        "Grandad is her full-time caregiver, day and night.",
+        "No sleep and no rest! The strain on him is enormous."
+      ],
+      "tone": [
+        "이십 대 남자가 선생님께 할아버지를 걱정하며 털어놓듯.",
+        "사십 대 여자 튜터가 학생에게 안타까워하며 차분히 말하듯."
+      ],
+      "audio": [
+        "audio/P04_a.mp3",
+        "audio/P04_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P04_a_slow.mp3",
+        "audio/P04_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.13,
+        3.58
+      ],
+      "audio_ko": "audio/ko/P04.mp3"
+    },
+    {
+      "panel": 5,
+      "image": "IE_U47_P05.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "healthcare cost"
+      ],
+      "step1": "헐, 진료비에 약값에 입원비까지, healthcare cost가 산더미네!",
+      "step2": "헐, 진료비에 약값에 입원비까지, ( h_________ c___ )가 산더미네!",
+      "step3": "Tests, pills, hospital bills! Healthcare costs are huge.",
+      "tone": "이십 대 남자가 친구에게 쌓인 청구서를 보고 기가 막혀서 말하듯.",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 4.44,
+      "audio_ko": "audio/ko/P05.mp3"
+    },
+    {
+      "panel": 6,
+      "image": "IE_U47_P06.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "nursing home"
+      ],
+      "step1": "그럼 간호사가 종일 돌봐 주는 nursing home으로 모셔야 하나?",
+      "step2": "그럼 간호사가 종일 돌봐 주는 ( n______ h___ )으로 모셔야 하나?",
+      "step3": "Should she move into a nursing home with nurses all day?",
+      "tone": "이십 대 남자가 친구에게 고민하며 조심스럽게 묻듯.",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 2.72,
+      "audio_ko": "audio/ko/P06.mp3"
+    },
+    {
+      "panel": 7,
+      "image": "IE_U47_P07.png",
+      "speaker": [
+        "I1",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "independence",
+        "assisted living"
+      ],
+      "step1": [
+        "뭐든 스스로 하고 싶으시대요, independence를 잃기 싫으신 거죠.",
+        "그럼 내 집처럼 살면서 도움도 받는 assisted living은 어때요?"
+      ],
+      "step2": [
+        "뭐든 스스로 하고 싶으시대요, ( i___________ )를 잃기 싫으신 거죠.",
+        "그럼 내 집처럼 살면서 도움도 받는 ( a_______ l_____ )은 어때요?"
+      ],
+      "step3": [
+        "She does it all herself! She values her independence.",
+        "How about assisted living? Help is there when needed."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 선생님께 할머니 마음을 알 것 같다는 듯 말하듯.",
+        "사십 대 여자 튜터가 학생에게 좋은 생각이 난 듯 다정하게 권하듯."
+      ],
+      "audio": [
+        "audio/P07_a.mp3",
+        "audio/P07_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P07_a_slow.mp3",
+        "audio/P07_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.21,
+        3.19
+      ],
+      "audio_ko": "audio/ko/P07.mp3"
+    },
+    {
+      "panel": 8,
+      "image": "IE_U47_P08.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "loneliness"
+      ],
+      "step1": "집은 편한데 말할 사람이 없으셔, loneliness가 제일 힘드시대.",
+      "step2": "집은 편한데 말할 사람이 없으셔, ( l_________ )가 제일 힘드시대.",
+      "step3": "Nobody to talk to all day! Loneliness is the hardest part.",
+      "tone": "이십 대 남자가 친구에게 할머니를 보며 마음이 짠해서 말하듯.",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 4.0,
+      "audio_ko": "audio/ko/P08.mp3"
+    },
+    {
+      "panel": 9,
+      "image": "IE_U47_P09.png",
+      "speaker": [
+        "I1",
+        "I3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "community centre",
+        "volunteer"
+      ],
+      "step1": [
+        "와, 동네 사람들이 노래하러 모이는 community centre네요!",
+        "나도 돈 안 받고 주말마다 도와주는 volunteer로 신청했어!"
+      ],
+      "step2": [
+        "와, 동네 사람들이 노래하러 모이는 ( c________ c_____ )네요!",
+        "나도 돈 안 받고 주말마다 도와주는 ( v________ )로 신청했어!"
+      ],
+      "step3": [
+        "Songs and lunch for all! I love this community centre.",
+        "I signed up as a volunteer! No pay, but it's so much fun."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 친구에게 북적이는 곳에 들어서며 신나서 말하듯.",
+        "이십 대 남자가 친구에게 앞치마를 두르고 자랑스럽게 말하듯."
+      ],
+      "audio": [
+        "audio/P09_a.mp3",
+        "audio/P09_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P09_a_slow.mp3",
+        "audio/P09_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.5,
+        3.74
+      ],
+      "audio_ko": "audio/ko/P09.mp3"
+    },
+    {
+      "panel": 10,
+      "image": "IE_U47_P10.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "intergenerational"
+      ],
+      "step1": "아이랑 어르신이 같이 배우는 intergenerational한 수업이네요!",
+      "step2": "아이랑 어르신이 같이 배우는 ( i________________ )한 수업이네요!",
+      "step3": "Kids and grandparents together! An intergenerational class.",
+      "tone": "이십 대 초반 여학생이 선생님께 흐뭇한 장면을 보고 반가워서 말하듯.",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 4.02,
+      "audio_ko": "audio/ko/P10.mp3"
+    },
+    {
+      "panel": 11,
+      "image": "IE_U47_P11.png",
+      "speaker": "I2",
+      "speaker_position": "right",
+      "target_words": [
+        "respect for elders"
+      ],
+      "step1": "할머니께 자리도 내주고, respect for elders가 몸에 뱄네요.",
+      "step2": "할머니께 자리도 내주고, ( r______ f__ e_____ )가 몸에 뱄네요.",
+      "step3": "He gave up his seat! That shows real respect for elders.",
+      "tone": "사십 대 여자 튜터가 학생에게 아이들을 보며 대견해서 말하듯.",
+      "audio": "audio/P11.mp3",
+      "audio_slow": "audio/P11_slow.mp3",
+      "audio_sec": 3.71,
+      "audio_ko": "audio/ko/P11.mp3"
+    },
+    {
+      "panel": 12,
+      "image": "IE_U47_P12.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "aged care"
+      ],
+      "step1": "나이 들면 누구나 도움이 필요해요, aged care는 모두의 일이죠.",
+      "step2": "나이 들면 누구나 도움이 필요해요, ( a___ c___ )는 모두의 일이죠.",
+      "step3": "We all grow old one day, so aged care matters to everyone.",
+      "tone": "사십 대 여자 튜터가 학생들에게 하루를 마무리하며 따뜻하게 말하듯.",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 3.21,
+      "audio_ko": "audio/ko/P12.mp3"
+    }
+  ],
+  "ko_ipa": {
+    "superannuation": "ˌsuːpərˌænjuˈeɪʃən"
+  }
+}

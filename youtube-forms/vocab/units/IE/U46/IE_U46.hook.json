@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 7,
+    "line": "시험에 붙어서 정식 목수로 일할 자격을 땄어요. 영어로는?",
+    "ask": "quality일까요? qualification일까요?",
+    "answer": "qualification",
+    "cards": [
+      {
+        "word": "qualification",
+        "meaning": "자격, 자격증",
+        "nuance": "시험, 과정을 마치고 딸 때"
+      },
+      {
+        "word": "quality",
+        "meaning": "품질",
+        "nuance": "물건이 좋은지 말할 때"
+      }
+    ],
+    "audio": {
+      "quality": "audio/W_quality.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

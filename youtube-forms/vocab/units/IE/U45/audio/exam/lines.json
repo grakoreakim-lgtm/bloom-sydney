@@ -1,0 +1,22 @@
+{
+  "E1": {
+    "text": "Online courses can support face-to-face teaching, but they cannot fully replace it.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 4.52
+  },
+  "E2": {
+    "text": "Many students lose motivation when they study alone for long periods.",
+    "voice": "en-GB-Chirp3-HD-Vindemiatrix",
+    "sec": 3.76
+  },
+  "E3": {
+    "text": "I try to limit my screen time in the evening so that I sleep better.",
+    "voice": "en-GB-Chirp3-HD-Fenrir",
+    "sec": 3.5
+  },
+  "E4": {
+    "text": "Working in groups helps children develop the social skills they need later in life.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 4.1
+  }
+}
