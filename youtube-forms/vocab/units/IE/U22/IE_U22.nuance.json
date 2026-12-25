@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U22",
+ "quiz": [
+  {
+   "panel": 4,
+   "answer": "enforce",
+   "other": "force",
+   "shared": "강요하다",
+   "ask": "꽃밭 출입 금지 규칙을 아무도 안 지켜요. 이 규칙을?",
+   "answer_use": "법이나 규칙을 지키게 할 때",
+   "other_use": "사람에게 억지로 시킬 때"
+  },
+  {
+   "panel": 3,
+   "answer": "surveillance",
+   "other": "observation",
+   "shared": "감시",
+   "ask": "범죄를 막으려고 골목마다 카메라를 달아 지켜봐요.",
+   "answer_use": "수상한 일이 없나 지켜볼 때",
+   "other_use": "배우거나 알아보려고 살필 때"
+  },
+  {
+   "panel": 10,
+   "answer": "root cause",
+   "other": "reason",
+   "shared": "이유",
+   "ask": "잡초처럼 자꾸 생기는 범죄, 그 뿌리를 뽑아야 해요.",
+   "answer_use": "겉이 아니라 뿌리를 찾을 때",
+   "other_use": "왜 그랬는지 까닭을 댈 때"
+  }
+ ],
+ "again": {
+  "en": "Nobody can ____ you to sign a contract against your will.",
+  "answer": "force",
+  "base": "force",
+  "ko": "누구도 당신에게 억지로 계약하게 할 수 없다."
+ },
+ "uses": {
+  "deterrent": "겁이 나서 안 하게 만들 때",
+  "cybercrime": "인터넷으로 돈이나 정보를 훔칠 때",
+  "white-collar": "사무직 사람이나 범죄를 말할 때",
+  "surveillance": "수상한 일이 없나 지켜볼 때",
+  "enforce": "법이나 규칙을 지키게 할 때",
+  "judiciary": "판사와 법원을 통틀어 말할 때",
+  "verdict": "재판에서 유죄인지 정할 때",
+  "incarceration": "감옥에 가두는 걸 격식 있게 말할 때",
+  "capital punishment": "나라가 법으로 목숨을 빼앗을 때",
+  "punitive": "돕기보다 혼내려고만 할 때",
+  "reoffend": "풀려난 뒤 또 죄를 지을 때",
+  "poverty": "기본 생활도 힘들 만큼 없을 때",
+  "inequality": "돈이나 기회가 고르지 않을 때",
+  "root cause": "겉이 아니라 뿌리를 찾을 때",
+  "rehabilitate": "다시 잘 살아가게 도울 때",
+  "parole": "조건을 달고 일찍 풀어 줄 때"
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U50",
+ "quiz": [
+  {
+   "panel": 9,
+   "answer": "obsolete",
+   "other": "old-fashioned",
+   "shared": "구식의",
+   "ask": "새 모델이 나와서, 이제 부품도 없고 고칠 수도 없어요.",
+   "answer_use": "새것에 밀려 안 쓰게 될 때",
+   "other_use": "멋이나 생각이 옛날식일 때"
+  },
+  {
+   "panel": 7,
+   "answer": "cutting-edge",
+   "other": "modern",
+   "shared": "최신의",
+   "ask": "지금 세상에서 가장 앞선 로봇 다리래요.",
+   "answer_use": "가장 앞선 기술일 때",
+   "other_use": "옛날 것이 아니라 요즘 것일 때"
+  },
+  {
+   "panel": 11,
+   "answer": "dependence",
+   "other": "addiction",
+   "shared": "의존 상태",
+   "ask": "정전되니 문도 못 열어요. 기계 없이는 꼼짝 못 해요.",
+   "answer_use": "그것 없이는 못 해낼 때",
+   "other_use": "해로운데도 끊지 못할 때"
+  }
+ ],
+ "again": {
+  "en": "I love the ____ charm of this little tea shop.",
+  "answer": "old-fashioned",
+  "base": "old-fashioned",
+  "ko": "나는 이 작은 찻집의 옛날식 멋이 참 좋다."
+ },
+ "uses": {
+  "smart home": "집 안 기기가 알아서 움직일 때",
+  "Internet of Things": "물건끼리 인터넷으로 이어질 때",
+  "wearable": "몸에 차고 건강을 잴 때",
+  "virtual reality": "눈앞이 통째로 딴 세상일 때",
+  "augmented reality": "진짜 모습 위에 겹쳐 보일 때",
+  "drone": "사람이 안 타고 날릴 때",
+  "convenience": "시간과 수고를 덜어 줄 때",
+  "3D printing": "층층이 쌓아 물건을 만들 때",
+  "driverless car": "운전하는 사람이 없을 때",
+  "robotics": "로봇을 설계하고 만들 때",
+  "cutting-edge": "가장 앞선 기술일 때",
+  "innovation": "새 생각으로 크게 바꿀 때",
+  "obsolete": "새것에 밀려 안 쓰게 될 때",
+  "privacy concerns": "내 정보가 샐까 걱정될 때",
+  "dependence": "그것 없이는 못 해낼 때",
+  "digital detox": "폰을 끄고 쉬기로 할 때"
+ }
+}

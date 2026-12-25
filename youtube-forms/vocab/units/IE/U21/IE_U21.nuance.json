@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U21",
+ "quiz": [
+  {
+   "panel": 4,
+   "answer": "neglect",
+   "other": "ignore",
+   "shared": "무시하다",
+   "ask": "아이가 굶는지도 모를 만큼 아무도 돌보지 않았어요.",
+   "answer_use": "돌봐야 할 걸 안 돌볼 때",
+   "other_use": "알면서도 못 본 척할 때"
+  },
+  {
+   "panel": 5,
+   "answer": "community service",
+   "other": "volunteering",
+   "shared": "봉사 활동",
+   "ask": "판사가 벌로 백 시간 동안 동네를 청소하래요.",
+   "answer_use": "동네를 위해, 벌로도 시킬 때",
+   "other_use": "스스로 원해서 봉사할 때"
+  },
+  {
+   "panel": 6,
+   "answer": "lenient",
+   "other": "generous",
+   "shared": "관대한",
+   "ask": "유리창을 열 장이나 깼는데 벌이 겨우 청소예요.",
+   "answer_use": "벌이나 규칙이 약할 때",
+   "other_use": "돈이나 물건을 아낌없이 줄 때"
+  }
+ ],
+ "again": {
+  "en": "Many drivers ____ the speed limit when the roads are empty.",
+  "answer": "ignore",
+  "base": "ignore",
+  "ko": "길이 비면 제한 속도를 무시하는 운전자가 많다."
+ },
+ "uses": {
+  "offender": "법을 어겨 벌받을 사람일 때",
+  "peer pressure": "친구들 때문에 억지로 할 때",
+  "delinquency": "청소년이 나쁜 길로 빠질 때",
+  "juvenile": "법에서 미성년자를 말할 때",
+  "neglect": "돌봐야 할 걸 안 돌볼 때",
+  "upbringing": "어떻게 자랐는지 말할 때",
+  "community service": "동네를 위해, 벌로도 시킬 때",
+  "lenient": "벌이나 규칙이 약할 때",
+  "deter": "하려던 마음을 접게 할 때",
+  "root cause": "겉이 아니라 뿌리를 찾을 때",
+  "counseling": "전문가에게 고민을 말할 때",
+  "rehabilitate": "다시 잘 살아가게 도울 때",
+  "recidivism": "벌을 받고도 또 죄지을 때",
+  "reform": "제도나 법을 더 낫게 바꿀 때",
+  "reintegrate": "떠났던 곳에 다시 섞일 때",
+  "mentor": "경험을 나누며 이끌어 줄 때"
+ }
+}

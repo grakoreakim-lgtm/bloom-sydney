@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U20",
+ "quiz": [
+  {
+   "panel": 6,
+   "answer": "intervene",
+   "other": "interfere",
+   "shared": "개입하다",
+   "ask": "그냥 두면 큰일 나요. 정부가 나서서 바로잡아야 해요.",
+   "answer_use": "상황을 바로잡으려고 나설 때",
+   "other_use": "끼어들어 방해가 될 때"
+  },
+  {
+   "panel": 9,
+   "answer": "label",
+   "other": "tag",
+   "shared": "꼬리표",
+   "ask": "사기 전에 상자에 인쇄된 설탕 양을 꼼꼼히 봐요.",
+   "answer_use": "제품에 붙은 정보를 볼 때",
+   "other_use": "끈으로 달아 놓은 표일 때"
+  },
+  {
+   "panel": 1,
+   "answer": "sedentary",
+   "other": "sitting",
+   "shared": "앉아 있는",
+   "ask": "날마다 소파에서 거의 안 움직이고 사는 생활이에요.",
+   "answer_use": "몸을 거의 안 움직이며 살 때",
+   "other_use": "지금 앉은 자세일 때"
+  }
+ ],
+ "again": {
+  "en": "Loud music can ____ with your ability to concentrate.",
+  "answer": "interfere",
+  "base": "interfere",
+  "ko": "시끄러운 음악은 집중하는 데 방해가 될 수 있다."
+ },
+ "uses": {
+  "sedentary": "몸을 거의 안 움직이며 살 때",
+  "processed": "공장에서 손질해 나온 식품일 때",
+  "nutrition": "몸에 필요한 걸 먹는지 볼 때",
+  "cardiovascular": "심장과 핏줄 병을 말할 때",
+  "obesity": "병이 될 만큼 살이 쪘을 때",
+  "epidemic": "나쁜 일이 온 나라로 번질 때",
+  "advertise": "물건을 사라고 널리 알릴 때",
+  "intervene": "상황을 바로잡으려고 나설 때",
+  "ban": "법이나 규칙으로 못 하게 할 때",
+  "sugar tax": "단 음료에 세금을 붙일 때",
+  "levy": "나라가 세금이나 요금을 매길 때",
+  "label": "제품에 붙은 정보를 볼 때",
+  "incentive": "하고 싶게 만드는 이득일 때",
+  "subsidize": "나라나 시가 비용을 보태 줄 때",
+  "organic": "농약과 화학 비료를 안 쓸 때",
+  "lifestyle": "먹고 자고 움직이는 습관일 때"
+ }
+}

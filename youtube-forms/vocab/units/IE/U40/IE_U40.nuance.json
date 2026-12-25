@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U40",
+ "quiz": [
+  {
+   "panel": 11,
+   "answer": "spectator",
+   "other": "audience",
+   "shared": "관중",
+   "ask": "경기장에 앉아 달리기 결승을 지켜보는 사람이에요.",
+   "answer_use": "스포츠 경기를 지켜볼 때",
+   "other_use": "공연이나 강연을 보고 들을 때"
+  },
+  {
+   "panel": 5,
+   "answer": "professional athlete",
+   "other": "professional player",
+   "shared": "프로 선수",
+   "ask": "공 없이 달리기로 먹고사는 선수가 됐어요. 이럴 땐?",
+   "answer_use": "달리기나 수영 선수까지 부를 때",
+   "other_use": "축구나 테니스 선수를 부를 때"
+  },
+  {
+   "panel": 10,
+   "answer": "infrastructure",
+   "other": "facility",
+   "shared": "시설",
+   "ask": "도로에 철도에 다리까지, 온 도시의 뼈대를 새로 깔았어요.",
+   "answer_use": "도로나 철도처럼 뼈대일 때",
+   "other_use": "한곳에 지어 놓고 쓸 때"
+  }
+ ],
+ "again": {
+  "en": "The comedian made the whole ____ laugh.",
+  "answer": "audience",
+  "base": "audience",
+  "ko": "그 코미디언은 객석 전체를 웃겼다."
+ },
+ "uses": {
+  "physical education": "학교 수업으로 운동할 때",
+  "grassroots": "동네 사람들이 스스로 할 때",
+  "team spirit": "서로 챙기며 한마음일 때",
+  "competitive": "지는 걸 못 참을 때",
+  "professional athlete": "달리기나 수영 선수까지 부를 때",
+  "sponsorship": "홍보를 바라고 돈을 댈 때",
+  "lucrative": "계약이나 일이 큰돈이 될 때",
+  "doping": "선수가 몰래 약을 쓸 때",
+  "performance-enhancing": "약이 힘과 속도를 키울 때",
+  "role model": "보고 닮고 싶을 때",
+  "Olympic Games": "사 년마다 온 세계가 모일 때",
+  "hosting": "행사를 맡아 손님을 맞을 때",
+  "infrastructure": "도로나 철도처럼 뼈대일 때",
+  "investment": "앞날을 보고 돈을 들일 때",
+  "spectator": "스포츠 경기를 지켜볼 때",
+  "national pride": "우리나라가 자랑스러울 때"
+ }
+}

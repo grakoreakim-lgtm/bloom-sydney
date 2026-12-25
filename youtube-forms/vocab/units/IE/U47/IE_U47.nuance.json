@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U47",
+ "quiz": [
+  {
+   "panel": 8,
+   "answer": "loneliness",
+   "other": "solitude",
+   "shared": "고독",
+   "ask": "같이 차 마실 사람이 없어서, 할머니가 슬퍼하세요.",
+   "answer_use": "혼자라서 슬프고 허전할 때",
+   "other_use": "혼자만의 시간을 즐길 때"
+  },
+  {
+   "panel": 4,
+   "answer": "caregiver",
+   "other": "guardian",
+   "shared": "보호자",
+   "ask": "밤에도 할머니 식사랑 약을 챙기며 곁에서 돌봐요.",
+   "answer_use": "아픈 사람을 곁에서 돌볼 때",
+   "other_use": "법적으로 책임을 맡을 때"
+  },
+  {
+   "panel": 10,
+   "answer": "intergenerational",
+   "other": "generational",
+   "shared": "세대 간의",
+   "ask": "아이랑 어르신이 한자리에서 서로 가르쳐 줘요.",
+   "answer_use": "다른 세대가 함께할 때",
+   "other_use": "세대마다 다른 점을 말할 때"
+  }
+ ],
+ "again": {
+  "en": "He loved the peace and ____ of his cabin in the woods.",
+  "answer": "solitude",
+  "base": "solitude",
+  "ko": "그는 숲속 오두막의 평화와 혼자만의 고요함을 사랑했다."
+ },
+ "uses": {
+  "retirement age": "일을 그만둘 나이가 됐을 때",
+  "superannuation": "월급에서 떼어 노후에 쓸 때",
+  "social security": "어려운 사람을 나라가 도울 때",
+  "life span": "얼마나 오래 사는지 볼 때",
+  "caregiver": "아픈 사람을 곁에서 돌볼 때",
+  "strain": "힘에 부쳐 지칠 때",
+  "healthcare cost": "치료와 약에 돈이 들 때",
+  "nursing home": "늘 간호가 필요해 옮길 때",
+  "independence": "남의 도움 없이 살 때",
+  "assisted living": "내 집처럼 살며 도움받을 때",
+  "loneliness": "혼자라서 슬프고 허전할 때",
+  "community centre": "동네 사람들이 모여 즐길 때",
+  "volunteer": "돈을 받지 않고 도울 때",
+  "intergenerational": "다른 세대가 함께할 때",
+  "respect for elders": "어르신을 예의 바르게 대할 때",
+  "aged care": "나이 들어 도움이 필요할 때"
+ }
+}

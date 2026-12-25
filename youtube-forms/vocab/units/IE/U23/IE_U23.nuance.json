@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U23",
+ "quiz": [
+  {
+   "panel": 12,
+   "answer": "equitable",
+   "other": "equal",
+   "shared": "공평한",
+   "ask": "키가 작은 아이에게 더 높은 발판을 줬어요.",
+   "answer_use": "저마다 사정에 맞게 나눌 때",
+   "other_use": "양이나 크기가 똑같을 때"
+  },
+  {
+   "panel": 4,
+   "answer": "stagnate",
+   "other": "stop",
+   "shared": "멈추다",
+   "ask": "빵값은 뛰는데 월급은 오 년째 그대로예요.",
+   "answer_use": "오르지 않고 제자리일 때",
+   "other_use": "하던 것이 딱 끊길 때"
+  },
+  {
+   "panel": 11,
+   "answer": "incentive",
+   "other": "reward",
+   "shared": "보상",
+   "ask": "일할 마음이 생기게, 일하면 더 얹어 주겠다고 해요.",
+   "answer_use": "하고 싶게 미리 내걸 때",
+   "other_use": "이미 한 일에 보답할 때"
+  }
+ ],
+ "again": {
+  "en": "Cut the pizza into eight ____ slices so that everyone gets the same amount.",
+  "answer": "equal",
+  "base": "equal",
+  "ko": "모두 같은 양을 먹게 피자를 똑같이 여덟 조각으로 자르세요."
+ },
+ "uses": {
+  "disparity": "형편이나 조건이 크게 벌어질 때",
+  "affluent": "집안이나 동네가 잘살 때",
+  "impoverished": "먹고살기도 힘들 만큼 없을 때",
+  "minimum wage": "법으로 시급의 바닥을 정할 때",
+  "inflation": "물건값이 전체적으로 오를 때",
+  "stagnate": "오르지 않고 제자리일 때",
+  "meritocracy": "집안 말고 실력으로 뽑을 때",
+  "social mobility": "태어난 형편에서 올라갈 때",
+  "tax bracket": "버는 돈에 따라 세율이 다를 때",
+  "redistribute": "많은 쪽 것을 적은 쪽에 줄 때",
+  "welfare": "나라가 생활을 도와줄 때",
+  "safety net": "어려울 때 바닥에서 받쳐 줄 때",
+  "universal basic income": "조건 없이 모두에게 돈을 줄 때",
+  "dependency": "혼자 못 서고 기대기만 할 때",
+  "incentive": "하고 싶게 미리 내걸 때",
+  "equitable": "저마다 사정에 맞게 나눌 때"
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U17",
+ "quiz": [
+  {
+   "panel": 6,
+   "answer": "debris",
+   "other": "trash",
+   "shared": "쓰레기",
+   "ask": "위성이 부서지면서 생긴 조각들이 우주를 떠다녀요.",
+   "answer_use": "부서져 흩어진 조각일 때",
+   "other_use": "다 쓰고 버린 것일 때"
+  },
+  {
+   "panel": 7,
+   "answer": "feasible",
+   "other": "possible",
+   "shared": "가능한",
+   "ask": "로켓을 다시 써서 돈을 아끼니, 진짜 해낼 만한 계획이에요.",
+   "answer_use": "돈·시간을 따져 해낼 만할 때",
+   "other_use": "일어날 수도 있다고 말할 때"
+  },
+  {
+   "panel": 12,
+   "answer": "justify",
+   "other": "explain",
+   "shared": "해명하다",
+   "ask": "이득이 이만큼 크니 큰돈을 써도 된다고 설득해요.",
+   "answer_use": "옳다고 이유를 들어 설득할 때",
+   "other_use": "모르는 걸 알기 쉽게 말할 때"
+  }
+ ],
+ "again": {
+  "en": "Visitors must take all their ____ home after a picnic in the park.",
+  "answer": "trash",
+  "base": "trash",
+  "ko": "공원에서 소풍을 마치면 쓰레기를 모두 가져가야 한다."
+ },
+ "uses": {
+  "exploration": "모르는 곳을 알아보러 갈 때",
+  "astronomical": "값이나 수가 엄청나게 클 때",
+  "poverty": "기본 생활도 힘들 만큼 없을 때",
+  "pressing": "당장 손써야 할 문제일 때",
+  "allocate": "돈이나 시간을 용도별로 나눌 때",
+  "satellite": "지구 둘레를 도는 기계일 때",
+  "spin-off": "원래 것에서 덤으로 나왔을 때",
+  "debris": "부서져 흩어진 조각일 때",
+  "private sector": "나라가 아닌 회사가 맡을 때",
+  "feasible": "돈·시간을 따져 해낼 만할 때",
+  "colonize": "새 땅에 가서 자리 잡을 때",
+  "terrestrial": "우주나 바다와 구별해 말할 때",
+  "extraterrestrial": "지구 밖에서 온 것일 때",
+  "curiosity": "몰라서 자꾸 묻고 싶을 때",
+  "pioneer": "남보다 먼저 길을 열 때",
+  "justify": "옳다고 이유를 들어 설득할 때"
+ }
+}

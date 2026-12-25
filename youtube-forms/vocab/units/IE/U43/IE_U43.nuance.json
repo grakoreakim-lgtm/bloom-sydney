@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U43",
+ "quiz": [
+  {
+   "panel": 12,
+   "answer": "self-sufficiency",
+   "other": "independence",
+   "shared": "자립",
+   "ask": "먹을 걸 우리가 다 길러서, 밖에서 안 사 와도 돼요.",
+   "answer_use": "필요한 걸 직접 다 마련할 때",
+   "other_use": "남의 지배나 간섭을 벗어날 때"
+  },
+  {
+   "panel": 10,
+   "answer": "crop yield",
+   "other": "harvest",
+   "shared": "수확량",
+   "ask": "감자를 캐는 일 말고, 한 밭에서 난 양을 말해요.",
+   "answer_use": "밭에서 난 양을 잴 때",
+   "other_use": "다 익은 작물을 거둘 때"
+  },
+  {
+   "panel": 1,
+   "answer": "staple",
+   "other": "main dish",
+   "shared": "주된 음식",
+   "ask": "쌀도 빵도, 날마다 먹는 기본 먹거리가 다 떨어졌어요.",
+   "answer_use": "날마다 먹는 기본 음식일 때",
+   "other_use": "한 끼의 중심 요리일 때"
+  }
+ ],
+ "again": {
+  "en": "The country won its ____ from Britain in 1947.",
+  "answer": "independence",
+  "base": "independence",
+  "ko": "그 나라는 1947년에 영국에서 독립했다."
+ },
+ "uses": {
+  "staple": "날마다 먹는 기본 음식일 때",
+  "supply chain": "만든 곳에서 가게까지 올 때",
+  "import": "외국 물건을 나라에 들일 때",
+  "food miles": "음식이 얼마나 멀리서 왔나 볼 때",
+  "food security": "모두가 굶지 않게 할 때",
+  "malnutrition": "제대로 못 먹어 몸이 약할 때",
+  "drought": "오래 비가 안 와 땅이 마를 때",
+  "irrigation": "물길을 내서 밭을 적실 때",
+  "fertiliser": "작물이 잘 자라게 뿌릴 때",
+  "pesticide": "작물 먹는 벌레를 없앨 때",
+  "organic farming": "화학 비료나 약 없이 기를 때",
+  "genetically modified": "과학으로 작물 성질을 바꿀 때",
+  "crop yield": "밭에서 난 양을 잴 때",
+  "livestock": "농장에서 키우는 동물일 때",
+  "food waste": "먹을 수 있는데 버릴 때",
+  "self-sufficiency": "필요한 걸 직접 다 마련할 때"
+ }
+}

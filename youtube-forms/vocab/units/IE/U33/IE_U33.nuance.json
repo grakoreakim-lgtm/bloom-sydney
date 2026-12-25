@@ -1,0 +1,55 @@
+{
+ "unit": "IE_U33",
+ "quiz": [
+  {
+   "panel": 5,
+   "answer": "consequence",
+   "other": "result",
+   "shared": "결과",
+   "ask": "문을 안 닫은 대가로 케이크값을 물어내야 해요.",
+   "answer_use": "주로 나쁜 일이 뒤따를 때",
+   "other_use": "시험이나 경기 결과가 나올 때"
+  },
+  {
+   "panel": 8,
+   "answer": "impact",
+   "other": "influence",
+   "shared": "영향",
+   "ask": "염소 사진 한 장에 하루 만에 손님이 확 몰려왔어요.",
+   "answer_use": "한 번에 크게 흔들어 놓을 때",
+   "other_use": "생각이나 행동을 서서히 바꿀 때"
+  },
+  {
+   "panel": 10,
+   "answer": "outcome",
+   "other": "effect",
+   "shared": "결과",
+   "ask": "행사가 다 끝나고 세어 보니 모금액이 목표의 두 배예요.",
+   "answer_use": "다 끝난 뒤 어떻게 됐는지 볼 때",
+   "other_use": "무언가 때문에 달라졌을 때"
+  }
+ ],
+ "again": {
+  "en": "We are still waiting for the ____ of your blood test.",
+  "answer": "result",
+  "base": "result",
+  "ko": "아직 혈액 검사 결과를 기다리고 있습니다."
+ },
+ "uses": {
+  "trigger": "작은 일이 큰일을 확 터뜨릴 때",
+  "cause": "왜 일어났는지 따져 볼 때",
+  "effect": "무언가 때문에 달라졌을 때",
+  "ripple effect": "영향이 옆으로 자꾸 번질 때",
+  "result in": "뒤에 벌어진 결과를 붙일 때",
+  "consequence": "주로 나쁜 일이 뒤따를 때",
+  "factor": "여러 까닭 중 하나를 꼽을 때",
+  "contribute to": "여러 까닭 중 하나로 보탤 때",
+  "underlying": "겉으로 안 보이는 까닭일 때",
+  "stem from": "문제의 뿌리를 거슬러 갈 때",
+  "impact": "한 번에 크게 흔들어 놓을 때",
+  "lead to": "한 일이 다음 일을 부를 때",
+  "outcome": "다 끝난 뒤 어떻게 됐는지 볼 때",
+  "attribute to": "누구 덕인지, 탓인지 밝힐 때",
+  "bring about": "없던 변화를 만들어 낼 때"
+ }
+}

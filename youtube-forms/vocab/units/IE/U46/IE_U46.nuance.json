@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U46",
+ "quiz": [
+  {
+   "panel": 3,
+   "answer": "debt",
+   "other": "loan",
+   "shared": "빌린 돈",
+   "ask": "돈을 빌리러 간 게 아니라, 갚을 돈에 짓눌려 있어요.",
+   "answer_use": "갚아야 할 돈이 남았을 때",
+   "other_use": "은행 등에서 돈을 빌릴 때"
+  },
+  {
+   "panel": 5,
+   "answer": "practical",
+   "other": "realistic",
+   "shared": "현실적인",
+   "ask": "책만 봐선 안 되고, 직접 손으로 해 보는 기술이 필요해요.",
+   "answer_use": "실제로 해 보고 써먹을 때",
+   "other_use": "헛된 꿈이 아니라 될 만할 때"
+  },
+  {
+   "panel": 6,
+   "answer": "apprenticeship",
+   "other": "internship",
+   "shared": "일 배우는 기간",
+   "ask": "월급을 받으면서 장인에게 나무 다루는 기술을 배워요.",
+   "answer_use": "장인에게 기술을 배울 때",
+   "other_use": "회사 일을 잠깐 겪어 볼 때"
+  }
+ ],
+ "again": {
+  "en": "She took out a ____ to buy her first car.",
+  "answer": "loan",
+  "base": "loan",
+  "ko": "그 사람은 첫 차를 사려고 대출을 받았다."
+ },
+ "uses": {
+  "graduate": "졸업장을 받고 학교를 떠날 때",
+  "degree": "대학 공부를 마치고 받을 때",
+  "tuition fees": "학기마다 학교에 돈을 낼 때",
+  "student loan": "졸업 후 갚기로 하고 빌릴 때",
+  "debt": "갚아야 할 돈이 남았을 때",
+  "job market": "일자리가 많은지 볼 때",
+  "theoretical": "책으로 원리를 배울 때",
+  "practical": "실제로 해 보고 써먹을 때",
+  "apprenticeship": "장인에게 기술을 배울 때",
+  "qualification": "시험이나 과정을 통과했을 때",
+  "employability": "회사가 뽑고 싶어 할 때",
+  "tertiary education": "고등학교 다음에 배울 때",
+  "higher education": "대학이나 대학원에서 배울 때",
+  "academic": "공부나 연구에 관한 것일 때",
+  "free education": "학비를 나라가 대신 낼 때",
+  "return on investment": "쓴 돈과 얻은 걸 견줄 때"
+ }
+}

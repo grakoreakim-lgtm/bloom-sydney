@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U44",
+ "quiz": [
+  {
+   "panel": 7,
+   "answer": "water scarcity",
+   "other": "water shortage",
+   "shared": "물 부족",
+   "ask": "늘 물이 없어서, 온 마을이 날마다 먼 길을 걸어요.",
+   "answer_use": "오랫동안 늘 물이 모자랄 때",
+   "other_use": "한동안 물이 모자랄 때"
+  },
+  {
+   "panel": 12,
+   "answer": "conserve",
+   "other": "preserve",
+   "shared": "보존하다",
+   "ask": "비가 와도 물을 펑펑 쓰지 않고 아껴 써요.",
+   "answer_use": "아껴서 오래 쓸 때",
+   "other_use": "원래 모습 그대로 지킬 때"
+  },
+  {
+   "panel": 9,
+   "answer": "consumption",
+   "other": "spending",
+   "shared": "소비",
+   "ask": "샤워를 짧게 해서, 하루에 쓰는 물이 확 줄었어요.",
+   "answer_use": "물, 전기, 음식을 쓸 때",
+   "other_use": "물건 사는 데 돈을 쓸 때"
+  }
+ ],
+ "again": {
+  "en": "A burst pipe caused a two-day ____ in our area.",
+  "answer": "water shortage",
+  "base": "water shortage",
+  "ko": "관이 터져서 우리 동네는 이틀 동안 물이 모자랐다."
+ },
+ "uses": {
+  "tap water": "수도꼭지를 틀어 받을 때",
+  "shortage": "필요한 만큼 구할 수 없을 때",
+  "rationing": "모자라서 양을 정해 줄 때",
+  "reservoir": "마을에서 쓸 물을 모아 둘 때",
+  "arid": "비가 거의 안 오는 땅일 때",
+  "groundwater": "우물을 파서 퍼 올릴 때",
+  "depletion": "계속 써서 바닥날 때",
+  "sewage": "집에서 더러운 물을 버릴 때",
+  "contamination": "더러운 것이 섞여 해로울 때",
+  "water scarcity": "오랫동안 늘 물이 모자랄 때",
+  "desalination": "바닷물을 마실 물로 바꿀 때",
+  "pipeline": "물이나 기름을 멀리 보낼 때",
+  "consumption": "물, 전기, 음식을 쓸 때",
+  "greywater": "씻은 물을 다시 쓸 때",
+  "efficient use": "버리는 것 없이 쓸 때",
+  "conserve": "아껴서 오래 쓸 때"
+ }
+}

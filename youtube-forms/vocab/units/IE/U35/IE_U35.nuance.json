@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U35",
+ "quiz": [
+  {
+   "panel": 1,
+   "answer": "tackle",
+   "other": "solve",
+   "shared": "해결하다",
+   "ask": "소음은 아직 그대로예요. 이제 팔 걷고 나설 거예요.",
+   "answer_use": "어려운 문제에 달려들 때",
+   "other_use": "답을 찾아 문제가 끝날 때"
+  },
+  {
+   "panel": 11,
+   "answer": "initiative",
+   "other": "plan",
+   "shared": "계획",
+   "ask": "시킨 사람도 없는데 이웃들이 먼저 나서서 나무를 심어요.",
+   "answer_use": "문제를 풀려고 먼저 나설 때",
+   "other_use": "할 일을 미리 정해 둘 때"
+  },
+  {
+   "panel": 4,
+   "answer": "implement",
+   "other": "perform",
+   "shared": "실행하다",
+   "ask": "말뿐이던 밤 오토바이 금지, 오늘부터 실제로 시작해요.",
+   "answer_use": "정한 계획을 실제로 옮길 때",
+   "other_use": "공연이나 맡은 일을 해낼 때"
+  }
+ ],
+ "again": {
+  "en": "Many people have tried this puzzle, but nobody has ____ it yet.",
+  "answer": "solved",
+  "base": "solve",
+  "ko": "많이들 도전했지만 그 퍼즐을 푼 사람은 아직 없다."
+ },
+ "uses": {
+  "tackle": "어려운 문제에 달려들 때",
+  "solution": "불평 대신 푸는 길을 찾을 때",
+  "authorities": "시청이나 경찰을 묶어 부를 때",
+  "address": "문제를 피하지 않고 마주할 때",
+  "policy": "시나 회사가 원칙을 정할 때",
+  "implement": "정한 계획을 실제로 옮길 때",
+  "impose": "벌금이나 세금을 강제로 매길 때",
+  "measure": "문제를 막으려고 손을 쓸 때",
+  "curb": "나쁜 것이 더 커지지 않게 할 때",
+  "combat": "힘을 모아 큰 문제를 막을 때",
+  "fund": "나라나 단체가 돈을 댈 때",
+  "alleviate": "없애진 못해도 아픔을 줄일 때",
+  "campaign": "목표를 걸고 여럿이 알릴 때",
+  "educate": "왜 그런지 깨우쳐 줄 때",
+  "initiative": "문제를 풀려고 먼저 나설 때",
+  "long-term": "먼 앞날까지 내다볼 때"
+ }
+}

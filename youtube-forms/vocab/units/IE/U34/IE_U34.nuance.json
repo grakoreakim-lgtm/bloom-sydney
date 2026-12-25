@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U34",
+ "quiz": [
+  {
+   "panel": 8,
+   "answer": "beneficial",
+   "other": "helpful",
+   "shared": "도움이 되는",
+   "ask": "햇볕을 쬐며 걷기는 건강에 이로워요. 이럴 땐?",
+   "answer_use": "건강이나 사회에 이로울 때",
+   "other_use": "사람이나 조언이 도와줄 때"
+  },
+  {
+   "panel": 10,
+   "answer": "trade-off",
+   "other": "exchange",
+   "shared": "맞바꿈",
+   "ask": "돈을 더 벌려면 잠을 포기해야 해요. 둘 다는 안 돼요.",
+   "answer_use": "하나를 얻으려 하나를 내줄 때",
+   "other_use": "물건이나 말을 서로 주고받을 때"
+  },
+  {
+   "panel": 11,
+   "answer": "outweigh",
+   "other": "exceed",
+   "shared": "~보다 더 크다",
+   "ask": "개수 말고 무게를 재니, 나쁜 점 쪽이 더 묵직해요.",
+   "answer_use": "어느 쪽이 더 중요한지 견줄 때",
+   "other_use": "정해진 수나 한도를 넘을 때"
+  }
+ ],
+ "again": {
+  "en": "The hotel staff were very ____ when I lost my passport.",
+  "answer": "helpful",
+  "base": "helpful",
+  "ko": "여권을 잃어버렸을 때 호텔 직원들이 잘 도와줬다."
+ },
+ "uses": {
+  "advantage": "견줘 보니 더 나은 점일 때",
+  "drawback": "다 좋은데 하나가 걸릴 때",
+  "benefit": "나에게 도움이 돌아올 때",
+  "pros and cons": "양쪽을 나란히 적어 볼 때",
+  "weigh up": "정하기 전에 양쪽을 견줄 때",
+  "favourable": "조건이나 상황이 나를 도울 때",
+  "merit": "인정해 줄 만한 점이 있을 때",
+  "downside": "좋아 보이는 일의 뒷면을 볼 때",
+  "detrimental": "해롭다고 격식 있게 쓸 때",
+  "harmful": "몸이나 환경을 다치게 할 때",
+  "beneficial": "건강이나 사회에 이로울 때",
+  "counterproductive": "애썼는데 거꾸로 나빠질 때",
+  "double-edged": "득과 실이 한꺼번에 올 때",
+  "trade-off": "하나를 얻으려 하나를 내줄 때",
+  "outweigh": "어느 쪽이 더 중요한지 견줄 때",
+  "worthwhile": "시간과 힘을 들일 만할 때"
+ }
+}

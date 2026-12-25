@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U39",
+ "quiz": [
+  {
+   "panel": 1,
+   "answer": "advertising",
+   "other": "commercial",
+   "shared": "광고",
+   "ask": "버스에도 건물에도, 온 거리가 사라는 그림뿐이에요.",
+   "answer_use": "광고하는 일을 통틀어 말할 때",
+   "other_use": "TV나 라디오에 나올 때"
+  },
+  {
+   "panel": 9,
+   "answer": "mislead",
+   "other": "cheat",
+   "shared": "속이다",
+   "ask": "광고만 보고 방수인 줄 잘못 믿었어요. 양말까지 젖었어요.",
+   "answer_use": "사실과 다르게 믿게 할 때",
+   "other_use": "규칙을 어기고 이득 볼 때"
+  },
+  {
+   "panel": 3,
+   "answer": "endorsement",
+   "other": "recommendation",
+   "shared": "추천",
+   "ask": "유명인이 회사 돈을 받고 신발이 좋다고 말해 줘요.",
+   "answer_use": "유명인이 이름 걸고 밀어줄 때",
+   "other_use": "좋으니 해 보라고 권할 때"
+  }
+ ],
+ "again": {
+  "en": "The film on TV was interrupted by a ____ every fifteen minutes.",
+  "answer": "commercial",
+  "base": "commercial",
+  "ko": "TV 영화가 15분마다 광고로 끊겼다."
+ },
+ "uses": {
+  "advertising": "광고하는 일을 통틀어 말할 때",
+  "persuasive": "듣다 보니 마음이 움직일 때",
+  "influencer": "온라인에서 따르는 이가 많을 때",
+  "endorsement": "유명인이 이름 걸고 밀어줄 때",
+  "target market": "누구에게 팔지 정해 둘 때",
+  "disposable income": "세금을 내고 남은 돈일 때",
+  "impulse": "생각할 틈 없이 확 끌릴 때",
+  "peer influence": "친구를 따라 하고 싶을 때",
+  "status symbol": "비싼 물건으로 뽐낼 때",
+  "brand loyalty": "늘 같은 회사 것만 살 때",
+  "mislead": "사실과 다르게 믿게 할 때",
+  "misleading": "겉만 보면 잘못 알기 쉬울 때",
+  "watchdog": "기업이 잘못하나 지켜볼 때",
+  "commercial": "TV나 라디오에 나올 때",
+  "subliminal": "알아채지 못하게 보낼 때",
+  "materialism": "돈과 물건을 제일로 칠 때"
+ }
+}

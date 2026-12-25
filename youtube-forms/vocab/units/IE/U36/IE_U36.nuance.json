@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U36",
+ "quiz": [
+  {
+   "panel": 1,
+   "answer": "despite",
+   "other": "although",
+   "shared": "~에도 불구하고",
+   "ask": "비바람에도 만석이에요! 명사 '이 비바람' 앞에는?",
+   "answer_use": "뒤에 명사나 -ing가 올 때",
+   "other_use": "뒤에 주어와 동사가 올 때"
+  },
+  {
+   "panel": 6,
+   "answer": "refute",
+   "other": "deny",
+   "shared": "부인하다",
+   "ask": "증거를 딱 내밀어서 상대 말이 틀렸다고 밝혔어요.",
+   "answer_use": "증거를 대서 뒤집을 때",
+   "other_use": "그런 일 없다고 말할 때"
+  },
+  {
+   "panel": 12,
+   "answer": "on the contrary",
+   "other": "conversely",
+   "shared": "반대로",
+   "ask": "토론에 질렸냐고 묻자, 아니라며 더 하고 싶대요.",
+   "answer_use": "'아니, 오히려' 하고 받아칠 때",
+   "other_use": "거꾸로 된 경우도 덧붙일 때"
+  }
+ ],
+ "again": {
+  "en": "____ it was raining hard, the match went ahead.",
+  "answer": "Although",
+  "base": "although",
+  "ko": "비가 많이 왔지만 경기는 그대로 열렸다."
+ },
+ "uses": {
+  "despite": "뒤에 명사나 -ing가 올 때",
+  "whereas": "둘의 다른 점을 맞세울 때",
+  "counterargument": "내 주장에 맞서는 말일 때",
+  "it could be argued": "딱 잘라 말하지 않을 때",
+  "while": "한쪽을 인정하고 말을 꺼낼 때",
+  "flawed": "조사나 논리에 구멍이 있을 때",
+  "overlook": "봐야 할 것을 깜빡 놓칠 때",
+  "refute": "증거를 대서 뒤집을 때",
+  "conversely": "거꾸로 된 경우도 덧붙일 때",
+  "rebut": "토론에서 상대 말에 맞설 때",
+  "undermine": "믿음이나 힘을 조금씩 깎을 때",
+  "nonetheless": "앞말을 인정하고도 밀고 갈 때",
+  "admittedly": "불리한 점을 먼저 털어놓을 때",
+  "granted": "맞다고 한 뒤 '하지만'을 이을 때",
+  "although": "뒤에 주어와 동사가 올 때",
+  "on the contrary": "'아니, 오히려' 하고 받아칠 때"
+ }
+}

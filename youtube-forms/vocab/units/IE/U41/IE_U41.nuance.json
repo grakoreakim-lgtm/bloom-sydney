@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U41",
+ "quiz": [
+  {
+   "panel": 5,
+   "answer": "gallery",
+   "other": "museum",
+   "shared": "미술관",
+   "ask": "젊은 화가들의 그림을 걸어 놓고 팔아요. 이런 곳은?",
+   "answer_use": "그림을 걸어 보이거나 팔 때",
+   "other_use": "옛날 물건까지 모아 보여 줄 때"
+  },
+  {
+   "panel": 11,
+   "answer": "accessible",
+   "other": "available",
+   "shared": "이용할 수 있는",
+   "ask": "경사로가 생겨서 휠체어를 타고도 쉽게 들어가요.",
+   "answer_use": "걸림돌 없이 드나들거나 쓸 때",
+   "other_use": "비어 있거나 남아 있을 때"
+  },
+  {
+   "panel": 7,
+   "answer": "patron",
+   "other": "sponsor",
+   "shared": "후원자",
+   "ask": "그림이 좋아서 화가에게 매달 돈을 보태 주는 분이에요.",
+   "answer_use": "예술가를 아껴서 도울 때",
+   "other_use": "홍보를 바라고 돈을 댈 때"
+  }
+ ],
+ "again": {
+  "en": "The dinosaur bones are on display at the natural history ____.",
+  "answer": "museum",
+  "base": "museum",
+  "ko": "공룡 뼈는 자연사 박물관에 전시되어 있다."
+ },
+ "uses": {
+  "arts funding": "극장이나 화가를 돈으로 도울 때",
+  "government spending": "나라가 세금을 쓸 때",
+  "priorities": "무엇부터 할지 정할 때",
+  "cultural value": "돈으로 따질 수 없을 때",
+  "performing arts": "춤, 연극, 음악을 묶어 부를 때",
+  "museum": "옛날 물건까지 모아 보여 줄 때",
+  "gallery": "그림을 걸어 보이거나 팔 때",
+  "elitist": "보통 사람을 끼워 주지 않을 때",
+  "grant": "갚지 않아도 되는 돈일 때",
+  "patron": "예술가를 아껴서 도울 때",
+  "creativity": "남다른 것을 만들어 낼 때",
+  "censorship": "힘 있는 쪽이 내용을 막을 때",
+  "public art": "길이나 공원에서 누구나 볼 때",
+  "accessible": "걸림돌 없이 드나들거나 쓸 때",
+  "aesthetic": "보기에 아름다운지 따질 때",
+  "enrich": "삶이나 경험을 더 채울 때"
+ }
+}

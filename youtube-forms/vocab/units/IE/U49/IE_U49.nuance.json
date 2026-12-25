@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U49",
+ "quiz": [
+  {
+   "panel": 7,
+   "answer": "asylum",
+   "other": "shelter",
+   "shared": "피난처",
+   "ask": "돌아가면 위험해서, 이 나라에 지켜 달라고 신청해요.",
+   "answer_use": "다른 나라에 보호를 청할 때",
+   "other_use": "비바람이나 위험을 피할 때"
+  },
+  {
+   "panel": 8,
+   "answer": "integration",
+   "other": "unity",
+   "shared": "통합",
+   "ask": "새로 온 가족이 말도 배우고 이웃이랑 어울려 살아요.",
+   "answer_use": "새로 온 사람이 섞여 살 때",
+   "other_use": "모두가 한마음으로 뭉칠 때"
+  },
+  {
+   "panel": 10,
+   "answer": "cultural mosaic",
+   "other": "melting pot",
+   "shared": "여러 문화가 모인 곳",
+   "ask": "타일마다 제 색을 지키면서, 모여서 한 그림이 돼요.",
+   "answer_use": "저마다 제 모습을 지킬 때",
+   "other_use": "섞여서 하나로 녹아들 때"
+  }
+ ],
+ "again": {
+  "en": "They found ____ from the storm in an old barn.",
+  "answer": "shelter",
+  "base": "shelter",
+  "ko": "그들은 낡은 헛간에서 폭풍을 피했다."
+ },
+ "uses": {
+  "emigrate": "살던 나라를 떠날 때",
+  "host country": "새로 온 사람을 받아 줄 때",
+  "immigrant": "다른 나라에 와서 자리 잡을 때",
+  "labour shortage": "일할 사람을 못 구할 때",
+  "skilled worker": "배운 기술로 일할 때",
+  "brain drain": "인재가 외국으로 떠날 때",
+  "remittance": "번 돈을 고향에 보낼 때",
+  "xenophobia": "외국인이라서 미워할 때",
+  "refugee": "전쟁이나 위험을 피해 올 때",
+  "asylum": "다른 나라에 보호를 청할 때",
+  "integration": "새로 온 사람이 섞여 살 때",
+  "cultural identity": "내 뿌리가 어디인지 느낄 때",
+  "multicultural": "여러 문화가 함께 살 때",
+  "cultural mosaic": "저마다 제 모습을 지킬 때",
+  "citizenship": "투표 같은 권리를 얻을 때",
+  "immigration": "다른 나라로 살러 들어올 때"
+ }
+}

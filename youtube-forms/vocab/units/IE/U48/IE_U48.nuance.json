@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U48",
+ "quiz": [
+  {
+   "panel": 11,
+   "answer": "welfare",
+   "other": "benefits",
+   "shared": "복지",
+   "ask": "닭들이 넓은 풀밭에서 건강하고 편하게 살아요.",
+   "answer_use": "건강하고 편히 살게 할 때",
+   "other_use": "회사가 월급 말고 더 줄 때"
+  },
+  {
+   "panel": 5,
+   "answer": "exploitation",
+   "other": "use",
+   "shared": "이용",
+   "ask": "쉬지도 못하게 부려 먹고, 돈은 혼자 다 챙겨요.",
+   "answer_use": "남을 부려 제 이익만 챙길 때",
+   "other_use": "필요한 데에 그냥 쓸 때"
+  },
+  {
+   "panel": 8,
+   "answer": "species",
+   "other": "breed",
+   "shared": "동물의 종류",
+   "ask": "야생에서 거의 사라질 뻔한 희귀한 개구리예요.",
+   "answer_use": "자연에서 나뉜 종류일 때",
+   "other_use": "사람이 골라 키운 종류일 때"
+  }
+ ],
+ "again": {
+  "en": "The job pays well and offers good ____, such as free lunches.",
+  "answer": "benefits",
+  "base": "benefits",
+  "ko": "그 일은 월급도 많고 공짜 점심 같은 복지도 좋다."
+ },
+ "uses": {
+  "vegetarianism": "고기를 먹지 않기로 할 때",
+  "factory farming": "좁은 곳에 많이 가둬 기를 때",
+  "cruelty": "일부러 아프게 할 때",
+  "sentient": "아픔과 기쁨을 느낄 때",
+  "cosmetics": "얼굴이나 피부에 바를 때",
+  "animal testing": "안전한지 동물에게 써 볼 때",
+  "exploitation": "남을 부려 제 이익만 챙길 때",
+  "zoo": "여러 동물을 보러 갈 때",
+  "captivity": "우리에 갇혀 못 나갈 때",
+  "wildlife": "자연에서 스스로 살 때",
+  "species": "자연에서 나뉜 종류일 때",
+  "moral": "옳은지 그른지 따질 때",
+  "alternative methods": "쓰던 방법을 대신할 때",
+  "humane": "고통을 주지 않으려 할 때",
+  "welfare": "건강하고 편히 살게 할 때",
+  "animal rights": "동물도 보호받아야 한다고 할 때"
+ }
+}

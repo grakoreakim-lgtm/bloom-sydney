@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U18",
+ "quiz": [
+  {
+   "panel": 6,
+   "answer": "sanitation",
+   "other": "hygiene",
+   "shared": "위생",
+   "ask": "하수도가 없어서 더러운 물이 길거리로 흘러요.",
+   "answer_use": "하수도나 쓰레기를 처리할 때",
+   "other_use": "손 씻기 같은 청결 습관일 때"
+  },
+  {
+   "panel": 2,
+   "answer": "chronic",
+   "other": "long",
+   "shared": "오래 계속되는",
+   "ask": "허리가 석 달째 안 낫고 계속 아파요. 이런 통증은?",
+   "answer_use": "병이나 문제가 안 떨어질 때",
+   "other_use": "시간이나 길이가 길 때"
+  },
+  {
+   "panel": 11,
+   "answer": "universal",
+   "other": "general",
+   "shared": "보편적인",
+   "ask": "아이도 어르신도, 한 사람도 빠짐없이 치료받는 제도예요.",
+   "answer_use": "누구나 빠짐없이 해당될 때",
+   "other_use": "대체로 그렇다고 말할 때"
+  }
+ ],
+ "again": {
+  "en": "Brushing your teeth twice a day is part of good personal ____.",
+  "answer": "hygiene",
+  "base": "hygiene",
+  "ko": "하루 두 번 이를 닦는 것은 좋은 개인위생 습관이다."
+ },
+ "uses": {
+  "sedentary": "몸을 거의 안 움직이며 살 때",
+  "chronic": "병이나 문제가 안 떨어질 때",
+  "epidemic": "병이 한꺼번에 확 번질 때",
+  "strain": "버티기 힘들 만큼 짐이 될 때",
+  "hygiene": "손 씻기 같은 청결 습관일 때",
+  "vaccination": "병에 안 걸리게 주사를 맞을 때",
+  "immunity": "몸이 병을 이겨 낼 수 있을 때",
+  "sanitation": "하수도나 쓰레기를 처리할 때",
+  "mortality": "얼마나 많이 죽는지 볼 때",
+  "life expectancy": "평균 몇 살까지 살지 말할 때",
+  "preventive": "문제가 생기기 전에 막을 때",
+  "allocate": "돈이나 시간을 용도별로 나눌 때",
+  "screening": "아프기 전에 미리 검사할 때",
+  "subsidize": "나라나 시가 비용을 보태 줄 때",
+  "universal": "누구나 빠짐없이 해당될 때",
+  "awareness": "문제를 알고 신경 쓸 때"
+ }
+}

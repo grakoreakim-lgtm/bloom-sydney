@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U19",
+ "quiz": [
+  {
+   "panel": 2,
+   "answer": "anxiety",
+   "other": "worry",
+   "shared": "걱정",
+   "ask": "발표 생각만 해도 손이 떨리고 심장이 마구 뛰어요.",
+   "answer_use": "불안이 심하거나 오래갈 때",
+   "other_use": "어떤 일이 마음에 걸릴 때"
+  },
+  {
+   "panel": 8,
+   "answer": "therapy",
+   "other": "cure",
+   "shared": "치료법",
+   "ask": "매주 한 번씩 만나 마음을 돌봐요. 오늘이 네 번째예요.",
+   "answer_use": "여러 번에 걸쳐 치료받을 때",
+   "other_use": "병을 완전히 낫게 할 때"
+  },
+  {
+   "panel": 10,
+   "answer": "holistic",
+   "other": "whole",
+   "shared": "전체의",
+   "ask": "약뿐 아니라 잠, 밥, 운동까지 함께 챙기는 방법이에요.",
+   "answer_use": "몸과 마음을 두루 살필 때",
+   "other_use": "하나를 통째로 말할 때"
+  }
+ ],
+ "again": {
+  "en": "Parents often ____ about how much time their children spend online.",
+  "answer": "worry",
+  "base": "worry",
+  "ko": "부모는 자녀가 인터넷을 얼마나 오래 하는지 자주 걱정한다."
+ },
+ "uses": {
+  "pressure": "기대나 할 일에 눌릴 때",
+  "anxiety": "불안이 심하거나 오래갈 때",
+  "isolation": "사람들과 떨어져 혼자일 때",
+  "burnout": "쉬지 않고 달려 지쳐 버릴 때",
+  "depression": "우울함이 몇 주씩 이어질 때",
+  "stigma": "남들이 편견을 갖고 볼 때",
+  "counseling": "전문가에게 고민을 말할 때",
+  "diagnose": "의사가 무슨 병인지 밝힐 때",
+  "medication": "병 때문에 먹거나 바르는 것일 때",
+  "therapy": "여러 번에 걸쳐 치료받을 때",
+  "mindfulness": "지금 이 순간에 집중할 때",
+  "holistic": "몸과 마음을 두루 살필 때",
+  "support network": "힘들 때 기댈 사람이 있을 때",
+  "cope": "힘든 일을 버티며 해 나갈 때",
+  "resilience": "힘든 일을 겪고 다시 일어설 때",
+  "well-being": "몸도 마음도 두루 편안할 때"
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U15",
+ "quiz": [
+  {
+   "panel": 1,
+   "answer": "remote",
+   "other": "far",
+   "shared": "멀리 떨어진",
+   "ask": "버스로 세 시간, 오가기도 힘든 외딴 산골 마을이에요.",
+   "answer_use": "외져서 오가기 힘들 때",
+   "other_use": "거리가 얼마나 먼지 말할 때"
+  },
+  {
+   "panel": 2,
+   "answer": "access",
+   "other": "approach",
+   "shared": "접근",
+   "ask": "신호가 한 칸도 안 떠서 인터넷을 아예 못 써요.",
+   "answer_use": "들어가거나 쓸 수 있을 때",
+   "other_use": "가까이 다가갈 때"
+  },
+  {
+   "panel": 8,
+   "answer": "anonymous",
+   "other": "unknown",
+   "shared": "누군지 모르는",
+   "ask": "이름도 얼굴도 일부러 가리고 계정을 써요.",
+   "answer_use": "이름을 밝히지 않을 때",
+   "other_use": "아직 알려지지 않았을 때"
+  }
+ ],
+ "again": {
+  "en": "How ____ do you travel to work each day?",
+  "answer": "far",
+  "base": "far",
+  "ko": "매일 얼마나 멀리 출퇴근하세요?"
+ },
+ "uses": {
+  "remote": "외져서 오가기 힘들 때",
+  "access": "들어가거나 쓸 수 있을 때",
+  "digital divide": "인터넷을 못 쓰는 사람이 생길 때",
+  "marginalized": "사회에서 뒷전으로 밀릴 때",
+  "track": "위치나 기록을 계속 확인할 때",
+  "surveillance": "카메라나 앱으로 지켜볼 때",
+  "consent": "해도 된다고 허락할 때",
+  "exploit": "약점을 노려 이득을 챙길 때",
+  "data breach": "회사나 기관의 정보가 샐 때",
+  "vulnerability": "공격당하기 쉬운 틈이 있을 때",
+  "encrypt": "남이 내용을 못 읽게 바꿀 때",
+  "anonymous": "이름을 밝히지 않을 때",
+  "safeguard": "중요한 것을 미리 지킬 때",
+  "legislation": "나라가 만든 법을 묶어 말할 때",
+  "breach": "법이나 계약 같은 약속을 깰 때",
+  "literacy": "글이나 기기를 쓸 줄 알 때"
+ }
+}

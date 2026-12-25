@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U38",
+ "quiz": [
+  {
+   "panel": 1,
+   "answer": "tourism",
+   "other": "sightseeing",
+   "shared": "관광",
+   "ask": "배도 식당도 숙소도 여행객 덕에 먹고사는 마을이에요.",
+   "answer_use": "여행객을 맞아 돈을 벌 때",
+   "other_use": "이름난 곳을 직접 둘러볼 때"
+  },
+  {
+   "panel": 8,
+   "answer": "revenue",
+   "other": "profit",
+   "shared": "수익",
+   "ask": "쓴 돈은 아직 안 뺐어요. 입장료로 들어온 돈 전부예요.",
+   "answer_use": "들어온 돈을 통틀어 말할 때",
+   "other_use": "쓴 돈을 빼고 남았을 때"
+  },
+  {
+   "panel": 7,
+   "answer": "footprint",
+   "other": "trace",
+   "shared": "흔적",
+   "ask": "비행기에 빨대에 생수병까지, 내가 환경에 준 짐이에요.",
+   "answer_use": "내 생활이 환경에 짐이 될 때",
+   "other_use": "희미한 자국만 남았을 때"
+  }
+ ],
+ "again": {
+  "en": "We spent the whole day ____ in the old part of Rome.",
+  "answer": "sightseeing",
+  "base": "sightseeing",
+  "ko": "우리는 하루 종일 로마 옛 시가지를 구경했다."
+ },
+ "uses": {
+  "tourism": "여행객을 맞아 돈을 벌 때",
+  "heritage site": "후손에게 물려줄 장소일 때",
+  "backpacker": "적은 돈으로 길게 여행할 때",
+  "mass tourism": "단체로 한꺼번에 몰려올 때",
+  "overcrowding": "사람이 너무 많아 힘들 때",
+  "carrying capacity": "몇 명까지 버틸지 따질 때",
+  "erosion": "오랜 시간 조금씩 깎일 때",
+  "staged authenticity": "관광객에게 진짜인 척할 때",
+  "commercialization": "무엇이든 돈벌이로 바뀔 때",
+  "footprint": "내 생활이 환경에 짐이 될 때",
+  "revenue": "들어온 돈을 통틀어 말할 때",
+  "preservation": "낡거나 사라지지 않게 할 때",
+  "ecotourism": "자연을 해치지 않고 다닐 때",
+  "seasonal": "철 따라 손님이 들쑥날쑥할 때",
+  "amenities": "화장실, 쉼터 등을 갖췄을 때",
+  "cultural exchange": "서로 가르치고 배울 때"
+ }
+}

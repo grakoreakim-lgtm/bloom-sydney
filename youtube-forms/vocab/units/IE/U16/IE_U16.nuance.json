@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U16",
+ "quiz": [
+  {
+   "panel": 6,
+   "answer": "clone",
+   "other": "copy",
+   "shared": "복제하다",
+   "ask": "한 마리와 유전자까지 똑같은 양을 만들어 냈어요.",
+   "answer_use": "똑같은 생물을 만들어 낼 때",
+   "other_use": "글이나 파일을 그대로 옮길 때"
+  },
+  {
+   "panel": 4,
+   "answer": "breakthrough",
+   "other": "progress",
+   "shared": "발전",
+   "ask": "수십 년 못 고치던 병인데, 드디어 치료 길이 뻥 뚫렸어요!",
+   "answer_use": "막혔던 문제가 확 풀릴 때",
+   "other_use": "조금씩 나아지고 있을 때"
+  },
+  {
+   "panel": 11,
+   "answer": "controversy",
+   "other": "argument",
+   "shared": "논쟁",
+   "ask": "온 도시가 찬성과 반대로 갈려서 시끄러워요.",
+   "answer_use": "사회 전체가 찬반으로 갈릴 때",
+   "other_use": "몇 사람이 말로 다툴 때"
+  }
+ ],
+ "again": {
+  "en": "Students who ____ essays from the internet may fail the course.",
+  "answer": "copy",
+  "base": "copy",
+  "ko": "인터넷에서 글을 베낀 학생은 낙제할 수 있다."
+ },
+ "uses": {
+  "hereditary": "병이나 특징을 집안에서 받을 때",
+  "genetic": "몸속 설계도를 두고 말할 때",
+  "mutation": "유전자에 변화가 생겼을 때",
+  "modification": "원래 있던 것을 조금 손볼 때",
+  "breakthrough": "막혔던 문제가 확 풀릴 때",
+  "eradicate": "병이나 가난을 뿌리 뽑을 때",
+  "lifespan": "얼마나 오래 사는지 말할 때",
+  "clone": "똑같은 생물을 만들어 낼 때",
+  "embryo": "아기가 되기 전 아주 초기일 때",
+  "tamper": "건드리면 안 될 걸 건드릴 때",
+  "consent": "해도 된다고 허락할 때",
+  "unforeseen": "미리 내다보지 못했을 때",
+  "patent": "발명을 남이 못 쓰게 할 때",
+  "controversy": "사회 전체가 찬반으로 갈릴 때",
+  "ethical": "옳은지 그른지 따질 때",
+  "regulation": "정부나 기관이 선을 그을 때"
+ }
+}

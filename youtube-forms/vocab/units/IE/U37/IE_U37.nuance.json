@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U37",
+ "quiz": [
+  {
+   "panel": 5,
+   "answer": "for instance",
+   "other": "such as",
+   "shared": "예를 들어",
+   "ask": "'주스나 파스타 소스요!' 하고 문장 맨 끝에 붙여요.",
+   "answer_use": "쉼표로 따로 떼어 쓸 때",
+   "other_use": "명사 바로 뒤에 예를 붙일 때"
+  },
+  {
+   "panel": 7,
+   "answer": "tendency",
+   "other": "trend",
+   "shared": "경향",
+   "ask": "물을 늘 너무 많이 주는 버릇이 있어요. 또 물바다예요.",
+   "answer_use": "자꾸 그렇게 하게 될 때",
+   "other_use": "사회 흐름이 한쪽으로 갈 때"
+  },
+  {
+   "panel": 9,
+   "answer": "namely",
+   "other": "in other words",
+   "shared": "다시 말해",
+   "ask": "토마토 도둑은 딱 한 명, 샘이에요. 이름을 콕 집을 땐?",
+   "answer_use": "누구인지, 무엇인지 콕 집을 때",
+   "other_use": "쉬운 말로 다시 풀어 줄 때"
+  }
+ ],
+ "again": {
+  "en": "Fruits ____ oranges and kiwis are rich in vitamin C.",
+  "answer": "such as",
+  "base": "such as",
+  "ko": "오렌지와 키위 같은 과일은 비타민 C가 풍부하다."
+ },
+ "uses": {
+  "phenomenon": "신기하거나 연구할 만한 일일 때",
+  "widespread": "여러 곳에 두루 번졌을 때",
+  "prevalent": "한 지역이나 시기에 흔할 때",
+  "predominantly": "한쪽이 거의 다 차지할 때",
+  "generally": "예외도 있다고 남겨 둘 때",
+  "for instance": "쉼표로 따로 떼어 쓸 때",
+  "such as": "명사 바로 뒤에 예를 붙일 때",
+  "typically": "평소 모습 그대로일 때",
+  "tendency": "자꾸 그렇게 하게 될 때",
+  "in most cases": "열에 여덟아홉은 그럴 때",
+  "to a large extent": "다는 아니어도 많이 그럴 때",
+  "namely": "누구인지, 무엇인지 콕 집을 때",
+  "notably": "여럿 중 하나를 띄워 줄 때",
+  "exemplify": "어떤 특징을 그대로 보여 줄 때",
+  "case in point": "방금 한 말의 증거를 댈 때",
+  "a prime example": "맨 먼저 꼽을 만할 때"
+ }
+}

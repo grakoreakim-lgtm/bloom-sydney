@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U42",
+ "quiz": [
+  {
+   "panel": 3,
+   "answer": "household",
+   "other": "family",
+   "shared": "가정",
+   "ask": "혼자 사는 할아버지네도 똑같이 한 집으로 세어요.",
+   "answer_use": "한집 사는 단위로 셀 때",
+   "other_use": "따로 살아도 한 가족일 때"
+  },
+  {
+   "panel": 5,
+   "answer": "childcare",
+   "other": "parenting",
+   "shared": "육아",
+   "ask": "부모가 일하는 동안 아기를 봐 줄 사람을 찾아요.",
+   "answer_use": "일하는 동안 아이를 맡길 때",
+   "other_use": "부모로서 아이를 기를 때"
+  },
+  {
+   "panel": 1,
+   "answer": "extended family",
+   "other": "large family",
+   "shared": "대가족",
+   "ask": "식구 수가 많아서가 아니라, 삼촌에 사촌까지 있어서예요.",
+   "answer_use": "친척까지 한 식구일 때",
+   "other_use": "형제나 식구 수가 많을 때"
+  }
+ ],
+ "again": {
+  "en": "They live in three different countries, but they are still a close ____.",
+  "answer": "family",
+  "base": "family",
+  "ko": "세 나라에 흩어져 살지만 여전히 사이좋은 가족이다."
+ },
+ "uses": {
+  "extended family": "친척까지 한 식구일 때",
+  "nuclear family": "부모와 자녀만 살 때",
+  "household": "한집 사는 단위로 셀 때",
+  "breadwinner": "번 돈으로 식구를 먹일 때",
+  "dual-income": "부부가 둘 다 돈을 벌 때",
+  "work commitments": "일 때문에 시간이 없을 때",
+  "childcare": "일하는 동안 아이를 맡길 때",
+  "parenting": "부모로서 아이를 기를 때",
+  "birth rate": "아기가 얼마나 태어나는지 볼 때",
+  "fertility": "아기를 가질 수 있는지 볼 때",
+  "single-parent": "엄마나 아빠 혼자 키울 때",
+  "cohabit": "결혼 없이 부부처럼 살 때",
+  "divorce rate": "헤어지는 부부가 느는지 볼 때",
+  "elderly care": "어르신의 하루를 도울 때",
+  "generational": "나이대마다 서로 다를 때",
+  "family values": "가족이 소중히 지키는 것일 때"
+ }
+}
