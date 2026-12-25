@@ -77,8 +77,8 @@ test('front series with a very long topic: shortened topic, still ≤ 100 and st
   const old = `상황 보고 뉘앙스로 외우는 아이엘츠 빈출 어휘 16개 | ${'아주 긴 주제 이름 '.repeat(12)}(a, b…) B2`;
   const r = ST.seriesTitle(old, spec('mdko', 'IE', 'ko'), { n: 10 });
   assert.ok(ST.len(r.title) <= 100);
-  assert.ok(r.title.startsWith('아이엘츠 주제별 영단어 10과 · '));
-  assert.ok(r.title.endsWith('| 상황 보고 외우는 빈출 어휘 16개'));
+  assert.ok(r.title.startsWith('아이엘츠(IELTS) 빈출어휘 Unit 10 | '));
+  assert.ok(r.title.endsWith('| 상황 보고 뉘앙스로 외우기'));
   assert.strictEqual(ST.seriesTitle(r.title, spec('mdko', 'IE', 'ko'), { n: 10 }).changed, false);
 });
 
