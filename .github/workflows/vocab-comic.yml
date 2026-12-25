@@ -19,6 +19,8 @@ on:
       part: { description: 'with publish_at: blank = main + 3 Shorts | main = only the main video | shorts:<main video id>[:1,3] = only the Shorts (or only those numbers); publish_at stays the main video time', required: false, default: '' }
       set_titles: { description: 'IELTS main videos: only change the title, "videoId=unit,videoId=unit"; no build, no upload', required: false, default: '' }
       set_titles_apply: { description: 'write the titles (otherwise only show old and new)', type: boolean, default: false }
+      set_covers: { description: 'Korean main videos already up: draw and set the cover, "videoId=IE4,videoId=JR1"; writes only with set_covers_apply', required: false, default: '' }
+      set_covers_apply: { description: 'set the covers (otherwise only draw them)', type: boolean, default: false }
       unit_list: { description: 'IELTS unit list comment on every public main video: show or apply; no build, no upload', required: false, default: '' }
       playlists: { description: 'mdko playlists: show, or playlistId:videoId:position to add one video; no build, no upload', required: false, default: '' }
       channel_status: { description: 'only read what YouTube says about this channel key (e.g. mdko); no build, no upload', required: false, default: '' }
@@ -74,12 +76,15 @@ jobs:
           UL: ${{ github.event.inputs.unit_list }}
           ST: ${{ github.event.inputs.set_titles }}
           STA: ${{ github.event.inputs.set_titles_apply }}
+          SC: ${{ github.event.inputs.set_covers }}
+          SCA: ${{ github.event.inputs.set_covers_apply }}
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
         run: |
           set -o pipefail
           if [ -n "$PL" ]; then node upload/playlist-item.js mdko $([ "$PL" != "show" ] && echo "$PL"); exit 0; fi
           if [ -n "$UL" ]; then node upload/unit-list-comment.js mdko $([ "$UL" = "apply" ] && echo --apply); exit 0; fi
           if [ -n "$ST" ]; then node upload/set-title.js mdko "$ST" $([ "$STA" = "true" ] && echo --apply); exit 0; fi
+          if [ -n "$SC" ]; then node upload/set-cover.js mdko "$SC" $([ "$SCA" = "true" ] && echo --apply); exit 0; fi
           if [ -n "$CS" ]; then for k in ${CS//,/ }; do echo "== $k"; node upload/channel-status.js "$k" "$([ "$k" = mdko ] && echo qZuS4GAOL_s,p3tY0wwYr1Q,BGYTM3X0SSs,CUoYw4XKkEM,r5epqlgFQDI,QVRsmI0D0YU)" || true; done; exit 0; fi
           if [ -n "$RT" ]; then rc=0; for x in ${RT//,/ }; do IFS=: read -r u l v <<< "$x"; node upload/vocab-comic.js "vocab/units/$u" --lang "$l" --retitle "$v" --config upload/config.ci.json | tee -a $GITHUB_STEP_SUMMARY || rc=1; done; exit $rc; fi
           if [ -n "$SL" ]; then rc=0; for x in ${SL//,/ }; do IFS=: read -r u l v <<< "$x"; node upload/vocab-comic.js "vocab/units/$u" --lang "$l" --series-link "$v" --config upload/config.ci.json | tee -a $GITHUB_STEP_SUMMARY || rc=1; done; exit $rc; fi
