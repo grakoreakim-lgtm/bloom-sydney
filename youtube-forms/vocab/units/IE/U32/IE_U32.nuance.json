@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U32",
+ "quiz": [
+  {
+   "panel": 1,
+   "answer": "argue",
+   "other": "insist",
+   "shared": "주장하다",
+   "ask": "낮잠 방이 왜 필요한지 이유를 하나씩 대며 말해요.",
+   "answer_use": "이유를 대며 내세울 때",
+   "other_use": "꼭 그래야 한다고 우길 때"
+  },
+  {
+   "panel": 5,
+   "answer": "maintain",
+   "other": "keep",
+   "shared": "유지하다",
+   "ask": "다들 반대해도 낮잠이 좋다는 주장을 안 굽혀요.",
+   "answer_use": "반대에도 주장을 안 굽힐 때",
+   "other_use": "물건이나 상태를 그대로 둘 때"
+  },
+  {
+   "panel": 3,
+   "answer": "opponent",
+   "other": "enemy",
+   "shared": "맞서는 상대",
+   "ask": "토론에서 맞은편에 앉아 반대 의견을 내는 사람이에요.",
+   "answer_use": "토론이나 경기에서 맞설 때",
+   "other_use": "서로 미워하고 해치려 할 때"
+  }
+ ],
+ "again": {
+  "en": "I said I could walk, but she ____ on driving me home.",
+  "answer": "insisted",
+  "base": "insist",
+  "ko": "걸어가겠다고 했지만 굳이 태워다 주겠다고 했다."
+ },
+ "uses": {
+  "argue": "이유를 대며 내세울 때",
+  "claim": "아직 증명 안 된 말일 때",
+  "evidence": "자료나 결과로 보여 줄 때",
+  "proponent": "제안을 앞장서 미는 사람일 때",
+  "opponent": "토론이나 경기에서 맞설 때",
+  "assert": "자신 있게 딱 잘라 말할 때",
+  "maintain": "반대에도 주장을 안 굽힐 때",
+  "rationale": "그렇게 정한 까닭을 댈 때",
+  "justify": "그럴 만하다고 설명할 때",
+  "support": "자료가 주장에 힘을 줄 때",
+  "critic": "잘잘못을 따지는 사람일 때",
+  "contend": "논쟁에서 맞받아 말할 때",
+  "viewpoint": "사람마다 생각이 다를 때",
+  "perspective": "어느 자리에서 보는지 말할 때",
+  "standpoint": "어떤 처지에서 따져 볼 때",
+  "convincing": "듣고 고개가 끄덕여질 때"
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U30",
+ "quiz": [
+  {
+   "panel": 5,
+   "answer": "converted",
+   "other": "renovated",
+   "shared": "개조된",
+   "ask": "연기를 뿜던 공장이 이제는 책 읽는 도서관이에요.",
+   "answer_use": "건물의 쓰임을 바꿨을 때",
+   "other_use": "낡은 곳을 새로 고쳤을 때"
+  },
+  {
+   "panel": 7,
+   "answer": "extend",
+   "other": "increase",
+   "shared": "늘리다",
+   "ask": "마을에서 끊기던 기찻길을 바닷가까지 이었어요.",
+   "answer_use": "길이나 기간을 길게 할 때",
+   "other_use": "수나 양을 많아지게 할 때"
+  },
+  {
+   "panel": 11,
+   "answer": "footpath",
+   "other": "road",
+   "shared": "길",
+   "ask": "차는 못 다니고 사람만 걷는 좁은 흙길이에요.",
+   "answer_use": "사람만 걷는 길을 말할 때",
+   "other_use": "차가 다니는 길을 말할 때"
+  }
+ ],
+ "again": {
+  "en": "The hotel was ____ last year, so every room now looks fresh and modern.",
+  "answer": "renovated",
+  "base": "renovated",
+  "ko": "호텔을 작년에 새로 고쳐 방마다 깔끔하다."
+ },
+ "uses": {
+  "redevelop": "낡은 동네를 헐고 새로 지을 때",
+  "industrial zone": "공장이 모인 구역일 때",
+  "residential area": "집이 모여 있는 동네일 때",
+  "replace": "헌것 대신 새것을 놓을 때",
+  "roundabout": "차들이 가운데를 빙 돌 때",
+  "pedestrianized": "차를 막고 걷게 한 길일 때",
+  "converted": "건물의 쓰임을 바꿨을 때",
+  "relocate": "회사나 학교가 이사할 때",
+  "expand": "크기나 규모를 키울 때",
+  "extend": "길이나 기간을 길게 할 때",
+  "developed into": "커지면서 딴 모습이 됐을 때",
+  "cleared": "나무나 건물을 싹 없앴을 때",
+  "opposite": "길 건너 마주 볼 때",
+  "adjacent to": "격식 있게 바로 옆을 말할 때",
+  "footpath": "사람만 걷는 길을 말할 때",
+  "surrounded by": "어디를 봐도 빙 둘러 있을 때"
+ }
+}

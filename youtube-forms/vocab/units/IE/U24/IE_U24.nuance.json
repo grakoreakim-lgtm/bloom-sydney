@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U24",
+ "quiz": [
+  {
+   "panel": 10,
+   "answer": "transparent",
+   "other": "clear",
+   "shared": "투명한",
+   "ask": "공장도 장부도 감추지 않고 다 보여 주는 회사예요.",
+   "answer_use": "숨기는 것 없이 다 보여 줄 때",
+   "other_use": "물이 맑거나 설명이 쉬울 때"
+  },
+  {
+   "panel": 4,
+   "answer": "tax evasion",
+   "other": "tax avoidance",
+   "shared": "세금을 피하는 일",
+   "ask": "번 돈을 땅에 몰래 묻고 세금을 안 내요.",
+   "answer_use": "법을 어기고 세금을 안 낼 때",
+   "other_use": "법 안에서 세금을 줄일 때"
+  },
+  {
+   "panel": 12,
+   "answer": "ethical",
+   "other": "moral",
+   "shared": "도덕적인",
+   "ask": "비싸도 아무도 착취하지 않고 만든 옷이에요.",
+   "answer_use": "사업이나 소비가 떳떳할 때",
+   "other_use": "사람의 양심과 도리를 말할 때"
+  }
+ ],
+ "again": {
+  "en": "The instructions were so ____ that nobody needed any extra help.",
+  "answer": "clear",
+  "base": "clear",
+  "ko": "설명이 아주 쉬워서 아무도 도움이 필요 없었다."
+ },
+ "uses": {
+  "multinational": "여러 나라에서 사업할 때",
+  "outsource": "회사 일을 다른 업체가 할 때",
+  "sweatshop": "싼값에 심하게 부리는 곳일 때",
+  "exploit": "부당하게 이용해 먹을 때",
+  "tax evasion": "법을 어기고 세금을 안 낼 때",
+  "loophole": "법을 안 어기고 빠져나갈 때",
+  "monopoly": "한 회사가 시장을 다 가질 때",
+  "local economy": "동네 가게와 일자리를 말할 때",
+  "boycott": "항의하려고 다 같이 안 살 때",
+  "consumer": "시장에서 사는 쪽을 말할 때",
+  "conscious": "알고 신경 쓰며 행동할 때",
+  "regulate": "법과 규칙으로 관리할 때",
+  "transparent": "숨기는 것 없이 다 보여 줄 때",
+  "accountability": "결과를 설명할 의무가 있을 때",
+  "fair trade": "생산자에게 제값을 줄 때",
+  "ethical": "사업이나 소비가 떳떳할 때"
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U29",
+ "quiz": [
+  {
+   "panel": 11,
+   "answer": "convert",
+   "other": "exchange",
+   "shared": "바꾸다",
+   "ask": "버릴 뻔한 밀랍 찌꺼기를 녹여 양초로 만들어요.",
+   "answer_use": "형태나 쓰임을 바꿀 때",
+   "other_use": "서로 주고받을 때"
+  },
+  {
+   "panel": 1,
+   "answer": "demolish",
+   "other": "break",
+   "shared": "부수다",
+   "ask": "낡은 창고를 큰 망치로 쳐서 통째로 허물어요.",
+   "answer_use": "건물을 일부러 허물 때",
+   "other_use": "물건이 깨지거나 고장 날 때"
+  },
+  {
+   "panel": 9,
+   "answer": "finally",
+   "other": "at last",
+   "shared": "마침내",
+   "ask": "뽑고 거르고 담고, 맨 끝 순서로 리본을 묶어요.",
+   "answer_use": "순서의 맨 끝을 말할 때",
+   "other_use": "오래 기다린 일이 이뤄질 때"
+  }
+ ],
+ "again": {
+  "en": "The two leaders ____ gifts at the end of the meeting.",
+  "answer": "exchanged",
+  "base": "exchange",
+  "ko": "두 지도자는 회담 끝에 선물을 주고받았다."
+ },
+ "uses": {
+  "demolish": "건물을 일부러 허물 때",
+  "construct": "건물이나 다리를 올릴 때",
+  "process": "처음부터 끝까지 흐름일 때",
+  "stage": "과정 속 한 토막을 말할 때",
+  "initially": "처음과 나중이 다를 때",
+  "transport": "차나 수레로 옮길 때",
+  "subsequently": "글에서 다음 순서를 이을 때",
+  "extract": "속에 든 것만 빼낼 때",
+  "filter": "망에 통과시켜 맑게 할 때",
+  "heat": "불을 써서 뜨겁게 할 때",
+  "cool": "뜨거운 것의 열을 뺄 때",
+  "package": "팔거나 보내려고 담을 때",
+  "finally": "순서의 맨 끝을 말할 때",
+  "distribute": "여러 곳에 골고루 돌릴 때",
+  "convert": "형태나 쓰임을 바꿀 때",
+  "cycle": "끝나면 다시 처음으로 갈 때"
+ }
+}

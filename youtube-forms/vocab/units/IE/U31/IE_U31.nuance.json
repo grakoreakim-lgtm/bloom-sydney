@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U31",
+ "quiz": [
+  {
+   "panel": 8,
+   "answer": "indicate",
+   "other": "express",
+   "shared": "나타내다",
+   "ask": "이어진 부스러기를 보니 범인은 저 나무에 살아요.",
+   "answer_use": "흔적이나 자료가 알려 줄 때",
+   "other_use": "감정이나 생각을 드러낼 때"
+  },
+  {
+   "panel": 6,
+   "answer": "trend",
+   "other": "fashion",
+   "shared": "유행",
+   "ask": "그래프 선이 몇 주째 계속 위로 올라가요.",
+   "answer_use": "수치가 한쪽으로 움직일 때",
+   "other_use": "옷이나 스타일이 인기일 때"
+  },
+  {
+   "panel": 10,
+   "answer": "depict",
+   "other": "describe",
+   "shared": "묘사하다",
+   "ask": "다람쥐가 과자를 훔치는 장면을 연필로 그렸어요.",
+   "answer_use": "그림으로 모습을 보여 줄 때",
+   "other_use": "말이나 글로 설명할 때"
+  }
+ ],
+ "again": {
+  "en": "Many people find it hard to ____ their feelings in words.",
+  "answer": "express",
+  "base": "express",
+  "ko": "많은 사람이 감정을 말로 드러내기 어려워한다."
+ },
+ "uses": {
+  "data": "조사해 모은 숫자나 사실일 때",
+  "period": "시작과 끝을 정해 말할 때",
+  "table": "줄과 칸에 숫자를 채울 때",
+  "chart": "숫자를 그림으로 보여 줄 때",
+  "bar chart": "항목마다 크기를 견줄 때",
+  "compare": "나란히 놓고 차이를 볼 때",
+  "pie chart": "전체를 조각으로 나눠 볼 때",
+  "line graph": "시간에 따른 변화를 볼 때",
+  "trend": "수치가 한쪽으로 움직일 때",
+  "figure": "자료 속 숫자 하나를 말할 때",
+  "indicate": "흔적이나 자료가 알려 줄 때",
+  "reveal": "모르던 것을 보게 해 줄 때",
+  "depict": "그림으로 모습을 보여 줄 때",
+  "illustrate": "예나 그림으로 쉽게 풀 때",
+  "respectively": "앞에 말한 순서대로 짝지을 때",
+  "overview": "세부는 빼고 큰 그림만 볼 때"
+ }
+}

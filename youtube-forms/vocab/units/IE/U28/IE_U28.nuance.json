@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U28",
+ "quiz": [
+  {
+   "panel": 3,
+   "answer": "account for",
+   "other": "occupy",
+   "shared": "차지하다",
+   "ask": "사료 값이 전체 지출의 절반이나 돼요.",
+   "answer_use": "전체의 몇 퍼센트인지 말할 때",
+   "other_use": "자리나 공간을 채울 때"
+  },
+  {
+   "panel": 10,
+   "answer": "by contrast",
+   "other": "on the contrary",
+   "shared": "반대로",
+   "ask": "까망이는 숨는데 하양이는 사람에게 달려가요.",
+   "answer_use": "둘이 딴판이라고 견줄 때",
+   "other_use": "앞말이 틀렸다고 맞설 때"
+  },
+  {
+   "panel": 11,
+   "answer": "respectively",
+   "other": "each",
+   "shared": "각각",
+   "ask": "까망이와 하양이는 차례대로 세 살, 다섯 살이에요.",
+   "answer_use": "앞에 말한 순서대로 짝지을 때",
+   "other_use": "하나하나가 다 그럴 때"
+  }
+ ],
+ "again": {
+  "en": "The new library will ____ the top two floors of the building.",
+  "answer": "occupy",
+  "base": "occupy",
+  "ko": "새 도서관이 건물 맨 위 두 층을 쓰게 된다."
+ },
+ "uses": {
+  "outnumber": "두 무리의 머릿수를 견줄 때",
+  "majority": "절반이 넘는다고 말할 때",
+  "fraction": "전체에 비해 아주 적을 때",
+  "account for": "전체의 몇 퍼센트인지 말할 때",
+  "make up": "부분이 모여 전체가 될 때",
+  "constitute": "make up보다 격식 있게 쓸 때",
+  "double": "다섯이 열로 늘어날 때",
+  "triple": "하나가 셋으로 늘어날 때",
+  "a quarter": "넷으로 나눈 한 조각일 때",
+  "proportion": "전체 중 얼마만큼인지 볼 때",
+  "percentage": "백을 기준으로 따질 때",
+  "compared with": "기준을 옆에 놓고 말할 때",
+  "in comparison": "앞에 말한 것과 견줄 때",
+  "by contrast": "둘이 딴판이라고 견줄 때",
+  "respectively": "앞에 말한 순서대로 짝지을 때",
+  "equivalent": "단위는 달라도 값이 같을 때"
+ }
+}

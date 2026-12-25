@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U26",
+ "quiz": [
+  {
+   "panel": 1,
+   "answer": "increase",
+   "other": "raise",
+   "shared": "올리다",
+   "ask": "손님 수가 어제는 열 명, 오늘은 스무 명이에요.",
+   "answer_use": "수나 양이 점점 늘어날 때",
+   "other_use": "누가 일부러 올릴 때"
+  },
+  {
+   "panel": 3,
+   "answer": "soar",
+   "other": "fly",
+   "shared": "하늘을 날다",
+   "ask": "폭염이 오자 아이스크림 매출이 훌쩍 뛰었어요.",
+   "answer_use": "매출·가격이 훌쩍 뛸 때",
+   "other_use": "새나 비행기가 날 때"
+  },
+  {
+   "panel": 11,
+   "answer": "stabilize",
+   "other": "calm",
+   "shared": "안정시키다",
+   "ask": "들쭉날쭉하던 매출이 이제 고르게 이어져요.",
+   "answer_use": "흔들리던 수치가 고르게 될 때",
+   "other_use": "화나 흥분을 가라앉힐 때"
+  }
+ ],
+ "again": {
+  "en": "The teacher asked us to ____ our hands if we agreed.",
+  "answer": "raise",
+  "base": "raise",
+  "ko": "선생님은 찬성하면 손을 들라고 하셨다."
+ },
+ "uses": {
+  "increase": "수나 양이 점점 늘어날 때",
+  "rise": "기온·가격이 위로 갈 때",
+  "climb": "계단 밟듯 차근차근 오를 때",
+  "soar": "매출·가격이 훌쩍 뛸 때",
+  "surge": "파도처럼 한꺼번에 몰릴 때",
+  "rocket": "로켓처럼 순식간에 뛸 때",
+  "peak": "가장 높이 찍고 내려올 때",
+  "decrease": "수나 양이 적어질 때",
+  "decline": "오래 두고 조금씩 줄어들 때",
+  "drop": "짧은 사이에 확 낮아질 때",
+  "plunge": "다이빙하듯 확 떨어질 때",
+  "plummet": "걷잡을 수 없이 떨어질 때",
+  "bottom out": "더 안 내려가고 멈출 때",
+  "fluctuate": "올랐다 내렸다 되풀이할 때",
+  "stabilize": "흔들리던 수치가 고르게 될 때",
+  "level off": "오르거나 내린 뒤 평평할 때"
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U27",
+ "quiz": [
+  {
+   "panel": 6,
+   "answer": "considerably",
+   "other": "very",
+   "shared": "매우, 상당히",
+   "ask": "비에 젖은 가방이 아까보다 훨씬 더 무거워요.",
+   "answer_use": "비교해 보니 차이가 클 때",
+   "other_use": "비교 없이 정도가 셀 때"
+  },
+  {
+   "panel": 12,
+   "answer": "overall",
+   "other": "generally",
+   "shared": "전반적으로",
+   "ask": "힘든 순간도 있었지만 다 합치면 멋진 하루였어요.",
+   "answer_use": "다 따져 보고 평가할 때",
+   "other_use": "보통 그렇다고 말할 때"
+  },
+  {
+   "panel": 8,
+   "answer": "modest",
+   "other": "humble",
+   "shared": "겸손한",
+   "ask": "이제 겨우 언덕 하나 넘은, 그리 크지 않은 성과예요.",
+   "answer_use": "성과나 규모가 크지 않을 때",
+   "other_use": "자신을 낮추는 태도일 때"
+  }
+ ],
+ "again": {
+  "en": "House prices are ____ higher than they were ten years ago.",
+  "answer": "considerably",
+  "base": "considerably",
+  "ko": "집값이 십 년 전보다 상당히 더 높다."
+ },
+ "uses": {
+  "gradually": "긴 시간에 조금씩 변할 때",
+  "steeply": "벽처럼 급하게 기울 때",
+  "steadily": "속도가 고르게 이어질 때",
+  "sharply": "짧은 사이에 크게 변할 때",
+  "slightly": "티가 날 듯 말 듯 달라질 때",
+  "marginally": "겨우 한 끗 차이일 때",
+  "negligible": "너무 작아 안 따져도 될 때",
+  "rapidly": "짧은 시간에 휙휙 변할 때",
+  "considerably": "비교해 보니 차이가 클 때",
+  "substantial": "양이나 규모가 꽤 클 때",
+  "modest": "성과나 규모가 크지 않을 때",
+  "moderately": "너무 많지도 적지도 않을 때",
+  "significantly": "확실히 티 나게 달라질 때",
+  "consistently": "매번 똑같이 할 때",
+  "dramatically": "딴판이 될 만큼 바뀔 때",
+  "overall": "다 따져 보고 평가할 때"
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U25",
+ "quiz": [
+  {
+   "panel": 9,
+   "answer": "eradicate",
+   "other": "remove",
+   "shared": "없애다",
+   "ask": "무서운 병이 사라져서 이제 환자가 한 명도 없어요.",
+   "answer_use": "병이나 문제를 완전히 없앨 때",
+   "other_use": "있던 것을 떼거나 치울 때"
+  },
+  {
+   "panel": 6,
+   "answer": "empower",
+   "other": "encourage",
+   "shared": "힘을 주다",
+   "ask": "재봉틀로 돈도 벌고 이제 뭐든 스스로 결정해요.",
+   "answer_use": "스스로 결정할 힘을 줄 때",
+   "other_use": "잘하라고 용기를 북돋울 때"
+  },
+  {
+   "panel": 2,
+   "answer": "famine",
+   "other": "hunger",
+   "shared": "굶주림",
+   "ask": "비가 안 와 농사를 망쳐 온 마을이 굶는 재난이에요.",
+   "answer_use": "한 지역 전체가 굶는 재난일 때",
+   "other_use": "배고픈 상태를 두루 말할 때"
+  }
+ ],
+ "again": {
+  "en": "Workers had to ____ the fallen tree before the road could reopen.",
+  "answer": "remove",
+  "base": "remove",
+  "ko": "쓰러진 나무를 치워야 길을 다시 열 수 있었다."
+ },
+ "uses": {
+  "charity": "기부받아 남을 돕는 곳일 때",
+  "famine": "한 지역 전체가 굶는 재난일 때",
+  "relief": "재난 난 곳을 급히 도울 때",
+  "humanitarian": "편 안 가르고 사람을 살릴 때",
+  "corruption": "권력으로 제 욕심을 채울 때",
+  "dependency": "도움 없이는 못 버틸 때",
+  "microfinance": "은행 못 가는 사람에게 빌려줄 때",
+  "empower": "스스로 결정할 힘을 줄 때",
+  "infrastructure": "도로·전기처럼 사회 뼈대일 때",
+  "bilateral": "두 나라 사이의 협정일 때",
+  "developing": "경제가 아직 커 가는 나라일 때",
+  "hygiene": "병을 막으려 깨끗이 할 때",
+  "eradicate": "병이나 문제를 완전히 없앨 때",
+  "governance": "나라나 조직이 잘 굴러가나 볼 때",
+  "sustainable": "나중에도 무리 없이 계속될 때",
+  "self-reliance": "남에게 안 기대고 해낼 때"
+ }
+}
