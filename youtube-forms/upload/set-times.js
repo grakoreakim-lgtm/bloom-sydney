@@ -1,9 +1,9 @@
 // Move IELTS units still waiting to the times of vocab/schedule.js. node upload/set-times.js mdko "videoId=IE6,videoId=IE7,…" [--apply]
-// Changes only publishAt: the main video, and every waiting Short whose description links to it, moved by the same amount. Refuses another channel,
+// Changes only publishAt: the main video, and every waiting Short whose description links to it, moved with it (hours after the main video: vocab/schedule.js). Refuses another channel,
 // a wrong title, a video that is not private + scheduled, and a time less than 20 minutes away. Reads everything back. Safe to run twice.
 const { google } = require('googleapis'); const { authorize } = require('./auth');
-const cfg = require('./config.ci.json'), STD = require('./vocab-standard'), { at } = require('../vocab/schedule');
-const [ch, list] = process.argv.slice(2), APPLY = process.argv.includes('--apply'), H = 3600e3, SLOTS = [0.5, 2.5, 4.5];
+const cfg = require('./config.ci.json'), STD = require('./vocab-standard'), { at, shortHours } = require('../vocab/schedule');
+const [ch, list] = process.argv.slice(2), APPLY = process.argv.includes('--apply'), H = 3600e3, OLD = [0.5, 2.5, 4.5];
 const iso = (t) => new Date(t).toISOString().replace('.000', ''), my = (t) => new Date(Date.parse(t) + 8 * H).toISOString().slice(5, 16).replace('T', ' ');
 (async () => {
   const want = list.split(',').filter(Boolean).map((x) => { const m = x.trim().match(/^([\w-]{11})=IE(\d+)$/); if (!m) throw new Error(`bad entry ${x}`); return { id: m[1], n: Number(m[2]), title: STD.titleOf('IE', Number(m[2]), STD.topic('IE', Number(m[2]), '')) }; });
@@ -20,8 +20,8 @@ const iso = (t) => new Date(t).toISOString().replace('.000', ''), my = (t) => ne
     todo.push({ v, to, label: `U${w.n} main` });
     for (const s of sh) {
       if (s.status.privacyStatus !== 'private' || !s.status.publishAt) { console.log(`· U${w.n} Short ${s.id} ${s.status.privacyStatus} ${s.status.publishAt || 'no time'} — left alone: ${s.snippet.title}`); continue; }
-      const p = Date.parse(s.status.publishAt), off = [p - to, p - from, p - old].map((d) => d / H).find((h) => SLOTS.includes(h));
-      if (off === undefined) { console.log(`✖ U${w.n} Short ${s.id} at ${s.status.publishAt}: not at +0.5/+2.5/+4.5 h of its main video — left alone`); bad++; continue; }
+      const p = Date.parse(s.status.publishAt), k = [[to, shortHours(to)], [from, shortHours(from)], [from, OLD], [old, OLD]].map(([b, h]) => h.indexOf((p - b) / H)).find((x) => x >= 0), off = shortHours(to)[k];
+      if (off === undefined) { console.log(`✖ U${w.n} Short ${s.id} at ${s.status.publishAt}: not at one of the three Short times of its main video — left alone`); bad++; continue; }
       todo.push({ v: s, to: to + off * H, label: `U${w.n} Short +${off}h` });
     }
   }
