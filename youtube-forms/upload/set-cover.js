@@ -9,7 +9,8 @@ const [ch, list] = process.argv.slice(2), APPLY = process.argv.includes('--apply
     if (!topic) throw new Error(`no short topic for ${x}`); const u = `U${String(n).padStart(2, '0')}`; return { id: x.slice(0, i).trim(), title: STD.titleOf(s, n, topic), dir: `vocab/units/${s}/${u}`, png: path.join(ROOT, `out/vocab/${s}_${u}-ko/${s}_${u}.thumb.png`) }; });
   const yt = google.youtube({ version: 'v3', auth: await authorize(ch) });
   const read = async () => new Map((await yt.videos.list({ part: ['snippet', 'status', 'contentDetails'], id: want.map((w) => w.id) })).data.items.map((v) => [v.id, v]));
-  const before = await read(); let bad = 0; const done = [];
+  const pic = async (v) => { const t = v?.snippet.thumbnails || {}, u = (t.maxres || t.standard || t.high)?.url; if (!u) return ''; try { const q = await fetch(`${u}?t=${Date.now()}`); return q.ok ? require('crypto').createHash('md5').update(Buffer.from(await q.arrayBuffer())).digest('hex') : ''; } catch { return ''; } };
+  const before = await read(), was = {}; let bad = 0; const done = [];
   for (const w of want) {
     const v = before.get(w.id), sn = v?.snippet;
     if (!v || sn.channelId !== cfg.channelIds?.[ch] || sn.title !== w.title) { console.log(`✖ ${w.id}: not found, another channel or not the title of ${w.dir} (${sn?.title || '-'}) — skipped`); bad++; continue; }
@@ -17,10 +18,11 @@ const [ch, list] = process.argv.slice(2), APPLY = process.argv.includes('--apply
     const kb = Math.round(fs.statSync(w.png).size / 1024); console.log(`${APPLY ? '→' : 'would'} ${w.id} ${v.status.privacyStatus} custom=${v.contentDetails.hasCustomThumbnail} ${kb} KB  ${sn.title}`);
     if (kb > 2048) { console.log(`✖ ${w.id}: over 2 MB`); bad++; continue; }
     if (!APPLY) continue;
+    was[w.id] = await pic(v);
     try { await yt.thumbnails.set({ videoId: w.id, media: { mimeType: 'image/png', body: fs.createReadStream(w.png) } }); done.push(w.id); } catch (e) { console.log(`✖ ${w.id}: ${String(e.message).split('\n')[0]} — stopped`); bad++; break; }
   }
-  if (done.length) { let after; for (let k = 0; k < 6; k++) { await new Promise((r) => setTimeout(r, 5000)); after = await read(); if (done.every((id) => after.get(id)?.contentDetails.hasCustomThumbnail)) break; }
-    for (const id of done) { const a = after.get(id), b = before.get(id), ok = a?.contentDetails.hasCustomThumbnail, same = a?.snippet.title === b.snippet.title && a?.status.privacyStatus === b.status.privacyStatus && a?.status.publishAt === b.status.publishAt;
-      console.log(`CHECK ${id} cover ${ok ? 'ok' : 'NOT SEEN'} | rest ${same ? 'unchanged' : 'CHANGED — look'}`); if (!ok || !same) bad++; } }
+  if (done.length) { let after; for (let k = 0; k < 6; k++) { await new Promise((r) => setTimeout(r, 5000)); after = await read(); const now = await Promise.all(done.map((id) => pic(after.get(id)))); if (done.every((id, i) => after.get(id)?.contentDetails.hasCustomThumbnail && now[i] && now[i] !== was[id])) break; }
+    for (const id of done) { const seen = await pic(after.get(id)), a = after.get(id), b = before.get(id), ok = a?.contentDetails.hasCustomThumbnail, same = a?.snippet.title === b.snippet.title && a?.status.privacyStatus === b.status.privacyStatus && a?.status.publishAt === b.status.publishAt;
+      console.log(`CHECK ${id} cover ${ok ? 'ok' : 'NOT SEEN'} | picture ${!seen ? 'not readable' : seen !== was[id] ? 'changed' : 'same as before (YouTube may still show the old one)'} | rest ${same ? 'unchanged' : 'CHANGED — look'}`); if (!ok || !same) bad++; } }
   process.exit(bad ? 1 : 0);
 })().catch((e) => { console.error('ERR', String(e.message).split('\n')[0]); process.exit(1); });

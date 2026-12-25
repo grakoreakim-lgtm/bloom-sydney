@@ -139,7 +139,45 @@ async function build(c) {
 }
 
 // thumbnail: the topic in plain words on a band over the empty top of the panel, exam name and word count below
-async function thumb({ EXAM, U, T, S, INK, SERIES_COLOR, FONT, esc, pic, panelOf, chromium, out }) {
+// Korean channel cover: pastel ground, a short two-line question, two answer cards, one scene on the right. Texts, scene and side crop:
+// vocab/covers.ko.json ("x" = middle of the visible part of the scene, % of its width). Which card is on top is mixed by unit number.
+const CSER = { IE: ['아이엘츠', '#6A55E0', '#E8E3FF'], TC: ['토익', '#1E7BE0', '#D9ECFF'], JR: ['초등 영단어', '#F2A100', '#FFF0B5'], AD: ['영어회화', '#1E8A5A', '#D8F5E6'], TF: ['토플', '#D2691E', '#FFE4CC'] };
+const CFONT = path.join(__dirname, '../assets/fonts/do-hyeon/DoHyeon-Regular.ttf');
+function coverOf(U) {
+  const n = parseInt(String(U.unit).replace(/\D/g, ''), 10), c = require('../vocab/covers.ko.json')[`${U.series}${n}`], id = `${U.series}${n}`;
+  if (!c || !CSER[U.series]) throw new Error(`cover: no entry for ${id} in vocab/covers.ko.json`);
+  if (c.x == null) throw new Error(`cover: ${id} has no side crop "x" yet (look at the scene first)`);
+  if (!U.words.some((w) => w.word === c.answer)) throw new Error(`cover: ${id} answer "${c.answer}" is not a word of the unit`);
+  const ones = n.toString(2).replace(/0/g, '').length + (U.series === 'TC' ? 1 : 0);
+  return { ...c, n, cards: ones % 2 ? [c.answer, c.other] : [c.other, c.answer] };
+}
+async function coverKo({ U, esc, pic, panelOf, chromium, out }) {
+  const c = coverOf(U), [name, col, soft] = CSER[U.series], vis = 600 / (652 * 16 / 9) * 100, at = Math.max(0, Math.min(100, (c.x - vis / 2) / (100 - vis) * 100)), f = out.replace('.png', '.html');
+  const card = (w, bg) => `<div style="background:${bg};color:#fff;border-radius:34px;width:540px;height:124px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 0 rgba(20,30,60,.18)"><span class="fit" data-w="480" style="font-size:96px;line-height:1;white-space:nowrap">${esc(w)}</span></div>`;
+  const b = await chromium.launch(), pg = await b.newPage({ viewport: { width: 1280, height: 720 } });
+  try {
+    fs.writeFileSync(f, `<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Cover;src:url("file://${CFONT}")}*{box-sizing:border-box}html,body{margin:0;width:1280px;height:720px;overflow:hidden}body{font-family:Cover;position:relative;background:${soft}}</style><body>
+    <div style="position:absolute;right:34px;top:34px;width:600px;height:652px;border-radius:48px;overflow:hidden"><img src="file://${pic(panelOf(c.panel).image)}" style="width:100%;height:100%;object-fit:cover;object-position:${at.toFixed(1)}% 50%"></div>
+    <div style="position:absolute;left:48px;top:44px;background:${col};color:#fff;border-radius:99px;padding:10px 30px 8px;font-size:44px;line-height:1.15;white-space:nowrap">${name} Unit ${c.n}</div>
+    <div class="fit" data-w="540" style="position:absolute;left:50px;top:140px;font-size:108px;line-height:1.12;color:#1E2A4A;white-space:nowrap">${c.q.map(esc).join('<br>')}</div>
+    <div style="position:absolute;left:48px;top:410px;display:grid;gap:22px">${card(c.cards[0], '#FF6B57')}${card(c.cards[1], '#2F6BFF')}</div></body>`);
+    await pg.goto(`file://${f}`);
+    const bad = await pg.evaluate(async () => {
+      await document.fonts.load('96px Cover', '가a'); await document.fonts.ready;
+      if (![...document.fonts].some((x) => x.family.replace(/"/g, '') === 'Cover' && x.status === 'loaded')) return 'font not loaded';
+      const im = document.querySelector('img'); if (!im.complete || !im.naturalWidth) return 'scene not loaded';
+      for (const e of document.querySelectorAll('.fit')) { let z = parseInt(e.style.fontSize, 10); while (z > 46 && e.getBoundingClientRect().width > +e.dataset.w) { z -= 2; e.style.fontSize = `${z}px`; } if (e.getBoundingClientRect().width > +e.dataset.w) return `too long: ${e.textContent}`; }
+      return '';
+    });
+    if (bad) throw new Error(`cover ${U.series}${c.n}: ${bad}`);
+    await pg.screenshot({ path: out });
+  } finally { await b.close(); fs.rmSync(f, { force: true }); }
+  return out;
+}
+
+async function thumb(o) {
+  if (isKo(o.U)) return coverKo(o);
+  const { EXAM, U, T, S, INK, SERIES_COLOR, FONT, esc, pic, panelOf, chromium, out } = o;
   const col = SERIES_COLOR[U.series] || '#FFD400', b = await chromium.launch(), pg = await b.newPage({ viewport: { width: 1280, height: 720 } }), f = out.replace('.png', '.html');
   fs.writeFileSync(f, `<!doctype html><meta charset="utf-8"><style>html,body{margin:0;width:1280px;height:720px;overflow:hidden}</style><body style="font-family:${FONT};font-weight:900;position:relative;word-break:keep-all">
     <img src="file://${pic(panelOf(EXAM?.thumb_panel || EXAM?.lines?.[0].panel || 1).image)}" style="position:absolute;inset:0;width:1280px;height:720px;object-fit:cover">
