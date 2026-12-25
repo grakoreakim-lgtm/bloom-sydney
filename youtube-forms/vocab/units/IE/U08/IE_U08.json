@@ -1,0 +1,488 @@
+{
+ "series": "IE",
+ "unit": 8,
+ "title_ko": "신재생 에너지 전환과 화석 연료",
+ "title_en": "Renewable Energy",
+ "level": "B2~C1",
+ "characters": [
+  {
+   "id": "I1",
+   "name": "Harin Yoon",
+   "voice": "en-GB young adult female, earnest"
+  },
+  {
+   "id": "I2",
+   "name": "Dr. Amara Okafor",
+   "voice": "en-GB adult female, intelligent"
+  },
+  {
+   "id": "I3",
+   "name": "Sam Taylor",
+   "voice": "en-GB young adult male, passionate"
+  }
+ ],
+ "words": [
+  {
+   "word": "finite",
+   "pos": "adj.",
+   "meaning_ko": "한정된, 유한한",
+   "collocation": "a finite resource",
+   "panel": 1,
+   "audio_sec": 0.89,
+   "audio": "audio/W_finite.mp3"
+  },
+  {
+   "word": "exhaust",
+   "pos": "v.",
+   "meaning_ko": "다 써 버리다",
+   "collocation": "exhaust the reserves",
+   "panel": 1,
+   "audio_sec": 1.12,
+   "audio": "audio/W_exhaust.mp3"
+  },
+  {
+   "word": "transition",
+   "pos": "n.",
+   "meaning_ko": "전환, 이행",
+   "collocation": "the energy transition",
+   "panel": 2,
+   "audio_sec": 1.2,
+   "audio": "audio/W_transition.mp3"
+  },
+  {
+   "word": "solar",
+   "pos": "adj.",
+   "meaning_ko": "태양광의",
+   "collocation": "solar panels",
+   "panel": 3,
+   "audio_sec": 0.89,
+   "audio": "audio/W_solar.mp3"
+  },
+  {
+   "word": "renewable",
+   "pos": "adj.",
+   "meaning_ko": "재생 가능한",
+   "collocation": "renewable energy",
+   "panel": 3,
+   "audio_sec": 1.15,
+   "audio": "audio/W_renewable.mp3"
+  },
+  {
+   "word": "wind turbine",
+   "pos": "n.",
+   "meaning_ko": "풍력 터빈",
+   "collocation": "wind turbine blades",
+   "panel": 4,
+   "audio_sec": 1.2,
+   "audio": "audio/W_wind_turbine.mp3"
+  },
+  {
+   "word": "hydro",
+   "pos": "n.",
+   "meaning_ko": "수력",
+   "collocation": "hydro power",
+   "panel": 5,
+   "audio_sec": 0.84,
+   "audio": "audio/W_hydro.mp3"
+  },
+  {
+   "word": "nuclear",
+   "pos": "adj.",
+   "meaning_ko": "원자력의",
+   "collocation": "nuclear power",
+   "panel": 6,
+   "audio_sec": 1.18,
+   "audio": "audio/W_nuclear.mp3"
+  },
+  {
+   "word": "radioactive",
+   "pos": "adj.",
+   "meaning_ko": "방사성의",
+   "collocation": "radioactive waste",
+   "panel": 6,
+   "audio_sec": 1.2,
+   "audio": "audio/W_radioactive.mp3"
+  },
+  {
+   "word": "grid",
+   "pos": "n.",
+   "meaning_ko": "전력망",
+   "collocation": "the national grid",
+   "panel": 7,
+   "audio_sec": 0.99,
+   "audio": "audio/W_grid.mp3"
+  },
+  {
+   "word": "infrastructure",
+   "pos": "n.",
+   "meaning_ko": "기반 시설",
+   "collocation": "build new infrastructure",
+   "panel": 8,
+   "audio_sec": 1.2,
+   "audio": "audio/W_infrastructure.mp3"
+  },
+  {
+   "word": "subsidy",
+   "pos": "n.",
+   "meaning_ko": "보조금",
+   "collocation": "a government subsidy",
+   "panel": 9,
+   "audio_sec": 1.23,
+   "audio": "audio/W_subsidy.mp3"
+  },
+  {
+   "word": "viable",
+   "pos": "adj.",
+   "meaning_ko": "실현 가능한",
+   "collocation": "a viable business",
+   "panel": 9,
+   "audio_sec": 1.15,
+   "audio": "audio/W_viable.mp3"
+  },
+  {
+   "word": "efficiency",
+   "pos": "n.",
+   "meaning_ko": "효율",
+   "collocation": "high efficiency",
+   "panel": 10,
+   "audio_sec": 1.2,
+   "audio": "audio/W_efficiency.mp3"
+  },
+  {
+   "word": "harness",
+   "pos": "v.",
+   "meaning_ko": "자연력을 이용하다",
+   "collocation": "harness the wind",
+   "panel": 11,
+   "audio_sec": 1.12,
+   "audio": "audio/W_harness.mp3"
+  },
+  {
+   "word": "self-sufficient",
+   "pos": "adj.",
+   "meaning_ko": "자급자족하는",
+   "collocation": "self-sufficient in energy",
+   "panel": 12,
+   "audio_sec": 1.38,
+   "audio": "audio/W_self-sufficient.mp3"
+  }
+ ],
+ "panels": [
+  {
+   "panel": 1,
+   "image": "IE_U08_P01.png",
+   "speaker": [
+    "I3",
+    "I1"
+   ],
+   "speaker_position": [
+    "right",
+    "left"
+   ],
+   "target_words": [
+    "finite",
+    "exhaust"
+   ],
+   "step1": [
+    "석유는 언젠가 끝이 있는 finite한 자원이야. 벌써 바닥이 보이잖아.",
+    "이렇게 펑펑 쓰다가 다 exhaust하면, 한 방울도 안 남겠어요."
+   ],
+   "step2": [
+    "석유는 언젠가 끝이 있는 ( f_____ )한 자원이야. 벌써 바닥이 보이잖아.",
+    "이렇게 펑펑 쓰다가 다 ( e______ )하면, 한 방울도 안 남겠어요."
+   ],
+   "step3": [
+    "Oil's a finite resource. Drill more, and less is left.",
+    "At this rate we'll exhaust the reserves. Not a drop left."
+   ],
+   "tone": [
+    "이십 대 남자가 친구에게 거의 빈 기름통을 가리키며 심각하게 말하듯.",
+    "이십 대 초반 여학생이 친구에게 마지막 기름방울을 보며 걱정스럽게 말하듯."
+   ],
+   "audio": [
+    "audio/P01_a.mp3",
+    "audio/P01_b.mp3"
+   ],
+   "audio_slow": [
+    "audio/P01_a_slow.mp3",
+    "audio/P01_b_slow.mp3"
+   ],
+   "audio_sec": [
+    3.55,
+    3.53
+   ],
+   "audio_ko": "audio/ko/P01.mp3"
+  },
+  {
+   "panel": 2,
+   "image": "IE_U08_P02.png",
+   "speaker": "I2",
+   "speaker_position": "center",
+   "target_words": [
+    "transition"
+   ],
+   "step1": "석탄을 끊고 햇빛과 바람으로 갈아타는 에너지 transition이에요.",
+   "step2": "석탄을 끊고 햇빛과 바람으로 갈아타는 에너지 ( t_________ )이에요.",
+   "step3": "Swapping coal for sun and wind is the energy transition.",
+   "tone": "사십 대 여자 튜터가 학생들에게 모형 위로 작은 집을 옮기며 차분하게 설명하듯.",
+   "audio": "audio/P02.mp3",
+   "audio_slow": "audio/P02_slow.mp3",
+   "audio_sec": 2.95,
+   "audio_ko": "audio/ko/P02.mp3"
+  },
+  {
+   "panel": 3,
+   "image": "IE_U08_P03.png",
+   "speaker": [
+    "I3",
+    "I1"
+   ],
+   "speaker_position": [
+    "right",
+    "left"
+   ],
+   "target_words": [
+    "solar",
+    "renewable"
+   ],
+   "step1": [
+    "지붕에 solar 패널을 깔았더니, 햇빛만으로 불이 켜지네!",
+    "해는 내일도 뜨니까 써도 안 줄어요. 정말 renewable한 에너지네요."
+   ],
+   "step2": [
+    "지붕에 ( s____ ) 패널을 깔았더니, 햇빛만으로 불이 켜지네!",
+    "해는 내일도 뜨니까 써도 안 줄어요. 정말 ( r________ )한 에너지네요."
+   ],
+   "step3": [
+    "Solar panels on the roof turn sunlight into electricity.",
+    "Never runs out. The sun's back tomorrow: renewable energy."
+   ],
+   "tone": [
+    "이십 대 남자가 친구에게 불 켜진 등을 보며 신나서 말하듯.",
+    "이십 대 초반 여학생이 친구에게 해를 올려다보며 기분 좋게 말하듯."
+   ],
+   "audio": [
+    "audio/P03_a.mp3",
+    "audio/P03_b.mp3"
+   ],
+   "audio_slow": [
+    "audio/P03_a_slow.mp3",
+    "audio/P03_b_slow.mp3"
+   ],
+   "audio_sec": [
+    3.0,
+    3.89
+   ],
+   "audio_ko": "audio/ko/P03.mp3"
+  },
+  {
+   "panel": 4,
+   "image": "IE_U08_P04.png",
+   "speaker": "I3",
+   "speaker_position": "right",
+   "target_words": [
+    "wind turbine"
+   ],
+   "step1": "우와, 바람이 부니까 저 wind turbine 날개가 쌩쌩 돌아간다!",
+   "step2": "우와, 바람이 부니까 저 ( w___ t______ ) 날개가 쌩쌩 돌아간다!",
+   "step3": "Those wind turbine blades only spin when the wind blows.",
+   "tone": "이십 대 남자가 친구에게 언덕 위 날개를 가리키며 신나서 말하듯.",
+   "audio": "audio/P04.mp3",
+   "audio_slow": "audio/P04_slow.mp3",
+   "audio_sec": 3.06,
+   "audio_ko": "audio/ko/P04.mp3"
+  },
+  {
+   "panel": 5,
+   "image": "IE_U08_P05.png",
+   "speaker": "I1",
+   "speaker_position": "left",
+   "target_words": [
+    "hydro"
+   ],
+   "step1": "와, 떨어지는 물의 힘으로 전기를 만드는 hydro 발전이네요!",
+   "step2": "와, 떨어지는 물의 힘으로 전기를 만드는 ( h____ ) 발전이네요!",
+   "step3": "That dam runs on falling water, so it's hydro power.",
+   "tone": "이십 대 초반 여학생이 친구에게 거대한 댐을 가리키며 감탄하듯.",
+   "audio": "audio/P05.mp3",
+   "audio_slow": "audio/P05_slow.mp3",
+   "audio_sec": 3.29,
+   "audio_ko": "audio/ko/P05.mp3"
+  },
+  {
+   "panel": 6,
+   "image": "IE_U08_P06.png",
+   "speaker": [
+    "I2",
+    "I2"
+   ],
+   "speaker_position": [
+    "center",
+    "center"
+   ],
+   "target_words": [
+    "nuclear",
+    "radioactive"
+   ],
+   "step1": [
+    "원자를 쪼개서 전기를 만드는 nuclear 발전이에요. 힘이 엄청나죠.",
+    "대신 위험한 radioactive 폐기물이 남아 수만 년 묻어 둬야 해요."
+   ],
+   "step2": [
+    "원자를 쪼개서 전기를 만드는 ( n______ ) 발전이에요. 힘이 엄청나죠.",
+    "대신 위험한 ( r__________ ) 폐기물이 남아 수만 년 묻어 둬야 해요."
+   ],
+   "step3": [
+    "Nuclear power splits atoms and generates a huge output.",
+    "But it leaves radioactive waste we must bury for millennia."
+   ],
+   "tone": [
+    "사십 대 여자 튜터가 학생들에게 발전소 모형 앞에서 차분하게 설명하듯.",
+    "사십 대 여자 튜터가 학생들에게 노란 통들을 가리키며 걱정스럽게 말하듯."
+   ],
+   "audio": [
+    "audio/P06_a.mp3",
+    "audio/P06_b.mp3"
+   ],
+   "audio_slow": [
+    "audio/P06_a_slow.mp3",
+    "audio/P06_b_slow.mp3"
+   ],
+   "audio_sec": [
+    3.89,
+    3.27
+   ],
+   "audio_ko": "audio/ko/P06.mp3"
+  },
+  {
+   "panel": 7,
+   "image": "IE_U08_P07.png",
+   "speaker": "I3",
+   "speaker_position": "right",
+   "target_words": [
+    "grid"
+   ],
+   "step1": "바람은 부는데 집집마다 캄캄해. 전기를 보내는 grid가 끊겼나 봐.",
+   "step2": "바람은 부는데 집집마다 캄캄해. 전기를 보내는 ( g___ )가 끊겼나 봐.",
+   "step3": "Plenty of wind, but the old grid to the houses just failed.",
+   "tone": "이십 대 남자가 친구에게 불 꺼진 마을을 보며 답답해서 말하듯.",
+   "audio": "audio/P07.mp3",
+   "audio_slow": "audio/P07_slow.mp3",
+   "audio_sec": 3.4,
+   "audio_ko": "audio/ko/P07.mp3"
+  },
+  {
+   "panel": 8,
+   "image": "IE_U08_P08.png",
+   "speaker": "I1",
+   "speaker_position": "left",
+   "target_words": [
+    "infrastructure"
+   ],
+   "step1": "송전탑에 변전소까지, infrastructure를 전부 새로 짓고 있네요.",
+   "step2": "송전탑에 변전소까지, ( i_____________ )를 전부 새로 짓고 있네요.",
+   "step3": "New pylons, new substations: a whole new infrastructure.",
+   "tone": "이십 대 초반 여학생이 친구에게 큰 공사장을 가리키며 놀라워하듯.",
+   "audio": "audio/P08.mp3",
+   "audio_slow": "audio/P08_slow.mp3",
+   "audio_sec": 3.66,
+   "audio_ko": "audio/ko/P08.mp3"
+  },
+  {
+   "panel": 9,
+   "image": "IE_U08_P09.png",
+   "speaker": [
+    "I2",
+    "I2"
+   ],
+   "speaker_position": [
+    "center",
+    "center"
+   ],
+   "target_words": [
+    "subsidy",
+    "viable"
+   ],
+   "step1": [
+    "설치비가 걱정이에요? 정부가 절반이나 subsidy로 보태 줘요.",
+    "그러면 손해 안 보고 잘 굴러가는, 충분히 viable한 사업이 되죠."
+   ],
+   "step2": [
+    "설치비가 걱정이에요? 정부가 절반이나 ( s______ )로 보태 줘요.",
+    "그러면 손해 안 보고 잘 굴러가는, 충분히 ( v_____ )한 사업이 되죠."
+   ],
+   "step3": [
+    "A government subsidy covers half the cost. Far less to pay.",
+    "That makes it a viable business that runs without losses."
+   ],
+   "tone": [
+    "사십 대 여자 튜터가 학생들에게 동전을 보여 주며 안심시키듯.",
+    "사십 대 여자 튜터가 학생들에게 작은 가게 모형을 가리키며 자신 있게 말하듯."
+   ],
+   "audio": [
+    "audio/P09_a.mp3",
+    "audio/P09_b.mp3"
+   ],
+   "audio_slow": [
+    "audio/P09_a_slow.mp3",
+    "audio/P09_b_slow.mp3"
+   ],
+   "audio_sec": [
+    3.68,
+    3.06
+   ],
+   "audio_ko": "audio/ko/P09.mp3"
+  },
+  {
+   "panel": 10,
+   "image": "IE_U08_P10.png",
+   "speaker": "I1",
+   "speaker_position": "left",
+   "target_words": [
+    "efficiency"
+   ],
+   "step1": "똑같은 햇빛에 전기는 두 배네요. 새 패널은 efficiency가 좋아요!",
+   "step2": "똑같은 햇빛에 전기는 두 배네요. 새 패널은 ( e_________ )가 좋아요!",
+   "step3": "Same sunlight, twice the power. Such high efficiency!",
+   "tone": "이십 대 초반 여학생이 선생님께 환한 전구를 보며 감탄하듯.",
+   "audio": "audio/P10.mp3",
+   "audio_slow": "audio/P10_slow.mp3",
+   "audio_sec": 4.36,
+   "audio_ko": "audio/ko/P10.mp3"
+  },
+  {
+   "panel": 11,
+   "image": "IE_U08_P11.png",
+   "speaker": "I3",
+   "speaker_position": "right",
+   "target_words": [
+    "harness"
+   ],
+   "step1": "그냥 지나가던 바람을 잘 harness하니까, 이렇게 전기가 들어오네!",
+   "step2": "그냥 지나가던 바람을 잘 ( h______ )하니까, 이렇게 전기가 들어오네!",
+   "step3": "Wind that just blew past, we harness it and make power.",
+   "tone": "이십 대 남자가 친구에게 두 팔을 벌리고 바람을 맞으며 신나서 말하듯.",
+   "audio": "audio/P11.mp3",
+   "audio_slow": "audio/P11_slow.mp3",
+   "audio_sec": 3.34,
+   "audio_ko": "audio/ko/P11.mp3"
+  },
+  {
+   "panel": 12,
+   "image": "IE_U08_P12.png",
+   "speaker": "I1",
+   "speaker_position": "center",
+   "target_words": [
+    "self-sufficient"
+   ],
+   "step1": "마을 전기를 전부 직접 만든대요. 완전 self-sufficient하네요!",
+   "step2": "마을 전기를 전부 직접 만든대요. 완전 ( s______________ )하네요!",
+   "step3": "They make all their own power now. Totally self-sufficient.",
+   "tone": "이십 대 초반 여학생이 친구들에게 불 켜진 마을을 보며 뿌듯하게 말하듯.",
+   "audio": "audio/P12.mp3",
+   "audio_slow": "audio/P12_slow.mp3",
+   "audio_sec": 3.5,
+   "audio_ko": "audio/ko/P12.mp3"
+  }
+ ]
+}

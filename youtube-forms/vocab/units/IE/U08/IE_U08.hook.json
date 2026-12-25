@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 2,
+    "line": "석탄을 끊고 햇빛과 바람으로 갈아타는 큰 변화예요. 영어로는?",
+    "ask": "translation일까요? transition일까요?",
+    "answer": "transition",
+    "cards": [
+      {
+        "word": "transition",
+        "meaning": "전환, 이행",
+        "nuance": "다른 상태로 넘어갈 때"
+      },
+      {
+        "word": "translation",
+        "meaning": "번역",
+        "nuance": "다른 언어로 옮길 때"
+      }
+    ],
+    "audio": {
+      "translation": "audio/W_translation.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

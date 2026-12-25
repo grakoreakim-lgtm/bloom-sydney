@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U08",
+  "lines": [
+    {
+      "word": "renewable",
+      "panel": 3,
+      "skill": "Writing Task 1",
+      "en": "The proportion of electricity generated from renewable sources doubled over the twenty-year period.",
+      "ko": "재생 가능한 에너지로 만든 전기의 비율이 20년 동안 두 배로 늘었다."
+    },
+    {
+      "word": "infrastructure",
+      "panel": 8,
+      "skill": "Writing Task 2",
+      "en": "Many rural areas still lack the infrastructure needed to support electric vehicles.",
+      "ko": "많은 시골 지역에는 아직 전기차에 필요한 기반 시설이 부족하다."
+    },
+    {
+      "word": "subsidy",
+      "panel": 9,
+      "skill": "Writing Task 2",
+      "en": "A generous government subsidy would encourage more households to install solar panels.",
+      "ko": "정부 보조금이 넉넉하면 태양광 패널을 설치하는 가정이 늘 것이다."
+    },
+    {
+      "word": "efficiency",
+      "panel": 10,
+      "skill": "Speaking Part 3",
+      "en": "Improving the energy efficiency of older homes would really cut people's heating bills.",
+      "ko": "오래된 집의 에너지 효율을 높이면 난방비가 크게 줄 거예요."
+    }
+  ]
+}

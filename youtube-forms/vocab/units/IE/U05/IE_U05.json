@@ -1,0 +1,440 @@
+{
+ "series": "IE",
+ "unit": 5,
+ "title_ko": "전통문화 보존과 세계화의 충돌",
+ "title_en": "Culture vs. Globalization",
+ "level": "B2~C1",
+ "characters": [
+  {
+   "id": "I1",
+   "name": "Harin Yoon",
+   "voice": "en-GB young adult female, earnest"
+  },
+  {
+   "id": "I2",
+   "name": "Dr. Amara Okafor",
+   "voice": "en-GB adult female, intelligent"
+  },
+  {
+   "id": "I3",
+   "name": "Sam Taylor",
+   "voice": "en-GB young adult male, passionate"
+  }
+ ],
+ "words": [
+  {
+   "word": "influx",
+   "pos": "n.",
+   "meaning_ko": "(사람·물건의) 유입, 쇄도",
+   "collocation": "a huge influx of tourists",
+   "panel": 1,
+   "audio_sec": 1.15,
+   "audio": "audio/W_influx.mp3"
+  },
+  {
+   "word": "cosmopolitan",
+   "pos": "adj.",
+   "meaning_ko": "여러 나라 사람·문화가 섞인, 국제적인",
+   "collocation": "a cosmopolitan city",
+   "panel": 2,
+   "audio_sec": 1.54,
+   "audio": "audio/W_cosmopolitan.mp3"
+  },
+  {
+   "word": "Westernization",
+   "pos": "n.",
+   "meaning_ko": "서구화",
+   "collocation": "rapid Westernization",
+   "panel": 3,
+   "audio_sec": 1.36,
+   "audio": "audio/W_Westernization.mp3"
+  },
+  {
+   "word": "homogenize",
+   "pos": "v.",
+   "meaning_ko": "균질화하다, 획일화하다",
+   "collocation": "homogenize local cultures",
+   "panel": 4,
+   "audio_sec": 1.02,
+   "audio": "audio/W_homogenize.mp3"
+  },
+  {
+   "word": "indigenous",
+   "pos": "adj.",
+   "meaning_ko": "토착의, (그 지역) 고유의",
+   "collocation": "indigenous culture",
+   "panel": 5,
+   "audio_sec": 1.23,
+   "audio": "audio/W_indigenous.mp3"
+  },
+  {
+   "word": "ritual",
+   "pos": "n.",
+   "meaning_ko": "(전통·종교) 의식, 의례",
+   "collocation": "perform a ritual",
+   "panel": 6,
+   "audio_sec": 0.94,
+   "audio": "audio/W_ritual.mp3"
+  },
+  {
+   "word": "custom",
+   "pos": "n.",
+   "meaning_ko": "관습, 풍습",
+   "collocation": "an old custom",
+   "panel": 6,
+   "audio_sec": 0.89,
+   "audio": "audio/W_custom.mp3"
+  },
+  {
+   "word": "dialect",
+   "pos": "n.",
+   "meaning_ko": "방언, 사투리",
+   "collocation": "a local dialect",
+   "panel": 7,
+   "audio_sec": 1.18,
+   "audio": "audio/W_dialect.mp3"
+  },
+  {
+   "word": "vanish",
+   "pos": "v.",
+   "meaning_ko": "사라지다, 자취를 감추다",
+   "collocation": "vanish forever",
+   "panel": 7,
+   "audio_sec": 0.97,
+   "audio": "audio/W_vanish.mp3"
+  },
+  {
+   "word": "commercialize",
+   "pos": "v.",
+   "meaning_ko": "상업화하다, 돈벌이 상품으로 만들다",
+   "collocation": "commercialize a tradition",
+   "panel": 8,
+   "audio_sec": 1.36,
+   "audio": "audio/W_commercialize.mp3"
+  },
+  {
+   "word": "authentic",
+   "pos": "adj.",
+   "meaning_ko": "진짜의, 본래 그대로의",
+   "collocation": "authentic food",
+   "panel": 9,
+   "audio_sec": 0.97,
+   "audio": "audio/W_authentic.mp3"
+  },
+  {
+   "word": "identity",
+   "pos": "n.",
+   "meaning_ko": "정체성, 고유한 특성",
+   "collocation": "lose its identity",
+   "panel": 10,
+   "audio_sec": 1.1,
+   "audio": "audio/W_identity.mp3"
+  },
+  {
+   "word": "heritage",
+   "pos": "n.",
+   "meaning_ko": "(문화) 유산",
+   "collocation": "cultural heritage",
+   "panel": 11,
+   "audio_sec": 1.04,
+   "audio": "audio/W_heritage.mp3"
+  },
+  {
+   "word": "preserve",
+   "pos": "v.",
+   "meaning_ko": "보존하다, 지키다",
+   "collocation": "preserve cultural heritage",
+   "panel": 11,
+   "audio_sec": 1.15,
+   "audio": "audio/W_preserve.mp3"
+  },
+  {
+   "word": "adapt",
+   "pos": "v.",
+   "meaning_ko": "(변화에) 적응하다, 맞게 바꾸다",
+   "collocation": "adapt to change",
+   "panel": 12,
+   "audio_sec": 0.81,
+   "audio": "audio/W_adapt.mp3"
+  },
+  {
+   "word": "legacy",
+   "pos": "n.",
+   "meaning_ko": "(후대에 남기는) 유산",
+   "collocation": "leave a lasting legacy",
+   "panel": 12,
+   "audio_sec": 1.12,
+   "audio": "audio/W_legacy.mp3"
+  }
+ ],
+ "panels": [
+  {
+   "panel": 1,
+   "image": "IE_U05_P01.png",
+   "speaker": "I3",
+   "speaker_position": "right",
+   "target_words": [
+    "influx"
+   ],
+   "step1": "선생님, 끝도 없이 들어와요! 관광객 influx가 정말 엄청나네요.",
+   "step2": "선생님, 끝도 없이 들어와요! 관광객 ( i_____ )가 정말 엄청나네요.",
+   "step3": "Wow, there's a huge influx of tourists to the island!",
+   "tone": "이십 대 남자가 선생님께 몰려드는 관광객을 보고 깜짝 놀라서 말하듯.",
+   "audio": "audio/P01.mp3",
+   "audio_slow": "audio/P01_slow.mp3",
+   "audio_sec": 3.16,
+   "audio_ko": "audio/ko/P01.mp3"
+  },
+  {
+   "panel": 2,
+   "image": "IE_U05_P02.png",
+   "speaker": "I2",
+   "speaker_position": "center",
+   "target_words": [
+    "cosmopolitan"
+   ],
+   "step1": "온 세계 사람들이 다 모였네요. 정말 cosmopolitan한 거리죠?",
+   "step2": "온 세계 사람들이 다 모였네요. 정말 ( c___________ )한 거리죠?",
+   "step3": "It's become a truly cosmopolitan city, hasn't it?",
+   "tone": "사십 대 여자 튜터가 학생에게 북적이는 거리를 보여 주며 즐겁게 말하듯.",
+   "audio": "audio/P02.mp3",
+   "audio_slow": "audio/P02_slow.mp3",
+   "audio_sec": 3.13,
+   "audio_ko": "audio/ko/P02.mp3"
+  },
+  {
+   "panel": 3,
+   "image": "IE_U05_P03.png",
+   "speaker": "I1",
+   "speaker_position": "left",
+   "target_words": [
+    "Westernization"
+   ],
+   "step1": "초가집 옆이 햄버거 가게라니, Westernization이 참 빨라요.",
+   "step2": "초가집 옆이 햄버거 가게라니, ( W_____________ )이 참 빨라요.",
+   "step3": "Burger bars, coffee chains… it's rapid Westernization.",
+   "tone": "이십 대 초반 여학생이 친구에게 변해 버린 동네를 보며 씁쓸하게 말하듯.",
+   "audio": "audio/P03.mp3",
+   "audio_slow": "audio/P03_slow.mp3",
+   "audio_sec": 4.15,
+   "audio_ko": "audio/ko/P03.mp3"
+  },
+  {
+   "panel": 4,
+   "image": "IE_U05_P04.png",
+   "speaker": "I2",
+   "speaker_position": "center",
+   "target_words": [
+    "homogenize"
+   ],
+   "step1": "샘, 다 똑같은 맛이죠? 세계화도 문화를 이렇게 homogenize해요.",
+   "step2": "샘, 다 똑같은 맛이죠? 세계화도 문화를 이렇게 ( h_________ )해요.",
+   "step3": "Globalisation can homogenize local cultures.",
+   "tone": "사십 대 여자 튜터가 학생에게 똑같은 음료 잔들을 가리키며 차분하게 설명하듯.",
+   "audio": "audio/P04.mp3",
+   "audio_slow": "audio/P04_slow.mp3",
+   "audio_sec": 2.66,
+   "audio_ko": "audio/ko/P04.mp3"
+  },
+  {
+   "panel": 5,
+   "image": "IE_U05_P05.png",
+   "speaker": "I1",
+   "speaker_position": "left",
+   "target_words": [
+    "indigenous"
+   ],
+   "step1": "샘, 해녀는 이 섬에서 대대로 이어 온 indigenous 문화예요.",
+   "step2": "샘, 해녀는 이 섬에서 대대로 이어 온 ( i_________ ) 문화예요.",
+   "step3": "Jeju's women divers are part of its indigenous culture.",
+   "tone": "이십 대 초반 여학생이 친구에게 바다의 해녀들을 자랑스럽게 소개하듯.",
+   "audio": "audio/P05.mp3",
+   "audio_slow": "audio/P05_slow.mp3",
+   "audio_sec": 3.58,
+   "audio_ko": "audio/ko/P05.mp3"
+  },
+  {
+   "panel": 6,
+   "image": "IE_U05_P06.png",
+   "speaker": [
+    "I3",
+    "I3"
+   ],
+   "speaker_position": [
+    "right",
+    "right"
+   ],
+   "target_words": [
+    "ritual",
+    "custom"
+   ],
+   "step1": [
+    "바다에 들어가기 전에 다 같이 절하시네요. 중요한 ritual인가 봐요.",
+    "할머니의 할머니 때부터 쭉 지켜 온 오랜 custom이래요."
+   ],
+   "step2": [
+    "바다에 들어가기 전에 다 같이 절하시네요. 중요한 ( r_____ )인가 봐요.",
+    "할머니의 할머니 때부터 쭉 지켜 온 오랜 ( c_____ )이래요."
+   ],
+   "step3": "Performing this ritual before diving is an old custom.",
+   "tone": [
+    "이십 대 남자가 친구에게 절하는 해녀들을 보며 조용히 궁금해하듯.",
+    "이십 대 남자가 친구에게 들은 이야기를 나직하게 전해 주듯."
+   ],
+   "audio": "audio/P06.mp3",
+   "audio_slow": "audio/P06_slow.mp3",
+   "audio_sec": 3.03,
+   "audio_ko": "audio/ko/P06.mp3"
+  },
+  {
+   "panel": 7,
+   "image": "IE_U05_P07.png",
+   "speaker": [
+    "I1",
+    "I1"
+   ],
+   "speaker_position": [
+    "left",
+    "left"
+   ],
+   "target_words": [
+    "dialect",
+    "vanish"
+   ],
+   "step1": [
+    "아이들이 고개만 갸웃하네요. 제주 dialect를 못 알아듣나 봐요.",
+    "쓰는 사람이 자꾸 줄어요. 이러다 저 고운 말이 영영 vanish하겠어요."
+   ],
+   "step2": [
+    "아이들이 고개만 갸웃하네요. 제주 ( d______ )를 못 알아듣나 봐요.",
+    "쓰는 사람이 자꾸 줄어요. 이러다 저 고운 말이 영영 ( v_____ )하겠어요."
+   ],
+   "step3": "This local dialect could soon vanish forever.",
+   "tone": [
+    "이십 대 초반 여학생이 친구에게 아이들을 보며 안타까워서 말하듯.",
+    "이십 대 초반 여학생이 친구에게 걱정스럽게 말하듯."
+   ],
+   "audio": "audio/P07.mp3",
+   "audio_slow": "audio/P07_slow.mp3",
+   "audio_sec": 2.74,
+   "audio_ko": "audio/ko/P07.mp3"
+  },
+  {
+   "panel": 8,
+   "image": "IE_U05_P08.png",
+   "speaker": "I3",
+   "speaker_position": "right",
+   "target_words": [
+    "commercialize"
+   ],
+   "step1": "인형까지 만들어 팔다니, 해녀 문화를 너무 commercialize했어요.",
+   "step2": "인형까지 만들어 팔다니, 해녀 문화를 너무 ( c____________ )했어요.",
+   "step3": "They've commercialized the tradition into souvenirs.",
+   "tone": "이십 대 남자가 친구에게 기념품을 들고 못마땅해서 말하듯.",
+   "audio": "audio/P08.mp3",
+   "audio_slow": "audio/P08_slow.mp3",
+   "audio_sec": 2.64,
+   "audio_ko": "audio/ko/P08.mp3"
+  },
+  {
+   "panel": 9,
+   "image": "IE_U05_P09.png",
+   "speaker": "I2",
+   "speaker_position": "center",
+   "target_words": [
+    "authentic"
+   ],
+   "step1": "바다에서 갓 잡아 구워 주셨어요. 이게 authentic한 해녀 밥상이죠.",
+   "step2": "바다에서 갓 잡아 구워 주셨어요. 이게 ( a________ )한 해녀 밥상이죠.",
+   "step3": "Now this is authentic island food, fresh from the sea.",
+   "tone": "사십 대 여자 튜터가 학생에게 맛있게 먹으며 흐뭇하게 말하듯.",
+   "audio": "audio/P09.mp3",
+   "audio_slow": "audio/P09_slow.mp3",
+   "audio_sec": 3.45,
+   "audio_ko": "audio/ko/P09.mp3"
+  },
+  {
+   "panel": 10,
+   "image": "IE_U05_P10.png",
+   "speaker": "I1",
+   "speaker_position": "center",
+   "target_words": [
+    "identity"
+   ],
+   "step1": "해녀가 없으면 여기가 제주일까요? 이 섬은 identity를 잃는 거예요.",
+   "step2": "해녀가 없으면 여기가 제주일까요? 이 섬은 ( i_______ )를 잃는 거예요.",
+   "step3": "Without its divers, the island would lose its identity.",
+   "tone": "이십 대 초반 여학생이 친구에게 노을 진 바다 앞에서 쓸쓸하게 말하듯.",
+   "audio": "audio/P10.mp3",
+   "audio_slow": "audio/P10_slow.mp3",
+   "audio_sec": 3.45,
+   "audio_ko": "audio/ko/P10.mp3"
+  },
+  {
+   "panel": 11,
+   "image": "IE_U05_P11.png",
+   "speaker": [
+    "I2",
+    "I2"
+   ],
+   "speaker_position": [
+    "center",
+    "center"
+   ],
+   "target_words": [
+    "heritage",
+    "preserve"
+   ],
+   "step1": [
+    "이 갈고리 하나에 할머니 평생이 담겼어요. 참 소중한 heritage죠.",
+    "다음 세대도 볼 수 있게, 사라지기 전에 꼭 preserve해야 해요."
+   ],
+   "step2": [
+    "이 갈고리 하나에 할머니 평생이 담겼어요. 참 소중한 ( h_______ )죠.",
+    "다음 세대도 볼 수 있게, 사라지기 전에 꼭 ( p_______ )해야 해요."
+   ],
+   "step3": "We must preserve this precious cultural heritage.",
+   "tone": [
+    "사십 대 여자 튜터가 학생에게 낡은 도구를 가리키며 따뜻하게 말하듯.",
+    "사십 대 여자 튜터가 학생들에게 다짐하듯 진지하게 말하듯."
+   ],
+   "audio": "audio/P11.mp3",
+   "audio_slow": "audio/P11_slow.mp3",
+   "audio_sec": 2.85,
+   "audio_ko": "audio/ko/P11.mp3"
+  },
+  {
+   "panel": 12,
+   "image": "IE_U05_P12.png",
+   "speaker": [
+    "I3",
+    "I3"
+   ],
+   "speaker_position": [
+    "right",
+    "right"
+   ],
+   "target_words": [
+    "adapt",
+    "legacy"
+   ],
+   "step1": [
+    "요즘 해녀는 시계로 수심도 잰대요. 전통도 시대에 맞춰 adapt하네요!",
+    "할머니가 쓰시던 걸 젊은 해녀가 물려받네요. 참 값진 legacy예요."
+   ],
+   "step2": [
+    "요즘 해녀는 시계로 수심도 잰대요. 전통도 시대에 맞춰 ( a____ )하네요!",
+    "할머니가 쓰시던 걸 젊은 해녀가 물려받네요. 참 값진 ( l_____ )예요."
+   ],
+   "step3": "Traditions that adapt to change leave a lasting legacy.",
+   "tone": [
+    "이십 대 남자가 선생님께 젊은 해녀를 보며 기분 좋게 말하듯.",
+    "이십 대 남자가 선생님께 물건을 건네는 할머니를 보며 뭉클해서 말하듯."
+   ],
+   "audio": "audio/P12.mp3",
+   "audio_slow": "audio/P12_slow.mp3",
+   "audio_sec": 3.08,
+   "audio_ko": "audio/ko/P12.mp3"
+  }
+ ]
+}

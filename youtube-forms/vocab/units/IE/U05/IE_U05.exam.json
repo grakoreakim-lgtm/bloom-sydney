@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U05",
+  "lines": [
+    {
+      "word": "influx",
+      "panel": 1,
+      "skill": "Writing Task 2",
+      "en": "A sudden influx of tourists can put enormous pressure on local communities.",
+      "ko": "관광객이 갑자기 몰려들면 지역 사회에 큰 부담이 될 수 있다."
+    },
+    {
+      "word": "custom",
+      "panel": 6,
+      "skill": "Speaking Part 1",
+      "en": "One custom I really enjoy is making rice cakes together before Chuseok.",
+      "ko": "제가 정말 좋아하는 풍습은 추석 전에 함께 송편을 빚는 거예요."
+    },
+    {
+      "word": "identity",
+      "panel": 10,
+      "skill": "Speaking Part 3",
+      "en": "I think losing a local language also means losing part of your identity.",
+      "ko": "지역 언어를 잃으면 정체성의 일부도 잃는다고 생각해요."
+    },
+    {
+      "word": "preserve",
+      "panel": 11,
+      "skill": "Writing Task 2",
+      "en": "Governments should invest more in preserving traditional crafts for future generations.",
+      "ko": "정부는 미래 세대를 위해 전통 공예 보존에 더 투자해야 한다."
+    }
+  ]
+}

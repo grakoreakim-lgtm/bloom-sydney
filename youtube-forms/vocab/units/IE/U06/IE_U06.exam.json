@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U06",
+  "lines": [
+    {
+      "word": "commute",
+      "panel": 1,
+      "skill": "Speaking Part 1",
+      "en": "My daily commute takes about an hour, so I usually listen to podcasts.",
+      "ko": "매일 출퇴근에 한 시간쯤 걸려서 보통 팟캐스트를 들어요."
+    },
+    {
+      "word": "flexibility",
+      "panel": 6,
+      "skill": "Writing Task 2",
+      "en": "Working from home gives employees greater flexibility in how they organise their day.",
+      "ko": "재택근무를 하면 직원들이 하루 일정을 더 유연하게 짤 수 있다."
+    },
+    {
+      "word": "productivity",
+      "panel": 7,
+      "skill": "Writing Task 2",
+      "en": "Regular short breaks can improve both productivity and concentration in the workplace.",
+      "ko": "짧은 휴식을 자주 취하면 업무 생산성과 집중력이 높아질 수 있다."
+    },
+    {
+      "word": "boundary",
+      "panel": 9,
+      "skill": "Speaking Part 3",
+      "en": "People who work remotely often struggle to keep a clear boundary between work and rest.",
+      "ko": "원격 근무를 하면 일과 휴식의 경계를 분명히 지키기 어려워요."
+    }
+  ]
+}

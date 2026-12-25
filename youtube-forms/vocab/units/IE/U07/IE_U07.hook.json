@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 3,
+    "line": "산을 가득 덮고 있다가 다 녹아 버린 거대한 얼음이에요. 영어로는?",
+    "ask": "iceberg일까요? glacier일까요?",
+    "answer": "glacier",
+    "cards": [
+      {
+        "word": "glacier",
+        "meaning": "빙하",
+        "nuance": "산이나 땅을 덮은 얼음"
+      },
+      {
+        "word": "iceberg",
+        "meaning": "빙산",
+        "nuance": "바다에 떠다니는 얼음"
+      }
+    ],
+    "audio": {
+      "iceberg": "audio/W_iceberg.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

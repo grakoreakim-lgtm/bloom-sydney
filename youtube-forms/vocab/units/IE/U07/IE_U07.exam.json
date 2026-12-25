@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U07",
+  "lines": [
+    {
+      "word": "emission",
+      "panel": 1,
+      "skill": "Writing Task 1",
+      "en": "Carbon emissions from transport rose steadily over the period, while those from industry fell.",
+      "ko": "이 기간 교통 부문 탄소 배출은 꾸준히 늘었고 산업 부문은 줄었다."
+    },
+    {
+      "word": "regulate",
+      "panel": 8,
+      "skill": "Writing Task 2",
+      "en": "Governments must regulate heavy industry more strictly if air quality is to improve.",
+      "ko": "대기 질을 개선하려면 정부가 중공업을 더 엄격히 규제해야 한다."
+    },
+    {
+      "word": "carbon footprint",
+      "panel": 10,
+      "skill": "Speaking Part 3",
+      "en": "Taking the train instead of flying is an easy way to reduce your carbon footprint.",
+      "ko": "비행기 대신 기차를 타면 탄소 발자국을 쉽게 줄일 수 있어요."
+    },
+    {
+      "word": "mitigate",
+      "panel": 12,
+      "skill": "Writing Task 2",
+      "en": "Planting more trees in cities can help mitigate the effects of extreme heat.",
+      "ko": "도시에 나무를 더 심으면 폭염의 영향을 완화하는 데 도움이 된다."
+    }
+  ]
+}

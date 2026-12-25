@@ -1,0 +1,22 @@
+{
+  "E1": {
+    "text": "My daily commute takes about an hour, so I usually listen to podcasts.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 4.08
+  },
+  "E2": {
+    "text": "Working from home gives employees greater flexibility in how they organise their day.",
+    "voice": "en-GB-Chirp3-HD-Vindemiatrix",
+    "sec": 4.99
+  },
+  "E3": {
+    "text": "Regular short breaks can improve both productivity and concentration in the workplace.",
+    "voice": "en-GB-Chirp3-HD-Fenrir",
+    "sec": 4.47
+  },
+  "E4": {
+    "text": "People who work remotely often struggle to keep a clear boundary between work and rest.",
+    "voice": "en-US-Chirp3-HD-Despina",
+    "sec": 4.78
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 6,
+    "line": "할머니의 할머니 때부터 온 마을이 함께 지켜 온 일이에요. 영어로는?",
+    "ask": "habit일까요? custom일까요?",
+    "answer": "custom",
+    "cards": [
+      {
+        "word": "custom",
+        "meaning": "관습, 풍습",
+        "nuance": "마을이 대대로 지켜 온 일"
+      },
+      {
+        "word": "habit",
+        "meaning": "버릇, 습관",
+        "nuance": "한 사람이 자꾸 하는 행동"
+      }
+    ],
+    "audio": {
+      "habit": "audio/W_habit.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

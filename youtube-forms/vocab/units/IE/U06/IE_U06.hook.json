@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 1,
+    "line": "지하철로 두 시간, 매일 집에서 회사를 오가는 일이에요. 영어로는?",
+    "ask": "travel일까요? commute일까요?",
+    "answer": "commute",
+    "cards": [
+      {
+        "word": "commute",
+        "meaning": "통근, 출퇴근",
+        "nuance": "매일 직장, 학교를 오갈 때"
+      },
+      {
+        "word": "travel",
+        "meaning": "여행, 이동",
+        "nuance": "다른 곳으로 떠날 때"
+      }
+    ],
+    "audio": {
+      "travel": "audio/W_travel.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

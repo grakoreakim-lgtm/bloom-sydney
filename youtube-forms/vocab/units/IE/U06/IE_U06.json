@@ -1,0 +1,493 @@
+{
+ "series": "IE",
+ "unit": 6,
+ "title_ko": "일과 삶의 균형 및 원격 근무 확산",
+ "title_en": "Work-Life Balance",
+ "level": "B2~C1",
+ "characters": [
+  {
+   "id": "I1",
+   "name": "Harin Yoon",
+   "voice": "en-GB young adult female, earnest"
+  },
+  {
+   "id": "I2",
+   "name": "Dr. Amara Okafor",
+   "voice": "en-GB adult female, intelligent"
+  },
+  {
+   "id": "I3",
+   "name": "Sam Taylor",
+   "voice": "en-GB young adult male, passionate"
+  },
+  {
+   "id": "female",
+   "name": "Manager",
+   "voice": "en-US adult female, friendly"
+  }
+ ],
+ "words": [
+  {
+   "word": "commute",
+   "pos": "n.",
+   "meaning_ko": "통근, 출퇴근",
+   "collocation": "a long daily commute",
+   "panel": 1,
+   "audio_sec": 0.99,
+   "audio": "audio/W_commute.mp3"
+  },
+  {
+   "word": "overtime",
+   "pos": "n.",
+   "meaning_ko": "야근, 초과 근무",
+   "collocation": "work overtime",
+   "panel": 2,
+   "audio_sec": 1.31,
+   "audio": "audio/W_overtime.mp3"
+  },
+  {
+   "word": "burnout",
+   "pos": "n.",
+   "meaning_ko": "번아웃, 극도의 탈진",
+   "collocation": "suffer from burnout",
+   "panel": 3,
+   "audio_sec": 0.94,
+   "audio": "audio/W_burnout.mp3"
+  },
+  {
+   "word": "leisure",
+   "pos": "n.",
+   "meaning_ko": "여가",
+   "collocation": "leisure time",
+   "panel": 4,
+   "audio_sec": 0.89,
+   "audio": "audio/W_leisure.mp3"
+  },
+  {
+   "word": "telecommute",
+   "pos": "v.",
+   "meaning_ko": "재택근무하다",
+   "collocation": "telecommute from home",
+   "panel": 5,
+   "audio_sec": 1.1,
+   "audio": "audio/W_telecommute.mp3"
+  },
+  {
+   "word": "flexibility",
+   "pos": "n.",
+   "meaning_ko": "유연성",
+   "collocation": "enjoy the flexibility",
+   "panel": 6,
+   "audio_sec": 1.28,
+   "audio": "audio/W_flexibility.mp3"
+  },
+  {
+   "word": "autonomy",
+   "pos": "n.",
+   "meaning_ko": "자율성",
+   "collocation": "have real autonomy",
+   "panel": 7,
+   "audio_sec": 0.91,
+   "audio": "audio/W_autonomy.mp3"
+  },
+  {
+   "word": "productivity",
+   "pos": "n.",
+   "meaning_ko": "생산성",
+   "collocation": "boost productivity",
+   "panel": 7,
+   "audio_sec": 1.2,
+   "audio": "audio/W_productivity.mp3"
+  },
+  {
+   "word": "sedentary",
+   "pos": "adj.",
+   "meaning_ko": "주로 앉아서 지내는",
+   "collocation": "a sedentary lifestyle",
+   "panel": 8,
+   "audio_sec": 1.33,
+   "audio": "audio/W_sedentary.mp3"
+  },
+  {
+   "word": "isolation",
+   "pos": "n.",
+   "meaning_ko": "고립, 고립감",
+   "collocation": "social isolation",
+   "panel": 8,
+   "audio_sec": 1.28,
+   "audio": "audio/W_isolation.mp3"
+  },
+  {
+   "word": "boundary",
+   "pos": "n.",
+   "meaning_ko": "경계, 선",
+   "collocation": "a boundary between work and rest",
+   "panel": 9,
+   "audio_sec": 1.04,
+   "audio": "audio/W_boundary.mp3"
+  },
+  {
+   "word": "hybrid",
+   "pos": "adj.",
+   "meaning_ko": "혼합형의",
+   "collocation": "a hybrid work model",
+   "panel": 10,
+   "audio_sec": 0.78,
+   "audio": "audio/W_hybrid.mp3"
+  },
+  {
+   "word": "morale",
+   "pos": "n.",
+   "meaning_ko": "사기, 의욕",
+   "collocation": "team morale",
+   "panel": 11,
+   "audio_sec": 1.04,
+   "audio": "audio/W_morale.mp3"
+  },
+  {
+   "word": "retention",
+   "pos": "n.",
+   "meaning_ko": "(직원) 유지율",
+   "collocation": "staff retention",
+   "panel": 11,
+   "audio_sec": 1.02,
+   "audio": "audio/W_retention.mp3"
+  },
+  {
+   "word": "prioritize",
+   "pos": "v.",
+   "meaning_ko": "우선시하다",
+   "collocation": "prioritize health over work",
+   "panel": 12,
+   "audio_sec": 1.18,
+   "audio": "audio/W_prioritize.mp3"
+  },
+  {
+   "word": "well-being",
+   "pos": "n.",
+   "meaning_ko": "심신의 건강, 행복",
+   "collocation": "physical and mental well-being",
+   "panel": 12,
+   "audio_sec": 1.25,
+   "audio": "audio/W_well-being.mp3"
+  }
+ ],
+ "panels": [
+  {
+   "panel": 1,
+   "image": "IE_U06_P01.png",
+   "speaker": "I3",
+   "speaker_position": "right",
+   "target_words": [
+    "commute"
+   ],
+   "step1": "회사까지 지하철로 두 시간이라니, 매일 commute가 진짜 지옥이야!",
+   "step2": "회사까지 지하철로 두 시간이라니, 매일 ( c______ )가 진짜 지옥이야!",
+   "step3": "Two hours by train to the office. My commute's a nightmare!",
+   "tone": "이십 대 남자가 친구에게 만원 지하철 안에서 지쳐서 투덜대듯.",
+   "audio": "audio/P01.mp3",
+   "audio_slow": "audio/P01_slow.mp3",
+   "audio_sec": 3.94,
+   "audio_ko": "audio/ko/P01.mp3"
+  },
+  {
+   "panel": 2,
+   "image": "IE_U06_P02.png",
+   "speaker": "I3",
+   "speaker_position": "right",
+   "target_words": [
+    "overtime"
+   ],
+   "step1": "다들 퇴근했는데 나만 밤 열 시까지 남았어, 또 overtime이야.",
+   "step2": "다들 퇴근했는데 나만 밤 열 시까지 남았어, 또 ( o_______ )이야.",
+   "step3": "Everyone's gone home, and I'm working overtime till ten.",
+   "tone": "이십 대 남자가 친구에게 텅 빈 사무실에서 힘없이 하소연하듯.",
+   "audio": "audio/P02.mp3",
+   "audio_slow": "audio/P02_slow.mp3",
+   "audio_sec": 3.29,
+   "audio_ko": "audio/ko/P02.mp3"
+  },
+  {
+   "panel": 3,
+   "image": "IE_U06_P03.png",
+   "speaker": "I1",
+   "speaker_position": "left",
+   "target_words": [
+    "burnout"
+   ],
+   "step1": "샘, 쉬지도 않고 일하더니 다 타 버렸네요. 완전 burnout이에요.",
+   "step2": "샘, 쉬지도 않고 일하더니 다 타 버렸네요. 완전 ( b______ )이에요.",
+   "step3": "All work and no rest… you're suffering from burnout.",
+   "tone": "이십 대 초반 여학생이 친구에게 엎드린 모습을 보며 걱정스럽게 말하듯.",
+   "audio": "audio/P03.mp3",
+   "audio_slow": "audio/P03_slow.mp3",
+   "audio_sec": 2.95,
+   "audio_ko": "audio/ko/P03.mp3"
+  },
+  {
+   "panel": 4,
+   "image": "IE_U06_P04.png",
+   "speaker": "I3",
+   "speaker_position": "right",
+   "target_words": [
+    "leisure"
+   ],
+   "step1": "주말에도 일만 하니까, 기타 치고 놀 leisure가 하나도 없어.",
+   "step2": "주말에도 일만 하니까, 기타 치고 놀 ( l______ )가 하나도 없어.",
+   "step3": "Working weekends, I've no leisure time for guitar or tennis.",
+   "tone": "이십 대 남자가 친구에게 먼지 쌓인 기타를 보며 아쉬워서 말하듯.",
+   "audio": "audio/P04.mp3",
+   "audio_slow": "audio/P04_slow.mp3",
+   "audio_sec": 3.4,
+   "audio_ko": "audio/ko/P04.mp3"
+  },
+  {
+   "panel": 5,
+   "image": "IE_U06_P05.png",
+   "speaker": "I2",
+   "speaker_position": "center",
+   "target_words": [
+    "telecommute"
+   ],
+   "step1": "샘, 회사까지 갈 필요 없어요. 집에서 telecommute해 봐요.",
+   "step2": "샘, 회사까지 갈 필요 없어요. 집에서 ( t__________ )해 봐요.",
+   "step3": "You could telecommute from home instead of going in.",
+   "tone": "사십 대 여자 튜터가 학생에게 좋은 방법을 다정하게 권하듯.",
+   "audio": "audio/P05.mp3",
+   "audio_slow": "audio/P05_slow.mp3",
+   "audio_sec": 2.77,
+   "audio_ko": "audio/ko/P05.mp3"
+  },
+  {
+   "panel": 6,
+   "image": "IE_U06_P06.png",
+   "speaker": "I3",
+   "speaker_position": "right",
+   "target_words": [
+    "flexibility"
+   ],
+   "step1": "일하는 시간을 맘대로 바꿀 수 있어. 이 flexibility가 최고야!",
+   "step2": "일하는 시간을 맘대로 바꿀 수 있어. 이 ( f__________ )가 최고야!",
+   "step3": "I set my own hours now. I love the flexibility!",
+   "tone": "이십 대 남자가 친구에게 햇살 드는 창가에서 홀가분하게 말하듯.",
+   "audio": "audio/P06.mp3",
+   "audio_slow": "audio/P06_slow.mp3",
+   "audio_sec": 3.42,
+   "audio_ko": "audio/ko/P06.mp3"
+  },
+  {
+   "panel": 7,
+   "image": "IE_U06_P07.png",
+   "speaker": [
+    "I3",
+    "I1"
+   ],
+   "speaker_position": [
+    "right",
+    "left"
+   ],
+   "target_words": [
+    "autonomy",
+    "productivity"
+   ],
+   "step1": [
+    "이제 허락 안 받고 내 방식대로 일해. 이런 autonomy가 필요했어!",
+    "샘, 벌써 두 배나 끝냈네요? productivity가 확 올랐어요!"
+   ],
+   "step2": [
+    "이제 허락 안 받고 내 방식대로 일해. 이런 ( a_______ )가 필요했어!",
+    "샘, 벌써 두 배나 끝냈네요? ( p___________ )가 확 올랐어요!"
+   ],
+   "step3": [
+    "I work my own way without asking. That's real autonomy.",
+    "Twice as much done? You've really boosted your productivity!"
+   ],
+   "tone": [
+    "이십 대 남자가 친구에게 자기가 짠 계획표를 가리키며 자신 있게 말하듯.",
+    "이십 대 초반 여학생이 친구에게 쌓인 서류를 보고 놀라워하며 말하듯."
+   ],
+   "audio": [
+    "audio/P07_a.mp3",
+    "audio/P07_b.mp3"
+   ],
+   "audio_slow": [
+    "audio/P07_a_slow.mp3",
+    "audio/P07_b_slow.mp3"
+   ],
+   "audio_sec": [
+    3.53,
+    3.29
+   ],
+   "audio_ko": "audio/ko/P07.mp3"
+  },
+  {
+   "panel": 8,
+   "image": "IE_U06_P08.png",
+   "speaker": [
+    "I3",
+    "I3"
+   ],
+   "speaker_position": [
+    "center",
+    "center"
+   ],
+   "target_words": [
+    "sedentary",
+    "isolation"
+   ],
+   "step1": [
+    "온종일 앉아만 있으니까 허리가 아파. 생활이 너무 sedentary해.",
+    "며칠째 아무도 못 만나고 방에 혼자 있어. isolation이 너무 심해."
+   ],
+   "step2": [
+    "온종일 앉아만 있으니까 허리가 아파. 생활이 너무 ( s________ )해.",
+    "며칠째 아무도 못 만나고 방에 혼자 있어. ( i________ )이 너무 심해."
+   ],
+   "step3": [
+    "I sit all day. My back hurts from this sedentary lifestyle.",
+    "I haven't seen anyone in days. The isolation is awful."
+   ],
+   "tone": [
+    "이십 대 남자가 친구에게 허리를 짚고 힘들어하며 말하듯.",
+    "이십 대 남자가 친구에게 어두운 방에서 외로운 마음으로 말하듯."
+   ],
+   "audio": [
+    "audio/P08_a.mp3",
+    "audio/P08_b.mp3"
+   ],
+   "audio_slow": [
+    "audio/P08_a_slow.mp3",
+    "audio/P08_b_slow.mp3"
+   ],
+   "audio_sec": [
+    3.6,
+    3.53
+   ],
+   "audio_ko": "audio/ko/P08.mp3"
+  },
+  {
+   "panel": 9,
+   "image": "IE_U06_P09.png",
+   "speaker": "I3",
+   "speaker_position": "right",
+   "target_words": [
+    "boundary"
+   ],
+   "step1": "침대에서까지 일하다니, 일이랑 휴식 사이에 boundary가 없어졌어.",
+   "step2": "침대에서까지 일하다니, 일이랑 휴식 사이에 ( b_______ )가 없어졌어.",
+   "step3": "I even work in bed. No boundary between work and rest!",
+   "tone": "이십 대 남자가 친구에게 한밤중 침대 위에서 지쳐서 말하듯.",
+   "audio": "audio/P09.mp3",
+   "audio_slow": "audio/P09_slow.mp3",
+   "audio_sec": 3.58,
+   "audio_ko": "audio/ko/P09.mp3"
+  },
+  {
+   "panel": 10,
+   "image": "IE_U06_P10.png",
+   "speaker": "I2",
+   "speaker_position": "center",
+   "target_words": [
+    "hybrid"
+   ],
+   "step1": "사흘은 회사에서, 이틀은 집에서, 둘을 섞어 hybrid로 일해 봐요.",
+   "step2": "사흘은 회사에서, 이틀은 집에서, 둘을 섞어 ( h_____ )로 일해 봐요.",
+   "step3": "Three days in the office, two at home: a hybrid model.",
+   "tone": "사십 대 여자 튜터가 학생에게 집과 회사 모형을 보여 주며 차분하게 권하듯.",
+   "audio": "audio/P10.mp3",
+   "audio_slow": "audio/P10_slow.mp3",
+   "audio_sec": 3.53,
+   "audio_ko": "audio/ko/P10.mp3"
+  },
+  {
+   "panel": 11,
+   "image": "IE_U06_P11.png",
+   "speaker": [
+    "I3",
+    "female"
+   ],
+   "speaker_position": [
+    "left",
+    "right"
+   ],
+   "target_words": [
+    "morale",
+    "retention"
+   ],
+   "step1": [
+    "다들 웃으면서 신나게 일하네, 우리 팀 morale이 확 올랐어!",
+    "요즘은 그만두는 직원이 한 명도 없어요. retention이 참 좋아졌죠."
+   ],
+   "step2": [
+    "다들 웃으면서 신나게 일하네, 우리 팀 ( m_____ )이 확 올랐어!",
+    "요즘은 그만두는 직원이 한 명도 없어요. ( r________ )이 참 좋아졌죠."
+   ],
+   "step3": [
+    "Everyone's smiling at work. Team morale is way up!",
+    "Nobody's quitting. Our staff retention has gone up."
+   ],
+   "tone": [
+    "이십 대 남자가 동료에게 활기찬 사무실을 둘러보며 신나서 말하듯.",
+    "오십 대 여자 팀장이 직원에게 흐뭇하게 말하듯."
+   ],
+   "audio": [
+    "audio/P11_a.mp3",
+    "audio/P11_b.mp3"
+   ],
+   "audio_slow": [
+    "audio/P11_a_slow.mp3",
+    "audio/P11_b_slow.mp3"
+   ],
+   "audio_sec": [
+    3.37,
+    3.29
+   ],
+   "audio_ko": "audio/ko/P11.mp3"
+  },
+  {
+   "panel": 12,
+   "image": "IE_U06_P12.png",
+   "speaker": [
+    "I3",
+    "I2"
+   ],
+   "speaker_position": [
+    "right",
+    "left"
+   ],
+   "target_words": [
+    "prioritize",
+    "well-being"
+   ],
+   "step1": [
+    "이제 야근은 그만! 운동이랑 친구부터 prioritize할 거야!",
+    "샘, 몸도 마음도 참 건강해 보여요. 이게 바로 well-being이죠."
+   ],
+   "step2": [
+    "이제 야근은 그만! 운동이랑 친구부터 ( p_________ )할 거야!",
+    "샘, 몸도 마음도 참 건강해 보여요. 이게 바로 ( w_________ )이죠."
+   ],
+   "step3": [
+    "Now I prioritize exercise and friends over overtime.",
+    "You're healthy in body and mind. That's well-being."
+   ],
+   "tone": [
+    "이십 대 남자가 친구들에게 공원에서 라켓을 들고 밝게 다짐하듯.",
+    "사십 대 여자 튜터가 학생에게 벤치에 앉아 흐뭇하게 말하듯."
+   ],
+   "audio": [
+    "audio/P12_a.mp3",
+    "audio/P12_b.mp3"
+   ],
+   "audio_slow": [
+    "audio/P12_a_slow.mp3",
+    "audio/P12_b_slow.mp3"
+   ],
+   "audio_sec": [
+    3.32,
+    3.19
+   ],
+   "audio_ko": "audio/ko/P12.mp3"
+  }
+ ]
+}
