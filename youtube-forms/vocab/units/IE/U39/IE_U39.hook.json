@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 2,
+    "line": "광고 말을 듣다 보니, 나도 모르게 사고 싶어졌어요. 이런 광고, 영어로는?",
+    "ask": "pushy일까요? persuasive일까요?",
+    "answer": "persuasive",
+    "cards": [
+      {
+        "word": "persuasive",
+        "meaning": "설득력 있는",
+        "nuance": "그럴듯해서 마음이 움직일 때"
+      },
+      {
+        "word": "pushy",
+        "meaning": "강요하는",
+        "nuance": "싫다는데도 밀어붙일 때"
+      }
+    ],
+    "audio": {
+      "pushy": "audio/W_pushy.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

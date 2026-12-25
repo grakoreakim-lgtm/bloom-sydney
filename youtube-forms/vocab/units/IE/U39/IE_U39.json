@@ -1,0 +1,491 @@
+{
+  "series": "IE",
+  "unit": 39,
+  "title_ko": "광고와 소비문화",
+  "title_en": "Advertising & Consumer Culture",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    }
+  ],
+  "words": [
+    {
+      "word": "advertising",
+      "pos": "n.",
+      "meaning_ko": "광고, 광고업",
+      "collocation": "online advertising",
+      "panel": 1,
+      "audio_sec": 1.25,
+      "audio": "audio/W_advertising.mp3"
+    },
+    {
+      "word": "persuasive",
+      "pos": "adj.",
+      "meaning_ko": "설득력 있는",
+      "collocation": "a persuasive argument",
+      "panel": 2,
+      "audio_sec": 1.1,
+      "audio": "audio/W_persuasive.mp3"
+    },
+    {
+      "word": "influencer",
+      "pos": "n.",
+      "meaning_ko": "인플루언서",
+      "collocation": "a popular influencer",
+      "panel": 3,
+      "audio_sec": 1.2,
+      "audio": "audio/W_influencer.mp3"
+    },
+    {
+      "word": "endorsement",
+      "pos": "n.",
+      "meaning_ko": "유명인의 추천 광고",
+      "collocation": "a celebrity endorsement",
+      "panel": 3,
+      "audio_sec": 1.2,
+      "audio": "audio/W_endorsement.mp3"
+    },
+    {
+      "word": "target market",
+      "pos": "n.",
+      "meaning_ko": "목표 고객층",
+      "collocation": "reach a target market",
+      "panel": 4,
+      "audio_sec": 1.2,
+      "audio": "audio/W_target_market.mp3"
+    },
+    {
+      "word": "disposable income",
+      "pos": "n.",
+      "meaning_ko": "가처분 소득",
+      "collocation": "have disposable income",
+      "panel": 5,
+      "audio_sec": 1.65,
+      "audio": "audio/W_disposable_income.mp3"
+    },
+    {
+      "word": "impulse",
+      "pos": "n.",
+      "meaning_ko": "충동",
+      "collocation": "buy on impulse",
+      "panel": 5,
+      "audio_sec": 1.15,
+      "audio": "audio/W_impulse.mp3"
+    },
+    {
+      "word": "peer influence",
+      "pos": "n.",
+      "meaning_ko": "또래의 영향",
+      "collocation": "under peer influence",
+      "panel": 6,
+      "audio_sec": 1.38,
+      "audio": "audio/W_peer_influence.mp3"
+    },
+    {
+      "word": "status symbol",
+      "pos": "n.",
+      "meaning_ko": "지위·부의 상징",
+      "collocation": "a powerful status symbol",
+      "panel": 7,
+      "audio_sec": 1.54,
+      "audio": "audio/W_status_symbol.mp3"
+    },
+    {
+      "word": "brand loyalty",
+      "pos": "n.",
+      "meaning_ko": "브랜드 충성도",
+      "collocation": "build brand loyalty",
+      "panel": 8,
+      "audio_sec": 1.38,
+      "audio": "audio/W_brand_loyalty.mp3"
+    },
+    {
+      "word": "mislead",
+      "pos": "v.",
+      "meaning_ko": "오해하게 만들다",
+      "collocation": "mislead customers",
+      "panel": 9,
+      "audio_sec": 1.15,
+      "audio": "audio/W_mislead.mp3"
+    },
+    {
+      "word": "misleading",
+      "pos": "adj.",
+      "meaning_ko": "오해를 부르는",
+      "collocation": "a misleading claim",
+      "panel": 10,
+      "audio_sec": 1.33,
+      "audio": "audio/W_misleading.mp3"
+    },
+    {
+      "word": "watchdog",
+      "pos": "n.",
+      "meaning_ko": "감시 기관",
+      "collocation": "an advertising watchdog",
+      "panel": 10,
+      "audio_sec": 1.18,
+      "audio": "audio/W_watchdog.mp3"
+    },
+    {
+      "word": "commercial",
+      "pos": "n.",
+      "meaning_ko": "(방송) 광고",
+      "collocation": "a TV commercial",
+      "panel": 11,
+      "audio_sec": 1.12,
+      "audio": "audio/W_commercial.mp3"
+    },
+    {
+      "word": "subliminal",
+      "pos": "adj.",
+      "meaning_ko": "잠재의식에 스미는",
+      "collocation": "a subliminal message",
+      "panel": 11,
+      "audio_sec": 0.99,
+      "audio": "audio/W_subliminal.mp3"
+    },
+    {
+      "word": "materialism",
+      "pos": "n.",
+      "meaning_ko": "물질주의",
+      "collocation": "reject materialism",
+      "panel": 12,
+      "audio_sec": 1.36,
+      "audio": "audio/W_materialism.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U39_P01.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "advertising"
+      ],
+      "step1": "버스에도 건물에도, 이거 사라 저거 사라, advertising뿐이네요!",
+      "step2": "버스에도 건물에도, 이거 사라 저거 사라, ( a__________ )뿐이네요!",
+      "step3": "Every bus, every building! There's advertising everywhere.",
+      "tone": "이십 대 초반 여학생이 친구에게 거리를 둘러보며 질린 듯 말하듯.",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 3.34,
+      "audio_ko": "audio/ko/P01.mp3"
+    },
+    {
+      "panel": 2,
+      "image": "IE_U39_P02.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "persuasive"
+      ],
+      "step1": "저 말 들으니까 안 사면 나만 손해 같아, 진짜 persuasive하다!",
+      "step2": "저 말 들으니까 안 사면 나만 손해 같아, 진짜 ( p_________ )하다!",
+      "step3": "Now I really want those trainers. What a persuasive ad!",
+      "tone": "이십 대 남자가 친구에게 광고에 홀딱 넘어가서 들뜬 듯 말하듯.",
+      "audio": "audio/P02.mp3",
+      "audio_slow": "audio/P02_slow.mp3",
+      "audio_sec": 3.4,
+      "audio_ko": "audio/ko/P02.mp3"
+    },
+    {
+      "panel": 3,
+      "image": "IE_U39_P03.png",
+      "speaker": [
+        "I1",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "influencer",
+        "endorsement"
+      ],
+      "step1": [
+        "영상마다 백만 명이 보는 influencer가 저 신발을 신었어요!",
+        "회사에서 돈을 받고 좋다고 말해 주는 endorsement예요."
+      ],
+      "step2": [
+        "영상마다 백만 명이 보는 ( i_________ )가 저 신발을 신었어요!",
+        "회사에서 돈을 받고 좋다고 말해 주는 ( e__________ )예요."
+      ],
+      "step3": [
+        "She's a popular influencer with a million followers.",
+        "She's paid to praise the shoes. It's an endorsement."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 선생님께 유명한 사람을 직접 보고 놀라서 말하듯.",
+        "사십 대 여자 튜터가 학생에게 뒷이야기를 알려 주듯 차분하게."
+      ],
+      "audio": [
+        "audio/P03_a.mp3",
+        "audio/P03_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P03_a_slow.mp3",
+        "audio/P03_b_slow.mp3"
+      ],
+      "audio_sec": [
+        2.82,
+        2.93
+      ],
+      "audio_ko": "audio/ko/P03.mp3"
+    },
+    {
+      "panel": 4,
+      "image": "IE_U39_P04.png",
+      "speaker": "I2",
+      "speaker_position": "right",
+      "target_words": [
+        "target market"
+      ],
+      "step1": "이십 대를 노리고 만든 광고예요, 샘이 바로 target market이죠.",
+      "step2": "이십 대를 노리고 만든 광고예요, 샘이 바로 ( t_____ m_____ )이죠.",
+      "step3": "The ad is aimed at people like Sam. He's the target market.",
+      "tone": "사십 대 여자 튜터가 학생에게 살짝 놀리듯 재미있게 설명하듯.",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 4.31,
+      "audio_ko": "audio/ko/P04.mp3"
+    },
+    {
+      "panel": 5,
+      "image": "IE_U39_P05.png",
+      "speaker": [
+        "I3",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "disposable income",
+        "impulse"
+      ],
+      "step1": [
+        "세금 떼고 내 맘대로 쓰는 돈, 이게 disposable income이야!",
+        "잠깐만요, 생각도 안 해 보고 순간적인 impulse로 사면 후회해요!"
+      ],
+      "step2": [
+        "세금 떼고 내 맘대로 쓰는 돈, 이게 ( d_________ i_____ )이야!",
+        "잠깐만요, 생각도 안 해 보고 순간적인 ( i______ )로 사면 후회해요!"
+      ],
+      "step3": [
+        "Tax is paid, and this is left! It's my disposable income.",
+        "Wait, Sam! Don't buy them on impulse. Think first."
+      ],
+      "tone": [
+        "이십 대 남자가 친구에게 월급날이라 신나서 으스대듯.",
+        "이십 대 초반 여학생이 친구를 급하게 말리듯."
+      ],
+      "audio": [
+        "audio/P05_a.mp3",
+        "audio/P05_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P05_a_slow.mp3",
+        "audio/P05_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.79,
+        3.32
+      ],
+      "audio_ko": "audio/ko/P05.mp3"
+    },
+    {
+      "panel": 6,
+      "image": "IE_U39_P06.png",
+      "speaker": "I2",
+      "speaker_position": "right",
+      "target_words": [
+        "peer influence"
+      ],
+      "step1": "친구들이 다 신으니 나도 갖고 싶죠? 그게 peer influence예요.",
+      "step2": "친구들이 다 신으니 나도 갖고 싶죠? 그게 ( p___ i________ )예요.",
+      "step3": "Your friends all have a pair. That's peer influence, Sam.",
+      "tone": "사십 대 여자 튜터가 학생의 마음을 알아주며 다정하게 말하듯.",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 3.21,
+      "audio_ko": "audio/ko/P06.mp3"
+    },
+    {
+      "panel": 7,
+      "image": "IE_U39_P07.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "status symbol"
+      ],
+      "step1": "이것만 신으면 다들 날 부자로 보잖아, 완전 status symbol이지!",
+      "step2": "이것만 신으면 다들 날 부자로 보잖아, 완전 ( s_____ s_____ )이지!",
+      "step3": "Everyone thinks I'm rich now. They're a real status symbol!",
+      "tone": "이십 대 남자가 친구에게 새 신발을 뽐내며 우쭐해서 말하듯.",
+      "audio": "audio/P07.mp3",
+      "audio_slow": "audio/P07_slow.mp3",
+      "audio_sec": 3.32,
+      "audio_ko": "audio/ko/P07.mp3"
+    },
+    {
+      "panel": 8,
+      "image": "IE_U39_P08.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "brand loyalty"
+      ],
+      "step1": "다들 십 년째 이 회사 것만 산대요, brand loyalty가 대단하죠?",
+      "step2": "다들 십 년째 이 회사 것만 산대요, ( b____ l______ )가 대단하죠?",
+      "step3": "They've worn one brand for ten years. What brand loyalty!",
+      "tone": "이십 대 초반 여학생이 친구에게 줄 선 사람들을 보며 신기해서 말하듯.",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 3.58,
+      "audio_ko": "audio/ko/P08.mp3"
+    },
+    {
+      "panel": 9,
+      "image": "IE_U39_P09.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "mislead"
+      ],
+      "step1": "방수라더니 양말까지 다 젖었어! 광고가 날 mislead한 거야.",
+      "step2": "방수라더니 양말까지 다 젖었어! 광고가 날 ( m______ )한 거야.",
+      "step3": "Waterproof? My feet are soaked! Ads shouldn't mislead us.",
+      "tone": "이십 대 남자가 친구에게 젖은 신발을 들고 억울해서 말하듯.",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 4.21,
+      "audio_ko": "audio/ko/P09.mp3"
+    },
+    {
+      "panel": 10,
+      "image": "IE_U39_P10.png",
+      "speaker": [
+        "I1",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "misleading",
+        "watchdog"
+      ],
+      "step1": [
+        "사진은 멀쩡한데 진짜는 엉망이에요, 정말 misleading한 광고네요!",
+        "그럼 거짓 광고를 살펴보고 잡아내는 watchdog에 신고해요."
+      ],
+      "step2": [
+        "사진은 멀쩡한데 진짜는 엉망이에요, 정말 ( m_________ )한 광고네요!",
+        "그럼 거짓 광고를 살펴보고 잡아내는 ( w_______ )에 신고해요."
+      ],
+      "step3": [
+        "The real shoes are nothing like this. It's a misleading ad!",
+        "Let's report it to the advertising watchdog."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 선생님께 사진과 신발을 비교하며 따지듯.",
+        "사십 대 여자 튜터가 학생들에게 해결 방법을 침착하게 알려 주듯."
+      ],
+      "audio": [
+        "audio/P10_a.mp3",
+        "audio/P10_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P10_a_slow.mp3",
+        "audio/P10_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.81,
+        2.56
+      ],
+      "audio_ko": "audio/ko/P10.mp3"
+    },
+    {
+      "panel": 11,
+      "image": "IE_U39_P11.png",
+      "speaker": [
+        "I3",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "commercial",
+        "subliminal"
+      ],
+      "step1": [
+        "아, 한창 재밌는데 드라마가 뚝 끊기고 또 commercial이 나오네!",
+        "눈치 못 채게 숨겨서 마음을 노리는 subliminal 메시지도 있대요."
+      ],
+      "step2": [
+        "아, 한창 재밌는데 드라마가 뚝 끊기고 또 ( c_________ )이 나오네!",
+        "눈치 못 채게 숨겨서 마음을 노리는 ( s_________ ) 메시지도 있대요."
+      ],
+      "step3": [
+        "Not now! A TV commercial always cuts in at the best part.",
+        "Some people fear subliminal messages we don't even notice."
+      ],
+      "tone": [
+        "이십 대 남자가 드라마를 보다가 흐름이 끊겨 투덜대듯.",
+        "사십 대 여자 튜터가 학생들에게 비밀을 알려 주듯 흥미롭게."
+      ],
+      "audio": [
+        "audio/P11_a.mp3",
+        "audio/P11_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P11_a_slow.mp3",
+        "audio/P11_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.74,
+        3.13
+      ],
+      "audio_ko": "audio/ko/P11.mp3"
+    },
+    {
+      "panel": 12,
+      "image": "IE_U39_P12.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "materialism"
+      ],
+      "step1": "물건이 많아야 행복하다는 materialism, 샘은 이제 졸업했네요!",
+      "step2": "물건이 많아야 행복하다는 ( m__________ ), 샘은 이제 졸업했네요!",
+      "step3": "Old shoes, happy Sam! He has left materialism behind.",
+      "tone": "이십 대 초반 여학생이 친구를 기특해하며 밝게 말하듯.",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 4.26,
+      "audio_ko": "audio/ko/P12.mp3"
+    }
+  ],
+  "ko_ipa": {
+    "influencer": "ˈɪnfluənsər"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U39",
+  "lines": [
+    {
+      "word": "advertising",
+      "panel": 1,
+      "skill": "Writing Task 2",
+      "en": "Some governments restrict advertising that is aimed directly at young children.",
+      "ko": "일부 정부는 어린아이를 직접 겨냥한 광고를 제한한다."
+    },
+    {
+      "word": "impulse",
+      "panel": 5,
+      "skill": "Speaking Part 1",
+      "en": "I rarely buy clothes on impulse because I prefer to compare prices first.",
+      "ko": "저는 가격부터 비교하는 편이라 옷을 충동적으로 잘 안 사요."
+    },
+    {
+      "word": "status symbol",
+      "panel": 7,
+      "skill": "Speaking Part 3",
+      "en": "For some people, an expensive car is still a powerful status symbol.",
+      "ko": "어떤 사람들에게는 비싼 차가 여전히 확실한 부의 상징이에요."
+    },
+    {
+      "word": "misleading",
+      "panel": 10,
+      "skill": "Writing Task 2",
+      "en": "Companies that publish misleading advertisements should face much heavier fines.",
+      "ko": "오해를 부르는 광고를 내는 기업은 훨씬 무거운 벌금을 내야 한다."
+    }
+  ]
+}
