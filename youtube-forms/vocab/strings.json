@@ -82,7 +82,8 @@
   "sfRecall": "빠르게 떠올리기",
   "sfRecallSub": "단어를 보고 뜻을 먼저 말해 보세요",
   "sfDesc": "만화 한 편으로 영어 단어 {n}개를 익히고, 시험의 Writing·Speaking에 쓸 수 있는 연습 문장으로 확인한 뒤 한 번 더 빠르게 떠올립니다. 예문은 직접 만든 연습용 문장입니다.",
-  "sfExamName": {"IE": "아이엘츠", "TF": "토플", "TC": "토익"}
+  "sfExamName": {"IE": "아이엘츠", "TF": "토플", "TC": "토익"},
+  "sfTitleBySeries": {"IE": "아이엘츠(IELTS) 빈출어휘 Unit {n} | {topic} | 상황 보고 뉘앙스로 외우기"}
  },
  "ja": {
   "badge": "マンガで覚える英単語",

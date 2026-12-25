@@ -41,7 +41,7 @@ test('100-character cap: long search-led title is shortened at a break, tag and 
 test('mdko vocab main: series + unit at the FRONT, topic kept, lead words and level dropped', () => {
   const old = '상황 보고 뉘앙스로 외우는 아이엘츠 빈출 어휘 16개 | 교육 개혁 (curriculum, assessment, literacy…) B2~C1';
   const r = ST.seriesTitle(old, spec('mdko', 'IE', 'ko'), { n: 3 });
-  assert.strictEqual(r.title, '아이엘츠 주제별 영단어 3과 · 교육 개혁 | 상황 보고 외우는 빈출 어휘 16개');
+  assert.strictEqual(r.title, '아이엘츠(IELTS) 빈출어휘 Unit 3 | 교육 개혁 | 상황 보고 뉘앙스로 외우기');
   assert.strictEqual(ST.seriesTitle(r.title, spec('mdko', 'IE', 'ko'), { n: 3 }).changed, false);
 });
 

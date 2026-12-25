@@ -21,9 +21,12 @@ function readExam(unitDir, id) {
   try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return { missing: `${id}.exam.json: ${e.message}` }; }
 }
 const examName = (S, U) => S.sfExamName?.[U.series] || '';
-const topicOf = (EXAM, U) => EXAM.topic || U.title_local;
+// short topic (10 characters or fewer, so a phone shows it whole): exam text, else vocab/short-topics.<lang>.json, else the unit title
+const SHORT_TOPICS = (() => { try { return JSON.parse(fs.readFileSync(require('path').join(__dirname, '..', 'vocab', 'short-topics.ko.json'), 'utf8')); } catch { return {}; } })();
+const topicOf = (EXAM, U) => EXAM.topic || (U.title_local === U.title_ko || !U.title_ko ? SHORT_TOPICS[U.series]?.[String(U.unit).padStart(2, '0')] : null) || U.title_local;
 function titleOf({ EXAM, U, T, S }) {
   if (EXAM.title) return EXAM.title;
+  const own = S.sfTitleBySeries?.[U.series]; if (own) return own.replace('{n}', Number(U.unit)).replace('{topic}', topicOf(EXAM, U));   // owner 2026-12-25: one fixed title for all IELTS main videos
   const v = { exam: examName(S, U), topic: topicOf(EXAM, U), n: U.words.length }, long = T('sfTitle', v);
   return long.length <= TITLE_MAX ? long : T('sfTitleShort', v);
 }
