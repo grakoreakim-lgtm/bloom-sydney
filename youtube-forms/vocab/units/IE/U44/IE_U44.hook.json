@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 12,
+    "line": "비가 와도 펑펑 쓰지 말고 물을 아껴 써야 해요. 영어로는?",
+    "ask": "preserve일까요? conserve일까요?",
+    "answer": "conserve",
+    "cards": [
+      {
+        "word": "conserve",
+        "meaning": "아껴 쓰다, 보존하다",
+        "nuance": "물, 전기를 아껴 쓸 때"
+      },
+      {
+        "word": "preserve",
+        "meaning": "그대로 보존하다",
+        "nuance": "옛 건물, 음식을 지킬 때"
+      }
+    ],
+    "audio": {
+      "preserve": "audio/W_preserve.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 1,
+    "line": "매일 먹는 쌀이랑 빵처럼 식탁에 꼭 있는 먹거리예요. 영어로는?",
+    "ask": "stable일까요? staple일까요?",
+    "answer": "staple",
+    "cards": [
+      {
+        "word": "staple",
+        "meaning": "주식, 주된 식품",
+        "nuance": "매일 먹는 기본 먹거리"
+      },
+      {
+        "word": "stable",
+        "meaning": "안정된",
+        "nuance": "흔들림 없이 그대로일 때"
+      }
+    ],
+    "audio": {
+      "stable": "audio/W_stable.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

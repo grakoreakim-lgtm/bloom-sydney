@@ -1,0 +1,488 @@
+{
+  "series": "IE",
+  "unit": 41,
+  "title_ko": "예술과 정부 지원",
+  "title_en": "Arts & Government Funding",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    }
+  ],
+  "words": [
+    {
+      "word": "arts funding",
+      "pos": "n.",
+      "meaning_ko": "예술 지원금",
+      "collocation": "cut arts funding",
+      "panel": 1,
+      "audio_sec": 1.2,
+      "audio": "audio/W_arts_funding.mp3"
+    },
+    {
+      "word": "government spending",
+      "pos": "n.",
+      "meaning_ko": "정부 지출",
+      "collocation": "increase government spending",
+      "panel": 2,
+      "audio_sec": 1.52,
+      "audio": "audio/W_government_spending.mp3"
+    },
+    {
+      "word": "priorities",
+      "pos": "n.",
+      "meaning_ko": "우선순위",
+      "collocation": "set clear priorities",
+      "panel": 2,
+      "audio_sec": 1.15,
+      "audio": "audio/W_priorities.mp3"
+    },
+    {
+      "word": "cultural value",
+      "pos": "n.",
+      "meaning_ko": "문화적 가치",
+      "collocation": "have great cultural value",
+      "panel": 3,
+      "audio_sec": 1.59,
+      "audio": "audio/W_cultural_value.mp3"
+    },
+    {
+      "word": "performing arts",
+      "pos": "n.",
+      "meaning_ko": "공연 예술",
+      "collocation": "support the performing arts",
+      "panel": 4,
+      "audio_sec": 1.38,
+      "audio": "audio/W_performing_arts.mp3"
+    },
+    {
+      "word": "museum",
+      "pos": "n.",
+      "meaning_ko": "박물관",
+      "collocation": "visit a museum",
+      "panel": 5,
+      "audio_sec": 1.07,
+      "audio": "audio/W_museum.mp3"
+    },
+    {
+      "word": "gallery",
+      "pos": "n.",
+      "meaning_ko": "미술관, 화랑",
+      "collocation": "an art gallery",
+      "panel": 5,
+      "audio_sec": 0.89,
+      "audio": "audio/W_gallery.mp3"
+    },
+    {
+      "word": "elitist",
+      "pos": "adj.",
+      "meaning_ko": "소수 특권층만의",
+      "collocation": "an elitist attitude",
+      "panel": 6,
+      "audio_sec": 1.18,
+      "audio": "audio/W_elitist.mp3"
+    },
+    {
+      "word": "grant",
+      "pos": "n.",
+      "meaning_ko": "보조금, 지원금",
+      "collocation": "apply for a grant",
+      "panel": 7,
+      "audio_sec": 0.84,
+      "audio": "audio/W_grant.mp3"
+    },
+    {
+      "word": "patron",
+      "pos": "n.",
+      "meaning_ko": "(예술) 후원자",
+      "collocation": "a patron of the arts",
+      "panel": 7,
+      "audio_sec": 0.94,
+      "audio": "audio/W_patron.mp3"
+    },
+    {
+      "word": "creativity",
+      "pos": "n.",
+      "meaning_ko": "창의력",
+      "collocation": "encourage creativity",
+      "panel": 8,
+      "audio_sec": 1.2,
+      "audio": "audio/W_creativity.mp3"
+    },
+    {
+      "word": "censorship",
+      "pos": "n.",
+      "meaning_ko": "검열",
+      "collocation": "strict censorship",
+      "panel": 9,
+      "audio_sec": 0.89,
+      "audio": "audio/W_censorship.mp3"
+    },
+    {
+      "word": "public art",
+      "pos": "n.",
+      "meaning_ko": "공공 미술",
+      "collocation": "a piece of public art",
+      "panel": 10,
+      "audio_sec": 1.65,
+      "audio": "audio/W_public_art.mp3"
+    },
+    {
+      "word": "accessible",
+      "pos": "adj.",
+      "meaning_ko": "누구나 이용하기 쉬운",
+      "collocation": "accessible to everyone",
+      "panel": 11,
+      "audio_sec": 1.12,
+      "audio": "audio/W_accessible.mp3"
+    },
+    {
+      "word": "aesthetic",
+      "pos": "adj.",
+      "meaning_ko": "미적인, 심미적인",
+      "collocation": "aesthetic appeal",
+      "panel": 11,
+      "audio_sec": 0.81,
+      "audio": "audio/W_aesthetic.mp3"
+    },
+    {
+      "word": "enrich",
+      "pos": "v.",
+      "meaning_ko": "풍요롭게 하다",
+      "collocation": "enrich our lives",
+      "panel": 12,
+      "audio_sec": 1.02,
+      "audio": "audio/W_enrich.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U41_P01.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "arts funding"
+      ],
+      "step1": "극장이 문을 닫는대! 시에서 보태 주던 arts funding이 끊겼거든.",
+      "step2": "극장이 문을 닫는대! 시에서 보태 주던 ( a___ f______ )이 끊겼거든.",
+      "step3": "The theatre is closing! The city cut its arts funding.",
+      "tone": "이십 대 남자가 친구에게 갑작스러운 소식을 듣고 충격받아 말하듯.",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 3.58,
+      "audio_ko": "audio/ko/P01.mp3"
+    },
+    {
+      "panel": 2,
+      "image": "IE_U41_P02.png",
+      "speaker": [
+        "I2",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "government spending",
+        "priorities"
+      ],
+      "step1": [
+        "세금 쓸 곳이 많다 보니, government spending도 빠듯하죠.",
+        "뭐가 더 급한지 차례를 정해야 하니까, priorities가 중요하겠네요."
+      ],
+      "step2": [
+        "세금 쓸 곳이 많다 보니, ( g_________ s_______ )도 빠듯하죠.",
+        "뭐가 더 급한지 차례를 정해야 하니까, ( p_________ )가 중요하겠네요."
+      ],
+      "step3": [
+        "Government spending must also cover hospitals and schools.",
+        "So the council has to set its priorities carefully."
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 학생들에게 나라 살림 사정을 차분하게 설명하듯.",
+        "이십 대 초반 여학생이 선생님께 고개를 끄덕이며 이해한 듯 말하듯."
+      ],
+      "audio": [
+        "audio/P02_a.mp3",
+        "audio/P02_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P02_a_slow.mp3",
+        "audio/P02_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.11,
+        2.69
+      ],
+      "audio_ko": "audio/ko/P02.mp3"
+    },
+    {
+      "panel": 3,
+      "image": "IE_U41_P03.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "cultural value"
+      ],
+      "step1": "돈은 못 벌어도, 백 년 된 이 극장은 cultural value가 커요.",
+      "step2": "돈은 못 벌어도, 백 년 된 이 극장은 ( c_______ v____ )가 커요.",
+      "step3": "The theatre makes little money but has great cultural value.",
+      "tone": "이십 대 초반 여학생이 친구에게 극장이 소중하다고 진심을 담아 말하듯.",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 3.4,
+      "audio_ko": "audio/ko/P03.mp3"
+    },
+    {
+      "panel": 4,
+      "image": "IE_U41_P04.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "performing arts"
+      ],
+      "step1": "춤, 연극, 음악처럼 무대에서 하는 performing arts를 살리자!",
+      "step2": "춤, 연극, 음악처럼 무대에서 하는 ( p_________ a___ )를 살리자!",
+      "step3": "Dance, drama, music! We must save the performing arts!",
+      "tone": "이십 대 남자가 거리의 사람들에게 뜨거운 마음으로 호소하듯.",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 4.05,
+      "audio_ko": "audio/ko/P04.mp3"
+    },
+    {
+      "panel": 5,
+      "image": "IE_U41_P05.png",
+      "speaker": [
+        "I3",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "museum",
+        "gallery"
+      ],
+      "step1": [
+        "왕관에 공룡 뼈까지, 옛날 물건이 가득한 museum이네!",
+        "옆에는 젊은 화가들 그림을 걸어 놓고 파는 작은 gallery도 있어요."
+      ],
+      "step2": [
+        "왕관에 공룡 뼈까지, 옛날 물건이 가득한 ( m_____ )이네!",
+        "옆에는 젊은 화가들 그림을 걸어 놓고 파는 작은 ( g______ )도 있어요."
+      ],
+      "step3": [
+        "Crowns, old pots, dinosaur bones! I love this museum.",
+        "This small art gallery sells paintings by young artists."
+      ],
+      "tone": [
+        "이십 대 남자가 친구에게 아이처럼 신나서 말하듯.",
+        "이십 대 초반 여학생이 친구에게 작은 곳을 발견하고 반갑게 말하듯."
+      ],
+      "audio": [
+        "audio/P05_a.mp3",
+        "audio/P05_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P05_a_slow.mp3",
+        "audio/P05_b_slow.mp3"
+      ],
+      "audio_sec": [
+        4.44,
+        3.27
+      ],
+      "audio_ko": "audio/ko/P05.mp3"
+    },
+    {
+      "panel": 6,
+      "image": "IE_U41_P06.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "elitist"
+      ],
+      "step1": "비싼 옷 입은 사람만 들여보내? 너무 elitist한 거 아니야?",
+      "step2": "비싼 옷 입은 사람만 들여보내? 너무 ( e______ )한 거 아니야?",
+      "step3": "Only rich guests can go in? That's so elitist!",
+      "tone": "이십 대 남자가 친구에게 불공평하다고 발끈해서 말하듯.",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 2.87,
+      "audio_ko": "audio/ko/P06.mp3"
+    },
+    {
+      "panel": 7,
+      "image": "IE_U41_P07.png",
+      "speaker": [
+        "I2",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "grant",
+        "patron"
+      ],
+      "step1": [
+        "시에서 grant를 받았대요, 다시 갚지 않아도 되는 돈이죠.",
+        "그림이 정말 좋다며 매달 돈을 보태 주는 patron도 생겼어요!"
+      ],
+      "step2": [
+        "시에서 ( g____ )를 받았대요, 다시 갚지 않아도 되는 돈이죠.",
+        "그림이 정말 좋다며 매달 돈을 보태 주는 ( p_____ )도 생겼어요!"
+      ],
+      "step3": [
+        "She won a grant from the city, and she needn't pay it back.",
+        "And a wealthy patron supports her work every month."
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 학생에게 반가운 소식을 흐뭇하게 전하듯.",
+        "이십 대 초반 여학생이 선생님께 자기 일처럼 기뻐하며 말하듯."
+      ],
+      "audio": [
+        "audio/P07_a.mp3",
+        "audio/P07_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P07_a_slow.mp3",
+        "audio/P07_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.13,
+        2.93
+      ],
+      "audio_ko": "audio/ko/P07.mp3"
+    },
+    {
+      "panel": 8,
+      "image": "IE_U41_P08.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "creativity"
+      ],
+      "step1": "버려진 우산으로 고래를 만들다니, creativity가 장난 아니다!",
+      "step2": "버려진 우산으로 고래를 만들다니, ( c_________ )가 장난 아니다!",
+      "step3": "A whale made of old umbrellas? What amazing creativity!",
+      "tone": "이십 대 남자가 친구에게 기발한 작품을 보고 감탄해서 말하듯.",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 3.76,
+      "audio_ko": "audio/ko/P08.mp3"
+    },
+    {
+      "panel": 9,
+      "image": "IE_U41_P09.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "censorship"
+      ],
+      "step1": "마음에 안 든다고 작품을 못 보게 막으면, 그건 censorship이에요.",
+      "step2": "마음에 안 든다고 작품을 못 보게 막으면, 그건 ( c_________ )이에요.",
+      "step3": "Hiding art because you dislike it is censorship.",
+      "tone": "사십 대 여자 튜터가 사람들에게 침착하지만 단호하게 말하듯.",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 2.77,
+      "audio_ko": "audio/ko/P09.mp3"
+    },
+    {
+      "panel": 10,
+      "image": "IE_U41_P10.png",
+      "speaker": "I1",
+      "speaker_position": "right",
+      "target_words": [
+        "public art"
+      ],
+      "step1": "공원에 있어서 지나가던 누구나 공짜로 보는 public art네요!",
+      "step2": "공원에 있어서 지나가던 누구나 공짜로 보는 ( p_____ a__ )네요!",
+      "step3": "It's in the park, free for all to see! I love public art.",
+      "tone": "이십 대 초반 여학생이 친구에게 공원 풍경을 보며 기분 좋게 말하듯.",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 4.08,
+      "audio_ko": "audio/ko/P10.mp3"
+    },
+    {
+      "panel": 11,
+      "image": "IE_U41_P11.png",
+      "speaker": [
+        "I1",
+        "I3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "accessible",
+        "aesthetic"
+      ],
+      "step1": [
+        "계단 옆에 경사로가 생겨서, 휠체어로도 accessible한 극장이에요!",
+        "와, 조명이며 색깔이며 다 예뻐, aesthetic 감각이 최고야!"
+      ],
+      "step2": [
+        "계단 옆에 경사로가 생겨서, 휠체어로도 ( a_________ )한 극장이에요!",
+        "와, 조명이며 색깔이며 다 예뻐, ( a________ ) 감각이 최고야!"
+      ],
+      "step3": [
+        "The new ramp makes the theatre accessible to everyone.",
+        "The lights, the colours! It has real aesthetic appeal."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 관객들에게 새로워진 극장을 반갑게 소개하듯.",
+        "이십 대 남자가 친구에게 무대를 보고 넋을 잃은 듯 말하듯."
+      ],
+      "audio": [
+        "audio/P11_a.mp3",
+        "audio/P11_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P11_a_slow.mp3",
+        "audio/P11_b_slow.mp3"
+      ],
+      "audio_sec": [
+        2.87,
+        3.63
+      ],
+      "audio_ko": "audio/ko/P11.mp3"
+    },
+    {
+      "panel": 12,
+      "image": "IE_U41_P12.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "enrich"
+      ],
+      "step1": "밋밋하던 하루가 꽉 찬 것 같죠? 예술은 삶을 enrich해 줘요.",
+      "step2": "밋밋하던 하루가 꽉 찬 것 같죠? 예술은 삶을 ( e_____ )해 줘요.",
+      "step3": "Good art can enrich our lives, even on an ordinary day.",
+      "tone": "사십 대 여자 튜터가 학생들에게 공연을 보고 난 뒤 따뜻하게 말하듯.",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 3.84,
+      "audio_ko": "audio/ko/P12.mp3"
+    }
+  ]
+}

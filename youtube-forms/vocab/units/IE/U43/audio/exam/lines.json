@@ -1,0 +1,22 @@
+{
+  "E1": {
+    "text": "Governments should invest in local farming to strengthen national food security.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 4.0
+  },
+  "E2": {
+    "text": "The country imported twice as much wheat in 2020 as it did in 2000.",
+    "voice": "en-GB-Chirp3-HD-Vindemiatrix",
+    "sec": 4.39
+  },
+  "E3": {
+    "text": "Supermarkets could reduce food waste by donating unsold products to local charities.",
+    "voice": "en-GB-Chirp3-HD-Fenrir",
+    "sec": 4.62
+  },
+  "E4": {
+    "text": "Rice is a staple in my family, so we eat it almost every day.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 3.71
+  }
+}

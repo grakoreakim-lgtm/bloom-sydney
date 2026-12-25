@@ -1,0 +1,22 @@
+{
+  "E1": {
+    "text": "Water scarcity is likely to become a serious problem in many growing cities.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 4.28
+  },
+  "E2": {
+    "text": "Water consumption in agriculture rose steadily, while household use remained stable.",
+    "voice": "en-GB-Chirp3-HD-Vindemiatrix",
+    "sec": 4.96
+  },
+  "E3": {
+    "text": "People would conserve more water if they had to pay for every litre.",
+    "voice": "en-GB-Chirp3-HD-Fenrir",
+    "sec": 3.4
+  },
+  "E4": {
+    "text": "I usually drink tap water at home because it's clean and costs very little.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 4.39
+  }
+}

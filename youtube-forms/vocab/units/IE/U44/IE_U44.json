@@ -1,0 +1,493 @@
+{
+  "series": "IE",
+  "unit": 44,
+  "title_ko": "물 부족과 자원 관리",
+  "title_en": "Water Scarcity & Resources",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    }
+  ],
+  "ko_ipa": {
+    "groundwater": "ˈɡraʊndˌwɔːtər",
+    "desalination": "diːˌsæləˈneɪʃən",
+    "greywater": "ˈɡreɪˌwɔːtər"
+  },
+  "words": [
+    {
+      "word": "tap water",
+      "pos": "n.",
+      "meaning_ko": "수돗물",
+      "collocation": "drink tap water",
+      "panel": 1,
+      "audio_sec": 1.1,
+      "audio": "audio/W_tap_water.mp3"
+    },
+    {
+      "word": "shortage",
+      "pos": "n.",
+      "meaning_ko": "부족",
+      "collocation": "a water shortage",
+      "panel": 2,
+      "audio_sec": 1.02,
+      "audio": "audio/W_shortage.mp3"
+    },
+    {
+      "word": "rationing",
+      "pos": "n.",
+      "meaning_ko": "배급제",
+      "collocation": "water rationing",
+      "panel": 2,
+      "audio_sec": 1.23,
+      "audio": "audio/W_rationing.mp3"
+    },
+    {
+      "word": "reservoir",
+      "pos": "n.",
+      "meaning_ko": "저수지",
+      "collocation": "fill the reservoir",
+      "panel": 3,
+      "audio_sec": 1.25,
+      "audio": "audio/W_reservoir.mp3"
+    },
+    {
+      "word": "arid",
+      "pos": "adj.",
+      "meaning_ko": "몹시 건조한",
+      "collocation": "an arid region",
+      "panel": 4,
+      "audio_sec": 0.81,
+      "audio": "audio/W_arid.mp3"
+    },
+    {
+      "word": "groundwater",
+      "pos": "n.",
+      "meaning_ko": "지하수",
+      "collocation": "pump groundwater",
+      "panel": 5,
+      "audio_sec": 0.99,
+      "audio": "audio/W_groundwater.mp3"
+    },
+    {
+      "word": "depletion",
+      "pos": "n.",
+      "meaning_ko": "고갈",
+      "collocation": "resource depletion",
+      "panel": 5,
+      "audio_sec": 1.12,
+      "audio": "audio/W_depletion.mp3"
+    },
+    {
+      "word": "sewage",
+      "pos": "n.",
+      "meaning_ko": "하수, 오수",
+      "collocation": "untreated sewage",
+      "panel": 6,
+      "audio_sec": 1.04,
+      "audio": "audio/W_sewage.mp3"
+    },
+    {
+      "word": "contamination",
+      "pos": "n.",
+      "meaning_ko": "오염",
+      "collocation": "water contamination",
+      "panel": 6,
+      "audio_sec": 1.38,
+      "audio": "audio/W_contamination.mp3"
+    },
+    {
+      "word": "water scarcity",
+      "pos": "n.",
+      "meaning_ko": "만성적인 물 부족",
+      "collocation": "face water scarcity",
+      "panel": 7,
+      "audio_sec": 1.54,
+      "audio": "audio/W_water_scarcity.mp3"
+    },
+    {
+      "word": "desalination",
+      "pos": "n.",
+      "meaning_ko": "해수 담수화",
+      "collocation": "a desalination plant",
+      "panel": 8,
+      "audio_sec": 1.57,
+      "audio": "audio/W_desalination.mp3"
+    },
+    {
+      "word": "pipeline",
+      "pos": "n.",
+      "meaning_ko": "송수관, 수송관",
+      "collocation": "build a pipeline",
+      "panel": 8,
+      "audio_sec": 1.2,
+      "audio": "audio/W_pipeline.mp3"
+    },
+    {
+      "word": "consumption",
+      "pos": "n.",
+      "meaning_ko": "소비량",
+      "collocation": "water consumption",
+      "panel": 9,
+      "audio_sec": 1.07,
+      "audio": "audio/W_consumption.mp3"
+    },
+    {
+      "word": "greywater",
+      "pos": "n.",
+      "meaning_ko": "재사용 생활 허드렛물",
+      "collocation": "reuse greywater",
+      "panel": 10,
+      "audio_sec": 1.02,
+      "audio": "audio/W_greywater.mp3"
+    },
+    {
+      "word": "efficient use",
+      "pos": "n. phr.",
+      "meaning_ko": "효율적인 사용",
+      "collocation": "efficient use of water",
+      "panel": 11,
+      "audio_sec": 1.2,
+      "audio": "audio/W_efficient_use.mp3"
+    },
+    {
+      "word": "conserve",
+      "pos": "v.",
+      "meaning_ko": "아껴 쓰다, 보존하다",
+      "collocation": "conserve water",
+      "panel": 12,
+      "audio_sec": 1.23,
+      "audio": "audio/W_conserve.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U44_P01.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "tap water"
+      ],
+      "step1": "어? 머리가 다 거품인데, 수도꼭지를 틀어도 tap water가 안 나와!",
+      "step2": "어? 머리가 다 거품인데, 수도꼭지를 틀어도 ( t__ w____ )가 안 나와!",
+      "step3": "My hair's full of foam and there's no tap water!",
+      "tone": "이십 대 남자가 친구에게 머리를 감다가 물이 끊겨 당황해서 외치듯.",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 2.87,
+      "audio_ko": "audio/ko/P01.mp3"
+    },
+    {
+      "panel": 2,
+      "image": "IE_U44_P02.png",
+      "speaker": [
+        "I1",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "shortage",
+        "rationing"
+      ],
+      "step1": [
+        "비는 안 오는데 쓸 사람은 많아서, 온 동네가 물 shortage래요.",
+        "그래서 한 집에 하루 두 통씩만 나눠 주는 rationing을 시작했어요."
+      ],
+      "step2": [
+        "비는 안 오는데 쓸 사람은 많아서, 온 동네가 물 ( s_______ )래요.",
+        "그래서 한 집에 하루 두 통씩만 나눠 주는 ( r________ )을 시작했어요."
+      ],
+      "step3": [
+        "No rain, and too many users. There's a water shortage.",
+        "Two buckets per home a day. Water rationing has begun."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 친구에게 동네 소식을 걱정스럽게 전하듯.",
+        "사십 대 여자 튜터가 학생에게 줄 선 사람들을 보며 차분하게 설명하듯."
+      ],
+      "audio": [
+        "audio/P02_a.mp3",
+        "audio/P02_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P02_a_slow.mp3",
+        "audio/P02_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.66,
+        3.4
+      ],
+      "audio_ko": "audio/ko/P02.mp3"
+    },
+    {
+      "panel": 3,
+      "image": "IE_U44_P03.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "reservoir"
+      ],
+      "step1": "헐, 마을에서 쓸 물을 모아 두는 reservoir가 바닥까지 다 말랐어!",
+      "step2": "헐, 마을에서 쓸 물을 모아 두는 ( r________ )가 바닥까지 다 말랐어!",
+      "step3": "Look, the reservoir that feeds the town has dried up!",
+      "tone": "이십 대 남자가 친구에게 바닥이 드러난 저수지를 보고 충격받아 말하듯.",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 2.9,
+      "audio_ko": "audio/ko/P03.mp3"
+    },
+    {
+      "panel": 4,
+      "image": "IE_U44_P04.png",
+      "speaker": "I1",
+      "speaker_position": "right",
+      "target_words": [
+        "arid"
+      ],
+      "step1": "비가 거의 안 와서 풀 한 포기 없네요, 정말 arid한 땅이에요.",
+      "step2": "비가 거의 안 와서 풀 한 포기 없네요, 정말 ( a___ )한 땅이에요.",
+      "step3": "Hardly any rain, not a blade of grass. What an arid land!",
+      "tone": "이십 대 초반 여학생이 선생님께 메마른 땅을 둘러보며 놀라서 말하듯.",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 4.26,
+      "audio_ko": "audio/ko/P04.mp3"
+    },
+    {
+      "panel": 5,
+      "image": "IE_U44_P05.png",
+      "speaker": [
+        "I2",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "groundwater",
+        "depletion"
+      ],
+      "step1": [
+        "강물이 마르니까 우물을 깊이 파서 땅속 groundwater를 퍼 올려요.",
+        "계속 퍼 쓰면 언젠가 바닥날 텐데, 물 depletion이 걱정돼요."
+      ],
+      "step2": [
+        "강물이 마르니까 우물을 깊이 파서 땅속 ( g__________ )를 퍼 올려요.",
+        "계속 퍼 쓰면 언젠가 바닥날 텐데, 물 ( d________ )이 걱정돼요."
+      ],
+      "step3": [
+        "The river is dry, so they pump groundwater from deep wells.",
+        "Keep pumping and it will run out. Depletion is a real risk."
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 학생들에게 깊은 우물을 가리키며 차분하게 설명하듯.",
+        "이십 대 초반 여학생이 선생님께 줄어드는 물을 보며 불안하게 말하듯."
+      ],
+      "audio": [
+        "audio/P05_a.mp3",
+        "audio/P05_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P05_a_slow.mp3",
+        "audio/P05_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.47,
+        4.0
+      ],
+      "audio_ko": "audio/ko/P05.mp3"
+    },
+    {
+      "panel": 6,
+      "image": "IE_U44_P06.png",
+      "speaker": [
+        "I3",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "sewage",
+        "contamination"
+      ],
+      "step1": [
+        "웩, 화장실이랑 부엌에서 나온 sewage가 강으로 그냥 흘러가!",
+        "물이 더러워져서 물고기가 죽었어요, contamination이 심각하네요."
+      ],
+      "step2": [
+        "웩, 화장실이랑 부엌에서 나온 ( s_____ )가 강으로 그냥 흘러가!",
+        "물이 더러워져서 물고기가 죽었어요, ( c____________ )이 심각하네요."
+      ],
+      "step3": [
+        "Yuck! Untreated sewage is flowing straight into the river.",
+        "The fish are all dead. The water contamination is severe."
+      ],
+      "tone": [
+        "이십 대 남자가 친구에게 코를 막고 질색하며 말하듯.",
+        "이십 대 초반 여학생이 친구에게 죽은 물고기를 보고 충격받아 말하듯."
+      ],
+      "audio": [
+        "audio/P06_a.mp3",
+        "audio/P06_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P06_a_slow.mp3",
+        "audio/P06_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.79,
+        3.66
+      ],
+      "audio_ko": "audio/ko/P06.mp3"
+    },
+    {
+      "panel": 7,
+      "image": "IE_U44_P07.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "water scarcity"
+      ],
+      "step1": "먼 길을 걸어도 마실 물이 모자라요, water scarcity가 심하죠.",
+      "step2": "먼 길을 걸어도 마실 물이 모자라요, ( w____ s_______ )가 심하죠.",
+      "step3": "They walk miles for water. Water scarcity is severe here.",
+      "tone": "사십 대 여자 튜터가 학생들에게 걱정스러운 이야기를 조용히 들려주듯.",
+      "audio": "audio/P07.mp3",
+      "audio_slow": "audio/P07_slow.mp3",
+      "audio_sec": 3.94,
+      "audio_ko": "audio/ko/P07.mp3"
+    },
+    {
+      "panel": 8,
+      "image": "IE_U44_P08.png",
+      "speaker": [
+        "I2",
+        "I3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "desalination",
+        "pipeline"
+      ],
+      "step1": [
+        "바닷물에서 소금을 빼 마실 물로 바꾸는 desalination 시설이에요.",
+        "와, 그 물이 산을 넘어 우리 동네까지 긴 pipeline을 타고 오네!"
+      ],
+      "step2": [
+        "바닷물에서 소금을 빼 마실 물로 바꾸는 ( d___________ ) 시설이에요.",
+        "와, 그 물이 산을 넘어 우리 동네까지 긴 ( p_______ )을 타고 오네!"
+      ],
+      "step3": [
+        "This desalination plant turns seawater into drinking water.",
+        "A pipeline carries it over the hills to our town? Amazing!"
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 학생들에게 새 시설을 소개하며 희망차게 말하듯.",
+        "이십 대 남자가 친구에게 산 너머로 뻗은 관을 보고 감탄해서 말하듯."
+      ],
+      "audio": [
+        "audio/P08_a.mp3",
+        "audio/P08_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P08_a_slow.mp3",
+        "audio/P08_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.4,
+        3.45
+      ],
+      "audio_ko": "audio/ko/P08.mp3"
+    },
+    {
+      "panel": 9,
+      "image": "IE_U44_P09.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "consumption"
+      ],
+      "step1": "샤워를 짧게 했더니, 하루에 쓰는 물 consumption이 확 줄었어요!",
+      "step2": "샤워를 짧게 했더니, 하루에 쓰는 물 ( c__________ )이 확 줄었어요!",
+      "step3": "Shorter showers have really cut our water consumption!",
+      "tone": "이십 대 초반 여학생이 친구에게 달라진 결과를 보여 주며 뿌듯하게 말하듯.",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 2.69,
+      "audio_ko": "audio/ko/P09.mp3"
+    },
+    {
+      "panel": 10,
+      "image": "IE_U44_P10.png",
+      "speaker": "I3",
+      "speaker_position": "right",
+      "target_words": [
+        "greywater"
+      ],
+      "step1": "채소 씻은 물은 버리지 말고, 이 greywater로 화분에 물 주자.",
+      "step2": "채소 씻은 물은 버리지 말고, 이 ( g________ )로 화분에 물 주자.",
+      "step3": "Don't pour it away! We can reuse greywater on the plants.",
+      "tone": "이십 대 남자가 친구에게 좋은 생각이 떠올라 신나게 제안하듯.",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 3.42,
+      "audio_ko": "audio/ko/P10.mp3"
+    },
+    {
+      "panel": 11,
+      "image": "IE_U44_P11.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "efficient use"
+      ],
+      "step1": "뿌리에만 조금 줘서 버리는 물이 없어요, 이게 efficient use죠.",
+      "step2": "뿌리에만 조금 줘서 버리는 물이 없어요, 이게 ( e________ u__ )죠.",
+      "step3": "Drip by drip, nothing wasted. That's efficient use of water.",
+      "tone": "사십 대 여자 튜터가 학생들에게 작은 물방울을 가리키며 흐뭇하게 설명하듯.",
+      "audio": "audio/P11.mp3",
+      "audio_slow": "audio/P11_slow.mp3",
+      "audio_sec": 3.89,
+      "audio_ko": "audio/ko/P11.mp3"
+    },
+    {
+      "panel": 12,
+      "image": "IE_U44_P12.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "conserve"
+      ],
+      "step1": "드디어 비가 와요! 그래도 펑펑 쓰지 말고, 물을 conserve해요.",
+      "step2": "드디어 비가 와요! 그래도 펑펑 쓰지 말고, 물을 ( c_______ )해요.",
+      "step3": "It's raining at last! Still, let's keep conserving water.",
+      "tone": "이십 대 초반 여학생이 친구들에게 빗속에서 기쁘지만 다짐하듯 말하듯.",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 3.71,
+      "audio_ko": "audio/ko/P12.mp3"
+    }
+  ]
+}

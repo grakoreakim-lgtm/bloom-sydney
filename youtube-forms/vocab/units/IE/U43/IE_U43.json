@@ -1,0 +1,491 @@
+{
+  "series": "IE",
+  "unit": 43,
+  "title_ko": "식량 안보와 농업",
+  "title_en": "Food Security & Farming",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    }
+  ],
+  "ko_ipa": {
+    "fertiliser": "ˈfɜrtəˌlaɪzər"
+  },
+  "words": [
+    {
+      "word": "staple",
+      "pos": "n.",
+      "meaning_ko": "주식, 주된 식품",
+      "collocation": "a staple food",
+      "panel": 1,
+      "audio_sec": 0.89,
+      "audio": "audio/W_staple.mp3"
+    },
+    {
+      "word": "supply chain",
+      "pos": "n.",
+      "meaning_ko": "공급망",
+      "collocation": "the whole supply chain",
+      "panel": 2,
+      "audio_sec": 1.23,
+      "audio": "audio/W_supply_chain.mp3"
+    },
+    {
+      "word": "import",
+      "pos": "v.",
+      "meaning_ko": "수입하다",
+      "collocation": "import wheat and rice",
+      "panel": 2,
+      "audio_sec": 1.02,
+      "audio": "audio/W_import.mp3"
+    },
+    {
+      "word": "food miles",
+      "pos": "n.",
+      "meaning_ko": "식품 이동 거리",
+      "collocation": "cut food miles",
+      "panel": 3,
+      "audio_sec": 1.2,
+      "audio": "audio/W_food_miles.mp3"
+    },
+    {
+      "word": "food security",
+      "pos": "n.",
+      "meaning_ko": "식량 안보",
+      "collocation": "improve food security",
+      "panel": 4,
+      "audio_sec": 1.52,
+      "audio": "audio/W_food_security.mp3"
+    },
+    {
+      "word": "malnutrition",
+      "pos": "n.",
+      "meaning_ko": "영양실조",
+      "collocation": "suffer from malnutrition",
+      "panel": 5,
+      "audio_sec": 1.33,
+      "audio": "audio/W_malnutrition.mp3"
+    },
+    {
+      "word": "drought",
+      "pos": "n.",
+      "meaning_ko": "가뭄",
+      "collocation": "a severe drought",
+      "panel": 6,
+      "audio_sec": 0.91,
+      "audio": "audio/W_drought.mp3"
+    },
+    {
+      "word": "irrigation",
+      "pos": "n.",
+      "meaning_ko": "관개, 물 대기",
+      "collocation": "an irrigation system",
+      "panel": 6,
+      "audio_sec": 1.25,
+      "audio": "audio/W_irrigation.mp3"
+    },
+    {
+      "word": "fertiliser",
+      "pos": "n.",
+      "meaning_ko": "비료",
+      "collocation": "spread fertiliser",
+      "panel": 7,
+      "audio_sec": 1.12,
+      "audio": "audio/W_fertiliser.mp3"
+    },
+    {
+      "word": "pesticide",
+      "pos": "n.",
+      "meaning_ko": "살충제, 농약",
+      "collocation": "use pesticide",
+      "panel": 7,
+      "audio_sec": 1.04,
+      "audio": "audio/W_pesticide.mp3"
+    },
+    {
+      "word": "organic farming",
+      "pos": "n.",
+      "meaning_ko": "유기농업",
+      "collocation": "support organic farming",
+      "panel": 8,
+      "audio_sec": 1.46,
+      "audio": "audio/W_organic_farming.mp3"
+    },
+    {
+      "word": "genetically modified",
+      "pos": "adj.",
+      "meaning_ko": "유전자 변형의",
+      "collocation": "genetically modified crops",
+      "panel": 9,
+      "audio_sec": 1.75,
+      "audio": "audio/W_genetically_modified.mp3"
+    },
+    {
+      "word": "crop yield",
+      "pos": "n.",
+      "meaning_ko": "작물 수확량",
+      "collocation": "increase crop yields",
+      "panel": 10,
+      "audio_sec": 1.15,
+      "audio": "audio/W_crop_yield.mp3"
+    },
+    {
+      "word": "livestock",
+      "pos": "n.",
+      "meaning_ko": "가축",
+      "collocation": "keep livestock",
+      "panel": 10,
+      "audio_sec": 1.07,
+      "audio": "audio/W_livestock.mp3"
+    },
+    {
+      "word": "food waste",
+      "pos": "n.",
+      "meaning_ko": "음식물 낭비, 쓰레기",
+      "collocation": "reduce food waste",
+      "panel": 11,
+      "audio_sec": 0.99,
+      "audio": "audio/W_food_waste.mp3"
+    },
+    {
+      "word": "self-sufficiency",
+      "pos": "n.",
+      "meaning_ko": "자급자족",
+      "collocation": "achieve self-sufficiency",
+      "panel": 12,
+      "audio_sec": 1.59,
+      "audio": "audio/W_self-sufficiency.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U43_P01.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "staple"
+      ],
+      "step1": "큰일 났어, 쌀도 빵도, 매일 먹는 staple이 하나도 없어!",
+      "step2": "큰일 났어, 쌀도 빵도, 매일 먹는 ( s_____ )이 하나도 없어!",
+      "step3": "No rice, no bread! Every staple food has sold out.",
+      "tone": "이십 대 남자가 친구에게 텅 빈 진열대를 보고 당황해서 말하듯.",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 3.89,
+      "audio_ko": "audio/ko/P01.mp3"
+    },
+    {
+      "panel": 2,
+      "image": "IE_U43_P02.png",
+      "speaker": [
+        "I2",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "supply chain",
+        "import"
+      ],
+      "step1": [
+        "항구가 막혀서, 농장에서 가게까지 오는 supply chain이 끊겼어요.",
+        "쌀도 밀도 전부 외국에서 import해 오니까, 배가 못 오면 끝이네요."
+      ],
+      "step2": [
+        "항구가 막혀서, 농장에서 가게까지 오는 ( s_____ c____ )이 끊겼어요.",
+        "쌀도 밀도 전부 외국에서 ( i_____ )해 오니까, 배가 못 오면 끝이네요."
+      ],
+      "step3": [
+        "The port is shut, so the whole supply chain has broken down.",
+        "We import wheat and rice, so no ships means no food."
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 학생들에게 멈춘 항구를 보며 침착하게 설명하듯.",
+        "이십 대 초반 여학생이 선생님께 이제야 이유를 깨닫고 걱정스럽게 말하듯."
+      ],
+      "audio": [
+        "audio/P02_a.mp3",
+        "audio/P02_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P02_a_slow.mp3",
+        "audio/P02_b_slow.mp3"
+      ],
+      "audio_sec": [
+        4.0,
+        3.27
+      ],
+      "audio_ko": "audio/ko/P02.mp3"
+    },
+    {
+      "panel": 3,
+      "image": "IE_U43_P03.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "food miles"
+      ],
+      "step1": "이 토마토, 지구 반 바퀴를 날아왔대, food miles가 어마어마하네!",
+      "step2": "이 토마토, 지구 반 바퀴를 날아왔대, ( f___ m____ )가 어마어마하네!",
+      "step3": "Flown halfway round the world! Think of the food miles.",
+      "tone": "이십 대 남자가 친구에게 토마토 하나를 들고 어이없어서 말하듯.",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 3.32,
+      "audio_ko": "audio/ko/P03.mp3"
+    },
+    {
+      "panel": 4,
+      "image": "IE_U43_P04.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "food security"
+      ],
+      "step1": "누구나 언제든 굶지 않고 먹을 수 있는 게 food security예요.",
+      "step2": "누구나 언제든 굶지 않고 먹을 수 있는 게 ( f___ s_______ )예요.",
+      "step3": "Everyone fed, every day: that's what food security means.",
+      "tone": "사십 대 여자 튜터가 학생들에게 중요한 이야기를 따뜻하고 또렷하게 말하듯.",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 3.89,
+      "audio_ko": "audio/ko/P04.mp3"
+    },
+    {
+      "panel": 5,
+      "image": "IE_U43_P05.png",
+      "speaker": "I1",
+      "speaker_position": "right",
+      "target_words": [
+        "malnutrition"
+      ],
+      "step1": "저분은 몇 달째 빵만 드셔서 malnutrition이래요, 기운이 없대요.",
+      "step2": "저분은 몇 달째 빵만 드셔서 ( m___________ )이래요, 기운이 없대요.",
+      "step3": "Only bread for months! He's suffering from malnutrition.",
+      "tone": "이십 대 초반 여학생이 친구에게 목소리를 낮추고 안타깝게 말하듯.",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 3.27,
+      "audio_ko": "audio/ko/P05.mp3"
+    },
+    {
+      "panel": 6,
+      "image": "IE_U43_P06.png",
+      "speaker": [
+        "I3",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "drought",
+        "irrigation"
+      ],
+      "step1": [
+        "석 달째 비가 안 와서 땅이 갈라졌어, 이번 drought 진짜 심하다!",
+        "그래서 강물을 밭까지 끌어오는 irrigation 시설을 만들었어요."
+      ],
+      "step2": [
+        "석 달째 비가 안 와서 땅이 갈라졌어, 이번 ( d______ ) 진짜 심하다!",
+        "그래서 강물을 밭까지 끌어오는 ( i_________ ) 시설을 만들었어요."
+      ],
+      "step3": [
+        "Three months without rain! This is a severe drought.",
+        "So they built an irrigation system to water the fields."
+      ],
+      "tone": [
+        "이십 대 남자가 친구에게 갈라진 밭을 내려다보며 놀라서 말하듯.",
+        "사십 대 여자 튜터가 학생에게 새 물길을 가리키며 차분하게 설명하듯."
+      ],
+      "audio": [
+        "audio/P06_a.mp3",
+        "audio/P06_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P06_a_slow.mp3",
+        "audio/P06_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.08,
+        3.13
+      ],
+      "audio_ko": "audio/ko/P06.mp3"
+    },
+    {
+      "panel": 7,
+      "image": "IE_U43_P07.png",
+      "speaker": [
+        "I3",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "fertiliser",
+        "pesticide"
+      ],
+      "step1": [
+        "잎이 누렇게 떴네, 영양분 좀 먹게 fertiliser를 뿌려 주자.",
+        "잠깐만요, 벌레가 잎을 다 갉아먹어요, pesticide를 뿌려야 할까요?"
+      ],
+      "step2": [
+        "잎이 누렇게 떴네, 영양분 좀 먹게 ( f_________ )를 뿌려 주자.",
+        "잠깐만요, 벌레가 잎을 다 갉아먹어요, ( p________ )를 뿌려야 할까요?"
+      ],
+      "step3": [
+        "These leaves are yellow. Let's spread some fertiliser.",
+        "Bugs are eating the leaves! Should we use pesticide?"
+      ],
+      "tone": [
+        "이십 대 남자가 친구에게 시든 잎을 살펴보고 다정하게 제안하듯.",
+        "이십 대 초반 여학생이 친구에게 벌레를 발견하고 다급하게 묻듯."
+      ],
+      "audio": [
+        "audio/P07_a.mp3",
+        "audio/P07_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P07_a_slow.mp3",
+        "audio/P07_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.29,
+        2.93
+      ],
+      "audio_ko": "audio/ko/P07.mp3"
+    },
+    {
+      "panel": 8,
+      "image": "IE_U43_P08.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "organic farming"
+      ],
+      "step1": "농약 대신 무당벌레가 벌레를 잡는 organic farming도 있어요.",
+      "step2": "농약 대신 무당벌레가 벌레를 잡는 ( o______ f______ )도 있어요.",
+      "step3": "In organic farming, ladybirds can do the job of sprays.",
+      "tone": "사십 대 여자 튜터가 학생들에게 재미있는 비밀을 알려 주듯 부드럽게.",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 3.55,
+      "audio_ko": "audio/ko/P08.mp3"
+    },
+    {
+      "panel": 9,
+      "image": "IE_U43_P09.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "genetically modified"
+      ],
+      "step1": "가뭄에 강하게 바꾼 genetically modified 옥수수래요!",
+      "step2": "가뭄에 강하게 바꾼 ( g__________ m_______ ) 옥수수래요!",
+      "step3": "This genetically modified corn can survive a dry summer.",
+      "tone": "이십 대 초반 여학생이 친구에게 온실 속 옥수수를 보고 신기해서 말하듯.",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 3.24,
+      "audio_ko": "audio/ko/P09.mp3"
+    },
+    {
+      "panel": 10,
+      "image": "IE_U43_P10.png",
+      "speaker": [
+        "I1",
+        "I3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "crop yield",
+        "livestock"
+      ],
+      "step1": [
+        "우와, 감자를 작년보다 두 배나 캤어요, crop yield가 대단해요!",
+        "소에 돼지에 염소까지, 이 농장은 livestock도 진짜 많이 키우네!"
+      ],
+      "step2": [
+        "우와, 감자를 작년보다 두 배나 캤어요, ( c___ y____ )가 대단해요!",
+        "소에 돼지에 염소까지, 이 농장은 ( l________ )도 진짜 많이 키우네!"
+      ],
+      "step3": [
+        "Twice as many potatoes! The crop yield has doubled.",
+        "Cows, pigs and goats! They keep a lot of livestock too."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 친구에게 산더미 같은 감자를 보고 기뻐서 말하듯.",
+        "이십 대 남자가 친구에게 동물들을 둘러보며 신나서 말하듯."
+      ],
+      "audio": [
+        "audio/P10_a.mp3",
+        "audio/P10_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P10_a_slow.mp3",
+        "audio/P10_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.34,
+        4.15
+      ],
+      "audio_ko": "audio/ko/P10.mp3"
+    },
+    {
+      "panel": 11,
+      "image": "IE_U43_P11.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "food waste"
+      ],
+      "step1": "어머, 못생겼다고 멀쩡한 당근을 버리다니, food waste가 심하네요!",
+      "step2": "어머, 못생겼다고 멀쩡한 당근을 버리다니, ( f___ w____ )가 심하네요!",
+      "step3": "Good carrots binned for looking odd? That's pure food waste!",
+      "tone": "이십 대 초반 여학생이 친구에게 버려진 당근을 보고 속상해서 말하듯.",
+      "audio": "audio/P11.mp3",
+      "audio_slow": "audio/P11_slow.mp3",
+      "audio_sec": 3.58,
+      "audio_ko": "audio/ko/P11.mp3"
+    },
+    {
+      "panel": 12,
+      "image": "IE_U43_P12.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "self-sufficiency"
+      ],
+      "step1": "이제 먹을 건 우리가 다 길러요, 이게 self-sufficiency죠.",
+      "step2": "이제 먹을 건 우리가 다 길러요, 이게 ( s_______________ )죠.",
+      "step3": "We grow all our own food now. That's self-sufficiency.",
+      "tone": "사십 대 여자 튜터가 학생들에게 풍성한 식탁을 보며 뿌듯하게 마무리하듯.",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 3.27,
+      "audio_ko": "audio/ko/P12.mp3"
+    }
+  ]
+}

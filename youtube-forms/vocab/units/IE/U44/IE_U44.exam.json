@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U44",
+  "lines": [
+    {
+      "word": "water scarcity",
+      "panel": 7,
+      "skill": "Writing Task 2",
+      "en": "Water scarcity is likely to become a serious problem in many growing cities.",
+      "ko": "물 부족은 성장하는 많은 도시에서 심각한 문제가 될 가능성이 크다."
+    },
+    {
+      "word": "consumption",
+      "panel": 9,
+      "skill": "Writing Task 1",
+      "en": "Water consumption in agriculture rose steadily, while household use remained stable.",
+      "ko": "농업용 물 소비량은 꾸준히 늘었지만 가정용은 그대로였다."
+    },
+    {
+      "word": "conserve",
+      "panel": 12,
+      "skill": "Speaking Part 3",
+      "en": "People would conserve more water if they had to pay for every litre.",
+      "ko": "1리터마다 돈을 내야 한다면 사람들이 물을 더 아껴 쓸 거예요."
+    },
+    {
+      "word": "tap water",
+      "panel": 1,
+      "skill": "Speaking Part 1",
+      "en": "I usually drink tap water at home because it's clean and costs very little.",
+      "ko": "깨끗하고 값도 아주 싸서 집에서는 주로 수돗물을 마셔요."
+    }
+  ]
+}

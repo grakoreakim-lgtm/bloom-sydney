@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 7,
+    "line": "시에서 받은 돈인데, 나중에 갚지 않아도 돼요. 영어로는?",
+    "ask": "loan일까요? grant일까요?",
+    "answer": "grant",
+    "cards": [
+      {
+        "word": "grant",
+        "meaning": "보조금, 지원금",
+        "nuance": "갚지 않아도 되는 돈"
+      },
+      {
+        "word": "loan",
+        "meaning": "대출, 빌린 돈",
+        "nuance": "나중에 꼭 갚아야 하는 돈"
+      }
+    ],
+    "audio": {
+      "loan": "audio/W_loan.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

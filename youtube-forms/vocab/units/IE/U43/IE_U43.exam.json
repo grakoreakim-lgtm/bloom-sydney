@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U43",
+  "lines": [
+    {
+      "word": "food security",
+      "panel": 4,
+      "skill": "Writing Task 2",
+      "en": "Governments should invest in local farming to strengthen national food security.",
+      "ko": "정부는 식량 안보를 강화하기 위해 지역 농업에 투자해야 한다."
+    },
+    {
+      "word": "import",
+      "panel": 2,
+      "skill": "Writing Task 1",
+      "en": "The country imported twice as much wheat in 2020 as it did in 2000.",
+      "ko": "이 나라는 2020년에 2000년의 두 배나 되는 밀을 수입했다."
+    },
+    {
+      "word": "food waste",
+      "panel": 11,
+      "skill": "Writing Task 2",
+      "en": "Supermarkets could reduce food waste by donating unsold products to local charities.",
+      "ko": "슈퍼마켓은 안 팔린 식품을 기부해 음식물 쓰레기를 줄일 수 있다."
+    },
+    {
+      "word": "staple",
+      "panel": 1,
+      "skill": "Speaking Part 1",
+      "en": "Rice is a staple in my family, so we eat it almost every day.",
+      "ko": "쌀은 우리 집 주식이라 거의 매일 먹어요."
+    }
+  ]
+}
