@@ -25,8 +25,8 @@ const ALLOWED = ['wren', 'testhub', 'en'];
     try {
       if (!ALLOWED.includes(m.channel)) throw new Error(`channel ${m.channel} not allowed`);
       if (!fs.existsSync(video)) throw new Error('mp4 missing');
-      // owner 2026-12-25: public Wren videos go up private and open by themselves near the planned time (publish-spread.js)
-      const publishAt = m.channel === 'wren' && m.privacy !== 'unlisted' ? spreadPublishAt(slug) : null;
+      // owner 2026-12-25: public videos (Wren, Mockday, Copy My Screen) go up private and open by themselves near the planned time (publish-spread.js)
+      const publishAt = m.privacy !== 'unlisted' ? spreadPublishAt(slug) : null;
       const r = await upload(m.channel, { title: m.title, description: m.description, tags: m.tags || [], categoryId: m.categoryId || '27', defaultLanguage: m.lang || 'en', ...(publishAt ? { publishAt } : {}) },
         video, m.thumb ? path.join(dir, m.thumb) : null, { publishNow: !publishAt, privacy: m.privacy === 'unlisted' ? 'unlisted' : undefined, madeForKids: Boolean(m.madeForKids), expectChannel: cfg.channelIds?.[m.channel] });
       if (m.srt && fs.existsSync(path.join(dir, m.srt)) && !r.duplicate) {

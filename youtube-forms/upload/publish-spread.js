@@ -1,4 +1,4 @@
-// Public Wren videos open at a planned time plus a random -30…+30 minutes (owner 2026-12-25), not all at the upload minute.
+// Public explainer-upload videos (Wren, Mockday, Copy My Screen) open at a planned time plus a random -30…+30 minutes (owner 2026-12-25), not all at the upload minute.
 // The offset comes from the slug, so a re-run on the same day gives the same time. A time already past, or less than
 // LEAD_MIN away, moves later — never earlier, never "public now".
 const crypto = require('crypto');
