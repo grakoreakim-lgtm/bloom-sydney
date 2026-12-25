@@ -1,0 +1,488 @@
+{
+  "series": "IE",
+  "unit": 42,
+  "title_ko": "가족 구조의 변화",
+  "title_en": "Changing Families",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    }
+  ],
+  "words": [
+    {
+      "word": "extended family",
+      "pos": "n.",
+      "meaning_ko": "대가족",
+      "collocation": "live in an extended family",
+      "panel": 1,
+      "audio_sec": 1.23,
+      "audio": "audio/W_extended_family.mp3"
+    },
+    {
+      "word": "nuclear family",
+      "pos": "n.",
+      "meaning_ko": "핵가족",
+      "collocation": "a typical nuclear family",
+      "panel": 2,
+      "audio_sec": 1.28,
+      "audio": "audio/W_nuclear_family.mp3"
+    },
+    {
+      "word": "household",
+      "pos": "n.",
+      "meaning_ko": "가구, 한집 식구",
+      "collocation": "a single-person household",
+      "panel": 3,
+      "audio_sec": 1.04,
+      "audio": "audio/W_household.mp3"
+    },
+    {
+      "word": "breadwinner",
+      "pos": "n.",
+      "meaning_ko": "집안의 생계 책임자",
+      "collocation": "the main breadwinner",
+      "panel": 4,
+      "audio_sec": 1.15,
+      "audio": "audio/W_breadwinner.mp3"
+    },
+    {
+      "word": "dual-income",
+      "pos": "adj.",
+      "meaning_ko": "맞벌이의",
+      "collocation": "a dual-income couple",
+      "panel": 4,
+      "audio_sec": 1.28,
+      "audio": "audio/W_dual-income.mp3"
+    },
+    {
+      "word": "work commitments",
+      "pos": "n.",
+      "meaning_ko": "업무상 맡은 일들",
+      "collocation": "have work commitments",
+      "panel": 5,
+      "audio_sec": 1.52,
+      "audio": "audio/W_work_commitments.mp3"
+    },
+    {
+      "word": "childcare",
+      "pos": "n.",
+      "meaning_ko": "보육, 아이 돌봄",
+      "collocation": "affordable childcare",
+      "panel": 5,
+      "audio_sec": 1.04,
+      "audio": "audio/W_childcare.mp3"
+    },
+    {
+      "word": "parenting",
+      "pos": "n.",
+      "meaning_ko": "육아",
+      "collocation": "parenting skills",
+      "panel": 6,
+      "audio_sec": 1.33,
+      "audio": "audio/W_parenting.mp3"
+    },
+    {
+      "word": "birth rate",
+      "pos": "n.",
+      "meaning_ko": "출생률",
+      "collocation": "a falling birth rate",
+      "panel": 7,
+      "audio_sec": 0.91,
+      "audio": "audio/W_birth_rate.mp3"
+    },
+    {
+      "word": "fertility",
+      "pos": "n.",
+      "meaning_ko": "가임력, 생식력",
+      "collocation": "a fertility test",
+      "panel": 7,
+      "audio_sec": 1.15,
+      "audio": "audio/W_fertility.mp3"
+    },
+    {
+      "word": "single-parent",
+      "pos": "adj.",
+      "meaning_ko": "한부모의",
+      "collocation": "a single-parent family",
+      "panel": 8,
+      "audio_sec": 1.23,
+      "audio": "audio/W_single-parent.mp3"
+    },
+    {
+      "word": "cohabit",
+      "pos": "v.",
+      "meaning_ko": "동거하다",
+      "collocation": "cohabit before marriage",
+      "panel": 9,
+      "audio_sec": 1.25,
+      "audio": "audio/W_cohabit.mp3"
+    },
+    {
+      "word": "divorce rate",
+      "pos": "n.",
+      "meaning_ko": "이혼율",
+      "collocation": "a rising divorce rate",
+      "panel": 10,
+      "audio_sec": 1.12,
+      "audio": "audio/W_divorce_rate.mp3"
+    },
+    {
+      "word": "elderly care",
+      "pos": "n.",
+      "meaning_ko": "노인 돌봄",
+      "collocation": "provide elderly care",
+      "panel": 11,
+      "audio_sec": 1.44,
+      "audio": "audio/W_elderly_care.mp3"
+    },
+    {
+      "word": "generational",
+      "pos": "adj.",
+      "meaning_ko": "세대 간의",
+      "collocation": "generational differences",
+      "panel": 11,
+      "audio_sec": 1.33,
+      "audio": "audio/W_generational.mp3"
+    },
+    {
+      "word": "family values",
+      "pos": "n.",
+      "meaning_ko": "가족의 가치",
+      "collocation": "traditional family values",
+      "panel": 12,
+      "audio_sec": 1.38,
+      "audio": "audio/W_family_values.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U42_P01.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "extended family"
+      ],
+      "step1": "삼촌, 사촌까지 열둘이 한집에 살다니, extended family네요!",
+      "step2": "삼촌, 사촌까지 열둘이 한집에 살다니, ( e_______ f_____ )네요!",
+      "step3": "Twelve people in one house! What a big extended family.",
+      "tone": "이십 대 초반 여학생이 친구에게 옛날 사진을 보며 신기해서 말하듯.",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 3.53,
+      "audio_ko": "audio/ko/P01.mp3"
+    },
+    {
+      "panel": 2,
+      "image": "IE_U42_P02.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "nuclear family"
+      ],
+      "step1": "요즘은 엄마, 아빠, 아이 하나, 이런 nuclear family가 많지.",
+      "step2": "요즘은 엄마, 아빠, 아이 하나, 이런 ( n______ f_____ )가 많지.",
+      "step3": "Now it's mostly parents and one child, a nuclear family.",
+      "tone": "이십 대 남자가 친구에게 사진과 창문을 비교하며 편하게 말하듯.",
+      "audio": "audio/P02.mp3",
+      "audio_slow": "audio/P02_slow.mp3",
+      "audio_sec": 3.79,
+      "audio_ko": "audio/ko/P02.mp3"
+    },
+    {
+      "panel": 3,
+      "image": "IE_U42_P03.png",
+      "speaker": "I2",
+      "speaker_position": "right",
+      "target_words": [
+        "household"
+      ],
+      "step1": "혼자 사는 할아버지 집도 똑같이 household 하나로 쳐요.",
+      "step2": "혼자 사는 할아버지 집도 똑같이 ( h________ ) 하나로 쳐요.",
+      "step3": "A man living alone still counts as one household.",
+      "tone": "사십 대 여자 튜터가 학생에게 집을 세는 법을 다정하게 알려 주듯.",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 2.93,
+      "audio_ko": "audio/ko/P03.mp3"
+    },
+    {
+      "panel": 4,
+      "image": "IE_U42_P04.png",
+      "speaker": [
+        "I2",
+        "I3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "breadwinner",
+        "dual-income"
+      ],
+      "step1": [
+        "옛날엔 아빠가 혼자 벌어 온 식구를 먹이는 breadwinner였죠.",
+        "요즘은 엄마도 아빠도 다 출근하는 dual-income 집이 많아."
+      ],
+      "step2": [
+        "옛날엔 아빠가 혼자 벌어 온 식구를 먹이는 ( b__________ )였죠.",
+        "요즘은 엄마도 아빠도 다 출근하는 ( d__________ ) 집이 많아."
+      ],
+      "step3": [
+        "Dad used to be the only breadwinner in many homes.",
+        "Now both parents work. Dual-income couples are common."
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 학생들에게 옛 그림을 보며 차분하게 설명하듯.",
+        "이십 대 남자가 친구에게 바쁜 부부를 보며 고개를 끄덕이듯 말하듯."
+      ],
+      "audio": [
+        "audio/P04_a.mp3",
+        "audio/P04_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P04_a_slow.mp3",
+        "audio/P04_b_slow.mp3"
+      ],
+      "audio_sec": [
+        2.59,
+        3.34
+      ],
+      "audio_ko": "audio/ko/P04.mp3"
+    },
+    {
+      "panel": 5,
+      "image": "IE_U42_P05.png",
+      "speaker": [
+        "I1",
+        "I3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "work commitments",
+        "childcare"
+      ],
+      "step1": [
+        "회의에 출장까지, work commitments가 많아서 또 늦는대요.",
+        "그동안 아기 봐 줄 사람이 없으니, childcare가 제일 걱정이겠다."
+      ],
+      "step2": [
+        "회의에 출장까지, ( w___ c__________ )가 많아서 또 늦는대요.",
+        "그동안 아기 봐 줄 사람이 없으니, ( c________ )가 제일 걱정이겠다."
+      ],
+      "step3": [
+        "Meetings, trips! Their work commitments keep them busy.",
+        "Who will watch the baby? Good childcare is hard to find."
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 친구에게 바쁜 부부를 안쓰러워하며 말하듯.",
+        "이십 대 남자가 친구에게 아기를 보며 걱정스럽게 말하듯."
+      ],
+      "audio": [
+        "audio/P05_a.mp3",
+        "audio/P05_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P05_a_slow.mp3",
+        "audio/P05_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.66,
+        3.6
+      ],
+      "audio_ko": "audio/ko/P05.mp3"
+    },
+    {
+      "panel": 6,
+      "image": "IE_U42_P06.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "parenting"
+      ],
+      "step1": "먹이고, 씻기고, 재우고, 휴, parenting은 정말 끝이 없구나!",
+      "step2": "먹이고, 씻기고, 재우고, 휴, ( p________ )은 정말 끝이 없구나!",
+      "step3": "Feed, wash, sleep, repeat! Parenting never stops.",
+      "tone": "이십 대 남자가 아기를 하루 봐 주고 녹초가 되어 혼잣말하듯.",
+      "audio": "audio/P06.mp3",
+      "audio_slow": "audio/P06_slow.mp3",
+      "audio_sec": 4.0,
+      "audio_ko": "audio/ko/P06.mp3"
+    },
+    {
+      "panel": 7,
+      "image": "IE_U42_P07.png",
+      "speaker": [
+        "I2",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "birth rate",
+        "fertility"
+      ],
+      "step1": [
+        "태어나는 아기가 해마다 줄어서 birth rate가 뚝 떨어졌어요.",
+        "저 부부는 아기를 갖고 싶어서 fertility 검사를 받는대요."
+      ],
+      "step2": [
+        "태어나는 아기가 해마다 줄어서 ( b____ r___ )가 뚝 떨어졌어요.",
+        "저 부부는 아기를 갖고 싶어서 ( f________ ) 검사를 받는대요."
+      ],
+      "step3": [
+        "Fewer babies are born now. The birth rate is falling.",
+        "They hope for a baby, so they're having a fertility test."
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 학생에게 빈 아기 침대를 보며 진지하게 설명하듯.",
+        "이십 대 초반 여학생이 선생님께 조심스럽고 따뜻하게 말하듯."
+      ],
+      "audio": [
+        "audio/P07_a.mp3",
+        "audio/P07_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P07_a_slow.mp3",
+        "audio/P07_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.16,
+        2.9
+      ],
+      "audio_ko": "audio/ko/P07.mp3"
+    },
+    {
+      "panel": 8,
+      "image": "IE_U42_P08.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "single-parent"
+      ],
+      "step1": "엄마 혼자 일하면서 아이 둘을 키우는 single-parent 가정이에요.",
+      "step2": "엄마 혼자 일하면서 아이 둘을 키우는 ( s____________ ) 가정이에요.",
+      "step3": "She brings up two kids alone in a single-parent family.",
+      "tone": "이십 대 초반 여학생이 친구에게 이웃을 소개하며 존경스럽게 말하듯.",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 3.0,
+      "audio_ko": "audio/ko/P08.mp3"
+    },
+    {
+      "panel": 9,
+      "image": "IE_U42_P09.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "cohabit"
+      ],
+      "step1": "저 둘은 결혼은 안 했지만, 한집에 살면서 cohabit하는 사이야.",
+      "step2": "저 둘은 결혼은 안 했지만, 한집에 살면서 ( c______ )하는 사이야.",
+      "step3": "They aren't married, but they cohabit happily.",
+      "tone": "이십 대 남자가 친구에게 새 이웃을 편하게 소개하듯.",
+      "audio": "audio/P09.mp3",
+      "audio_slow": "audio/P09_slow.mp3",
+      "audio_sec": 2.59,
+      "audio_ko": "audio/ko/P09.mp3"
+    },
+    {
+      "panel": 10,
+      "image": "IE_U42_P10.png",
+      "speaker": "I2",
+      "speaker_position": "center",
+      "target_words": [
+        "divorce rate"
+      ],
+      "step1": "헤어져서 따로 사는 부부가 늘면, divorce rate도 올라가겠죠?",
+      "step2": "헤어져서 따로 사는 부부가 늘면, ( d______ r___ )도 올라가겠죠?",
+      "step3": "When more couples split up, the divorce rate rises.",
+      "tone": "사십 대 여자 튜터가 학생에게 통계의 뜻을 담담하게 짚어 주듯.",
+      "audio": "audio/P10.mp3",
+      "audio_slow": "audio/P10_slow.mp3",
+      "audio_sec": 3.55,
+      "audio_ko": "audio/ko/P10.mp3"
+    },
+    {
+      "panel": 11,
+      "image": "IE_U42_P11.png",
+      "speaker": [
+        "I1",
+        "I3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "elderly care",
+        "generational"
+      ],
+      "step1": [
+        "할머니 식사에 약까지, elderly care는 매일 손이 많이 가네요.",
+        "할머니는 트로트, 손자는 힙합! generational 차이가 확 나네."
+      ],
+      "step2": [
+        "할머니 식사에 약까지, ( e______ c___ )는 매일 손이 많이 가네요.",
+        "할머니는 트로트, 손자는 힙합! ( g___________ ) 차이가 확 나네."
+      ],
+      "step3": [
+        "She needs help every day. Good elderly care matters.",
+        "Old songs or hip-hop? That's a real generational gap!"
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 친구에게 정성스러운 모습을 보며 차분히 말하듯.",
+        "이십 대 남자가 친구에게 할머니와 손자를 번갈아 보며 재미있어서 말하듯."
+      ],
+      "audio": [
+        "audio/P11_a.mp3",
+        "audio/P11_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P11_a_slow.mp3",
+        "audio/P11_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.37,
+        4.34
+      ],
+      "audio_ko": "audio/ko/P11.mp3"
+    },
+    {
+      "panel": 12,
+      "image": "IE_U42_P12.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "family values"
+      ],
+      "step1": "사는 모습은 달라도 서로 아끼니까, family values는 그대로예요.",
+      "step2": "사는 모습은 달라도 서로 아끼니까, ( f_____ v_____ )는 그대로예요.",
+      "step3": "Homes may change, but our family values stay the same.",
+      "tone": "이십 대 초반 여학생이 친구들에게 하루를 돌아보며 뭉클하게 말하듯.",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 3.68,
+      "audio_ko": "audio/ko/P12.mp3"
+    }
+  ]
+}

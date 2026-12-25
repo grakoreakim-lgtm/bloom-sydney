@@ -1,0 +1,491 @@
+{
+  "series": "IE",
+  "unit": 40,
+  "title_ko": "스포츠와 국가 정체성",
+  "title_en": "Sport & National Identity",
+  "level": "B2~C1",
+  "characters": [
+    {
+      "id": "I1",
+      "name": "Harin Yoon",
+      "voice": "en-GB young adult female, earnest"
+    },
+    {
+      "id": "I2",
+      "name": "Dr. Amara Okafor",
+      "voice": "en-GB adult female, intelligent"
+    },
+    {
+      "id": "I3",
+      "name": "Sam Taylor",
+      "voice": "en-GB young adult male, passionate"
+    }
+  ],
+  "words": [
+    {
+      "word": "physical education",
+      "pos": "n.",
+      "meaning_ko": "체육",
+      "collocation": "a physical education lesson",
+      "panel": 1,
+      "audio_sec": 1.59,
+      "audio": "audio/W_physical_education.mp3"
+    },
+    {
+      "word": "grassroots",
+      "pos": "adj.",
+      "meaning_ko": "풀뿌리의, 일반인의",
+      "collocation": "grassroots sport",
+      "panel": 2,
+      "audio_sec": 1.2,
+      "audio": "audio/W_grassroots.mp3"
+    },
+    {
+      "word": "team spirit",
+      "pos": "n.",
+      "meaning_ko": "단결심, 팀워크",
+      "collocation": "show team spirit",
+      "panel": 3,
+      "audio_sec": 1.2,
+      "audio": "audio/W_team_spirit.mp3"
+    },
+    {
+      "word": "competitive",
+      "pos": "adj.",
+      "meaning_ko": "승부욕이 강한",
+      "collocation": "a competitive runner",
+      "panel": 4,
+      "audio_sec": 1.18,
+      "audio": "audio/W_competitive.mp3"
+    },
+    {
+      "word": "professional athlete",
+      "pos": "n.",
+      "meaning_ko": "프로 선수",
+      "collocation": "become a professional athlete",
+      "panel": 5,
+      "audio_sec": 1.59,
+      "audio": "audio/W_professional_athlete.mp3"
+    },
+    {
+      "word": "sponsorship",
+      "pos": "n.",
+      "meaning_ko": "후원, 협찬",
+      "collocation": "a sponsorship deal",
+      "panel": 6,
+      "audio_sec": 0.94,
+      "audio": "audio/W_sponsorship.mp3"
+    },
+    {
+      "word": "lucrative",
+      "pos": "adj.",
+      "meaning_ko": "돈이 많이 되는",
+      "collocation": "a lucrative contract",
+      "panel": 6,
+      "audio_sec": 1.23,
+      "audio": "audio/W_lucrative.mp3"
+    },
+    {
+      "word": "doping",
+      "pos": "n.",
+      "meaning_ko": "금지 약물 복용",
+      "collocation": "a doping test",
+      "panel": 7,
+      "audio_sec": 1.07,
+      "audio": "audio/W_doping.mp3"
+    },
+    {
+      "word": "performance-enhancing",
+      "pos": "adj.",
+      "meaning_ko": "경기력을 높이는",
+      "collocation": "performance-enhancing drugs",
+      "panel": 7,
+      "audio_sec": 1.38,
+      "audio": "audio/W_performance-enhancing.mp3"
+    },
+    {
+      "word": "role model",
+      "pos": "n.",
+      "meaning_ko": "본보기, 롤 모델",
+      "collocation": "a positive role model",
+      "panel": 8,
+      "audio_sec": 0.99,
+      "audio": "audio/W_role_model.mp3"
+    },
+    {
+      "word": "Olympic Games",
+      "pos": "n.",
+      "meaning_ko": "올림픽 대회",
+      "collocation": "compete in the Olympic Games",
+      "panel": 9,
+      "audio_sec": 1.44,
+      "audio": "audio/W_Olympic_Games.mp3"
+    },
+    {
+      "word": "hosting",
+      "pos": "n.",
+      "meaning_ko": "(대회) 개최",
+      "collocation": "hosting an event",
+      "panel": 9,
+      "audio_sec": 0.89,
+      "audio": "audio/W_hosting.mp3"
+    },
+    {
+      "word": "infrastructure",
+      "pos": "n.",
+      "meaning_ko": "기반 시설",
+      "collocation": "improve infrastructure",
+      "panel": 10,
+      "audio_sec": 1.12,
+      "audio": "audio/W_infrastructure.mp3"
+    },
+    {
+      "word": "investment",
+      "pos": "n.",
+      "meaning_ko": "투자",
+      "collocation": "a long-term investment",
+      "panel": 10,
+      "audio_sec": 0.99,
+      "audio": "audio/W_investment.mp3"
+    },
+    {
+      "word": "spectator",
+      "pos": "n.",
+      "meaning_ko": "관중",
+      "collocation": "thousands of spectators",
+      "panel": 11,
+      "audio_sec": 1.18,
+      "audio": "audio/W_spectator.mp3"
+    },
+    {
+      "word": "national pride",
+      "pos": "n.",
+      "meaning_ko": "국가적 자부심",
+      "collocation": "a sense of national pride",
+      "panel": 12,
+      "audio_sec": 1.49,
+      "audio": "audio/W_national_pride.mp3"
+    }
+  ],
+  "panels": [
+    {
+      "panel": 1,
+      "image": "IE_U40_P01.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "physical education"
+      ],
+      "step1": "뛰고 공 차는 physical education은 일주일에 한 번뿐이래요.",
+      "step2": "뛰고 공 차는 ( p_______ e________ )은 일주일에 한 번뿐이래요.",
+      "step3": "They only have one physical education lesson a week.",
+      "tone": "이십 대 초반 여학생이 친구에게 운동장을 보며 아쉬워서 말하듯.",
+      "audio": "audio/P01.mp3",
+      "audio_slow": "audio/P01_slow.mp3",
+      "audio_sec": 2.59,
+      "audio_ko": "audio/ko/P01.mp3"
+    },
+    {
+      "panel": 2,
+      "image": "IE_U40_P02.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "grassroots"
+      ],
+      "step1": "유명 선수는 없어도 동네 애들이 다 모인 grassroots 대회야!",
+      "step2": "유명 선수는 없어도 동네 애들이 다 모인 ( g_________ ) 대회야!",
+      "step3": "No stars here, just local kids! This is grassroots sport.",
+      "tone": "이십 대 남자가 친구에게 동네 달리기를 보며 신나고 뿌듯하게 말하듯.",
+      "audio": "audio/P02.mp3",
+      "audio_slow": "audio/P02_slow.mp3",
+      "audio_sec": 4.0,
+      "audio_ko": "audio/ko/P02.mp3"
+    },
+    {
+      "panel": 3,
+      "image": "IE_U40_P03.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "team spirit"
+      ],
+      "step1": "친구가 넘어지니까 다 같이 기다려 주네요, team spirit이 멋져요!",
+      "step2": "친구가 넘어지니까 다 같이 기다려 주네요, ( t___ s_____ )이 멋져요!",
+      "step3": "They all waited for their friend. What great team spirit!",
+      "tone": "이십 대 초반 여학생이 친구에게 아이들을 보며 감동해서 말하듯.",
+      "audio": "audio/P03.mp3",
+      "audio_slow": "audio/P03_slow.mp3",
+      "audio_sec": 3.66,
+      "audio_ko": "audio/ko/P03.mp3"
+    },
+    {
+      "panel": 4,
+      "image": "IE_U40_P04.png",
+      "speaker": "I2",
+      "speaker_position": "right",
+      "target_words": [
+        "competitive"
+      ],
+      "step1": "지기 싫어서 남들 쉴 때도 뛰네요, 참 competitive한 아이예요.",
+      "step2": "지기 싫어서 남들 쉴 때도 뛰네요, 참 ( c__________ )한 아이예요.",
+      "step3": "She hates losing, so she runs on. She's very competitive.",
+      "tone": "사십 대 여자 튜터가 학생에게 아이를 지켜보며 감탄하듯 차분하게.",
+      "audio": "audio/P04.mp3",
+      "audio_slow": "audio/P04_slow.mp3",
+      "audio_sec": 3.4,
+      "audio_ko": "audio/ko/P04.mp3"
+    },
+    {
+      "panel": 5,
+      "image": "IE_U40_P05.png",
+      "speaker": "I3",
+      "speaker_position": "left",
+      "target_words": [
+        "professional athlete"
+      ],
+      "step1": "그 꼬마가 달리기로 먹고사는 professional athlete가 됐어!",
+      "step2": "그 꼬마가 달리기로 먹고사는 ( p___________ a______ )가 됐어!",
+      "step3": "Running is her job now. She's a professional athlete!",
+      "tone": "이십 대 남자가 친구에게 어른이 된 꼬마를 알아보고 놀랍고 반가워서 말하듯.",
+      "audio": "audio/P05.mp3",
+      "audio_slow": "audio/P05_slow.mp3",
+      "audio_sec": 3.29,
+      "audio_ko": "audio/ko/P05.mp3"
+    },
+    {
+      "panel": 6,
+      "image": "IE_U40_P06.png",
+      "speaker": [
+        "I1",
+        "I3"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "sponsorship",
+        "lucrative"
+      ],
+      "step1": [
+        "회사가 신발도 주고 훈련비도 대 준대요, sponsorship을 받네요!",
+        "헐, 광고 한 편에 일 년 치 월급을 번다니, 진짜 lucrative하다!"
+      ],
+      "step2": [
+        "회사가 신발도 주고 훈련비도 대 준대요, ( s__________ )을 받네요!",
+        "헐, 광고 한 편에 일 년 치 월급을 번다니, 진짜 ( l________ )하다!"
+      ],
+      "step3": [
+        "A shoe company is paying her costs. It's a sponsorship deal.",
+        "One advert pays a year's wages? That's a lucrative deal!"
+      ],
+      "tone": [
+        "이십 대 초반 여학생이 친구에게 좋은 소식을 전하며 기뻐서 말하듯.",
+        "이십 대 남자가 친구에게 엄청난 돈을 보고 입이 떡 벌어져서 말하듯."
+      ],
+      "audio": [
+        "audio/P06_a.mp3",
+        "audio/P06_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P06_a_slow.mp3",
+        "audio/P06_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.5,
+        3.79
+      ],
+      "audio_ko": "audio/ko/P06.mp3"
+    },
+    {
+      "panel": 7,
+      "image": "IE_U40_P07.png",
+      "speaker": [
+        "I2",
+        "I1"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "doping",
+        "performance-enhancing"
+      ],
+      "step1": [
+        "저 선수는 몰래 약을 먹고 뛰다가 doping으로 걸렸어요.",
+        "억지로 힘을 키우는 performance-enhancing 약은 반칙이죠."
+      ],
+      "step2": [
+        "저 선수는 몰래 약을 먹고 뛰다가 ( d_____ )으로 걸렸어요.",
+        "억지로 힘을 키우는 ( p____________________ ) 약은 반칙이죠."
+      ],
+      "step3": [
+        "He secretly took drugs and then failed a doping test.",
+        "Performance-enhancing drugs boost your speed. It's cheating!"
+      ],
+      "tone": [
+        "사십 대 여자 튜터가 학생에게 안타까운 일을 낮은 목소리로 설명하듯.",
+        "이십 대 초반 여학생이 선생님께 옳지 않다고 단호하게 말하듯."
+      ],
+      "audio": [
+        "audio/P07_a.mp3",
+        "audio/P07_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P07_a_slow.mp3",
+        "audio/P07_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.27,
+        3.71
+      ],
+      "audio_ko": "audio/ko/P07.mp3"
+    },
+    {
+      "panel": 8,
+      "image": "IE_U40_P08.png",
+      "speaker": "I1",
+      "speaker_position": "left",
+      "target_words": [
+        "role model"
+      ],
+      "step1": "약은 딱 거절했대요, 아이들이 닮고 싶어 할 role model이죠!",
+      "step2": "약은 딱 거절했대요, 아이들이 닮고 싶어 할 ( r___ m____ )이죠!",
+      "step3": "She said no to drugs. She's a role model for these kids.",
+      "tone": "이십 대 초반 여학생이 친구에게 선수를 자랑스러워하며 말하듯.",
+      "audio": "audio/P08.mp3",
+      "audio_slow": "audio/P08_slow.mp3",
+      "audio_sec": 3.32,
+      "audio_ko": "audio/ko/P08.mp3"
+    },
+    {
+      "panel": 9,
+      "image": "IE_U40_P09.png",
+      "speaker": [
+        "I3",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "Olympic Games",
+        "hosting"
+      ],
+      "step1": [
+        "와, 사 년마다 온 세계 선수가 모이는 Olympic Games잖아!",
+        "이번엔 우리 도시가 손님을 맞아요, hosting을 맡았거든요."
+      ],
+      "step2": [
+        "와, 사 년마다 온 세계 선수가 모이는 ( O______ G____ )잖아!",
+        "이번엔 우리 도시가 손님을 맞아요, ( h______ )을 맡았거든요."
+      ],
+      "step3": [
+        "Every four years, the world meets at the Olympic Games!",
+        "This time, our city is hosting the whole event."
+      ],
+      "tone": [
+        "이십 대 남자가 친구에게 광장에 모인 선수들을 보고 가슴이 뛰어서 말하듯.",
+        "사십 대 여자 튜터가 학생들에게 도시 소식을 자랑스럽게 알려 주듯."
+      ],
+      "audio": [
+        "audio/P09_a.mp3",
+        "audio/P09_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P09_a_slow.mp3",
+        "audio/P09_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.19,
+        2.74
+      ],
+      "audio_ko": "audio/ko/P09.mp3"
+    },
+    {
+      "panel": 10,
+      "image": "IE_U40_P10.png",
+      "speaker": [
+        "I3",
+        "I2"
+      ],
+      "speaker_position": [
+        "left",
+        "right"
+      ],
+      "target_words": [
+        "infrastructure",
+        "investment"
+      ],
+      "step1": [
+        "철도에 도로에 다리까지, infrastructure를 싹 새로 깔았네!",
+        "앞날을 보고 큰돈을 들인 investment예요, 오래 잘 써야죠."
+      ],
+      "step2": [
+        "철도에 도로에 다리까지, ( i_____________ )를 싹 새로 깔았네!",
+        "앞날을 보고 큰돈을 들인 ( i_________ )예요, 오래 잘 써야죠."
+      ],
+      "step3": [
+        "New roads, a new railway! The infrastructure looks great.",
+        "It's a long-term investment, so we must use it well."
+      ],
+      "tone": [
+        "이십 대 남자가 친구에게 확 달라진 도시를 내려다보며 감탄해서 말하듯.",
+        "사십 대 여자 튜터가 학생들에게 신중하고 차분하게 일러 주듯."
+      ],
+      "audio": [
+        "audio/P10_a.mp3",
+        "audio/P10_b.mp3"
+      ],
+      "audio_slow": [
+        "audio/P10_a_slow.mp3",
+        "audio/P10_b_slow.mp3"
+      ],
+      "audio_sec": [
+        3.53,
+        3.11
+      ],
+      "audio_ko": "audio/ko/P10.mp3"
+    },
+    {
+      "panel": 11,
+      "image": "IE_U40_P11.png",
+      "speaker": "I1",
+      "speaker_position": "center",
+      "target_words": [
+        "spectator"
+      ],
+      "step1": "뛰는 선수는 차분한데, 구경하는 spectator들이 더 떨고 있어요!",
+      "step2": "뛰는 선수는 차분한데, 구경하는 ( s________ )들이 더 떨고 있어요!",
+      "step3": "The spectators look more nervous than the runners!",
+      "tone": "이십 대 초반 여학생이 친구에게 긴장되면서도 우스워서 말하듯.",
+      "audio": "audio/P11.mp3",
+      "audio_slow": "audio/P11_slow.mp3",
+      "audio_sec": 2.59,
+      "audio_ko": "audio/ko/P11.mp3"
+    },
+    {
+      "panel": 12,
+      "image": "IE_U40_P12.png",
+      "speaker": "I3",
+      "speaker_position": "center",
+      "target_words": [
+        "national pride"
+      ],
+      "step1": "이겼어! 온 나라가 어깨를 펴는 이 기분, national pride지!",
+      "step2": "이겼어! 온 나라가 어깨를 펴는 이 기분, ( n_______ p____ )지!",
+      "step3": "She won! The whole country is bursting with national pride.",
+      "tone": "이십 대 남자가 친구에게 벅차오르는 마음으로 외치듯, 그래도 편안하게.",
+      "audio": "audio/P12.mp3",
+      "audio_slow": "audio/P12_slow.mp3",
+      "audio_sec": 3.84,
+      "audio_ko": "audio/ko/P12.mp3"
+    }
+  ],
+  "ko_ipa": {
+    "doping": "ˈdoʊpɪŋ"
+  }
+}

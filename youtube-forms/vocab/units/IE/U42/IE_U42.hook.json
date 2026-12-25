@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 3,
+    "line": "건물이 아니라, 한집에 사는 사람들을 하나로 묶어 세는 말이에요. 영어로는?",
+    "ask": "house일까요? household일까요?",
+    "answer": "household",
+    "cards": [
+      {
+        "word": "household",
+        "meaning": "가구, 한집 식구",
+        "nuance": "한집 사람들을 하나로 셀 때"
+      },
+      {
+        "word": "house",
+        "meaning": "집, 주택",
+        "nuance": "사람이 사는 건물을 말할 때"
+      }
+    ],
+    "audio": {
+      "house": "audio/W_house.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

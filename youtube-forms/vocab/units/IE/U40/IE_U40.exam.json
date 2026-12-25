@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U40",
+  "lines": [
+    {
+      "word": "infrastructure",
+      "panel": 10,
+      "skill": "Writing Task 2",
+      "en": "Money spent on major sporting events could be better used to improve public infrastructure.",
+      "ko": "큰 스포츠 행사 비용은 공공 기반 시설에 쓰는 편이 나을 수 있다."
+    },
+    {
+      "word": "role model",
+      "panel": 8,
+      "skill": "Speaking Part 3",
+      "en": "Famous athletes should remember that they are role models for their young fans.",
+      "ko": "유명한 선수들은 자신이 어린 팬들의 본보기라는 걸 기억해야 해요."
+    },
+    {
+      "word": "spectator",
+      "panel": 11,
+      "skill": "Speaking Part 2",
+      "en": "There were thousands of spectators, and the atmosphere in the stadium was incredible.",
+      "ko": "관중이 수천 명이었고, 경기장 분위기가 정말 대단했어요."
+    },
+    {
+      "word": "national pride",
+      "panel": 12,
+      "skill": "Writing Task 2",
+      "en": "Winning an international competition can create a strong sense of national pride.",
+      "ko": "국제 대회에서 우승하면 강한 국가적 자부심이 생길 수 있다."
+    }
+  ]
+}

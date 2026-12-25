@@ -1,0 +1,24 @@
+{
+  "ko": {
+    "panel": 11,
+    "line": "경기장에서 선수들이 뛰는 모습을 구경하는 사람들이에요. 영어로는?",
+    "ask": "audience일까요? spectator일까요?",
+    "answer": "spectator",
+    "cards": [
+      {
+        "word": "spectator",
+        "meaning": "관중",
+        "nuance": "스포츠 경기를 구경할 때"
+      },
+      {
+        "word": "audience",
+        "meaning": "청중, 관객",
+        "nuance": "공연이나 강연을 볼 때"
+      }
+    ],
+    "audio": {
+      "audience": "audio/W_audience.mp3"
+    },
+    "more": "오늘 단어 16개도 이렇게 상황으로 익혀요!"
+  }
+}

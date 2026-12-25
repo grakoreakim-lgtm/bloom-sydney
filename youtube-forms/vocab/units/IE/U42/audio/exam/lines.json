@@ -1,0 +1,22 @@
+{
+  "E1": {
+    "text": "The birth rate fell steadily over the period, while life expectancy rose.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 4.49
+  },
+  "E2": {
+    "text": "The proportion of single-person households rose gradually over the twenty-year period.",
+    "voice": "en-GB-Chirp3-HD-Vindemiatrix",
+    "sec": 4.44
+  },
+  "E3": {
+    "text": "Affordable childcare would allow more parents to return to full-time work.",
+    "voice": "en-GB-Chirp3-HD-Fenrir",
+    "sec": 3.63
+  },
+  "E4": {
+    "text": "I grew up in an extended family, so our house was always lively.",
+    "voice": "en-GB-Chirp3-HD-Erinome",
+    "sec": 3.84
+  }
+}

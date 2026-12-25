@@ -1,0 +1,33 @@
+{
+  "unit": "IE_U42",
+  "lines": [
+    {
+      "word": "birth rate",
+      "panel": 7,
+      "skill": "Writing Task 1",
+      "en": "The birth rate fell steadily over the period, while life expectancy rose.",
+      "ko": "이 기간에 출생률은 꾸준히 떨어진 반면 기대 수명은 늘었다."
+    },
+    {
+      "word": "household",
+      "panel": 3,
+      "skill": "Writing Task 1",
+      "en": "The proportion of single-person households rose gradually over the twenty-year period.",
+      "ko": "1인 가구의 비율은 20년에 걸쳐 서서히 늘었다."
+    },
+    {
+      "word": "childcare",
+      "panel": 5,
+      "skill": "Writing Task 2",
+      "en": "Affordable childcare would allow more parents to return to full-time work.",
+      "ko": "보육비 부담이 적으면 더 많은 부모가 전일제 일로 돌아갈 수 있다."
+    },
+    {
+      "word": "extended family",
+      "panel": 1,
+      "skill": "Speaking Part 1",
+      "en": "I grew up in an extended family, so our house was always lively.",
+      "ko": "저는 대가족 속에서 자라서 집이 늘 북적북적했어요."
+    }
+  ]
+}
