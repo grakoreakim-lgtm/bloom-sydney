@@ -12,7 +12,7 @@ const path = require('path');
 const GUESS = 1.2;                 // seconds of "what could it mean?" before the meaning box
 const HOOK_MAX = 8, END_SEC = 5.5;
 const TITLE_MAX = 45;
-const LEN = [225, 270];            // wanted length of the whole video, seconds
+const LEN = [225, 300];            // wanted length of the whole video, seconds
 const clipOf = (i) => `audio/exam/E${i + 1}.mp3`;
 
 function readExam(unitDir, id) {
@@ -30,6 +30,7 @@ function titleOf({ EXAM, U, T, S }) {
   return long.length <= TITLE_MAX ? long : T('sfTitleShort', v);
 }
 
+const NU = require('./vocab-nuance');
 function check({ EXAM, U, ID, UNIT, LANG, wordOf, reOf }) {
   if (EXAM.missing) return [EXAM.missing];
   const bad = [], L = EXAM.lines || [], has = (f) => fs.existsSync(path.join(UNIT, f)), panels = new Set(U.panels.map((p) => p.panel));
@@ -57,7 +58,7 @@ const warn = (length) => (length < LEN[0] || length > LEN[1] ? [`video is ${leng
 
 async function build(c) {
   const { EXAM, HOOKX, U, T, INK, YEL, OPEN, END, wordOf, scene, now, chapters, render, renderGloss, page0, bubble, say, hi, chip, shade, esc, arr, pic, aud, dur, wa, panelOf, sentenceVoice, shuffled, progress } = c;
-  const col = c.SERIES_COLOR[U.series] || YEL, n = U.words.length, total = U.panels.length;
+  const N = c.NUANCE, col = c.SERIES_COLOR[U.series] || YEL, n = U.words.length, total = U.panels.length;
   // two speakers: two bubbles of the same height side by side, inside the screen and not touching (say() in vocab-comic.js lets them
   // overlap in the middle and run past the right edge), each tail on its speaker's side of the picture
   const pair = (htmls) => `<div style="position:absolute;left:36px;right:36px;top:34px;display:flex;align-items:stretch;gap:28px">${htmls.map((h, i) => `<div style="position:relative;flex:1 1 0;min-width:0;background:#fff;border:7px solid ${INK};border-radius:46px;padding:18px 30px 22px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:${Math.max(...htmls.map((x) => x.replace(/<[^>]+>/g, '').length)) > 46 ? 40 : 46}px;line-height:1.34;box-shadow:0 10px 0 rgba(29,36,51,.22)"><div style="text-wrap:balance">${h}</div>
@@ -69,7 +70,8 @@ async function build(c) {
 
   // ---------- 1 hook ----------
   chapters.push({ t: 0, label: T('sfStory') });
-  { const hp = panelOf(HOOKX.panel), wf = (w) => (HOOKX.audio?.[w] ? { f: aud(HOOKX.audio[w]), d: dur(aud(HOOKX.audio[w])) } : wa(w));
+  if (N) await NU.hook(N, c);
+  else { const hp = panelOf(HOOKX.panel), wf = (w) => (HOOKX.audio?.[w] ? { f: aud(HOOKX.audio[w]), d: dur(aud(HOOKX.audio[w])) } : wa(w));
     const cards = [...HOOKX.cards].sort((a, b) => HOOKX.ask.indexOf(a.word) - HOOKX.ask.indexOf(b.word));   // same order as the question
     const big = Math.max(...cards.map((x) => x.word.length)) > 12 ? 84 : 112;
     const box = (x, done) => { const on = done && x.word === HOOKX.answer;
@@ -85,7 +87,7 @@ async function build(c) {
   // ---------- 2 story, once ----------
   // the guess tag sits where the meaning box appears (bottom right): the eye stays there and nobody's face is covered
   const guess = () => `<div style="position:absolute;right:40px;bottom:44px;background:${INK};color:#fff;font-size:56px;padding:12px 40px;border-radius:999px">🤔 ${esc(T('guess'))}</div>`;
-  const gloss = (ws) => `<div id="gloss" style="position:absolute;right:40px;bottom:44px;background:rgba(255,255,255,0.86);border:2px solid rgba(255,255,255,0.95);border-radius:26px;padding:14px 34px;box-shadow:0 6px 20px rgba(16,22,38,.16)">${ws.map((w) => `<div style="font-size:60px;line-height:1.36;white-space:nowrap;display:flex;align-items:center;gap:20px"><span style="color:${INK}">${esc(w.word)}</span><span style="font-size:52px;color:#3b4560">${esc(w.meaning)}</span></div>`).join('')}</div>`;
+  const gloss = (ws) => `<div id="gloss" style="position:absolute;right:40px;bottom:44px;background:rgba(255,255,255,0.86);border:2px solid rgba(255,255,255,0.95);border-radius:26px;padding:14px 34px;box-shadow:0 6px 20px rgba(16,22,38,.16)">${ws.map((w) => `<div style="font-size:60px;line-height:1.36;white-space:nowrap;display:flex;align-items:center;gap:20px"><span style="color:${INK}">${esc(w.word)}</span><span style="font-size:52px;color:#3b4560">${esc(w.meaning)}</span></div>${N ? `<div style="font-size:44px;line-height:1.3;color:#b3261e;margin-bottom:8px;white-space:nowrap">👉 ${esc(N.uses[w.word])}</div>` : ''}`).join('')}</div>`;
   for (const [k, p] of U.panels.entries()) {
     progress(k / total * 0.55);
     const lines = arr(p.step1), sv = await sentenceVoice(p); if (!sv) throw new Error(`panel ${p.panel}: no mixed line voice (audio/<lang>/Pnn.mp3)`);
@@ -94,7 +96,7 @@ async function build(c) {
     ws.forEach((x) => { const a = wa(x.word); sounds.push({ f: a.f, at: t }); t += a.d + 0.35; });
     const G = await renderGloss(page0(b + gloss(ws)));
     scene(pic(p.image), [{ ov: await render(page0(b)), d: dA, cc: lines.join(' ') }, { ov: await render(page0(b + guess())), d: GUESS, cc: T('guess') },
-      { ov: G.ov, blur: G.blur, d: Math.max(2.0, t - dA - GUESS + 0.35), cc: ws.map((x) => `${x.word} = ${x.meaning}`).join(' / ') }], sounds);
+      { ov: G.ov, blur: G.blur, d: Math.max(N ? 2.2 + 0.7 * ws.length : 2.0, t - dA - GUESS + 0.35), cc: ws.map((x) => `${x.word} = ${x.meaning}${N ? ` (${N.uses[x.word]})` : ''}`).join(' / ') }], sounds);
   }
 
   // ---------- 3 exam sentences ----------
@@ -129,6 +131,7 @@ async function build(c) {
 
   // ---------- 5 end card ----------
   progress(null);
+  if (N) await NU.again(N, c);
   scene(END, [{ ov: await render(page0(`${shade(0.92)}<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:0 80px">
     <div style="font-size:84px;line-height:1.3">${T('endLine', { n: `<span style="color:${YEL}">${n}</span>` })}</div>
     ${U.next_local ? `<div style="font-size:66px;margin-top:56px;color:${YEL};line-height:1.35">➡ ${esc(T('nextLine', { topic: U.next_local }))}</div>` : ''}

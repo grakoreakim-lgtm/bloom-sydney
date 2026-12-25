@@ -1,0 +1,56 @@
+{
+ "unit": "IE_U14",
+ "quiz": [
+  {
+   "panel": 1,
+   "answer": "viral",
+   "other": "popular",
+   "shared": "인기 있는",
+   "ask": "하룻밤 새 백만 명이 퍼 나른 영상이에요. 이럴 땐?",
+   "answer_use": "온라인에서 순식간에 퍼질 때",
+   "other_use": "많은 사람이 두루 좋아할 때"
+  },
+  {
+   "panel": 7,
+   "answer": "manipulate",
+   "other": "edit",
+   "shared": "영상을 손보다",
+   "ask": "통나무에 눈을 그려 넣어 진짜 괴물처럼 속였어요.",
+   "answer_use": "속이려고 몰래 바꿀 때",
+   "other_use": "보기 좋게 다듬을 때"
+  },
+  {
+   "panel": 5,
+   "answer": "verify",
+   "other": "check",
+   "shared": "확인하다",
+   "ask": "소문이 사실인지 직접 가서 증거를 찾아봐요.",
+   "answer_use": "사실인지 증거로 밝힐 때",
+   "other_use": "가볍게 한번 살펴볼 때"
+  }
+ ],
+ "again": {
+  "en": "The false story went ____ before anyone could stop it.",
+  "answer": "viral",
+  "base": "viral",
+  "ko": "그 가짜 이야기는 막을 새도 없이 확 퍼졌다."
+ },
+ "uses": {
+  "viral": "온라인에서 순식간에 퍼질 때",
+  "algorithm": "앱이 볼거리를 골라 줄 때",
+  "echo chamber": "비슷한 의견만 듣게 될 때",
+  "sensational": "관심 끌려고 부풀릴 때",
+  "distraction": "하던 일에서 눈을 돌리게 할 때",
+  "credibility": "믿을 만한지 따질 때",
+  "verify": "사실인지 증거로 밝힐 때",
+  "misinformation": "틀린 내용이 퍼질 때",
+  "bias": "생각이 한쪽으로 기울 때",
+  "manipulate": "속이려고 몰래 바꿀 때",
+  "adolescent": "십 대를 격식 있게 부를 때",
+  "cyberbullying": "온라인에서 괴롭힐 때",
+  "validation": "남에게 인정받고 싶을 때",
+  "regulate": "법과 규칙으로 관리할 때",
+  "censor": "내용을 막거나 지울 때",
+  "freedom of speech": "말할 권리를 이야기할 때"
+ }
+}

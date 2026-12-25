@@ -87,6 +87,7 @@ if (PUBAT && (flag('public') || !(Date.parse(PUBAT) > Date.now() + 15 * 60e3))) 
 if (SFLOW && flag('upload') && !PUBAT) { console.log('✖ --flow short uploads only with --publish-at (scheduled)'); process.exit(1); }
 if (SFLOW && LANG !== 'ko') { console.log('✖ --flow short: Korean edition only for now'); process.exit(1); }
 const EXAM = SFLOW ? SHORTFLOW.readExam(UNIT, ID) : null;
+const NU = require('./vocab-nuance'), NUANCE = SFLOW || flag('shorts-only') || flag('check') ? NU.read(UNIT, ID, LANG) : null;   // two words, one meaning: main opening + the 3 Shorts
 const SHORTS_ONLY = flag('shorts-only') || !!opt('social');
 // --social ig|th (owner 2026-12-22: the same Shorts, lightly edited for Instagram Reels / Threads, on accounts made for English
 // learners — never the Wren accounts). Builds only: writes <ID>.short<n>.<ig|th>.mp4 next to the YouTube Shorts and never uploads.
@@ -167,6 +168,7 @@ if ((cfg.vocabMixedVoice || []).includes(LANG)) U.panels.forEach((p) => {
 { let hx = null; try { hx = JSON.parse(fs.readFileSync(path.join(UNIT, `${ID}.hook.json`), 'utf8'))[LANG] || null; } catch (e) { if (fs.existsSync(path.join(UNIT, `${ID}.hook.json`))) problems.push(`${ID}.hook.json: ${e.message}`); }
   if (hx) { if (!hx.cards?.some((c) => c.word === hx.answer) || !wordOf[hx.answer]) problems.push(`hook: answer "${hx.answer}" must be a unit word and one of the cards`);
     Object.values(hx.audio || {}).forEach((a) => { if (!fs.existsSync(aud(a))) problems.push(`hook: ${a} is missing`); }); } }
+if (NUANCE) problems.push(...NU.check(NUANCE, { U, ID, UNIT, wordOf }));
 if (SFLOW && !(flag('thumb-only') && EXAM.missing)) problems.push(...SHORTFLOW.check({ EXAM, U, ID, UNIT, LANG, wordOf, reOf }));
 if (problems.length) { console.log('QA FAIL (before build)\n' + problems.map((x) => '  ✖ ' + x).join('\n')); process.exit(1); }
 if (flag('check')) { console.log(`QA OK ${ID} ${LANG}`); process.exit(0); }   // input check only (vocab/publish-daily.js)
@@ -364,7 +366,25 @@ async function buildShorts() {
   const shot = async (inner) => { const o = tmp('png'), f = o.replace(/\.png$/, '.html');
     fs.writeFileSync(f, `<!doctype html><meta charset="utf-8"><style>html,body{margin:0;width:${SW}px;height:${SH}px;overflow:hidden}</style><body style="background:linear-gradient(#141b2e,#0b1220);color:#fff;font-family:${FONT};font-weight:900;position:relative;word-break:keep-all">${inner}</body>`);
     await sp.goto(`file://${f}`); await sp.evaluate(() => document.fonts.ready); await sp.screenshot({ path: o }); return o; };
+  const mux = (parts, sev, si) => {
+    const sl = parts.reduce((a, x) => a + x.d, 0), sil = tmp('mp4');
+    sh(`ffmpeg -y -loglevel error ${parts.map((x) => `-loop 1 -t ${x.d.toFixed(3)} -framerate ${FPS} -i "${x.f}"`).join(' ')} -filter_complex "${parts.map((_, k) => `[${k}:v]fps=${FPS},format=yuv420p,setsar=1[v${k}]`).join(';')};${parts.map((_, k) => `[v${k}]`).join('')}concat=n=${parts.length}:v=1:a=0[v]" -map "[v]" -c:v libx264 -preset veryfast -crf 21 -r ${FPS} "${sil}"`);
+    const svoice = tmp('wav'); sh(`ffmpeg -y -loglevel error ${sev.map((e) => `-i "${e.f}"`).join(' ')} -filter_complex "${sev.map((e, k) => `[${k}:a]aresample=44100,aformat=channel_layouts=mono,adelay=${Math.round(e.at * 1000)}[a${k}]`).join(';')};${sev.map((_, k) => `[a${k}]`).join('')}amix=inputs=${sev.length}:normalize=0:duration=longest,apad=whole_dur=${sl.toFixed(3)}[a]" -map "[a]" -t ${sl.toFixed(3)} -c:a pcm_s16le "${svoice}"`);
+    const file = path.join(OUT, `${ID}.short${si ? si + 1 : ''}${SOC ? `.${SOC}` : ''}.mp4`), sbgm = pickBgm(cfg.bgm, `${ID}-short${si}`, ROOT);
+    const smix = sbgm ? `-stream_loop -1 -i "${sbgm}" -filter_complex "[1:a]asplit=2[v1][sc];[2:a]volume=${BGVOL},afade=t=in:d=1,afade=t=out:st=${Math.max(0, sl - 1.5).toFixed(2)}:d=1.5[bg];[bg][sc]sidechaincompress=threshold=0.015:ratio=6:attack=30:release=600[bgd];[v1][bgd]amix=inputs=2:duration=first:normalize=0[a]" -map 0:v -map "[a]"` : '-map 0:v -map 1:a';
+    sh(`ffmpeg -y -loglevel error -i "${sil}" -i "${svoice}" ${smix} -c:v copy -c:a aac -b:a 160k -ar 44100 -ac 2 -t ${sl.toFixed(3)} -movflags +faststart "${file}"`);
+    return file;
+  };
   const files = [];
+  if (NUANCE && !SOC) {   // owner 2026-12-25: "which of the two?" instead of "what does it mean?"
+    for (const [si, q] of NUANCE.quiz.entries()) {
+      const X = await NU.short(q, { U, T, S, INK, YEL, col, wordOf, esc, arr, hi, pic, aud, dur, panelOf, sentenceVoice }), parts = [];
+      for (const x of X.parts) parts.push({ f: await shot(x.html), d: x.d });
+      files.push({ file: mux(parts, X.sounds, si), w: wordOf[q.answer], q });
+      console.log(`✔ short ${files.at(-1).file} (${parts.reduce((a, x) => a + x.d, 0).toFixed(1)} s, "${q.answer}" or "${q.other}")`);
+    }
+    await sb.close(); if (!flag('stills')) fs.rmSync(TMP, { recursive: true, force: true }); return files;
+  }
   for (const [si, { p, w }] of shortPicks().entries()) {
     const sentence = arr(p.step1).map((l) => hi(l, [w.word])).join('<br>');
     const badge = SOC ? `<div style="position:absolute;left:60px;top:240px;background:${col};color:${INK};font-size:42px;padding:8px 28px;border-radius:16px;border:5px solid ${INK}">${esc(S.series[U.series] || T('badge'))} · ${esc(T('socKicker'))}</div>`
@@ -405,13 +425,8 @@ async function buildShorts() {
         <div style="background:#fff;color:${INK};border:8px solid ${INK};border-radius:36px;padding:30px 40px;font-size:56px;line-height:1.35">${esc(go)}</div>
         <div style="font-size:50px;color:#cfd6e6">${esc(T('socFollow'))}</div></div>`), d: 3.0 });
     }
-    const sl = parts.reduce((a, x) => a + x.d, 0), sil = tmp('mp4');
-    sh(`ffmpeg -y -loglevel error ${parts.map((x) => `-loop 1 -t ${x.d.toFixed(3)} -framerate ${FPS} -i "${x.f}"`).join(' ')} -filter_complex "${parts.map((_, k) => `[${k}:v]fps=${FPS},format=yuv420p,setsar=1[v${k}]`).join(';')};${parts.map((_, k) => `[v${k}]`).join('')}concat=n=${parts.length}:v=1:a=0[v]" -map "[v]" -c:v libx264 -preset veryfast -crf 21 -r ${FPS} "${sil}"`);
     const tR = dA + 2.4, sev = [{ f: sv ? sv.f : wa1.f, at: 0.4 }, { f: wa1.f, at: tR + 0.3 }, { f: wa1.f, at: tR + 0.3 + wa1.d + 0.6 }];
-    const svoice = tmp('wav'); sh(`ffmpeg -y -loglevel error ${sev.map((e) => `-i "${e.f}"`).join(' ')} -filter_complex "${sev.map((e, k) => `[${k}:a]aresample=44100,aformat=channel_layouts=mono,adelay=${Math.round(e.at * 1000)}[a${k}]`).join(';')};${sev.map((_, k) => `[a${k}]`).join('')}amix=inputs=${sev.length}:normalize=0:duration=longest,apad=whole_dur=${sl.toFixed(3)}[a]" -map "[a]" -t ${sl.toFixed(3)} -c:a pcm_s16le "${svoice}"`);
-    const file = path.join(OUT, `${ID}.short${si ? si + 1 : ''}${SOC ? `.${SOC}` : ''}.mp4`), sbgm = pickBgm(cfg.bgm, `${ID}-short${si}`, ROOT);
-    const smix = sbgm ? `-stream_loop -1 -i "${sbgm}" -filter_complex "[1:a]asplit=2[v1][sc];[2:a]volume=${BGVOL},afade=t=in:d=1,afade=t=out:st=${Math.max(0, sl - 1.5).toFixed(2)}:d=1.5[bg];[bg][sc]sidechaincompress=threshold=0.015:ratio=6:attack=30:release=600[bgd];[v1][bgd]amix=inputs=2:duration=first:normalize=0[a]" -map 0:v -map "[a]"` : '-map 0:v -map 1:a';
-    sh(`ffmpeg -y -loglevel error -i "${sil}" -i "${svoice}" ${smix} -c:v copy -c:a aac -b:a 160k -ar 44100 -ac 2 -t ${sl.toFixed(3)} -movflags +faststart "${file}"`);
+    const file = mux(parts, sev, si), sl = parts.reduce((a, x) => a + x.d, 0);
     console.log(`✔ short ${file} (${sl.toFixed(1)} s, word "${w.word}")`);
     files.push({ file, w });
   }
@@ -424,11 +439,11 @@ async function buildShorts() {
 async function uploadShorts(files, mainId) {
   const { upload } = require('./upload');
   const sub = cfg.channelIds?.[CHANNEL] ? `🔔 ${T('subWord')}: https://www.youtube.com/channel/${cfg.channelIds[CHANNEL]}?sub_confirmation=1` : null;
-  for (const [si, { file, w }] of files.entries()) { try {
+  for (const [si, { file, w, q }] of files.entries()) { try { const ask = q ? NU.shortTitle(q, wordOf, T) : T('hookAsk', { word: w.word });
     const at = PUBAT ? new Date(Date.parse(PUBAT) + si * 2 * 3600e3).toISOString() : undefined;   // scheduled: 2 hours apart
-    const sTitle = require('./vocab-series').seriesTitleFor(cfg, { channel: CHANNEL, series: U.series, lang: LANG, n: Number(U.unit), short: true, vars: { title: T('hookAsk', { word: w.word }) } })
-      || `${T('hookAsk', { word: w.word })} | ${S.series[U.series] || T('badge')} #shorts`.slice(0, 100);
-    const sDesc = [mainId ? `▶ ${T('shortMore', { n: U.words.length })}: https://youtu.be/${mainId}` : sub, '', `${w.word} — ${w.meaning}`, '', T('aiNote'), '', [...S.hashtags, 'shorts'].map((h) => `#${h}`).join(' ')].filter((x) => x !== null).join('\n');
+    const sTitle = require('./vocab-series').seriesTitleFor(cfg, { channel: CHANNEL, series: U.series, lang: LANG, n: Number(U.unit), short: true, vars: { title: ask } })
+      || `${ask} | ${S.series[U.series] || T('badge')} #shorts`.slice(0, 100);
+    const sDesc = [mainId ? `▶ ${T('shortMore', { n: U.words.length })}: https://youtu.be/${mainId}` : sub, '', q ? NU.shortText(q, wordOf) : `${w.word} — ${w.meaning}`, '', T('aiNote'), '', [...S.hashtags, 'shorts'].map((h) => `#${h}`).join(' ')].filter((x) => x !== null).join('\n');
     const su = await upload(CHANNEL, { title: sTitle, description: sDesc, tags: [...S.tags, w.word, 'shorts'].slice(0, 20), categoryId: '27', publishAt: at, defaultLanguage: { zh: 'zh-TW' }[LANG] || LANG }, file, null, { review: false, publishNow: !PUBAT, expectChannel: cfg.channelIds?.[CHANNEL] || null, madeForKids: KIDS, allowDuplicate: flag('replace') });
     console.log(`✔ short uploaded to "${CHANNEL}" (${at ? `scheduled ${at}` : 'PUBLIC'}) ${su.url}${mainId ? ` for https://youtu.be/${mainId}` : ' (shorts only)'}${su.duplicate ? ' (already there)' : ''}`);
   } catch (e) { console.log(`⚠ short NOT uploaded (${String(e.message).split('\n')[0]})`); } }
@@ -538,7 +553,7 @@ if (!opt('retitle') && !opt('series-link') && !flag('thumb-only') && !SHORTS_ONL
   const wa = (w) => ({ f: aud(wordOf[w].audio), d: wordOf[w].audio_sec || dur(aud(wordOf[w].audio)) });
   const total = U.panels.length;
 
-  if (SFLOW) await SHORTFLOW.build({ EXAM, HOOKX, U, T, S, INK, YEL, SERIES_COLOR, OPEN, END, wordOf, scene, now, chapters, render, renderGloss, page0, bubble, say, hi, chip, shade, esc, arr, pic, aud, dur, wa, panelOf, sentenceVoice, shuffled, progress: (x) => { PRG = x; } });
+  if (SFLOW) await SHORTFLOW.build({ EXAM, HOOKX, NUANCE, U, T, S, INK, YEL, SERIES_COLOR, OPEN, END, wordOf, scene, now, chapters, render, renderGloss, page0, bubble, say, hi, chip, shade, esc, arr, pic, aud, dur, wa, panelOf, sentenceVoice, shuffled, progress: (x) => { PRG = x; } });
   else {   // every other flow, unchanged (not re-indented on purpose)
   if (V2 && HOOKX) {   // owner 2026-12-12 (§38): "which word?" contrast question — two words, 3-2-1, both meanings, answer
     const hp = U.panels.find((p) => p.panel === HOOKX.panel) || HOOKP, b = bubble(esc(HOOKX.line), arr(hp.speaker_position)[0]);
