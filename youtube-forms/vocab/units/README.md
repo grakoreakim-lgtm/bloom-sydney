@@ -11,3 +11,14 @@ Rules from the production room (2026-12-05):
 - **Re-crop 2026-12-05:** JR U01–U03 were re-cropped (frame lines trimmed, true 1920×1080) and audio re-normalised (`audio_sec`
   changed slightly). Anything fetched before that must be fetched again before rendering U02 / U03. The U01 copy in this repo is
   the earlier one (thin frame lines only).
+
+## Title and thumbnail, Korean channel (owner 2026-12-25)
+
+Every main video of every series (JR, AD, TC, TF, IE) uses one form. Shorts and the en / ja / zh channels are not covered.
+- **Title:** `<series name> Unit <n> | <short topic> | 상황 보고 뉘앙스로 외우기`. `n` = unit number inside the series, no leading zero.
+  No word count, sample words or level.
+- **Thumbnail:** the short topic in large letters on top, badge `Unit <n> · <series> <count>개` below.
+- **Short topic:** about 10 characters, in `vocab/short-topics.ko.json`. Without an entry the unit title is cut at a natural break.
+- **One source:** names and templates are in `vocab/strings.json` (`stdTitle`, `stdName`, `stdThumb`, `stdThumbName`), built by
+  `upload/vocab-standard.js`. `plan/series.json` must list the same title form first, or the nightly organize run rewrites it.
+  A new series needs a name in both maps; `upload/vocab-standard.test.js` fails until it has one.

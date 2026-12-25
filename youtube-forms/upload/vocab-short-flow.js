@@ -21,12 +21,11 @@ function readExam(unitDir, id) {
   try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return { missing: `${id}.exam.json: ${e.message}` }; }
 }
 const examName = (S, U) => S.sfExamName?.[U.series] || '';
-// short topic (10 characters or fewer, so a phone shows it whole): exam text, else vocab/short-topics.<lang>.json, else the unit title
-const SHORT_TOPICS = (() => { try { return JSON.parse(fs.readFileSync(require('path').join(__dirname, '..', 'vocab', 'short-topics.ko.json'), 'utf8')); } catch { return {}; } })();
-const topicOf = (EXAM, U) => EXAM.topic || (U.title_local === U.title_ko || !U.title_ko ? SHORT_TOPICS[U.series]?.[String(U.unit).padStart(2, '0')] : null) || U.title_local;
+const STD = require('./vocab-standard'), isKo = (U) => !U.title_ko || U.title_local === U.title_ko;   // Korean viewers' version
+const topicOf = (EXAM, U) => EXAM?.topic || (isKo(U) ? STD.topic(U.series, U.unit, U.title_local) : U.title_local);
 function titleOf({ EXAM, U, T, S }) {
   if (EXAM.title) return EXAM.title;
-  const own = S.sfTitleBySeries?.[U.series]; if (own) return own.replace('{n}', Number(U.unit)).replace('{topic}', topicOf(EXAM, U));   // owner 2026-12-25: one fixed title for all IELTS main videos
+  if (isKo(U)) return STD.titleOf(U.series, U.unit, topicOf(EXAM, U));
   const v = { exam: examName(S, U), topic: topicOf(EXAM, U), n: U.words.length }, long = T('sfTitle', v);
   return long.length <= TITLE_MAX ? long : T('sfTitleShort', v);
 }
@@ -140,9 +139,9 @@ async function build(c) {
 async function thumb({ EXAM, U, T, S, INK, SERIES_COLOR, FONT, esc, pic, panelOf, chromium, out }) {
   const col = SERIES_COLOR[U.series] || '#FFD400', b = await chromium.launch(), pg = await b.newPage({ viewport: { width: 1280, height: 720 } }), f = out.replace('.png', '.html');
   fs.writeFileSync(f, `<!doctype html><meta charset="utf-8"><style>html,body{margin:0;width:1280px;height:720px;overflow:hidden}</style><body style="font-family:${FONT};font-weight:900;position:relative;word-break:keep-all">
-    <img src="file://${pic(panelOf(EXAM.thumb_panel || EXAM.lines?.[0].panel || 1).image)}" style="position:absolute;inset:0;width:1280px;height:720px;object-fit:cover">
+    <img src="file://${pic(panelOf(EXAM?.thumb_panel || EXAM?.lines?.[0].panel || 1).image)}" style="position:absolute;inset:0;width:1280px;height:720px;object-fit:cover">
     <div style="position:absolute;left:0;right:0;top:0;height:204px;background:${INK};display:flex;align-items:center;justify-content:center"><span id="t" style="font-size:150px;line-height:1.1;color:#fff;white-space:nowrap">${esc(topicOf(EXAM, U))}</span></div>
-    <div style="position:absolute;left:30px;bottom:26px;background:${col};color:${INK};font-size:64px;line-height:1.25;padding:6px 32px;border-radius:20px;border:6px solid ${INK}">${esc(S.sfThumbBySeries?.[U.series] ? S.sfThumbBySeries[U.series].replace('{u}', Number(U.unit)).replace('{exam}', examName(S, U)).replace('{n}', U.words.length) : T('sfThumb', { exam: examName(S, U), n: U.words.length }))}</div></body>`);
+    <div style="position:absolute;left:30px;bottom:26px;background:${col};color:${INK};font-size:64px;line-height:1.25;padding:6px 32px;border-radius:20px;border:6px solid ${INK}">${esc(isKo(U) ? STD.badgeOf(U.series, U.unit, U.words.length) : T('sfThumb', { exam: examName(S, U), n: U.words.length }))}</div></body>`);
   await pg.goto(`file://${f}`); await pg.evaluate(() => document.fonts.ready);
   await pg.evaluate(() => { const t = document.getElementById('t'); for (let z = 150; z > 50 && t.getBoundingClientRect().width > 1200; z -= 4) t.style.fontSize = `${z}px`; });   // long topics shrink to one line
   await pg.screenshot({ path: out }); await b.close(); fs.rmSync(f);

@@ -83,8 +83,10 @@
   "sfRecallSub": "단어를 보고 뜻을 먼저 말해 보세요",
   "sfDesc": "만화 한 편으로 영어 단어 {n}개를 익히고, 시험의 Writing·Speaking에 쓸 수 있는 연습 문장으로 확인한 뒤 한 번 더 빠르게 떠올립니다. 예문은 직접 만든 연습용 문장입니다.",
   "sfExamName": {"IE": "아이엘츠", "TF": "토플", "TC": "토익"},
-  "sfThumbBySeries": {"IE": "Unit {u} · {exam} 단어 {n}개"},
-  "sfTitleBySeries": {"IE": "아이엘츠(IELTS) 빈출어휘 Unit {n} | {topic} | 상황 보고 뉘앙스로 외우기"}
+  "stdTitle": "{name} Unit {n} | {topic} | 상황 보고 뉘앙스로 외우기",
+  "stdName": {"JR": "초등 필수 영단어", "AD": "영어회화 필수단어", "TC": "토익(TOEIC) 빈출어휘", "TF": "토플(TOEFL) 빈출어휘", "IE": "아이엘츠(IELTS) 빈출어휘"},
+  "stdThumb": "Unit {n} · {name} {count}개",
+  "stdThumbName": {"JR": "초등 영단어", "AD": "영어회화 단어", "TC": "토익 단어", "TF": "토플 단어", "IE": "아이엘츠 단어"}
  },
  "ja": {
   "badge": "マンガで覚える英単語",

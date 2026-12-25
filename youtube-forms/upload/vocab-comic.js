@@ -169,7 +169,8 @@ if (problems.length) { console.log('QA FAIL (before build)\n' + problems.map((x)
 if (flag('check')) { console.log(`QA OK ${ID} ${LANG}`); process.exit(0); }   // input check only (vocab/publish-daily.js)
 // owner 2026-12-08: the title says you learn from the situation in the picture ("상황 보고 뉘앙스로 외우는 …", strings.json title/series)
 // YouTube allows 100 characters: drop example words from the "(a, b, c…)" part until it fits, never cut a word in half
-const titleOf = () => { if (SFLOW) return SHORTFLOW.titleOf({ EXAM, U, T, S }); const t = (k) => T('title', { series: S.series[U.series] || S.series.JR, n: U.words.length, topic: U.title_local, lead: U.words.slice(0, k).map((w) => w.word).join(', '), level: U.level });
+const titleOf = () => { if (LANG === 'ko') { const STD = require('./vocab-standard'); return EXAM?.title || STD.titleOf(U.series, U.unit, EXAM?.topic || STD.topic(U.series, U.unit, U.title_local)); }   // one form for all Korean series
+  if (SFLOW) return SHORTFLOW.titleOf({ EXAM, U, T, S }); const t = (k) => T('title', { series: S.series[U.series] || S.series.JR, n: U.words.length, topic: U.title_local, lead: U.words.slice(0, k).map((w) => w.word).join(', '), level: U.level });
   // owner 2026-12-23 (§71): with config seriesTitles on, the title is born numbered from plan/series.json ("아이엘츠 주제별 영단어 4과 · …")
   const numbered = require('./vocab-series').seriesTitleFor(cfg, { channel: CHANNEL, series: U.series, lang: LANG, n: Number(U.unit), vars: { topic: U.title_local, count: U.words.length, title: U.title_local } });
   if (numbered) return numbered;
@@ -314,7 +315,7 @@ if (opt('series-link')) seriesLink(opt('series-link')).catch((e) => { console.er
 // the opening quiz's picture and word, big "word = ?", the series name in its own fixed colour (one look per series), the topic small.
 const SERIES_COLOR = { JR: '#FFD400', AD: '#3DDC84', TC: '#4FA3FF', IE: '#B98CFF', TF: '#FF9F43' };
 async function renderThumb() {
-  if (SFLOW) return SHORTFLOW.thumb({ EXAM, U, T, S, INK, SERIES_COLOR, FONT, esc, pic, panelOf, chromium, out: path.join(OUT, `${ID}.thumb.png`) });
+  if (SFLOW || LANG === 'ko') return SHORTFLOW.thumb({ EXAM, U, T, S, INK, SERIES_COLOR, FONT, esc, pic, panelOf, chromium, out: path.join(OUT, `${ID}.thumb.png`) });
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 1280, height: 720 } });
   const thumb = path.join(OUT, `${ID}.thumb.png`), th = thumb.replace('.png', '.html'), col = SERIES_COLOR[U.series] || YEL;
   const w = HOOKW.word, fsz = w.length > 11 ? 112 : w.length > 8 ? 136 : 160;

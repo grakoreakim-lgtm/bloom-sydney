@@ -1,12 +1,12 @@
-// Change only the title of IELTS main videos already up (owner 2026-12-25). node upload/set-title.js <channel> "videoId=unit,…" [--apply]
+// Change only the title of Korean vocab main videos already up (owner 2026-12-25). node upload/set-title.js <channel> "videoId=IE4,videoId=JR1,…" [--apply]
 // Reads each video first, refuses other channels and Shorts, sends the rest of the snippet back unchanged; privacy and publish time are
 // not part of the call. A localized copy of the title in the video's own language is changed too. Without --apply it only prints.
 const path = require('path'); const { google } = require('googleapis'); const { authorize } = require('./auth');
-const cfg = require('./config.ci.json'), S = require('../vocab/strings.json').ko, TOPICS = require('../vocab/short-topics.ko.json').IE;
+const cfg = require('./config.ci.json'), STD = require('./vocab-standard');
 const [ch, list] = process.argv.slice(2), APPLY = process.argv.includes('--apply');
 (async () => {
-  const want = new Map(list.split(',').filter(Boolean).map((x) => { const i = x.lastIndexOf('='), n = Number(x.slice(i + 1)), topic = TOPICS[String(n).padStart(2, '0')];
-    if (!topic) throw new Error(`no short topic for unit ${x}`); return [x.slice(0, i).trim(), S.sfTitleBySeries.IE.replace('{n}', n).replace('{topic}', topic)]; }));
+  const want = new Map(list.split(',').filter(Boolean).map((x) => { const i = x.lastIndexOf('='), [, series = 'IE', unit] = x.slice(i + 1).match(/^([A-Z]{2})?(\d+)$/) || [], topic = unit && STD.topic(series, unit, '');
+    if (!topic) throw new Error(`no short topic for ${x}`); return [x.slice(0, i).trim(), STD.titleOf(series, unit, topic)]; }));
   const yt = google.youtube({ version: 'v3', auth: await authorize(ch) }); let bad = 0; const written = new Set();
   const read = async () => new Map((await yt.videos.list({ part: ['snippet', 'status', 'localizations'], id: [...want.keys()] })).data.items.map((v) => [v.id, v]));
   const before = await read();
