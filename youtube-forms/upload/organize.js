@@ -18,9 +18,10 @@
 // where it stopped, nothing has to be committed by CI, and numbers stay fixed once a title carries them. Each run's full plan
 // is kept as the workflow artifact organize-plan.json.
 //
-// Shorts: a channel with "shortsInPlaylists": false in plan/series.json (owner 2026-12-26: playlists are made without Shorts)
-// keeps only its main videos in the playlists. Its Shorts still get their number and the series line, but they are never
-// added, and Shorts that are already in one of these playlists are taken out (the video itself is not touched).
+// Shorts (owner 2026-12-26, every channel): playlists hold the main videos only. Shorts still get their number and the series
+// line, but they are never added, and Shorts that are already in a category playlist are taken out (the video itself is not
+// touched). "shortsInPlaylists": true on a channel in plan/series.json would bring them back. A category that only has Shorts
+// gets no playlist yet.
 //
 // Quota: list calls cost 1 unit; each playlists.insert / playlists.update / playlistItems.insert / playlistItems.delete / videos.update costs 50 of
 // the 10,000-unit daily pool the daily uploads also need → --max-writes (default 100 = 5,000 units) per run; the run stops
@@ -151,7 +152,7 @@ function classify(v, cats, idx, ch, titleFirst) {
 }
 
 async function planChannel(ch, src, idx) {
-  const C = SERIES.channels[ch], chLang = C.lang, cats = C.categories;
+  const C = SERIES.channels[ch], chLang = C.lang, cats = C.categories, noShorts = C.shortsInPlaylists !== true;
   const out = { channel: ch, channelTitle: src.channelTitle, considered: 0, skipped: [], unclassified: [], warnings: [], playlists: [], rows: [] };
   const when = (v) => v.status?.publishAt || v.snippet.publishedAt || '';
   const members = new Map(cats.map((c) => [c.key, []])), seen = new Map(), locSkipped = {};
@@ -201,11 +202,12 @@ async function planChannel(ch, src, idx) {
     if (!pl && aliasPl) { pl = aliasPl; plStatus = `rename from "${aliasPl.snippet.title}"`; op = 'rename'; }
     else if (pl && aliasPl) out.warnings.push(`playlist "${aliasPl.snippet.title}" (${aliasPl.id}) still exists next to "${plTitle}" — left alone`);
     if (!pl) { plStatus = 'create'; op = 'create'; }
+    if (!pl && noShorts && list.every((m) => m.short)) { out.playlists.push({ key: cat.key, title: plTitle, videos: 0, shorts: list.length, status: 'only Shorts so far — not created' }); continue; }
     const P = { key: cat.key, title: plTitle, id: pl?.id || null, status: plStatus, op, videos: list.filter((m) => !m.short).length, shorts: list.filter((m) => m.short).length, insert: 0, remove: 0, retitle: 0, descOnly: 0, outOfOrder: 0 };
     out.playlists.push(P);
     const desired = [...list].sort((a, b) => (a.n ?? 1e9) - (b.n ?? 1e9) || Number(a.short) - Number(b.short) || when(a.v).localeCompare(when(b.v)));
     let items = pl ? [...(await src.itemsOf(pl.id))] : [];
-    const noShorts = C.shortsInPlaylists === false, listed = noShorts ? desired.filter((m) => !m.short) : desired;
+    const listed = noShorts ? desired.filter((m) => !m.short) : desired;
     P.removes = noShorts ? [...new Set(items)].filter((id) => seen.get(id)?.short) : [];
     P.remove = P.removes.length;
     for (const m of desired) m.inPlaylist = items.includes(m.v.id);
