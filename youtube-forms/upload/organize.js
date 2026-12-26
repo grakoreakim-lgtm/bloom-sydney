@@ -18,7 +18,12 @@
 // where it stopped, nothing has to be committed by CI, and numbers stay fixed once a title carries them. Each run's full plan
 // is kept as the workflow artifact organize-plan.json.
 //
-// Quota: list calls cost 1 unit; each playlists.insert / playlists.update / playlistItems.insert / videos.update costs 50 of
+// Shorts (owner 2026-12-26, every channel): playlists hold the main videos only. Shorts still get their number and the series
+// line, but they are never added, and Shorts that are already in a category playlist are taken out (the video itself is not
+// touched). "shortsInPlaylists": true on a channel in plan/series.json would bring them back. A category that only has Shorts
+// gets no playlist yet.
+//
+// Quota: list calls cost 1 unit; each playlists.insert / playlists.update / playlistItems.insert / playlistItems.delete / videos.update costs 50 of
 // the 10,000-unit daily pool the daily uploads also need → --max-writes (default 100 = 5,000 units) per run; the run stops
 // cleanly at that number or at quotaExceeded, and the next run picks up the rest.
 const fs = require('fs');
@@ -107,9 +112,9 @@ async function liveSource(ch) {
   for (let i = 0; i < ids.length; i += 50) videos.push(...(await yt.videos.list({ part: ['snippet', 'status', 'contentDetails', 'localizations'], id: ids.slice(i, i + 50) })).data.items);
   const playlists = []; pageToken = undefined;
   do { const r = await yt.playlists.list({ part: ['snippet', 'localizations'], mine: true, maxResults: 50, pageToken }); playlists.push(...r.data.items); pageToken = r.data.nextPageToken; } while (pageToken);
-  const items = {};
-  return { yt, channelId: me.id, channelTitle: me.snippet?.title, videos, playlists, items,
-    async itemsOf(pl) { if (items[pl]) return items[pl]; const out = []; let t; do { const r = await retry409(() => yt.playlistItems.list({ part: ['snippet'], playlistId: pl, maxResults: 50, pageToken: t }), pl); r.data.items.forEach((it) => out.push(it.snippet.resourceId.videoId)); t = r.data.nextPageToken; } while (t); return (items[pl] = out); } };
+  const items = {}, itemIds = {};   // itemIds: playlist → video id → its playlistItem ids (needed to take a video out)
+  return { yt, itemIds, channelId: me.id, channelTitle: me.snippet?.title, videos, playlists, items,
+    async itemsOf(pl) { if (items[pl]) return items[pl]; const out = []; let t; do { const r = await retry409(() => yt.playlistItems.list({ part: ['snippet'], playlistId: pl, maxResults: 50, pageToken: t }), pl); r.data.items.forEach((it) => { const id = it.snippet.resourceId.videoId; out.push(id); ((itemIds[pl] ||= {})[id] ||= []).push(it.id); }); t = r.data.nextPageToken; } while (t); return (items[pl] = out); } };
 }
 function offlineSource(ch, dump) {
   const d = dump[ch]; if (!d) throw new Error(`no "${ch}" in the dump`);
@@ -118,7 +123,7 @@ function offlineSource(ch, dump) {
 
 // ---------- plan ----------
 let writes = 0, stopped = null;
-const totals = { create: 0, rename: 0, insert: 0, update: 0 };
+const totals = { create: 0, rename: 0, remove: 0, insert: 0, update: 0 };
 
 function titleSpec(cat, lang) { return cat.titles?.[lang] || null; }
 function mainLang(cat, v, chLang) {
@@ -147,7 +152,7 @@ function classify(v, cats, idx, ch, titleFirst) {
 }
 
 async function planChannel(ch, src, idx) {
-  const C = SERIES.channels[ch], chLang = C.lang, cats = C.categories;
+  const C = SERIES.channels[ch], chLang = C.lang, cats = C.categories, noShorts = C.shortsInPlaylists !== true;
   const out = { channel: ch, channelTitle: src.channelTitle, considered: 0, skipped: [], unclassified: [], warnings: [], playlists: [], rows: [] };
   const when = (v) => v.status?.publishAt || v.snippet.publishedAt || '';
   const members = new Map(cats.map((c) => [c.key, []])), seen = new Map(), locSkipped = {};
@@ -197,18 +202,24 @@ async function planChannel(ch, src, idx) {
     if (!pl && aliasPl) { pl = aliasPl; plStatus = `rename from "${aliasPl.snippet.title}"`; op = 'rename'; }
     else if (pl && aliasPl) out.warnings.push(`playlist "${aliasPl.snippet.title}" (${aliasPl.id}) still exists next to "${plTitle}" — left alone`);
     if (!pl) { plStatus = 'create'; op = 'create'; }
-    const P = { key: cat.key, title: plTitle, id: pl?.id || null, status: plStatus, op, videos: list.filter((m) => !m.short).length, shorts: list.filter((m) => m.short).length, insert: 0, retitle: 0, descOnly: 0, outOfOrder: 0 };
+    if (!pl && noShorts && list.every((m) => m.short)) { out.playlists.push({ key: cat.key, title: plTitle, videos: 0, shorts: list.length, status: 'only Shorts so far — not created' }); continue; }
+    const P = { key: cat.key, title: plTitle, id: pl?.id || null, status: plStatus, op, videos: list.filter((m) => !m.short).length, shorts: list.filter((m) => m.short).length, insert: 0, remove: 0, retitle: 0, descOnly: 0, outOfOrder: 0 };
     out.playlists.push(P);
     const desired = [...list].sort((a, b) => (a.n ?? 1e9) - (b.n ?? 1e9) || Number(a.short) - Number(b.short) || when(a.v).localeCompare(when(b.v)));
-    const items = pl ? [...(await src.itemsOf(pl.id))] : [];
+    let items = pl ? [...(await src.itemsOf(pl.id))] : [];
+    const listed = noShorts ? desired.filter((m) => !m.short) : desired;
+    P.removes = noShorts ? [...new Set(items)].filter((id) => seen.get(id)?.short) : [];
+    P.remove = P.removes.length;
+    for (const m of desired) m.inPlaylist = items.includes(m.v.id);
+    items = items.filter((id) => !P.removes.includes(id));   // positions below are counted after the Shorts are out
     // out-of-order check on what is already there (reported, not moved: each move would cost 50 units)
-    const present = desired.filter((m) => items.includes(m.v.id)).map((m) => items.indexOf(m.v.id));
+    const present = listed.filter((m) => items.includes(m.v.id)).map((m) => items.indexOf(m.v.id));
     P.outOfOrder = present.filter((x, i) => i > 0 && x < present[i - 1]).length;
     P.inserts = [];
-    for (let i = 0; i < desired.length; i++) {
-      const m = desired[i]; m.inPlaylist = items.includes(m.v.id); if (m.inPlaylist) continue;
-      let pos = -1; for (let j = i - 1; j >= 0 && pos < 0; j--) { const k = items.indexOf(desired[j].v.id); if (k >= 0) pos = k + 1; }
-      if (pos < 0) pos = desired.slice(i + 1).some((x) => items.includes(x.v.id)) ? 0 : items.length;
+    for (let i = 0; i < listed.length; i++) {
+      const m = listed[i]; if (m.inPlaylist) continue;
+      let pos = -1; for (let j = i - 1; j >= 0 && pos < 0; j--) { const k = items.indexOf(listed[j].v.id); if (k >= 0) pos = k + 1; }
+      if (pos < 0) pos = listed.slice(i + 1).some((x) => items.includes(x.v.id)) ? 0 : items.length;
       items.splice(pos, 0, m.v.id); P.inserts.push({ id: m.v.id, position: pos }); m.insertAt = pos;
     }
     P.insert = P.inserts.length;
@@ -265,6 +276,7 @@ async function applyChannel(ch, src, plan) {
       if (!w.ok) continue; P.id = w.r.data.id; P.status = 'created'; await new Promise((r) => setTimeout(r, 3000)); }
     if (P.op === 'rename') { totals.rename++; const w = await write(`${ch}: rename playlist ${P.id} → "${P.title}"`, () => yt.playlists.update({ part: ['snippet', ...(localizations ? ['localizations'] : [])], requestBody: { id: P.id, snippet, ...(localizations ? { localizations } : {}) } }));
       if (w.ok) P.status = 'renamed'; }
+    for (const id of P.removes) for (const itemId of src.itemIds[P.id]?.[id] || []) { totals.remove++; await write(`${ch}: "${P.title}" ✂ Short ${id} out of the playlist`, () => yt.playlistItems.delete({ id: itemId })); }
     for (const it of P.inserts) { totals.insert++; await write(`${ch}: "${P.title}" ← ${it.id} @${it.position}`, () => yt.playlistItems.insert({ part: ['snippet'], requestBody: { snippet: { playlistId: P.id, position: it.position, resourceId: { kind: 'youtube#video', videoId: it.id } } } })); }
     for (const m of P.members) {
       if (!m.update) continue; totals.update++;
@@ -281,14 +293,14 @@ const cell = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
 function report(plans) {
   const L = [];
   let planned = 0; const per = {};
-  for (const p of plans) { let w = 0; for (const P of p.playlists) { w += (P.op ? 1 : 0) + (P.insert || 0) + (P.members || []).filter((m) => m.update).length; } per[p.channel] = w; planned += w; }
+  for (const p of plans) { let w = 0; for (const P of p.playlists) { w += (P.op ? 1 : 0) + (P.remove || 0) + (P.insert || 0) + (P.members || []).filter((m) => m.update).length; } per[p.channel] = w; planned += w; }
   L.push(`## organize — ${APPLY ? `APPLIED (max ${MAX_WRITES} writes)` : 'DRY RUN — nothing was changed on YouTube'}`, '');
   L.push(`Planned writes: **${planned}** (${planned * 50} quota units) · at ${MAX_WRITES || 100} writes a run ≈ **${Math.ceil(planned / (MAX_WRITES || 100))} run(s)/day(s)**${APPLY ? ` · done this run: ${writes}${stopped ? ` · stopped: ${stopped}` : ''}` : ''}`, '');
   L.push('| channel | videos considered | skipped (private/unlisted) | unclassified | writes |', '|---|---|---|---|---|');
   for (const p of plans) L.push(`| ${p.channel}${p.channelTitle ? ` (${cell(p.channelTitle)})` : ''} | ${p.considered} | ${p.skipped.length} | ${p.unclassified.length} | ${per[p.channel]} |`);
   for (const p of plans) {
-    L.push('', `### ${p.channel}${p.channelTitle ? ` — ${cell(p.channelTitle)}` : ''}`, '', '| playlist | status | videos | Shorts | to add | to retitle | description/localization only | already out of order |', '|---|---|---|---|---|---|---|---|');
-    for (const P of p.playlists) L.push(`| ${cell(P.title)} | ${cell(P.status)}${P.id ? ` (${P.id})` : ''} | ${P.videos} | ${P.shorts} | ${P.insert ?? 0} | ${P.retitle ?? 0} | ${P.descOnly ?? 0} | ${P.outOfOrder ?? 0} |`);
+    L.push('', `### ${p.channel}${p.channelTitle ? ` — ${cell(p.channelTitle)}` : ''}`, '', '| playlist | status | videos | Shorts | Shorts to take out | to add | to retitle | description/localization only | already out of order |', '|---|---|---|---|---|---|---|---|---|');
+    for (const P of p.playlists) L.push(`| ${cell(P.title)} | ${cell(P.status)}${P.id ? ` (${P.id})` : ''} | ${P.videos} | ${P.shorts} | ${P.remove ?? 0} | ${P.insert ?? 0} | ${P.retitle ?? 0} | ${P.descOnly ?? 0} | ${P.outOfOrder ?? 0} |`);
     if (p.unclassified.length) { L.push('', `**Unclassified (${p.unclassified.length}) — not touched; add a rule or an override in plan/series.json:**`, ''); for (const u of p.unclassified) L.push(`- ${u.id}${u.short ? ' (Short)' : ''} ${u.date} — ${cell(u.title)} _(${u.why})_`); }
     if (p.warnings.length) { L.push('', `Warnings (${p.warnings.length}):`, ''); for (const w of p.warnings) L.push(`- ${cell(w)}`); }
   }
@@ -311,7 +323,7 @@ function report(plans) {
       if (cfg.channelIds?.[ch] && src.channelId !== cfg.channelIds[ch]) { console.log(`  ✖ ${ch}: token belongs to ${src.channelId}, config says ${cfg.channelIds[ch]} — skipped`); process.exitCode = 1; continue; }
       const plan = await planChannel(ch, src, idx);
       plans.push(plan);
-      for (const P of plan.playlists) console.log(`  ${P.title}: ${P.status} · ${P.videos} videos + ${P.shorts} Shorts · add ${P.insert ?? 0} · retitle ${P.retitle ?? 0}`);
+      for (const P of plan.playlists) console.log(`  ${P.title}: ${P.status} · ${P.videos} videos + ${P.shorts} Shorts · take out ${P.remove ?? 0} · add ${P.insert ?? 0} · retitle ${P.retitle ?? 0}`);
       if (plan.unclassified.length) console.log(`  unclassified: ${plan.unclassified.length}`);
       if (APPLY) await applyChannel(ch, src, plan);
       if (DUMP) saved[ch] = { channelId: src.channelId, channelTitle: src.channelTitle, playlists: src.playlists.map((p) => ({ id: p.id, snippet: { title: p.snippet.title } })), items: src.items,
