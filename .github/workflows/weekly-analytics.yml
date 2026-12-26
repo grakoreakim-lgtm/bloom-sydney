@@ -1,12 +1,15 @@
 # Weekly channel numbers (read-only) for the Monday data review — owner-approved 2026-12-05 (ops/OWNER-RULES.md §14).
 # Writes youtube-forms/seo/analytics/<to>.json + .md into the PRIVATE repo follow-done-ops (never this public repo/log); the Monday cloud review reads the JSON, proposes improvements and
 # emails the owner (grakorea.kim) in Korean. Never edits videos, never creates reporting jobs.
+# Also saves seo/market (other channels' videos at 2x+ their usual views, once a week) and seo/transcripts (our own captions, to show what was said when viewers left; owner 2026-12-27).
 name: weekly-analytics
 
 on:
   schedule:
     - cron: '20 0 * * 1'        # Mondays 08:20 KL — before the Monday cloud review (11:00 KL)
   workflow_dispatch:
+    inputs:
+      market_now: { description: 'Read the other channels again now (normally once a week)', type: boolean, default: false }
 
 permissions:
   contents: write
@@ -31,7 +34,7 @@ jobs:
 
       - name: Link private folders
         run: |
-          for d in seo/analytics; do
+          for d in seo/analytics seo/market seo/transcripts; do
             rm -rf "$d"; mkdir -p "$(dirname "$d")"
             if [ -d ../_ops ]; then mkdir -p "../_ops/youtube-forms/$d"; ln -s "$GITHUB_WORKSPACE/_ops/youtube-forms/$d" "$d"
             else mkdir -p "$d"; echo "::warning::OPS_DEPLOY_KEY is not set — $d stays on this runner and is NOT saved (never to the public repo)"; fi
@@ -57,7 +60,7 @@ jobs:
         run: node upload/secrets-from-env.js
 
       - name: Numbers (written to the private repo only; this public log shows one line)
-        run: node upload/weekly-analytics.js --config upload/config.ci.json
+        run: node upload/weekly-analytics.js --config upload/config.ci.json --ops ../_ops ${{ inputs.market_now && '--market-now' || '' }}
 
       - name: Save to private ops repo
         if: always() && env.HAS_OPS_KEY == 'true'
