@@ -235,6 +235,7 @@
   },
   "mdko": {
    "lang": "ko",
+   "shortsInPlaylists": false,
    "categories": [
     {
      "key": "IE", "numbering": "unit", "position": "front",
