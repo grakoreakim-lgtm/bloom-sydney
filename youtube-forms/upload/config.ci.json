@@ -304,18 +304,33 @@
   },
   "_shorts": "One vertical Shorts clip (common-mistake moments) per main video, uploaded 1.5 h after it, within uploadsPerDay.",
   "uploadsPerDay": 11,
-  "uploadsReserved": { "wren": 3, "testhub": 3 },
-  "_uploadsReserved": "2026-12-05 (OWNER-RULES §11 split of the 6: KO main 1 + Short 1, wren 1 + 1, testhub 1 + 1): daily-videos.yml subtracts this sum from the budget of the KO travel-phrase and quiz-Shorts steps, so those can never use the wren/testhub slots. The wren and testhub steps run last and use what is left (their reserved 2 each). Set a channel to 0 here if it has nothing queued for a while.",
+  "uploadsReserved": { "wren": 0, "testhub": 0 },
+  "_uploadsReserved": "2026-12-27: 0 — wren and testhub make nothing in this workflow any more (channelSchedule days []), their slots go to the travel series. 2026-12-05 (OWNER-RULES §11 split of the 6: KO main 1 + Short 1, wren 1 + 1, testhub 1 + 1): daily-videos.yml subtracts this sum from the budget of the KO travel-phrase and quiz-Shorts steps, so those can never use the wren/testhub slots. The wren and testhub steps run last and use what is left (their reserved 2 each). Set a channel to 0 here if it has nothing queued for a while.",
   "_uploadsPerDay": "2026-12-06 owner: 11 = +2 for the English Copy My Screen tutorial main + its Short (tutorialRules.perLang.en back to 1); only used when an EN live-recorded form is waiting. 2026-12-05 (later): 9 = each of KO, wren, testhub 1 main + 2 Shorts (owner asked for more than 6; k-83 decided). The YouTube Data API now gives videos.insert its OWN bucket of 100 calls/day (cost 1 per call; developers.google.com/youtube/v3/determine_quota_cost, checked 2026-12-05) — the old 1,600-unit cost no longer applies; per video we still spend thumbnails.set 50 + playlistItems.insert 50 from the 10,000-unit pool. Kept well below 100 on purpose: new channels + YouTube mass-produced/repetitive-content policy. Earlier: set to 6 — YT_REFRESH_TOKEN_WREN/TESTHUB issued and check-tokens run 47479218969 OK for ko/en/wren/testhub; channelIds.wren/testhub filled. Was: 2026-12-04: stays 4 until the new channel secrets exist → set to 6 when YT_REFRESH_TOKEN_WREN/TESTHUB exist (owner decision OWNER-RULES §11: 6/day = KO 따라하면 끝 1 main + 1 Short, wren 1 + 1, testhub 1 + 1; EN Copy My Screen 0 until the 2027-01-27 review via tutorialRules.perLang.en). YouTube Data API default quota ≈ 6 uploads/day per Google Cloud project — same project for all channels.",
   "fillEmptySlots": true,
   "_fillEmptySlots": "Calendar slots whose form is not defined yet get the next not-yet-produced video (plan/produced.json).",
   "shortFunnel": [
     { "prefix": "jp-", "form": "vjw", "channels": ["ko", "en"],
-      "label": { "ko": "🇯🇵 일본 가기 전 필수 — Visit Japan Web 5분 따라하기", "en": "🇯🇵 Before you fly to Japan — Visit Japan Web, step by step" } }
+      "label": { "ko": "🇯🇵 일본 가기 전 필수 — Visit Japan Web 5분 따라하기", "en": "🇯🇵 Before you fly to Japan — Visit Japan Web, step by step" } },
+    { "prefix": "thai-", "form": "tdac", "channels": ["ko"], "label": { "ko": "🇹🇭 태국 가기 전 필수 — TDAC 입국카드 5분 따라하기" } },
+    { "prefix": "mandarin-", "form": "china-arrival", "channels": ["ko"], "label": { "ko": "🇨🇳 중국 가기 전 필수 — 온라인 입국신고서 5분 따라하기" } },
+    { "prefix": "malay-", "form": "mdac", "channels": ["ko"], "label": { "ko": "🇲🇾 말레이시아 가기 전 필수 — MDAC 5분 따라하기" } }
   ],
   "_shortFunnel": "2026-12-06 owner (weekly dashboard): money comes from the long entry-form tutorials, Shorts are the bait. Shorts whose id starts with prefix (phrases.js / spot.js, channels listed) put this long tutorial on their first description line and as their related video (plan/shorts.json main; the phrase main stays in phraseMain and as the second line). Already-public Shorts are NOT changed (needs the owner's OK). Add a rule per country when its tutorial exists (e.g. th- is Mockday, not Thailand — never use a bare country prefix that other series share).",
-  "phraseLimits": [ { "prefix": "jp-", "days": 7, "max": 1 } ],
-  "_phraseLimits": "2026-12-06 owner: fewer Japanese conversation long videos for now (KO 19 views / 12.4% avg in the week to 12-03). phrases.js --next skips a queue entry whose prefix already has max mains (ko and en together) in the last days; quiz Shorts from finished episodes are not affected. Remove to go back to the normal pace.",
+  "travel": {
+    "everyDays": 3, "shortsPerDay": 1, "maxMainsPerDay": 2, "lowStock": 5,
+    "langs": {
+      "jp": { "prefix": "jp-", "start": "2026-12-29", "mainAt": "07:30", "shortAt": "12:10",
+        "queue": ["jp-ic-card", "jp-cafe", "jp-izakaya", "jp-directions", "jp-taxi", "jp-ramen", "jp-shopping", "jp-onsen", "jp-pharmacy", "jp-sightseeing"] },
+      "thai": { "prefix": "thai-", "start": "2026-12-29", "mainAt": "09:00", "shortAt": "15:20",
+        "queue": ["thai-restaurant", "thai-convenience", "thai-airport", "thai-hotel", "thai-taxi", "thai-transit", "thai-market", "thai-cafe", "thai-pharmacy", "thai-help"] },
+      "mandarin": { "prefix": "mandarin-", "start": "2026-12-30", "mainAt": "08:30", "shortAt": "18:10",
+        "queue": ["mandarin-restaurant", "mandarin-convenience", "mandarin-airport", "mandarin-hotel", "mandarin-taxi", "mandarin-transit", "mandarin-shopping", "mandarin-cafe", "mandarin-pharmacy", "mandarin-help"] },
+      "malay": { "prefix": "malay-", "start": "2026-12-31", "mainAt": "08:30", "shortAt": "20:40",
+        "queue": ["malay-restaurant", "malay-convenience", "malay-airport", "malay-hotel", "malay-taxi", "malay-transit", "malay-market", "malay-cafe", "malay-pharmacy", "malay-help"] }
+    }
+  },
+  "_travel": "2026-12-27: travel-language card lessons on the KO channel, each language at its own pace: one long video every everyDays days + shortsPerDay Shorts a day (upload/travel-plan.js, travel-day.js; first step after the tutorials in daily-videos). mainAt / shortAt = KST, moved by up to 20 minutes. start = first publish date (staggered so a day has at most maxMainsPerDay). No comic art. Add episodes: write phrases/<id>.json and append the id to queue; an issue is opened when a language has lowStock or fewer left. Replaces phraseLimits.",
   "channelIds": {
     "ko": "UCWt28PFPArz9jolzvIpV36g",
     "en": "UC6PzEDfx5u_jXzGP9rKCEVQ",
@@ -485,14 +500,7 @@
       "일본 여행 회화 (만화로 따라 말하기)": [
         "phrases:jp-restaurant",
         "phrases:jp-convenience-comic",
-        "phrases:jp-airport",
-        "phrases:jp-transport-comic",
-        "phrases:jp-ic-card",
-        "phrases:jp-izakaya",
-        "phrases:jp-hotel-comic",
-        "phrases:jp-taxi",
-        "phrases:jp-shopping",
-        "phrases:jp-pharmacy"
+        "phrases:jp-airport"
       ]
     },
     "en": {
@@ -651,19 +659,12 @@
     "jp-convenience-comic-en",
     "jp-airport",
     "jp-airport-en",
-    "jp-transport-comic",
     "jp-transport-comic-en",
-    "jp-ic-card",
     "jp-ic-card-en",
-    "jp-izakaya",
     "jp-izakaya-en",
-    "jp-hotel-comic",
     "jp-hotel-comic-en",
-    "jp-taxi",
     "jp-taxi-en",
-    "jp-shopping",
     "jp-shopping-en",
-    "jp-pharmacy",
     "jp-pharmacy-en",
     "th-formats",
     "th-toefl-2026",
@@ -1006,11 +1007,7 @@
     ]
   },
   "_quizSkip": "Phrase indexes (0-based) that already have a Short from before Shorts were tracked (jp-restaurant card Shorts: 스미마셍, 코레오 쿠다사이, 와사비누키; jp-convenience 봉투·데워·ATM; jp-transport 신주쿠역; jp-hotel 체크인).",
-  "quizCards": [
-    "jp-hotel",
-    "jp-transport",
-    "jp-convenience"
-  ],
+  "quizCards": [],
   "quizExtraOtherLang": 1,
   "_quizExtraOtherLang": "2026-12-09 owner approved YT-2 (일일 통합 보고 12-09 승인 2): daily-videos.yml makes this many extra one-liner quiz Shorts from already-drawn art in the language that is NOT the day's main quiz language (main: KO on even days, EN on odd days), so KO and EN each get a Short every day. No new art (OWNER-RULES §15). Same upload budget; 0 = off.",
   "_quizCards": "Planner 2026-W49: KO card episodes (already public) that also feed --quiz-next, after the comic episodes. Card-style Short (listen → repeat), title = its 'short' line when it has one. Evidence: the card Short 호텔 체크인 got 909 views in 1 day; KO comic quiz material is only jp-restaurant until the convenience art is redrawn."
