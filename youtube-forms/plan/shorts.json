@@ -1160,5 +1160,25 @@
   "form": "phrases:jp-transport",
   "idx": 7,
   "date": "2026-12-27"
+ },
+ "ea7XZXNMatk": {
+  "main": "SQlQ8Ev1IFo",
+  "phraseMain": "COIISRrcTVQ",
+  "funnel": "vjw",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:jp-convenience",
+  "idx": 1,
+  "date": "2026-12-28"
+ },
+ "1rFGgGttM_A": {
+  "main": "SQlQ8Ev1IFo",
+  "phraseMain": "COIISRrcTVQ",
+  "funnel": "vjw",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:jp-convenience",
+  "idx": 3,
+  "date": "2026-12-28"
  }
 }
