@@ -3,6 +3,8 @@
 //
 //   node upload/weekly-analytics.js --config upload/config.ci.json            # writes seo/analytics/<to>.json + .md
 //   node upload/weekly-analytics.js --config upload/config.ci.json --stdout   # also prints the Korean summary
+//   … --ops ../_ops      # private ops repo: explainer timelines for "what was said when viewers left" (exit-lines.js)
+//   … --market-now       # read the other channels again even if the last result is under 6 days old (market-winners.js)
 //
 // Read-only: YouTube Data API (video titles, length, publish date), YouTube Analytics API (views, watch time,
 // average % viewed, subscribers, likes/comments/shares, traffic sources, countries, audience retention) and, when
@@ -17,6 +19,8 @@ const fs = require('fs');
 const path = require('path');
 const { google } = require('googleapis');
 const { authorize } = require('./auth');
+const { exitWindows, addExitLines, exitMarkdown } = require('./exit-lines');
+const { refreshMarket, marketMarkdown, shortList } = require('./market-winners');
 
 const ROOT = path.join(__dirname, '..');
 const argv = process.argv.slice(2);
@@ -59,7 +63,7 @@ async function byDimension(ya, dimension, metrics, max = 10) {
 }
 
 /* where viewers leave: audience watch ratio at 5/25/50/75/95% of the video, and the steepest 5%-step drop */
-async function retention(ya, videoId) {
+async function retention(ya, videoId, secs) {
   const r = await ya.reports.query({ ids: 'channel==MINE', startDate: day(prevStart), endDate: day(end), metrics: 'audienceWatchRatio', dimensions: 'elapsedVideoTimeRatio', filters: `video==${videoId}` });
   const pts = (r.data.rows || []).map(([t, w]) => [Number(t), Number(w)]);
   if (pts.length < 5) return null;
@@ -69,7 +73,7 @@ async function retention(ya, videoId) {
     const d = pts[i - 5][1] - pts[i][1];
     if (d > drop.by) drop = { at: Math.round(pts[i - 5][0] * 100), by: Math.round(d * 100) / 100 };
   }
-  return { p5: at(0.05), p25: at(0.25), p50: at(0.5), p75: at(0.75), p95: at(0.95), steepestDropAtPct: drop.at, steepestDrop: drop.by };
+  return { p5: at(0.05), p25: at(0.25), p50: at(0.5), p75: at(0.75), p95: at(0.95), steepestDropAtPct: drop.at, steepestDrop: drop.by, exits: exitWindows(pts, secs) };
 }
 
 /* impressions + CTR, only from a reach job seo-review.js already made (never creates one) */
@@ -94,9 +98,10 @@ async function reach(auth) {
   } catch (e) { return { note: `reach unavailable: ${(e?.response?.data?.error?.message || e.message || '').slice(0, 160)}` }; }
 }
 
+const clients = {};   // channel key → Data API client, reused for captions and the other channels (never written out)
 async function channel(key) {
   const auth = await authorize(key);
-  const yt = google.youtube({ version: 'v3', auth });
+  const yt = clients[key] = google.youtube({ version: 'v3', auth });
   const ya = google.youtubeAnalytics({ version: 'v2', auth });
   const ch = (await yt.channels.list({ part: ['snippet', 'statistics', 'contentDetails'], mine: true })).data.items?.[0];
   if (!ch) throw new Error('no channel for this token');
@@ -128,7 +133,7 @@ async function channel(key) {
     return { id, title: m.title || null, published: m.published || null, seconds: m.seconds ?? null, short: !!m.short, views, minutes: r1(mins), avgViewSeconds: r1(avgDur), avgViewPct: r1(avgPct), likes, comments, shares, subscribersGained: subs, impressions: re ? Math.round(re.impressions) : null, ctrPct: re && re.impressions ? r1((re.clicks / re.impressions) * 100) : null };
   });
   for (const v of videos.filter((x) => x.views >= 30).slice(0, 8)) {
-    try { v.retention = await retention(ya, v.id); } catch (e) { v.retention = null; }
+    try { v.retention = await retention(ya, v.id, v.seconds); } catch (e) { v.retention = null; }
   }
   const newThisWeek = Object.entries(meta).filter(([, m]) => m.public && m.published >= day(start)).map(([id, m]) => ({ id, title: m.title, published: m.published, short: m.short, views: (videos.find((v) => v.id === id) || {}).views || 0 }));
   return {
@@ -151,8 +156,9 @@ function markdown(data) {
       `- 들어온 길: ${c.traffic.slice(0, 4).map((t) => `${KO_TRAFFIC[t.insightTrafficSourceType] || t.insightTrafficSourceType} ${t.views}`).join(' · ') || '없음'}`,
       `- 이번 주 새 영상 ${c.newThisWeek.length}개`, '', '| 영상 | 조회 | 평균 시청% | 노출 | 클릭률 |', '|---|---:|---:|---:|---:|');
     for (const v of c.videos.slice(0, 10)) out.push(`| ${String(v.title || v.id).replace(/\|/g, '/').slice(0, 60)}${v.short ? ' (쇼츠)' : ''} | ${v.views} | ${v.avgViewPct ?? '–'} | ${v.impressions ?? '–'} | ${v.ctrPct == null ? '–' : v.ctrPct + '%'} |`);
-    out.push('');
+    out.push('', ...exitMarkdown(c.videos));
   }
+  if (data.marketWinners) out.push(...marketMarkdown(data.marketWinners));
   out.push('```json', 'YT-INSIGHTS-JSON-BEGIN', JSON.stringify(data), 'YT-INSIGHTS-JSON-END', '```', '');
   return out.join('\n');
 }
@@ -164,11 +170,25 @@ function markdown(data) {
     try { data.channels.push(await channel(k)); }
     catch (e) { data.channels.push({ key: k, error: (e?.response?.data?.error?.message || e.message || String(e)).slice(0, 200) }); }
   }
+  /* both extras are optional: if one fails, the channel numbers above are still saved */
+  let extra = '';
+  try {
+    const jobs = data.channels.filter((c) => !c.error).map((c) => ({ yt: clients[c.key], lang: (cfg.channelLang || {})[c.key] || c.key.replace(/^md/, ''), videos: c.videos }));
+    const n = await addExitLines(jobs, { opsDir: opt('ops'), dir: path.join(ROOT, 'seo', 'transcripts') });
+    extra += `; exit lines: ${n.videos} videos (${n.timeline} timeline, ${n.saved} saved, ${n.captions} captions, ${n.none} without lines)`;
+  } catch (e) { extra += '; exit lines failed'; data.exitLinesError = String(e.message).slice(0, 200); }
+  try {
+    const m = await refreshMarket(path.join(ROOT, 'seo', 'market'), { yt: Object.values(clients)[0] || null, force: argv.includes('--market-now') });
+    if (m) {
+      data.marketWinners = { ...m, groups: m.groups.map((g) => ({ ...g, winners: shortList(g.winners, 15), building: shortList(g.building, 5) })) };
+      extra += `; other channels: ${m.refreshed ? 'read' : 'kept last result'}, ${m.groups.reduce((a, g) => a + g.winners.length, 0)} winners`;
+    }
+  } catch (e) { extra += '; other channels failed'; data.marketError = String(e.message).slice(0, 200); }
   const dir = path.join(ROOT, 'seo', 'analytics');
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, `${data.week.to}.json`), JSON.stringify(data, null, 1) + '\n');
   const md = markdown(data);
   fs.writeFileSync(path.join(dir, `${data.week.to}.md`), md);
-  console.log(argv.includes('--stdout') ? md : `wrote seo/analytics/${data.week.to}.json (${data.channels.length} channels: ${keys.join(', ') || 'none'})`);
+  console.log(argv.includes('--stdout') ? md : `wrote seo/analytics/${data.week.to}.json (${data.channels.length} channels: ${keys.join(', ') || 'none'})${extra}`);
   if (keys.length && data.channels.every((c) => c.error)) process.exitCode = 1;
 })();
