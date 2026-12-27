@@ -235,7 +235,7 @@ function phraseCard(p, i, state, vertical) {
     <span>${P.flag} ${esc(P.country)} ${esc(P.topic || UI.topic)}</span><span style="opacity:.8">${n}</span></div>
   <div style="position:absolute;left:${Math.round(56 * s)}px;right:${Math.round(56 * s)}px;top:${vertical ? 440 : 120}px;${SIZED ? 'word-break:keep-all' : ''}" data-fit="${vertical ? 1540 : 604}">
     <div style="display:inline-block;background:#ffe100;color:#111;font-weight:900;font-size:${Math.round(34 * s)}px;padding:${Math.round(6 * s)}px ${Math.round(20 * s)}px;border-radius:12px">${esc(p.label)}</div>
-    <div lang="${TLANG}" style="font-family:${TFONT};font-weight:900;font-size:${Math.round(jaSize * k)}px;line-height:${TLANG === 'th' ? 1.4 : 1.15};margin-top:${Math.round(28 * s * k)}px;letter-spacing:-.01em${TLANG === 'zh-CN' ? ';word-break:normal' : ''}">${esc(p.ja)}</div>
+    <div lang="${TLANG}" style="font-family:${TFONT};font-weight:900;font-size:${Math.round(jaSize * k)}px;line-height:${TLANG === 'th' ? 1.4 : 1.15};margin-top:${Math.round(28 * s * k)}px;letter-spacing:-.01em;text-wrap:balance${TLANG === 'zh-CN' ? ';word-break:normal' : ''}">${esc(p.ja)}</div>
     ${p.roman ? `<div style="font-weight:600;font-size:${Math.round(36 * s * k)}px;color:#9fc2ff;margin-top:${Math.round(10 * s * k)}px">${esc(p.roman)}</div>` : ''}
     <div style="font-weight:900;font-size:${Math.round(pronSize * s * k)}px;color:#ffe100;margin-top:${Math.round(18 * s * k)}px;line-height:1.15;word-break:keep-all">${esc(p.pron)}</div>
     <div style="font-weight:700;font-size:${Math.round(44 * s * k)}px;margin-top:${Math.round(14 * s * k)}px;opacity:.95;word-break:keep-all">= ${esc(p.ko)}</div>
