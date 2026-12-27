@@ -60,6 +60,14 @@ test('captions: most viewed first, capped, saved, never asked twice; low views a
   await addExitLines([{ yt, lang: 'en', videos }], { opsDir: null, dir, maxCaptions: 2 });
   assert.deepStrictEqual(calls, ['nocap', 'v1', 'v2']);
 });
+test('long videos get captions before Shorts; automatic captions are marked, also when read from the saved file', async () => {
+  const dir = tmp(), calls = [], yt = fakeYt(calls), run = () => { const s = { ...video('s', 900), short: true }, l = video('l', 150); return { videos: [s, l] }; };
+  const a = run(); await addExitLines([{ yt, lang: 'en', ...a }], { opsDir: null, dir, maxCaptions: 1 });
+  assert.deepStrictEqual(calls, ['l']); assert.strictEqual(a.videos[1].retention.autoCaptions, true);
+  const b = run(); await addExitLines([{ yt: null, lang: 'en', ...b }], { opsDir: null, dir });
+  assert.strictEqual(b.videos[1].retention.linesFrom, 'saved'); assert.strictEqual(b.videos[1].retention.autoCaptions, true);
+  assert.match(exitMarkdown(b.videos).join(' '), /자동 자막/); assert.strictEqual(b.videos[0].retention.autoCaptions, undefined);
+});
 test('quota error stops buying and is not remembered as "no captions"', async () => {
   const dir = tmp(), calls = [];
   const yt = fakeYt(calls, { download: async () => { throw new Error('exceeded your quota'); } });

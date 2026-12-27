@@ -90,15 +90,16 @@ const isQuota = (e) => /quota|rateLimit/i.test(`${JSON.stringify(e?.response?.da
    jobs: [{ yt, lang, videos }] · returns counts only (safe for the public log) */
 async function addExitLines(jobs, { opsDir, dir, maxCaptions = 4, now = Date.now() }) {
   const count = { videos: 0, timeline: 0, saved: 0, captions: 0, none: 0 };
-  const todo = jobs.flatMap((j) => j.videos.filter((v) => v.retention?.exits?.length).map((v) => ({ v, ...j }))).sort((a, b) => b.v.views - a.v.views);
+  const todo = jobs.flatMap((j) => j.videos.filter((v) => v.retention?.exits?.length).map((v) => ({ v, ...j }))).sort((a, b) => !!a.v.short - !!b.v.short || b.v.views - a.v.views);   // long videos first: their scripts gain most
   let left = maxCaptions;
+  const isAuto = (kind) => String(kind || '').toLowerCase() === 'asr';
   for (const { v, yt, lang } of todo) {
     count.videos++;
     const file = path.join(dir, `${v.id}.json`);
-    let source = 'timeline', cues = opsDir ? explainerCues(opsDir, v.id, v.seconds) : null, stored = null;
+    let auto = false, source = 'timeline', cues = opsDir ? explainerCues(opsDir, v.id, v.seconds) : null, stored = null;
     if (!cues) {
       try { stored = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { /* not saved yet */ }
-      if (stored?.cues?.length) { cues = stored.cues; source = 'saved'; }
+      if (stored?.cues?.length) { cues = stored.cues; source = 'saved'; auto = isAuto(stored.trackKind); }
     }
     const askedLately = stored && !stored.cues?.length && now - Date.parse(stored.checked) < NO_CAPTION_DAYS * 864e5;
     if (!cues && yt && left > 0 && !askedLately && v.views >= LOW_VIEWS) {
@@ -112,11 +113,12 @@ async function addExitLines(jobs, { opsDir, dir, maxCaptions = 4, now = Date.now
         }
         fs.mkdirSync(dir, { recursive: true });
         fs.writeFileSync(file, JSON.stringify({ videoId: v.id, checked: new Date(now).toISOString(), language: track?.snippet.language || null, trackKind: track?.snippet.trackKind || null, cues: got }) + '\n');
-        if (got.length) { cues = got; source = 'captions'; }
+        if (got.length) { cues = got; source = 'captions'; auto = isAuto(track.snippet.trackKind); }
       } catch (e) { if (isQuota(e)) left = 0; }
     }
     v.retention.lowViews = v.views < LOW_VIEWS;
     v.retention.linesFrom = cues ? source : null;
+    if (auto) v.retention.autoCaptions = true;            // speech recognition: words can be wrong
     for (const x of v.retention.exits) x.lines = cues ? linesAt(cues, x.from, x.to, v.short ? 1 : 4) : null;
     count[cues ? source : 'none']++;
   }
@@ -131,7 +133,7 @@ function exitMarkdown(videos, max = 5) {
   if (!vs.length) return [];
   const out = ['**가장 많이 나간 순간에 하던 말** (이유가 아니라 그때 나온 대사입니다)'];
   for (const v of vs) {
-    out.push(`- ${String(v.title || v.id).slice(0, 60)}${v.short ? ' (쇼츠)' : ''} · 조회 ${v.views}${v.retention.lowViews ? ' · 숫자가 적어 참고만' : ''}`);
+    out.push(`- ${String(v.title || v.id).slice(0, 60)}${v.short ? ' (쇼츠)' : ''} · 조회 ${v.views}${v.retention.lowViews ? ' · 숫자가 적어 참고만' : ''}${v.retention.autoCaptions ? ' · 자동 자막이라 글자가 틀릴 수 있음' : ''}`);
     for (const x of v.retention.exits) {
       const said = x.lines === null || x.lines === undefined ? '대사 없음(자료가 없음)' : x.lines ? `"${x.lines}"` : '그때는 말이 없음';
       out.push(`  - ${x.kind === 'biggest' ? '가장 크게' : '첫 부분 뒤'} ${clock(x.from)}~${clock(x.to)}${x.leftPct === null ? '' : `, 보던 사람의 ${x.leftPct}%가 나감`}: ${said}`);
