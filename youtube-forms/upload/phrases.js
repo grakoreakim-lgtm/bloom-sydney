@@ -190,7 +190,7 @@ const LANG = P.lang || 'ko';
 const VOICES = { ...(cfg.tts?.voices || {}), ...(cfg.tts?.voicesByChannel?.[P.channel] || {}) };
 const FALLBACK = { ...(cfg.tts?.fallback || {}), ...(cfg.tts?.fallbackByChannel?.[P.channel] || {}) };
 const UI = {
-  ko: { bonus: '보너스', topic: '식당 회화', listen: '들어 보세요', repeat: '따라 말해 보세요', tip: '알아 두면 좋아요', staffFirst: '직원이 먼저:',
+  ko: { bonus: '보너스', topic: '식당 회화', listen: '들어 보세요', repeat: '따라 말해 보세요', tip: '알아 두면 좋아요', staffFirst: '직원이 먼저:', staffReply: '이런 답이 들려요:',
     fullN: (n) => `▶ 전체 ${n}문장은 설명란 링크`, fullComic: '▶ 전체 만화 회화는 설명란 링크', subscribe: '🔔 구독하면 다음 회화도 받아 보세요',
     ask: (h) => `🤔 ${h}는 뭐라고 말할까요?`, askShort: '🤔 뭐라고 말할까요?', quiz: '⏱ 3초 안에 먼저 말해 보세요', inTarget: `${TL}로?`,
     hookComic: (p) => `${qLead(p)}${p.ko}, ${TL}로 뭐라고 할까요?`, hookCard: (p) => hookCardKo(p), shortEnd: (n) => `전체 ${n}문장은 아래 링크에서 보고, 다음 문장은 구독하고 받아 보세요.`,
@@ -200,7 +200,7 @@ const UI = {
     cta: '🎓 연습 시험 시작(무료)', ctaNote: '※ 이 채널은 Mockday를 만드는 사람들이 운영합니다.',
     chapters: '⏱ 구간', ask4comments: '💬 이런 상황엔 뭐라고 해요? 궁금한 표현을 댓글로 남겨 주시면 답해 드려요.',
     aiNote: '🎙 내레이션과 현지어 발음은 AI 음성입니다. 문장은 일반적인 여행 회화 표현으로 확인했습니다.', fullVideo: (n) => `▶ 전체 ${n}문장 영상`, quizTitle: (p) => `${TL}로 "${p.ko}"는? | ${p.pron}`, category: '19' },
-  en: { bonus: 'Bonus', topic: 'Restaurant phrases', listen: 'Listen', repeat: 'Say it with me', tip: 'Good to know', staffFirst: 'Staff says first:',
+  en: { bonus: 'Bonus', topic: 'Restaurant phrases', listen: 'Listen', repeat: 'Say it with me', tip: 'Good to know', staffFirst: 'Staff says first:', staffReply: 'You may hear:',
     fullN: (n) => `▶ All ${n} phrases: link in description`, fullComic: '▶ Full comic lesson: link in description', subscribe: '🔔 Subscribe for the next lesson',
     ask: (h) => `🤔 What would ${h} say?`, askShort: '🤔 What would you say?', quiz: '⏱ Say it before the answer (3 s)', inTarget: `in ${TL}?`,
     hookComic: (p) => `${qLead(p)}How do you say "${qMeaning(p)}" in ${TL}?`, hookCard: (p) => `${p.short || p.label}. Here is how to say it.`, shortEnd: (n) => `All ${n} phrases are in the full video below. Subscribe for the next one.`,
@@ -233,19 +233,19 @@ function phraseCard(p, i, state, vertical) {
   return `<body style="margin:0;width:${W}px;height:${H}px;background:#0a0f1f;color:#fff;font-family:${FONT};position:relative;overflow:hidden">
   <div style="position:absolute;left:0;right:0;top:0;height:${Math.round(84 * s)}px;background:#111a33;display:flex;align-items:center;justify-content:space-between;padding:0 ${Math.round(40 * s)}px;font-size:${Math.round(30 * s)}px;font-weight:800">
     <span>${P.flag} ${esc(P.country)} ${esc(P.topic || UI.topic)}</span><span style="opacity:.8">${n}</span></div>
-  <div style="position:absolute;left:${Math.round(56 * s)}px;right:${Math.round(56 * s)}px;top:${vertical ? 300 : 120}px;${SIZED ? 'word-break:keep-all' : ''}" data-fit="${vertical ? 1540 : 604}">
+  <div style="position:absolute;left:${Math.round(56 * s)}px;right:${Math.round(56 * s)}px;top:${vertical ? 440 : 120}px;${SIZED ? 'word-break:keep-all' : ''}" data-fit="${vertical ? 1540 : 604}">
     <div style="display:inline-block;background:#ffe100;color:#111;font-weight:900;font-size:${Math.round(34 * s)}px;padding:${Math.round(6 * s)}px ${Math.round(20 * s)}px;border-radius:12px">${esc(p.label)}</div>
-    <div lang="${TLANG}" style="font-family:${TFONT};font-weight:900;font-size:${Math.round(jaSize * k)}px;line-height:${TLANG === 'th' ? 1.4 : 1.15};margin-top:${Math.round(28 * s * k)}px;letter-spacing:-.01em">${esc(p.ja)}</div>
+    <div lang="${TLANG}" style="font-family:${TFONT};font-weight:900;font-size:${Math.round(jaSize * k)}px;line-height:${TLANG === 'th' ? 1.4 : 1.15};margin-top:${Math.round(28 * s * k)}px;letter-spacing:-.01em${TLANG === 'zh-CN' ? ';word-break:normal' : ''}">${esc(p.ja)}</div>
     ${p.roman ? `<div style="font-weight:600;font-size:${Math.round(36 * s * k)}px;color:#9fc2ff;margin-top:${Math.round(10 * s * k)}px">${esc(p.roman)}</div>` : ''}
-    <div style="font-weight:900;font-size:${Math.round(pronSize * s * k)}px;color:#ffe100;margin-top:${Math.round(18 * s * k)}px;line-height:1.15">${esc(p.pron)}</div>
-    <div style="font-weight:700;font-size:${Math.round(44 * s * k)}px;margin-top:${Math.round(14 * s * k)}px;opacity:.95">= ${esc(p.ko)}</div>
+    <div style="font-weight:900;font-size:${Math.round(pronSize * s * k)}px;color:#ffe100;margin-top:${Math.round(18 * s * k)}px;line-height:1.15;word-break:keep-all">${esc(p.pron)}</div>
+    <div style="font-weight:700;font-size:${Math.round(44 * s * k)}px;margin-top:${Math.round(14 * s * k)}px;opacity:.95;word-break:keep-all">= ${esc(p.ko)}</div>
     ${p.alt ? `<div style="font-weight:700;font-size:${Math.round(28 * s * k)}px;margin-top:${Math.round(12 * s * k)}px;color:#ffc9de">👨 <span lang="${TLANG}" style="font-family:${FONT},${TS[1]}">${esc(p.alt)}</span></div>` : ''}
-    ${p.hear && state !== 'repeat' ? `<div style="margin-top:${Math.round(22 * s)}px;font-size:${Math.round(28 * s)}px;background:#1c2748;border-radius:14px;padding:${Math.round(12 * s)}px ${Math.round(18 * s)}px;display:inline-block">👂 ${UI.staffFirst} <span lang="${TLANG}" style="font-family:${TFONT}">${esc(p.hear)}</span></div>` : ''}
+    ${p.hear && state !== 'repeat' ? `<div style="margin-top:${Math.round(22 * s)}px;font-size:${Math.round(28 * s)}px;background:#1c2748;border-radius:14px;padding:${Math.round(12 * s)}px ${Math.round(18 * s)}px;display:inline-block">👂 ${p.hearReply ? UI.staffReply : UI.staffFirst} <span lang="${TLANG}" style="font-family:${TFONT}">${esc(p.hear)}</span></div>` : ''}
     ${state === 'tip' && p.tip ? `<div style="margin-top:${Math.round(22 * s)}px;font-size:${Math.round((longTip ? 26 : 30) * s)}px;line-height:1.4;background:#0f3b2a;border-left:8px solid #11a36a;border-radius:10px;padding:${Math.round(12 * s)}px ${Math.round(20 * s)}px">${esc(p.tip)}</div>` : ''}
   </div>
   <div style="position:absolute;left:0;right:0;bottom:0;height:${Math.round(96 * s)}px;background:${col};display:flex;align-items:center;justify-content:center;gap:16px;font-size:${Math.round(42 * s)}px;font-weight:900">${ic} ${word}</div>
-  ${vertical ? `<div style="position:absolute;left:0;right:0;top:150px;text-align:center;font-size:50px;font-weight:900;padding:0 50px;line-height:1.25">${esc(p.short || p.label)}</div>
-  <div style="position:absolute;left:0;right:0;bottom:180px;text-align:center;font-size:40px;font-weight:800;opacity:.85">${UI.fullN(N)}</div>` : longTip ? '' : `<div style="position:absolute;right:40px;bottom:112px;font-size:24px;font-weight:800;opacity:.6">▶ ${esc(BRAND)}</div>`}
+  ${vertical ? `<div style="position:absolute;left:0;right:0;top:230px;text-align:center;font-size:60px;font-weight:900;padding:0 50px;line-height:1.25;word-break:keep-all">${esc(p.short || p.label)}</div>
+  <div style="position:absolute;left:0;right:0;bottom:180px;text-align:center;font-size:40px;font-weight:800;opacity:.85">${UI.fullN(N)}</div>` : state === 'tip' ? '' : `<div style="position:absolute;right:40px;bottom:112px;font-size:24px;font-weight:800;opacity:.6">▶ ${esc(BRAND)}</div>`}
   </body>`;
 }
 const titleCard = (c) => `<body style="margin:0;width:1280px;height:720px;background:#0a0f1f;color:#fff;font-family:${FONT};display:flex;flex-direction:column;justify-content:center;padding:0 80px;box-sizing:border-box">
@@ -255,7 +255,7 @@ const titleCard = (c) => `<body style="margin:0;width:1280px;height:720px;backgr
   <div style="position:absolute;left:80px;bottom:40px;font-size:28px;font-weight:800;opacity:.75">▶ ${esc(BRAND)}</div></body>`;
 const recapCard = () => `<body style="margin:0;width:1280px;height:720px;background:#0a0f1f;color:#fff;font-family:${FONT};padding:40px 70px;box-sizing:border-box">
   <div style="font-size:52px;font-weight:900">${bold(P.outro.title).replace(/<b>/g, '<b style="color:#ffe100">')}</div>
-  <div data-fit="620" style="display:grid;grid-template-columns:1fr 1fr;gap:10px 40px;margin-top:26px;${SIZED ? 'word-break:keep-all' : ''}">${P.phrases.map((p, i) => `<div style="font-size:28px;line-height:1.3"><b style="color:#ffe100">${i + 1}.</b> ${esc(p.pron)} <span style="opacity:.7">· ${esc(p.ko)}</span></div>`).join('')}</div>
+  <div data-fit="620" style="display:grid;grid-template-columns:1fr 1fr;gap:10px 40px;margin-top:26px;word-break:keep-all">${P.phrases.map((p, i) => `<div style="font-size:28px;line-height:1.3"><b style="color:#ffe100">${i + 1}.</b> ${esc(p.pron)} <span style="opacity:.7">· ${esc(p.ko)}</span></div>`).join('')}</div>
   <div style="position:absolute;left:70px;bottom:40px;font-size:30px;font-weight:900;background:#ff2d2d;padding:8px 22px;border-radius:12px">${UI.subscribe}</div></body>`;
 
 // ---------- comic mode: phrases/art/<id>/p<n>.jpg exist for every phrase (made by upload/comic-art.js) ----------
