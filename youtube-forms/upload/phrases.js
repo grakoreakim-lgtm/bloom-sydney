@@ -238,13 +238,13 @@ function phraseCard(p, i, state, vertical) {
     <div lang="${TLANG}" style="font-family:${TFONT};font-weight:900;font-size:${Math.round(jaSize * k)}px;line-height:${TLANG === 'th' ? 1.4 : 1.15};margin-top:${Math.round(28 * s * k)}px;letter-spacing:-.01em;text-wrap:balance${TLANG === 'zh-CN' ? ';word-break:normal' : ''}">${esc(p.ja)}</div>
     ${p.roman ? `<div style="font-weight:600;font-size:${Math.round(36 * s * k)}px;color:#9fc2ff;margin-top:${Math.round(10 * s * k)}px">${esc(p.roman)}</div>` : ''}
     <div style="font-weight:900;font-size:${Math.round(pronSize * s * k)}px;color:#ffe100;margin-top:${Math.round(18 * s * k)}px;line-height:1.15;word-break:keep-all">${esc(p.pron)}</div>
-    <div style="font-weight:700;font-size:${Math.round(44 * s * k)}px;margin-top:${Math.round(14 * s * k)}px;opacity:.95;word-break:keep-all">= ${esc(p.ko)}</div>
+    <div style="font-weight:700;font-size:${Math.round(44 * s * k)}px;margin-top:${Math.round(14 * s * k)}px;opacity:.95;word-break:keep-all;text-wrap:balance">= ${esc(p.ko)}</div>
     ${p.alt ? `<div style="font-weight:700;font-size:${Math.round(28 * s * k)}px;margin-top:${Math.round(12 * s * k)}px;color:#ffc9de">👨 <span lang="${TLANG}" style="font-family:${FONT},${TS[1]}">${esc(p.alt)}</span></div>` : ''}
     ${p.hear && state !== 'repeat' ? `<div style="margin-top:${Math.round(22 * s)}px;font-size:${Math.round(28 * s)}px;background:#1c2748;border-radius:14px;padding:${Math.round(12 * s)}px ${Math.round(18 * s)}px;display:inline-block">👂 ${p.hearReply ? UI.staffReply : UI.staffFirst} <span lang="${TLANG}" style="font-family:${TFONT}">${esc(p.hear)}</span></div>` : ''}
     ${state === 'tip' && p.tip ? `<div style="margin-top:${Math.round(22 * s)}px;font-size:${Math.round((longTip ? 26 : 30) * s)}px;line-height:1.4;background:#0f3b2a;border-left:8px solid #11a36a;border-radius:10px;padding:${Math.round(12 * s)}px ${Math.round(20 * s)}px">${esc(p.tip)}</div>` : ''}
   </div>
   <div style="position:absolute;left:0;right:0;bottom:0;height:${Math.round(96 * s)}px;background:${col};display:flex;align-items:center;justify-content:center;gap:16px;font-size:${Math.round(42 * s)}px;font-weight:900">${ic} ${word}</div>
-  ${vertical ? `<div style="position:absolute;left:0;right:0;top:230px;text-align:center;font-size:60px;font-weight:900;padding:0 50px;line-height:1.25;word-break:keep-all">${esc(p.short || p.label)}</div>
+  ${vertical ? `<div style="position:absolute;left:0;right:0;top:230px;text-align:center;font-size:60px;font-weight:900;padding:0 50px;line-height:1.25;word-break:keep-all;text-wrap:balance">${esc(p.short || p.label)}</div>
   <div style="position:absolute;left:0;right:0;bottom:180px;text-align:center;font-size:40px;font-weight:800;opacity:.85">${UI.fullN(N)}</div>` : state === 'tip' ? '' : `<div style="position:absolute;right:40px;bottom:112px;font-size:24px;font-weight:800;opacity:.6">▶ ${esc(BRAND)}</div>`}
   </body>`;
 }
