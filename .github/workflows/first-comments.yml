@@ -1,23 +1,34 @@
-# First comment (free test + subscribe link) under Wren / Mockday videos: backfill or catch-up (owner approved 2026-12-25,
-# follow-done-ops OWNER-RULES §75). New uploads get theirs at the end of explainer-upload.
+# Our own comments under our videos. Two jobs, chosen by "what":
+#   home        first comment (free test + subscribe link) under Wren / Mockday videos: backfill or catch-up (owner approved
+#               2026-12-25, follow-done-ops OWNER-RULES §75). New uploads get theirs at the end of explainer-upload.
+#   full-video  under every Short, on all channels: its full video's title and address (owner approved 2026-12-29).
+#               Runs every day (at most 30), so new Shorts get theirs without anyone starting it.
 name: first-comments
 
 on:
+  schedule:
+    - cron: '20 13 * * *'   # 21:20 MYT: after the day's uploads, early in YouTube's quota day (starts 16:00 MYT)
   workflow_dispatch:
     inputs:
-      days: { description: 'videos of the last N days; 0 = all', required: false, default: '0' }
-      limit: { description: 'at most this many comments (50 quota units each)', required: false, default: '60' }
+      what: { description: 'home | full-video', required: false, default: 'home' }
+      days: { description: 'home: videos of the last N days; 0 = all', required: false, default: '0' }
+      limit: { description: 'at most this many comments (50 quota units each)', required: false, default: '30' }
       dry: { description: 'true = print only', required: false, default: 'true' }
 
 permissions:
-  contents: read
+  contents: write   # full-video: new Wren / Mockday pairs go into plan/shorts.json (main only)
 
 concurrency: { group: explainer-upload, cancel-in-progress: false }
+
+env:
+  WHAT: ${{ github.event_name == 'schedule' && 'full-video' || github.event.inputs.what }}
+  LIMIT: ${{ github.event.inputs.limit || '30' }}
+  DRY: ${{ github.event_name == 'schedule' && 'false' || github.event.inputs.dry }}
 
 jobs:
   comment:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 45
     defaults: { run: { working-directory: youtube-forms } }
     steps:
       - uses: actions/checkout@v4
@@ -28,11 +39,34 @@ jobs:
         env:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_CLIENT_SECRET_JSON: ${{ secrets.YT_CLIENT_SECRET_JSON }}
+          YT_REFRESH_TOKEN_KO: ${{ secrets.YT_REFRESH_TOKEN_KO }}
+          YT_REFRESH_TOKEN_EN: ${{ secrets.YT_REFRESH_TOKEN_EN }}
           YT_REFRESH_TOKEN_WREN: ${{ secrets.YT_REFRESH_TOKEN_WREN }}
           YT_REFRESH_TOKEN_TESTHUB: ${{ secrets.YT_REFRESH_TOKEN_TESTHUB }}
+          YT_REFRESH_TOKEN_MDKO: ${{ secrets.YT_REFRESH_TOKEN_MDKO }}
+          YT_REFRESH_TOKEN_MDJA: ${{ secrets.YT_REFRESH_TOKEN_MDJA }}
+          YT_REFRESH_TOKEN_MDZH: ${{ secrets.YT_REFRESH_TOKEN_MDZH }}
         run: node upload/secrets-from-env.js
-      - name: Comment
-        env: { DAYS: '${{ github.event.inputs.days }}', LIMIT: '${{ github.event.inputs.limit }}', DRY: '${{ github.event.inputs.dry }}' }
+      - name: Comment (home)
+        if: env.WHAT == 'home'
+        env: { DAYS: '${{ github.event.inputs.days }}' }
         run: |
           set -o pipefail
           node upload/first-comment.js --days "$DAYS" --limit "$LIMIT" $([ "$DRY" = "false" ] || echo --dry) --config upload/config.ci.json | tee -a $GITHUB_STEP_SUMMARY
+      - name: Private ops repo (explainer ledger)
+        if: env.WHAT == 'full-video'
+        uses: actions/checkout@v4
+        with: { repository: grakoreakim-lgtm/follow-done-ops, ssh-key: '${{ secrets.OPS_DEPLOY_KEY }}', path: _ops }
+      - name: Comment (full video)
+        if: env.WHAT == 'full-video'
+        run: |
+          set -o pipefail
+          node upload/short-main-comment.js --test --ledger ../_ops/explainer/ledger.json
+          node upload/short-main-comment.js --limit "$LIMIT" $([ "$DRY" = "false" ] || echo --dry) --ledger ../_ops/explainer/ledger.json --config upload/config.ci.json | tee -a $GITHUB_STEP_SUMMARY
+      - name: New Wren / Mockday pairs into plan/shorts.json
+        if: always() && env.WHAT == 'full-video' && env.DRY == 'false' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "daily-videos bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node upload/short-main-comment.js --pairs --ledger ../_ops/explainer/ledger.json
+          git add plan/shorts.json; git diff --cached --quiet || { git commit -q -m "shorts: explainer pairs $(date +%F)"; git pull --rebase -q && git push -q; }
