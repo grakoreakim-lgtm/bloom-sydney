@@ -73,7 +73,7 @@ async function again(N, c) {
 
 // one vertical Short per quiz item: { parts: [{ html, d }], sounds: [{ f, at }] }
 async function short(q, { U, T, S, INK, YEL, col, wordOf, esc, arr, hi, pic, aud, dur, panelOf, sentenceVoice }) {
-  const p = panelOf(q.panel), cs = sides(q, wordOf), wa = (w) => ({ f: aud(clip(w, wordOf)), d: dur(aud(clip(w, wordOf))) }), big = Math.min(fit(cs, 440, 88), cs.some((x) => x.w.length > 11 && /\s/.test(x.w)) ? 60 : 88);
+  const p = panelOf(q.panel), cs = sides(q, wordOf), wa = (w) => ({ f: aud(clip(w, wordOf)), d: dur(aud(clip(w, wordOf))) }), big = Math.min(fit(cs, 440, 88), cs.some((x) => x.w.length > 9 && /[\s-]/.test(x.w)) ? 58 : 88);   // a two-part word (root cause, cutting-edge) must fit the 270 px card even on two lines
   const x = { left: 30, center: 50, right: 70 }[posOf(p, q, arr)] ?? 50;
   const frame = (o) => `<div style="position:absolute;left:60px;top:70px;background:${col};color:${INK};font-size:44px;padding:8px 30px;border-radius:16px;border:5px solid ${INK}">${esc(S.series[U.series] || T('badge'))} · ${esc(U.level)}</div>
     <div style="position:absolute;left:30px;right:30px;top:172px;height:180px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:${o.done ? 68 : 72}px;line-height:1.25"><div>${o.done ? esc(T('nqUse')) : `${T('nqBoth', { shared: mark(esc, YEL, q.shared) })}<br>${esc(T('nqDiffer'))}`}</div></div>
