@@ -2,7 +2,6 @@
 // node upload/delete-replaced.js mdko "oldId=newId,oldId=newId" [--apply]   without --apply it only shows what it would do
 // Refuses unless: both are on this channel, same title, the old one is still private and scheduled with 0 views,
 // and the new one is newer, uploaded without error and scheduled for the same minute. All pairs must pass before anything is deleted.
-const { google } = require('googleapis'); const { authorize } = require('./auth');
 const cfg = require('./config.ci.json'), [, , ch, list] = process.argv, APPLY = process.argv.includes('--apply');
 
 function problems(o, n, me, now = Date.now()) {
@@ -19,6 +18,7 @@ function problems(o, n, me, now = Date.now()) {
 module.exports = { problems };
 
 if (require.main === module) (async () => {
+  const { google } = require('googleapis'), { authorize } = require('./auth');
   const pairs = String(list || '').split(',').map((x) => x.trim().split('=')), ID = /^[A-Za-z0-9_-]{11}$/, me = cfg.channelIds?.[ch];
   if (!me || !pairs.every((p) => p.length === 2 && p.every((v) => ID.test(v)))) throw new Error('usage: delete-replaced.js <channel> "oldId=newId,..." [--apply]');
   const yt = google.youtube({ version: 'v3', auth: await authorize(ch) });
