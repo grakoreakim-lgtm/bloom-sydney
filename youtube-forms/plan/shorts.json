@@ -1180,5 +1180,25 @@
   "form": "phrases:jp-convenience",
   "idx": 3,
   "date": "2026-12-28"
+ },
+ "AbxlsdgBUs8": {
+  "main": "SQlQ8Ev1IFo",
+  "phraseMain": "y8WL3GhOHKU",
+  "funnel": "vjw",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:jp-ic-card",
+  "idx": 0,
+  "date": "2026-12-29"
+ },
+ "POhV9wNaadg": {
+  "main": "hp6n3P-2lsM",
+  "phraseMain": "D3YmQNv4C28",
+  "funnel": "tdac",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:thai-restaurant",
+  "idx": 0,
+  "date": "2026-12-29"
  }
 }
