@@ -5,6 +5,8 @@
 //
 //   node upload/phrases.js phrases/jp-restaurant.json [--fake-tts] [--upload] [--no-shorts] [--config upload/config.ci.json]
 //   node upload/phrases.js --next --channel testhub --upload --date <D> --budget N   # an extra channel's own nightly episode
+//   node upload/phrases.js phrases/<id>.json --sched --no-shorts --date <D> --at <ISO> --upload      # travel-day.js: one scheduled main
+//   node upload/phrases.js phrases/<id>.json --only-short <idx> --date <D> --at <ISO> --upload           # travel-day.js: one scheduled Short
 //   (same for wren; with --channel, channelSchedule.<ch>.days/perDay apply, counting that night's run-day videos too)
 // Optional per-episode keys: ui {string overrides of the UI wording}, cta (own-product link with a per-video ?src tag),
 // links [extra description lines after the cta, e.g. the matching guide], thumbYear (badge on the thumbnail, e.g. the test year),
@@ -27,7 +29,7 @@ const ROOT = path.join(__dirname, '..');
 // (daily production; uploads are scheduled for that date's publish window instead of private)
 const PRODUCED = path.join(ROOT, 'plan', 'produced.json');
 const produced = fs.existsSync(PRODUCED) ? JSON.parse(fs.readFileSync(PRODUCED, 'utf8')) : {};
-let file = argv.find((a) => !a.startsWith('--') && ![opt('config'), opt('date'), opt('budget'), opt('max'), opt('channel'), opt('lang')].includes(a));
+let file = argv.find((a) => !a.startsWith('--') && ![opt('config'), opt('date'), opt('budget'), opt('max'), opt('channel'), opt('lang'), opt('at'), opt('only-short')].includes(a));
 // --channel <ch>: only episodes of that channel (e.g. testhub). Without it, episodes of the extra channels
 // (keys of cfg.channelSchedule: gov, apps, wren, testhub …) are left out, so the main nightly pass (KO/EN) never
 // spends its one slot on them — each extra channel gets its own pass with --channel.
@@ -54,7 +56,9 @@ if (flag('next')) {
 // --quiz-next --date D --budget N [--max 2]: extra quiz Shorts from finished comic episodes (no new art, no Gemini voice
 // except the short hook line). Picks the first episode whose main video is on YouTube, whose art exists, and that still
 // has phrases without a Short. Each phrase gets at most one Short (plan/shorts.json records form + idx).
-const QUIZ = flag('quiz-next');
+const ONLY = opt('only-short') != null ? Number(opt('only-short')) : null;   // one given phrase as a Short of its public main
+const QUIZ = flag('quiz-next') || ONLY != null;
+const TRAVEL = require('./travel-plan').travelIds(cfg);   // the travel series has its own pace (travel-day.js): --quiz-next never takes or counts it
 // --lang ko|en (with --quiz-next): only episodes of that language, no fallback — the extra daily one-liner Short in the
 // language that is not the day's main quiz language (YT-2, owner 2026-12-09), so both KO and EN get a Short every day.
 const QLANG = opt('lang');
@@ -68,14 +72,14 @@ const doneIdx = (id, E) => {   // phrases that already have a Short (older card 
   if (E && !cfg.quizSkip?.[id] && mine.some((v) => v.idx == null)) E.phrases.forEach((p, i) => { if (p.short) set.add(i); });   // an explicit quizSkip list wins over this guess
   return set;
 };
-if (QUIZ) {
+if (flag('quiz-next')) {
   // alternate channels day by day (KO on even days, EN on odd days), falling back to the other one.
   // Comic episodes first; then the card episodes listed in cfg.quizCards (already public, no art needed: card-style Short).
   const all = [...new Set([...Object.keys(cfg.comicMains || {}), ...(cfg.phraseQueue || []).filter((x) => !(cfg.quizCards || []).includes(x)), ...(cfg.quizCards || [])])];
   const enDay = Number((opt('date') || new Date().toISOString()).slice(8, 10)) % 2 === 1;
   const ids = QLANG ? all.filter((x) => isEnId(x) === (QLANG === 'en')) : [...all.filter((x) => x.endsWith('-en') === enDay), ...all.filter((x) => x.endsWith('-en') !== enDay)];
   const pick = ids.find((id) => {
-    if (!chOk(id)) return false;
+    if (!chOk(id) || TRAVEL.has(id)) return false;
     const fp = path.join(ROOT, 'phrases', `${id}.json`); if (!fs.existsSync(fp) || !mainOf(id)) return false;
     const E = JSON.parse(fs.readFileSync(fp, 'utf8'));
     if (!E.comic) { if (!(cfg.quizCards || []).includes(id)) return false; }
@@ -103,9 +107,10 @@ if (flag('next') && P.comic) {
 const DATE = opt('date');   // with --next: the publish date (KST)
 let BUDGET = opt('budget') != null ? Number(opt('budget')) : 99;   // uploads left today (shared YouTube quota)
 // a second run for the same date (hand run + late scheduled run, 2026-11-30) must not add more quiz Shorts to that day
-if (QUIZ && DATE) { const made = Object.values(shortsMap).filter((v) => v.date === DATE && v.idx != null && String(v.form).startsWith('phrases:') && (!QLANG || isEnId(String(v.form).slice(8)) === (QLANG === 'en'))).length;
+if (flag('quiz-next') && DATE) { const made = Object.values(shortsMap).filter((v) => v.date === DATE && v.idx != null && !TRAVEL.has(String(v.form).slice(8)) && String(v.form).startsWith('phrases:') && (!QLANG || isEnId(String(v.form).slice(8)) === (QLANG === 'en'))).length;
   if (made) { BUDGET = Math.min(BUDGET, Number(opt('max') || 2) - made); console.log(`QUIZ ${DATE}: ${made} phrase Short(s) already scheduled for this date`); } }
 if ((flag('next') || QUIZ) && BUDGET < 1) { console.log(`PHRASES skipped ${P.id}: no upload budget left today`); process.exit(0); }
+if (ONLY != null && (!P.phrases[ONLY] || !mainOf(P.id))) { console.log(`SHORT skipped ${P.id} #${ONLY + 1}: ${mainOf(P.id) ? 'no such phrase' : 'its main video is not up yet'}`); process.exit(0); }
 const OUT = path.join(ROOT, 'out', 'phrases', P.id); fs.mkdirSync(OUT, { recursive: true });
 const TMP = path.join(OUT, '_tmp'); fs.mkdirSync(TMP, { recursive: true });
 const sh = (c) => execSync(c, { stdio: ['ignore', 'pipe', 'pipe'], shell: '/bin/bash' }).toString();
@@ -162,6 +167,13 @@ async function target(text, slow) {
 // ---------- cards (HTML → PNG) ----------
 const FONT = "'Noto Sans CJK KR','Noto Sans CJK JP','Pretendard','Noto Sans KR',system-ui,sans-serif";
 
+// the taught language: html lang (line breaking, glyph shapes) and font. "ja" is the phrase field's name in every language.
+const TS = { ja: ['ja', "'Noto Sans CJK JP'"], th: ['th', "'Noto Sans Thai','Thonburi'"], zh: ['zh-CN', "'Noto Sans CJK SC','PingFang SC'"], ms: ['ms', "'Noto Sans CJK KR'"] }[P.target?.lang] || [P.target?.lang || 'ja', "'Noto Sans CJK JP'"];
+const TLANG = TS[0], TFONT = `${TS[1]},${FONT}`, SIZED = ['th', 'zh', 'ms'].includes(P.target?.lang);   // SIZED: size by drawn width (Thai marks take none, Latin letters about half)
+const units = (t) => [...String(t)].reduce((a, c) => a + (/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/.test(c) ? 0 : /[\u0E00-\u0E7F]/.test(c) ? 0.64 : /\s/.test(c) ? 0.3 : c.charCodeAt(0) > 0x2000 ? 1 : /[A-Z]/.test(c) ? 0.7 : 0.57), 0);
+const fitSize = (t, width, max, min) => { const one = width / units(t); return Math.round(one >= max ? max : one >= min ? one : Math.max(min * 0.8, Math.min(min * 1.25, 1.8 * one))); };   // one line if it stays readable, else two lines
+const descLine = (p) => `${p.ja}${p.roman ? ` (${p.roman})` : ''}  ${p.pron} — ${p.ko}${p.alt ? ` / ${p.alt}` : ''}`;
+
 // quiz Short wording: no "?." / "!." (lead already ends in punctuation), no lead that just repeats the meaning,
 // and no sentence-final "." inside the quoted English meaning ("Sightseeing." in Japanese? → "Sightseeing" in Japanese?)
 const qMeaning = (p) => String(p.ko).trim().replace(/\.$/, '');
@@ -178,7 +190,7 @@ const LANG = P.lang || 'ko';
 const VOICES = { ...(cfg.tts?.voices || {}), ...(cfg.tts?.voicesByChannel?.[P.channel] || {}) };
 const FALLBACK = { ...(cfg.tts?.fallback || {}), ...(cfg.tts?.fallbackByChannel?.[P.channel] || {}) };
 const UI = {
-  ko: { bonus: '보너스', topic: '식당 회화', listen: '들어 보세요', repeat: '따라 말해 보세요', tip: '알아 두면 좋아요', staffFirst: '직원이 먼저:',
+  ko: { bonus: '보너스', topic: '식당 회화', listen: '들어 보세요', repeat: '따라 말해 보세요', tip: '알아 두면 좋아요', staffFirst: '직원이 먼저:', staffReply: '이런 답이 들려요:',
     fullN: (n) => `▶ 전체 ${n}문장은 설명란 링크`, fullComic: '▶ 전체 만화 회화는 설명란 링크', subscribe: '🔔 구독하면 다음 회화도 받아 보세요',
     ask: (h) => `🤔 ${h}는 뭐라고 말할까요?`, askShort: '🤔 뭐라고 말할까요?', quiz: '⏱ 3초 안에 먼저 말해 보세요', inTarget: `${TL}로?`,
     hookComic: (p) => `${qLead(p)}${p.ko}, ${TL}로 뭐라고 할까요?`, hookCard: (p) => hookCardKo(p), shortEnd: (n) => `전체 ${n}문장은 아래 링크에서 보고, 다음 문장은 구독하고 받아 보세요.`,
@@ -188,7 +200,7 @@ const UI = {
     cta: '🎓 연습 시험 시작(무료)', ctaNote: '※ 이 채널은 Mockday를 만드는 사람들이 운영합니다.',
     chapters: '⏱ 구간', ask4comments: '💬 이런 상황엔 뭐라고 해요? 궁금한 표현을 댓글로 남겨 주시면 답해 드려요.',
     aiNote: '🎙 내레이션과 현지어 발음은 AI 음성입니다. 문장은 일반적인 여행 회화 표현으로 확인했습니다.', fullVideo: (n) => `▶ 전체 ${n}문장 영상`, quizTitle: (p) => `${TL}로 "${p.ko}"는? | ${p.pron}`, category: '19' },
-  en: { bonus: 'Bonus', topic: 'Restaurant phrases', listen: 'Listen', repeat: 'Say it with me', tip: 'Good to know', staffFirst: 'Staff says first:',
+  en: { bonus: 'Bonus', topic: 'Restaurant phrases', listen: 'Listen', repeat: 'Say it with me', tip: 'Good to know', staffFirst: 'Staff says first:', staffReply: 'You may hear:',
     fullN: (n) => `▶ All ${n} phrases: link in description`, fullComic: '▶ Full comic lesson: link in description', subscribe: '🔔 Subscribe for the next lesson',
     ask: (h) => `🤔 What would ${h} say?`, askShort: '🤔 What would you say?', quiz: '⏱ Say it before the answer (3 s)', inTarget: `in ${TL}?`,
     hookComic: (p) => `${qLead(p)}How do you say "${qMeaning(p)}" in ${TL}?`, hookCard: (p) => `${p.short || p.label}. Here is how to say it.`, shortEnd: (n) => `All ${n} phrases are in the full video below. Subscribe for the next one.`,
@@ -214,23 +226,26 @@ function phraseCard(p, i, state, vertical) {
   const [ic, word, col] = STATE[state];
   const n = p.bonus ? UI.bonus : `${i + 1} / ${N}`;
   const W = vertical ? 1080 : 1280, H = vertical ? 1920 : 720, s = vertical ? 1.45 : 1;
-  const jaSize = Math.round((p.ja.length > 12 ? (p.ja.length > 16 ? 58 : 68) : 92) * s);
+  const inner = W / s - 112;
+  const jaSize = Math.round((SIZED ? fitSize(p.ja, inner, 92, 60) : p.ja.length > 12 ? (p.ja.length > 16 ? 58 : 68) : 92) * s), pronSize = SIZED ? fitSize(p.pron, inner, 64, 48) : 64;
   const longTip = state === 'tip' && (P.compactCards || String(p.tip || '').length > 120);   // explainer cards (wren, P.compactCards): smaller text on the tip card, no brand line under it
   const k = longTip ? 0.84 : 1;
   return `<body style="margin:0;width:${W}px;height:${H}px;background:#0a0f1f;color:#fff;font-family:${FONT};position:relative;overflow:hidden">
   <div style="position:absolute;left:0;right:0;top:0;height:${Math.round(84 * s)}px;background:#111a33;display:flex;align-items:center;justify-content:space-between;padding:0 ${Math.round(40 * s)}px;font-size:${Math.round(30 * s)}px;font-weight:800">
     <span>${P.flag} ${esc(P.country)} ${esc(P.topic || UI.topic)}</span><span style="opacity:.8">${n}</span></div>
-  <div style="position:absolute;left:${Math.round(56 * s)}px;right:${Math.round(56 * s)}px;top:${vertical ? 300 : 120}px">
+  <div style="position:absolute;left:${Math.round(56 * s)}px;right:${Math.round(56 * s)}px;top:${vertical ? 440 : 120}px;${SIZED ? 'word-break:keep-all' : ''}" data-fit="${vertical ? 1540 : 604}">
     <div style="display:inline-block;background:#ffe100;color:#111;font-weight:900;font-size:${Math.round(34 * s)}px;padding:${Math.round(6 * s)}px ${Math.round(20 * s)}px;border-radius:12px">${esc(p.label)}</div>
-    <div lang="ja" style="font-family:'Noto Sans CJK JP',${FONT};font-weight:900;font-size:${Math.round(jaSize * k)}px;line-height:1.15;margin-top:${Math.round(28 * s * k)}px;letter-spacing:-.01em">${esc(p.ja)}</div>
-    <div style="font-weight:900;font-size:${Math.round(64 * s * k)}px;color:#ffe100;margin-top:${Math.round(18 * s * k)}px;line-height:1.15">${esc(p.pron)}</div>
-    <div style="font-weight:700;font-size:${Math.round(44 * s * k)}px;margin-top:${Math.round(14 * s * k)}px;opacity:.95">= ${esc(p.ko)}</div>
-    ${p.hear && state !== 'repeat' ? `<div style="margin-top:${Math.round(22 * s)}px;font-size:${Math.round(28 * s)}px;background:#1c2748;border-radius:14px;padding:${Math.round(12 * s)}px ${Math.round(18 * s)}px;display:inline-block">👂 ${UI.staffFirst} <span lang="ja" style="font-family:'Noto Sans CJK JP',${FONT}">${esc(p.hear)}</span></div>` : ''}
+    <div lang="${TLANG}" style="font-family:${TFONT};font-weight:900;font-size:${Math.round(jaSize * k)}px;line-height:${TLANG === 'th' ? 1.4 : 1.15};margin-top:${Math.round(28 * s * k)}px;letter-spacing:-.01em;text-wrap:balance${TLANG === 'zh-CN' ? ';word-break:normal' : ''}">${esc(p.ja)}</div>
+    ${p.roman ? `<div style="font-weight:600;font-size:${Math.round(36 * s * k)}px;color:#9fc2ff;margin-top:${Math.round(10 * s * k)}px">${esc(p.roman)}</div>` : ''}
+    <div style="font-weight:900;font-size:${Math.round(pronSize * s * k)}px;color:#ffe100;margin-top:${Math.round(18 * s * k)}px;line-height:1.15;word-break:keep-all">${esc(p.pron)}</div>
+    <div style="font-weight:700;font-size:${Math.round(44 * s * k)}px;margin-top:${Math.round(14 * s * k)}px;opacity:.95;word-break:keep-all;text-wrap:balance">= ${esc(p.ko)}</div>
+    ${p.alt ? `<div style="font-weight:700;font-size:${Math.round(28 * s * k)}px;margin-top:${Math.round(12 * s * k)}px;color:#ffc9de">👨 <span lang="${TLANG}" style="font-family:${FONT},${TS[1]}">${esc(p.alt)}</span></div>` : ''}
+    ${p.hear && state !== 'repeat' ? `<div style="margin-top:${Math.round(22 * s)}px;font-size:${Math.round(28 * s)}px;background:#1c2748;border-radius:14px;padding:${Math.round(12 * s)}px ${Math.round(18 * s)}px;display:inline-block">👂 ${p.hearReply ? UI.staffReply : UI.staffFirst} <span lang="${TLANG}" style="font-family:${TFONT}">${esc(p.hear)}</span></div>` : ''}
     ${state === 'tip' && p.tip ? `<div style="margin-top:${Math.round(22 * s)}px;font-size:${Math.round((longTip ? 26 : 30) * s)}px;line-height:1.4;background:#0f3b2a;border-left:8px solid #11a36a;border-radius:10px;padding:${Math.round(12 * s)}px ${Math.round(20 * s)}px">${esc(p.tip)}</div>` : ''}
   </div>
   <div style="position:absolute;left:0;right:0;bottom:0;height:${Math.round(96 * s)}px;background:${col};display:flex;align-items:center;justify-content:center;gap:16px;font-size:${Math.round(42 * s)}px;font-weight:900">${ic} ${word}</div>
-  ${vertical ? `<div style="position:absolute;left:0;right:0;top:150px;text-align:center;font-size:50px;font-weight:900;padding:0 50px;line-height:1.25">${esc(p.short || p.label)}</div>
-  <div style="position:absolute;left:0;right:0;bottom:180px;text-align:center;font-size:40px;font-weight:800;opacity:.85">${UI.fullN(N)}</div>` : longTip ? '' : `<div style="position:absolute;right:40px;bottom:112px;font-size:24px;font-weight:800;opacity:.6">▶ ${esc(BRAND)}</div>`}
+  ${vertical ? `<div style="position:absolute;left:0;right:0;top:230px;text-align:center;font-size:60px;font-weight:900;padding:0 50px;line-height:1.25;word-break:keep-all;text-wrap:balance">${esc(p.short || p.label)}</div>
+  <div style="position:absolute;left:0;right:0;bottom:180px;text-align:center;font-size:40px;font-weight:800;opacity:.85">${UI.fullN(N)}</div>` : state === 'tip' ? '' : `<div style="position:absolute;right:40px;bottom:112px;font-size:24px;font-weight:800;opacity:.6">▶ ${esc(BRAND)}</div>`}
   </body>`;
 }
 const titleCard = (c) => `<body style="margin:0;width:1280px;height:720px;background:#0a0f1f;color:#fff;font-family:${FONT};display:flex;flex-direction:column;justify-content:center;padding:0 80px;box-sizing:border-box">
@@ -240,7 +255,7 @@ const titleCard = (c) => `<body style="margin:0;width:1280px;height:720px;backgr
   <div style="position:absolute;left:80px;bottom:40px;font-size:28px;font-weight:800;opacity:.75">▶ ${esc(BRAND)}</div></body>`;
 const recapCard = () => `<body style="margin:0;width:1280px;height:720px;background:#0a0f1f;color:#fff;font-family:${FONT};padding:40px 70px;box-sizing:border-box">
   <div style="font-size:52px;font-weight:900">${bold(P.outro.title).replace(/<b>/g, '<b style="color:#ffe100">')}</div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 40px;margin-top:26px">${P.phrases.map((p, i) => `<div style="font-size:28px;line-height:1.3"><b style="color:#ffe100">${i + 1}.</b> ${esc(p.pron)} <span style="opacity:.7">· ${esc(p.ko)}</span></div>`).join('')}</div>
+  <div data-fit="620" style="display:grid;grid-template-columns:1fr 1fr;gap:10px 40px;margin-top:26px;word-break:keep-all">${P.phrases.map((p, i) => `<div style="font-size:28px;line-height:1.3"><b style="color:#ffe100">${i + 1}.</b> ${esc(p.pron)} <span style="opacity:.7">· ${esc(p.ko)}</span></div>`).join('')}</div>
   <div style="position:absolute;left:70px;bottom:40px;font-size:30px;font-weight:900;background:#ff2d2d;padding:8px 22px;border-radius:12px">${UI.subscribe}</div></body>`;
 
 // ---------- comic mode: phrases/art/<id>/p<n>.jpg exist for every phrase (made by upload/comic-art.js) ----------
@@ -328,12 +343,14 @@ function comicShort(p, i, state) {
   const recallSay = CM.recallSay || UI.recallSay;
   console.log(`  layout: ${COMIC ? 'comic (' + all.length + ' panels)' : 'cards'}`);
   const MAXQ = Math.min(Number(opt('max') || 2), BUDGET);
-  const shortPhrases = QUIZ ? P.phrases.map((p, i) => [p, i]).filter(([, i]) => !doneIdx(P.id, P).has(i)).sort(([a], [b]) => (COMIC ? 0 : !!b.short - !!a.short)).slice(0, MAXQ) : P.phrases.map((p, i) => [p, i]).filter(([p]) => p.short);
+  const shortPhrases = ONLY != null ? [[P.phrases[ONLY], ONLY]] : QUIZ ? P.phrases.map((p, i) => [p, i]).filter(([, i]) => !doneIdx(P.id, P).has(i)).sort(([a], [b]) => (COMIC ? 0 : !!b.short - !!a.short)).slice(0, MAXQ) : P.phrases.map((p, i) => [p, i]).filter(([p]) => p.short);
   if (QUIZ) console.log(`QUIZ ${P.id}: phrases ${shortPhrases.map(([, i]) => i + 1).join(',')} (main ${mainOf(P.id)})`);
   await prepareKo([introSay, outroSay, ...(COMIC ? [recallSay] : []), P.intro.say, ...all.flatMap((p) => [p.when, p.tip]), P.outro.say, ...(flag('no-shorts') ? [] : shortPhrases.flatMap(([p]) => [shortHook(p), shortEnd]))].filter((t) => !QUIZ || t === shortEnd || shortPhrases.some(([p]) => shortHook(p) === t)));
   const browser = await chromium.launch();
   const page = await browser.newPage();
-  const render = async (html, w, h) => { const o = tmp('png'); await page.setViewportSize({ width: w, height: h }); await page.setContent(`<!doctype html><meta charset="utf-8">${html}`); await page.evaluate(() => document.fonts.ready); await page.screenshot({ path: o }); return o; };
+  const render = async (html, w, h) => { const o = tmp('png'); await page.setViewportSize({ width: w, height: h }); await page.setContent(`<!doctype html><meta charset="utf-8">${html}`); await page.evaluate(async () => { await document.fonts.ready;
+    const el = document.querySelector('[data-fit]'); if (!el) return;   // text that would run under the bottom bar is made smaller
+    const lim = Number(el.dataset.fit); for (let z = 1; z > 0.6 && el.getBoundingClientRect().bottom > lim; z -= 0.03) { for (const c of el.children) c.style.zoom = z; } }); await page.screenshot({ path: o }); return o; };
 
   // ---------- main video timeline: [{img, wav}] ----------
   const tl = []; const chapters = []; const at = () => tl.reduce((a, x) => a + dur(x.wav), 0);
@@ -436,8 +453,8 @@ function comicShort(p, i, state) {
     P.lead, '',
     ...(() => { const fn = require('./funnel')(cfg, produced, P.id, P.channel, LANG); return fn ? [fn.line, ''] : []; })(),
     UI.phrasesHead,
-    ...P.phrases.map((p, i) => `${i + 1}. ${p.ja}  ${p.pron} — ${p.ko}`),
-    ...(P.bonus ? [`+ ${P.bonus.ja}  ${P.bonus.pron} — ${P.bonus.ko}`] : []), '',
+    ...P.phrases.map((p, i) => `${i + 1}. ${descLine(p)}`),
+    ...(P.bonus ? [`+ ${descLine(P.bonus)}`] : []), '',
     ...(P.cta || aff.cta ? [`${UI.cta}: ${P.cta || aff.cta}`, ...(P.links || []), UI.ctaNote, ''] : []),   // own product: link (P.cta = per-video ?src tag) + guide links + "run by the makers" note, no commission line
     ...(aff.esim || aff.tour ? [UI.affNote, ...(aff.esim ? [`${UI.esim}: ${aff.esim}`] : []), ...(aff.tour ? [`${UI.tour}: ${aff.tour}`] : []), ''] : []),
     UI.chapters, ...chapters.map((c) => `${mmss(c.t)} ${c.label}`), '',
@@ -454,16 +471,16 @@ function comicShort(p, i, state) {
   if (!cfg.channelIds?.[P.channel]) { console.log(`PHRASES not uploading ${P.id}: channelIds.${P.channel} is empty (fill it from check-tokens first)`); process.exit(0); }   // belt and braces: the early gate above already skips
   const guard = { expectChannel: cfg.channelIds[P.channel] };
   // scheduled (daily production) or private (one-off, owner reviews first)
-  const sched = (flag('next') || QUIZ) && DATE;
+  const sched = (flag('next') || QUIZ || flag('sched')) && DATE;
   let pubAt = null;
   if (sched) {
     // publish window / timezone: channel key first (testhub 19–21 Singapore, wren 19–21 Sydney), then language, then default
     const { localToIso } = require('./metadata'); const win = cfg.publishWindow?.[P.channel] || cfg.publishWindow?.[LANG] || cfg.publishWindow?.default || { from: 6, to: 10 };
     const seed = [...`${DATE}|phrases|${P.id}`].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7); const mod = win.from * 60 + (seed % ((win.to - win.from) * 60));
-    pubAt = Date.parse(localToIso(DATE, Math.floor(mod / 60), cfg.timezone?.[P.channel] || cfg.timezone?.[LANG] || 'Asia/Seoul', mod % 60)); pubAt = Math.max(pubAt, Date.now() + 30 * 60000);
+    pubAt = Date.parse(localToIso(DATE, Math.floor(mod / 60), cfg.timezone?.[P.channel] || cfg.timezone?.[LANG] || 'Asia/Seoul', mod % 60)); if (opt('at')) pubAt = Date.parse(opt('at')); pubAt = Math.max(pubAt, Date.now() + 30 * 60000);
   }
   const opts = (k) => ({ review: !sched, ...guard, ...(flag('new-copy') ? { allowDuplicate: true } : {}) });   // --new-copy: upload even if a video with this title exists (e.g. a redrawn edition)
-  const when = (k) => (sched ? { publishAt: new Date(pubAt + k * 90 * 60000).toISOString() } : {});
+  const when = (k) => (sched ? { publishAt: new Date(pubAt + (ONLY != null ? 0 : k) * 90 * 60000).toISOString() } : {});
   const up = QUIZ ? { url: mainOf(P.id) } : await upload(P.channel, { title: (COMIC && CM.title ? CM.title : P.title).slice(0, 100), description, tags: P.tags, categoryId: CATEGORY, defaultLanguage: LANG, ...when(0) }, main, thumb, opts(0));
   if (!QUIZ) BUDGET--; if (!QUIZ) console.log(`✔ main (${sched ? 'scheduled ' + new Date(pubAt).toISOString() : 'private'}) ${up.url}`);
   const res = { main: up.url, shorts: [] };
@@ -472,7 +489,7 @@ function comicShort(p, i, state) {
     if (BUDGET < 1) { console.log(`  ⏭ short ${s.p.label}: no upload budget left today`); continue; }
     const t = `${(QUIZ && COMIC) || !s.p.short ? UI.quizTitle(s.p) : `${s.p.short} | ${s.p.pron}`} #Shorts`.slice(0, 100);
     const fn = require('./funnel')(cfg, produced, P.id, P.channel, LANG);   // Short → the long tutorial that earns (config.shortFunnel)
-    const d = [fn ? fn.line : null, `${UI.fullVideo(N)}: ${up.url}`, '', `${s.p.ja}  ${s.p.pron} — ${s.p.ko}`, '', subLine(cfg, P.channel, LANG), '', P.hashtags.map((h) => `#${h}`).join(' ')].filter(Boolean).join('\n');
+    const d = [fn ? fn.line : null, `${UI.fullVideo(N)}: ${up.url}`, '', descLine(s.p), '', subLine(cfg, P.channel, LANG), '', P.hashtags.map((h) => `#${h}`).join(' ')].filter(Boolean).join('\n');
     const u = await upload(P.channel, { title: t, description: d, tags: P.tags, categoryId: CATEGORY, defaultLanguage: LANG, ...when(k + 1) }, s.file, null, opts(k + 1));
     BUDGET--; console.log(`✔ short (${sched ? 'scheduled' : 'private'}) ${u.url}  ${t}`); res.shorts.push(u.url);
     if (sched && /youtu\.be\//.test(u.url)) {   // remember Short → main so the Mac helper can set the related-video link

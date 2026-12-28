@@ -69,7 +69,7 @@ jobs:
         id: gate
         env: { FORMS: '${{ github.event.inputs.forms }}' }
         run: |
-          node -e "const c=require('./upload/config.ci.json'),p=require('./plan/produced.json');const left=(c.phraseQueue||[]).filter(x=>!p['phrases:'+x]).length;const work=!!process.env.FORMS||!c.pauseTutorials||left>0;console.log('work='+work);require('fs').appendFileSync(process.env.GITHUB_OUTPUT,'work='+work+'\\n')"
+          node -e "const c=require('./upload/config.ci.json'),p=require('./plan/produced.json');const left=(c.phraseQueue||[]).concat(Object.values(c.travel?.langs||{}).flatMap(l=>l.queue||[])).filter(x=>!p['phrases:'+x]).length;const work=!!process.env.FORMS||!c.pauseTutorials||left>0;console.log('work='+work);require('fs').appendFileSync(process.env.GITHUB_OUTPUT,'work='+work+'\\n')"
 
       # spoken lines are cached by voice+text, so a remake or retry does not pay for the same TTS twice
       - uses: actions/cache@v4
@@ -85,7 +85,7 @@ jobs:
           npm install --no-audit --no-fund
           npm install --no-save playwright@1.50.0
           npx playwright install --with-deps chromium
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-cjk > /dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-cjk fonts-noto-core > /dev/null
           pip install -q numpy pillow   # guide character overlay (avatar/track.py, OWNER-RULES §40)
 
       - name: Light install (maintenance only tonight)
@@ -134,7 +134,33 @@ jobs:
           echo "## $DATE" >> $GITHUB_STEP_SUMMARY; echo '```' >> $GITHUB_STEP_SUMMARY; cat run.log >> $GITHUB_STEP_SUMMARY; echo '```' >> $GITHUB_STEP_SUMMARY
           exit ${RC:-0}
 
-      - name: Travel-phrase episode (one per night, within the upload budget)
+      # Travel Japanese / Thai / Chinese / Malay (config.travel): each language one long video every 3 days and one Short a day.
+      # The later steps read travel.log and count these uploads in USED.
+      - name: Travel-language series (long videos and Shorts due that day)
+        if: ${{ !cancelled() && (success() || steps.produce.outcome == 'failure') && steps.gate.outputs.work == 'true' && github.event.inputs.dry != 'true' && github.event.inputs.forms == '' }}
+        continue-on-error: true
+        env:
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          TZ: Asia/Seoul
+        run: |
+          set -o pipefail
+          DATE="${{ github.event.inputs.date || needs.guard.outputs.date }}"; [ -z "$DATE" ] && DATE=$(date -d tomorrow +%F)
+          USED=$(grep -cE '✔ (https://youtu\.be|Shorts)' run.log || true)
+          RESERVED=$(node -e "const r=require('./upload/config.ci.json').uploadsReserved||{};console.log(Object.values(r).reduce((a,b)=>a+b,0))")
+          LEFT=$(( $(node -e "console.log(require('./upload/config.ci.json').uploadsPerDay||6)") - USED - RESERVED ))
+          if node --test upload/travel-plan.test.js; then
+            node upload/travel-day.js --upload --date "$DATE" --budget "$LEFT" --config upload/config.ci.json | tee travel.log || echo "TRAVEL_FAILED script" >> travel.log
+          else echo "TRAVEL_FAILED tests" | tee travel.log; fi
+          grep '^VOICE_FALLBACK' travel.log >> run.log || true
+          { echo '```'; grep -E '^(✔|▶|TRAVEL|QA)' travel.log; echo '```'; } >> $GITHUB_STEP_SUMMARY || true
+          if grep -qE '^TRAVEL_(LOW|FAILED)' travel.log; then
+            N=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "여행 언어 in:title" --json number -q '.[0].number')
+            BODY=$(printf '여행 언어 영상: 대본이 얼마 안 남았거나(TRAVEL_LOW) 만들지 못한 편이 있습니다(TRAVEL_FAILED).\n\n```\n%s\n```\n\nRun: %s' "$(grep -E '^TRAVEL' travel.log)" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID")
+            if [ -n "$N" ]; then gh issue comment "$N" -R "$GITHUB_REPOSITORY" --body "$BODY"; else gh issue create -R "$GITHUB_REPOSITORY" --title "여행 언어 영상: 대본 채우기·실패 확인" --body "$BODY"; fi
+          fi
+
+      - name: Comic phrase episode (one per night, within the upload budget)
         if: ${{ !cancelled() && (success() || steps.produce.outcome == 'failure') && steps.gate.outputs.work == 'true' && github.event.inputs.dry != 'true' && github.event.inputs.forms == '' }}
         continue-on-error: true
         env:
@@ -144,7 +170,7 @@ jobs:
         run: |
           set -o pipefail
           DATE="${{ github.event.inputs.date || needs.guard.outputs.date }}"; [ -z "$DATE" ] && DATE=$(date -d tomorrow +%F)
-          USED=$(grep -cE '✔ (https://youtu\.be|Shorts)' run.log || true)
+          USED=$(cat run.log travel.log 2>/dev/null | grep -cE '✔ (https://youtu\.be|Shorts|main|short)' || true)
           # OWNER-RULES §11: wren and testhub each keep their own slots (uploadsReserved), so KO steps never spend them
           RESERVED=$(node -e "const r=require('./upload/config.ci.json').uploadsReserved||{};console.log(Object.values(r).reduce((a,b)=>a+b,0))")
           LEFT=$(( $(node -e "console.log(require('./upload/config.ci.json').uploadsPerDay||6)") - USED - RESERVED ))
@@ -161,7 +187,7 @@ jobs:
         run: |
           set -o pipefail
           DATE="${{ github.event.inputs.date || needs.guard.outputs.date }}"; [ -z "$DATE" ] && DATE=$(date -d tomorrow +%F)
-          USED=$(cat run.log phrases.log 2>/dev/null | grep -cE '✔ (https://youtu\.be|Shorts|main|short)' || true)
+          USED=$(cat run.log travel.log phrases.log 2>/dev/null | grep -cE '✔ (https://youtu\.be|Shorts|main|short)' || true)
           RESERVED=$(node -e "const r=require('./upload/config.ci.json').uploadsReserved||{};console.log(Object.values(r).reduce((a,b)=>a+b,0))")
           LEFT=$(( $(node -e "console.log(require('./upload/config.ci.json').uploadsPerDay||6)") - USED - RESERVED ))
           node upload/phrases.js --quiz-next --upload --date "$DATE" --budget "$LEFT" --max 2 --config upload/config.ci.json | tee quiz.log
@@ -182,7 +208,7 @@ jobs:
           [ "$N" -gt 0 ] || { echo "QUIZ extra off (quizExtraOtherLang 0)"; exit 0; }
           # main quiz language: EN on odd days, KO on even days (phrases.js --quiz-next) → the extra one uses the other
           if [ $(( 10#${DATE:8:2} % 2 )) -eq 1 ]; then OTHER=ko; else OTHER=en; fi
-          USED=$(cat run.log phrases.log quiz.log 2>/dev/null | grep -cE '✔ (https://youtu\.be|Shorts|main|short)' || true)
+          USED=$(cat run.log travel.log phrases.log quiz.log 2>/dev/null | grep -cE '✔ (https://youtu\.be|Shorts|main|short)' || true)
           RESERVED=$(node -e "const r=require('./upload/config.ci.json').uploadsReserved||{};console.log(Object.values(r).reduce((a,b)=>a+b,0))")
           LEFT=$(( $(node -e "console.log(require('./upload/config.ci.json').uploadsPerDay||6)") - USED - RESERVED ))
           node upload/phrases.js --quiz-next --lang "$OTHER" --upload --date "$DATE" --budget "$LEFT" --max "$N" --config upload/config.ci.json | tee -a quiz.log
@@ -199,7 +225,7 @@ jobs:
         run: |
           set -o pipefail
           DATE="${{ github.event.inputs.date || needs.guard.outputs.date }}"; [ -z "$DATE" ] && DATE=$(date -d tomorrow +%F)
-          USED=$(cat run.log phrases.log quiz.log 2>/dev/null | grep -cE '✔ (https://youtu\.be|Shorts|main|short)' || true)
+          USED=$(cat run.log travel.log phrases.log quiz.log 2>/dev/null | grep -cE '✔ (https://youtu\.be|Shorts|main|short)' || true)
           LEFT=$(( $(node -e "console.log(require('./upload/config.ci.json').uploadsPerDay||6)") - USED ))
           # OWNER-RULES §11: this channel uses at most its own reserved slots, so the other new channel keeps its share
           CAP=$(node -e "console.log((require('./upload/config.ci.json').uploadsReserved||{}).testhub||99)"); [ "$LEFT" -gt "$CAP" ] && LEFT=$CAP
@@ -219,7 +245,7 @@ jobs:
         run: |
           set -o pipefail
           DATE="${{ github.event.inputs.date || needs.guard.outputs.date }}"; [ -z "$DATE" ] && DATE=$(date -d tomorrow +%F)
-          USED=$(cat run.log phrases.log quiz.log testhub.log 2>/dev/null | grep -cE '✔ (https://youtu\.be|Shorts|main|short)' || true)
+          USED=$(cat run.log travel.log phrases.log quiz.log testhub.log 2>/dev/null | grep -cE '✔ (https://youtu\.be|Shorts|main|short)' || true)
           LEFT=$(( $(node -e "console.log(require('./upload/config.ci.json').uploadsPerDay||6)") - USED ))
           # OWNER-RULES §11: this channel uses at most its own reserved slots, so the other new channel keeps its share
           CAP=$(node -e "console.log((require('./upload/config.ci.json').uploadsReserved||{}).wren||99)"); [ "$LEFT" -gt "$CAP" ] && LEFT=$CAP
@@ -230,7 +256,7 @@ jobs:
         if: ${{ !cancelled() && (success() || steps.produce.outcome == 'failure') && steps.gate.outputs.work == 'true' && github.event.inputs.dry != 'true' }}
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          grep -qE '✔ (https://youtu\.be|main|short)' run.log phrases.log quiz.log testhub.log wren.log 2>/dev/null && exit 0
+          grep -qE '✔ (https://youtu\.be|main|short)' run.log travel.log phrases.log quiz.log testhub.log wren.log 2>/dev/null && exit 0
           gh issue create -R "$GITHUB_REPOSITORY" --title "제작 0건 ($(date +%F))" --body "$(printf '오늘 밤 만든 영상이 없습니다. 준비된 주제가 바닥났거나 모두 건너뛰었을 수 있습니다.\n\nRun: %s' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID")"
 
       - name: Notify if the voice fell back (main Chirp 3 HD voice failed → second Google voice)

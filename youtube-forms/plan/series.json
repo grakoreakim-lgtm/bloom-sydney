@@ -42,8 +42,29 @@
      }
     },
     {
+     "key": "thai", "numbering": "seq", "position": "front",
+     "playlist": { "ko": "여행 태국어" },
+     "description": { "ko": "식당·편의점·공항·호텔·택시… 태국 여행에서 바로 쓰는 태국어를 장소별로. 번호 순서대로 따라 말해 보세요." },
+     "match": { "forms": ["^phrases:thai-"], "title": ["태국어", "태국 (식당|편의점|호텔|공항|택시|시장|카페|약국)"] },
+     "titles": { "ko": { "main": ["여행 태국어 {n}편 · {title}"], "short": ["{title} · 여행 태국어 {n}편 #shorts"] } }
+    },
+    {
+     "key": "mandarin", "numbering": "seq", "position": "front",
+     "playlist": { "ko": "여행 중국어" },
+     "description": { "ko": "식당·편의점·공항·호텔·택시… 중국 여행에서 바로 쓰는 중국어를 장소별로. 번호 순서대로 따라 말해 보세요." },
+     "match": { "forms": ["^phrases:mandarin-"], "title": ["중국어", "중국 (식당|편의점|호텔|공항|택시|쇼핑|카페|약국)"] },
+     "titles": { "ko": { "main": ["여행 중국어 {n}편 · {title}"], "short": ["{title} · 여행 중국어 {n}편 #shorts"] } }
+    },
+    {
+     "key": "malay", "numbering": "seq", "position": "front",
+     "playlist": { "ko": "여행 말레이어" },
+     "description": { "ko": "식당·편의점·공항·호텔·택시… 말레이시아 여행에서 바로 쓰는 말레이어를 장소별로. 번호 순서대로 따라 말해 보세요." },
+     "match": { "forms": ["^phrases:malay-"], "title": ["말레이어", "말레이시아 (식당|편의점|호텔|공항|택시|시장|카페|약국)"] },
+     "titles": { "ko": { "main": ["여행 말레이어 {n}편 · {title}"], "short": ["{title} · 여행 말레이어 {n}편 #shorts"] } }
+    },
+    {
      "key": "japanese", "numbering": "seq", "position": "front",
-     "playlist": { "ko": "일본 여행 일본어 — 장소별", "en": "Japanese for Travel — by Place" },
+     "playlist": { "ko": "여행 일본어", "en": "Japanese for Travel — by Place" }, "aliases": ["일본 여행 일본어 — 장소별"],
      "description": { "ko": "식당·편의점·호텔·전철·택시·공항… 일본 여행에서 바로 쓰는 일본어를 장소별로. 번호 순서대로 따라 말해 보세요.", "en": "Japanese you can use on your trip, place by place: restaurants, convenience stores, hotels, trains, taxis, the airport." },
      "match": { "forms": ["^phrases:jp-", "^spot:jp-"], "title": ["일본어", "일본\\s?여행\\s?회화", "틀린\\s?그림", "다른\\s?그림", "일본 (식당|편의점|호텔|공항|전철|택시|역)", "초밥", "스미마셍|쿠다사이|오네가이시마스|데스카", "Japanese"] },
      "titles": {
