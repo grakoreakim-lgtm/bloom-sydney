@@ -24,6 +24,8 @@ on:
       set_times: { description: 'IELTS units still waiting: move publish time of the main video and its Shorts to vocab/schedule.js, "videoId=IE6,videoId=IE7"; writes only with set_times_apply', required: false, default: '' }
       set_times_apply: { description: 'write the times (otherwise only show old and new)', type: boolean, default: false }
       unit_list: { description: 'IELTS unit list comment on every public main video: show or apply; no build, no upload', required: false, default: '' }
+      delete_replaced: { description: 'hidden videos whose corrected copy is up: "oldId=newId,oldId=newId"; deletes only with delete_replaced_apply (owner yes for each video)', required: false, default: '' }
+      delete_replaced_apply: { description: 'really delete the old ones (otherwise only show)', type: boolean, default: false }
       playlists: { description: 'mdko playlists: show, or playlistId:videoId:position to add one video; no build, no upload', required: false, default: '' }
       channel_status: { description: 'only read what YouTube says about this channel key (e.g. mdko); no build, no upload', required: false, default: '' }
       series_link: { description: 'only put existing videos into their series playlist + ⬅/➡ links + kids flag (JR): UNIT:lang:videoId, comma-separated, in unit order; no build, no upload', required: false, default: '' }
@@ -76,6 +78,8 @@ jobs:
           CS: ${{ github.event.inputs.channel_status }}
           PL: ${{ github.event.inputs.playlists }}
           UL: ${{ github.event.inputs.unit_list }}
+          DR: ${{ github.event.inputs.delete_replaced }}
+          DRA: ${{ github.event.inputs.delete_replaced_apply }}
           ST: ${{ github.event.inputs.set_titles }}
           STA: ${{ github.event.inputs.set_titles_apply }}
           SC: ${{ github.event.inputs.set_covers }}
@@ -87,6 +91,7 @@ jobs:
           set -o pipefail
           if [ -n "$PL" ]; then node upload/playlist-item.js mdko $([ "$PL" != "show" ] && echo "$PL"); exit 0; fi
           if [ -n "$UL" ]; then node upload/unit-list-comment.js mdko $([ "$UL" = "apply" ] && echo --apply); exit 0; fi
+          if [ -n "$DR" ]; then node upload/delete-replaced.js mdko "$DR" $([ "$DRA" = "true" ] && echo --apply); exit 0; fi
           if [ -n "$ST" ]; then node upload/set-title.js mdko "$ST" $([ "$STA" = "true" ] && echo --apply); exit 0; fi
           if [ -n "$SC" ]; then node upload/set-cover.js mdko "$SC" $([ "$SCA" = "true" ] && echo --apply); exit 0; fi
           if [ -n "$TM" ]; then node upload/set-times.js mdko "$TM" $([ "$TMA" = "true" ] && echo --apply); exit 0; fi
@@ -103,7 +108,7 @@ jobs:
               [ "$PART" = "main" ] && exit 0
             fi
             SAT=$(node -p "new Date(Date.parse(process.env.PA) + 30 * 60e3).toISOString()")
-            node upload/vocab-comic.js "$UNIT" --lang ko --flow v2 --shorts-only --main "$VID" $([ -n "$PICK" ] && echo --shorts-pick "$PICK") --config upload/config.ci.json --upload --publish-at "$SAT" | tee -a $GITHUB_STEP_SUMMARY
+            node upload/vocab-comic.js "$UNIT" --lang ko --flow v2 --shorts-only --main "$VID" $([ -n "$PICK" ] && echo --shorts-pick "$PICK") $([ -n "$PICK" ] && [ "$RP" = "true" ] && echo --replace) --config upload/config.ci.json --upload --publish-at "$SAT" | tee -a $GITHUB_STEP_SUMMARY
             exit 0; fi
           node upload/vocab-comic.js "$UNIT" --lang "${LG:-ko}" $([ -n "$FLOW" ] && echo --flow "$FLOW") $([ "$SO" = "true" ] && echo --shorts-only) $([ "$RP" = "true" ] && echo --replace) $([ -n "$CH" ] && echo --channel "$CH") --config upload/config.ci.json $([ "$UP" = "true" ] && echo --upload) $([ "$PUB" = "true" ] && echo --public) | tee -a $GITHUB_STEP_SUMMARY
       - uses: actions/upload-artifact@v4
