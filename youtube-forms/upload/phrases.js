@@ -222,12 +222,17 @@ for (const [k, v] of Object.entries(P.ui || {})) if (typeof v === 'string') UI[k
 const BRAND = cfg.brands?.[P.channel] || (LANG === 'ko' ? (cfg.brandsKo || '따라하면 끝 · 도착 후 가이드') : UI.brand);
 const CATEGORY = P.categoryId || UI.category;   // YouTube category: 19 Travel (default), 27 Education for the exam channels
 const STATE = { listen: ['🔊', UI.listen, '#2f6bff'], repeat: ['🗣', UI.repeat, '#ff2d2d'], tip: ['💡', UI.tip, '#11a36a'] };
+// Japanese has no spaces: lines may break only between phrases (改札を | 通れません。), and the text shrinks a little when one phrase is wider than the card
+let jaParser; try { jaParser = require('budoux').loadDefaultJapaneseParser(); } catch { console.log('budoux missing — Japanese lines break anywhere'); }
+const isJa = (t) => TLANG === 'ja' && !!jaParser && /[\u3040-\u30ff]/.test(t || '');   // the exam channels put English in p.ja: left as it was
+const jaPhrases = (t) => jaParser.parse(t);
+const jaFit = (t, inner, size) => !isJa(t) ? size : Math.max(44, Math.min(size, Math.floor(inner / Math.max(...jaPhrases(t).map((x) => x.length)))));
 function phraseCard(p, i, state, vertical) {
   const [ic, word, col] = STATE[state];
   const n = p.bonus ? UI.bonus : `${i + 1} / ${N}`;
   const W = vertical ? 1080 : 1280, H = vertical ? 1920 : 720, s = vertical ? 1.45 : 1;
   const inner = W / s - 112;
-  const jaSize = Math.round((SIZED ? fitSize(p.ja, inner, 92, 60) : p.ja.length > 12 ? (p.ja.length > 16 ? 58 : 68) : 92) * s), pronSize = SIZED ? fitSize(p.pron, inner, 64, 48) : 64;
+  const jaSize = Math.round((SIZED ? fitSize(p.ja, inner, 92, 60) : jaFit(p.ja, inner, p.ja.length > 12 ? (p.ja.length > 16 ? 58 : 68) : 92)) * s), pronSize = SIZED ? fitSize(p.pron, inner, 64, 48) : 64;
   const longTip = state === 'tip' && (P.compactCards || String(p.tip || '').length > 120);   // explainer cards (wren, P.compactCards): smaller text on the tip card, no brand line under it
   const k = longTip ? 0.84 : 1;
   return `<body style="margin:0;width:${W}px;height:${H}px;background:#0a0f1f;color:#fff;font-family:${FONT};position:relative;overflow:hidden">
@@ -235,7 +240,7 @@ function phraseCard(p, i, state, vertical) {
     <span>${P.flag} ${esc(P.country)} ${esc(P.topic || UI.topic)}</span><span style="opacity:.8">${n}</span></div>
   <div style="position:absolute;left:${Math.round(56 * s)}px;right:${Math.round(56 * s)}px;top:${vertical ? 440 : 120}px;${SIZED ? 'word-break:keep-all' : ''}" data-fit="${vertical ? 1540 : 604}">
     <div style="display:inline-block;background:#ffe100;color:#111;font-weight:900;font-size:${Math.round(34 * s)}px;padding:${Math.round(6 * s)}px ${Math.round(20 * s)}px;border-radius:12px">${esc(p.label)}</div>
-    <div lang="${TLANG}" style="font-family:${TFONT};font-weight:900;font-size:${Math.round(jaSize * k)}px;line-height:${TLANG === 'th' ? 1.4 : 1.15};margin-top:${Math.round(28 * s * k)}px;letter-spacing:-.01em;text-wrap:balance${TLANG === 'zh-CN' ? ';word-break:normal' : ''}">${esc(p.ja)}</div>
+    <div lang="${TLANG}" style="font-family:${TFONT};font-weight:900;font-size:${Math.round(jaSize * k)}px;line-height:${TLANG === 'th' ? 1.4 : 1.15};margin-top:${Math.round(28 * s * k)}px;letter-spacing:-.01em;text-wrap:balance${TLANG === 'zh-CN' ? ';word-break:normal' : isJa(p.ja) ? ';word-break:keep-all;overflow-wrap:anywhere' : ''}">${isJa(p.ja) ? jaPhrases(p.ja).map(esc).join('<wbr>') : esc(p.ja)}</div>
     ${p.roman ? `<div style="font-weight:600;font-size:${Math.round(36 * s * k)}px;color:#9fc2ff;margin-top:${Math.round(10 * s * k)}px">${esc(p.roman)}</div>` : ''}
     <div style="font-weight:900;font-size:${Math.round(pronSize * s * k)}px;color:#ffe100;margin-top:${Math.round(18 * s * k)}px;line-height:1.15;word-break:keep-all">${esc(p.pron)}</div>
     <div style="font-weight:700;font-size:${Math.round(44 * s * k)}px;margin-top:${Math.round(14 * s * k)}px;opacity:.95;word-break:keep-all;text-wrap:balance">= ${esc(p.ko)}</div>
