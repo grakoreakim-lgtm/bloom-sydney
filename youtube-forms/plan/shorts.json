@@ -1403,5 +1403,35 @@
   "lang": "ko",
   "form": "vocab:IE_U05",
   "date": "2026-12-28"
+ },
+ "GtMZGe7WLdw": {
+  "main": "SQlQ8Ev1IFo",
+  "phraseMain": "y8WL3GhOHKU",
+  "funnel": "vjw",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:jp-ic-card",
+  "idx": 2,
+  "date": "2026-12-30"
+ },
+ "vskK82HHkZE": {
+  "main": "hp6n3P-2lsM",
+  "phraseMain": "D3YmQNv4C28",
+  "funnel": "tdac",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:thai-restaurant",
+  "idx": 3,
+  "date": "2026-12-30"
+ },
+ "sFjC9I_4z0c": {
+  "main": "wUQj0sj8F14",
+  "phraseMain": "ZzfPLIFAizw",
+  "funnel": "china-arrival",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:mandarin-restaurant",
+  "idx": 0,
+  "date": "2026-12-30"
  }
 }
