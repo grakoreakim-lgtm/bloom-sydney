@@ -6,7 +6,7 @@ on:
   # Normal start: a dispatch around 22:17 UTC (06:17 MYT) — see RUNBOOK "Who starts what" in follow-done-ops.
   # Backup only: the scheduled run fetches (default days) only when no comments run started since 00:00 MYT that day.
   schedule:
-    - cron: '17 22 * * *'
+    - cron: '17 20 * * *'   # 04:17 MYT (was 06:17 MYT; owner 2026-12-30: YouTube/Wren/Mockday work runs 23:00-05:00 MYT only)
   workflow_dispatch:
     inputs:
       mode: { description: 'scopes | fetch | post', required: true, default: 'fetch' }

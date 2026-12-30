@@ -3,12 +3,12 @@
 name: daily-videos
 
 on:
-  # Normal start: a dispatch at 11:20 UTC (19:20 MYT, 20:20 KST) — see RUNBOOK "Who starts what" in follow-done-ops.
+  # Normal start: a dispatch at 15:20 UTC (23:20 MYT, 00:20 KST; was 11:20 UTC until 2026-12-30) — see RUNBOOK "Who starts what" in follow-done-ops.
   # It builds TOMORROW's videos; they go public at a random time 06:00–10:00 (publishWindow in config.ci.json).
   # Backup only: GitHub cron came 7-13 hours late in 2026-11 (or not at all), so the scheduled run first checks (job `guard`)
   # whether a run for that day already exists and then does nothing; if none exists it builds the same date a 11:20 run would.
   schedule:
-    - cron: '20 11 * * *'
+    - cron: '20 15 * * *'   # 23:20 MYT (was 11:20 UTC = 19:20 MYT; owner 2026-12-30: YouTube work 23:00-05:00 MYT only)
   workflow_dispatch:
     inputs:
       redo: { description: 'rebuild topics already on YouTube (with forms)', type: boolean, default: false }
@@ -42,13 +42,13 @@ jobs:
         run: |
           set -o pipefail
           if [ "$EVENT" != "schedule" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-          # the cron is 11:20 UTC; if it fires after 00:00 UTC the next day, that day's slot has passed
+          # the cron is 15:20 UTC (was 11:20); if it fires after 00:00 UTC the next day, that day's slot has passed
           if [ "$(date -u +%H)" -lt 11 ]; then echo "::warning::backup cron fired too late ($(date -u +%FT%TZ)) — skipped"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           SINCE="$(date -u +%F)T10:00:00Z"
           OTHER=$(gh run list -R "$GITHUB_REPOSITORY" --workflow daily-videos.yml --created ">=$SINCE" -L 50 --json databaseId,conclusion \
             -q "[.[] | select(.databaseId != $GITHUB_RUN_ID and .conclusion != \"cancelled\")] | length")
           if [ "$OTHER" -gt 0 ]; then echo "backup cron: $OTHER run(s) since $SINCE already — nothing to do"; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; fi
-          # same date a normal 11:20 UTC dispatch builds: tomorrow in KST = UTC today + 1
+          # same date a normal 15:20 UTC dispatch builds: tomorrow in KST = UTC today + 1
           D=$(date -u -d tomorrow +%F); echo "backup cron: no run since $SINCE — building $D"
           { echo "go=true"; echo "date=$D"; } >> "$GITHUB_OUTPUT"
 
