@@ -98,13 +98,33 @@ async function reach(auth) {
   } catch (e) { return { note: `reach unavailable: ${(e?.response?.data?.error?.message || e.message || '').slice(0, 160)}` }; }
 }
 
+/* the newest saved file before `before` in which this channel was read: its title, subscribers and video titles */
+function lastKnown(dir, key, before) {
+  let files = []; try { files = fs.readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f) && f.slice(0, 10) < before).sort().reverse(); } catch (e) { return null; }
+  for (const f of files.slice(0, 30)) {
+    let c; try { c = (JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).channels || []).find((x) => x.key === key && !x.error && !x.dataApiNote); } catch (e) { continue; }
+    if (!c) continue;
+    const meta = {};
+    for (const v of [...(c.videos || []), ...(c.newThisWeek || [])]) if (v.id && v.title) meta[v.id] = { title: v.title, published: v.published || null, seconds: v.seconds ?? null, short: !!v.short, public: true };
+    return { file: f, title: c.title, channelId: c.channelId, subscribers: c.subscribers, publicVideos: c.publicVideos, meta };
+  }
+  return null;
+}
+module.exports = { lastKnown };
+
 const clients = {};   // channel key → Data API client, reused for captions and the other channels (never written out)
 async function channel(key) {
   const auth = await authorize(key);
   const yt = clients[key] = google.youtube({ version: 'v3', auth });
   const ya = google.youtubeAnalytics({ version: 'v2', auth });
-  const ch = (await yt.channels.list({ part: ['snippet', 'statistics', 'contentDetails'], mine: true })).data.items?.[0];
-  if (!ch) throw new Error('no channel for this token');
+  /* The Data API (titles, subscribers) and the Analytics API (the numbers) have separate quotas. When the Data API refuses
+     (the shared 10,000 units are used up: every channel but two was blank from 12-26 to 12-30), the Analytics numbers are
+     still saved, with the titles and subscriber count of the last saved file (owner 2026-12-31, ops OWNER-RULES §84). */
+  let ch = null, dataApiNote = null;
+  try { ch = (await yt.channels.list({ part: ['snippet', 'statistics', 'contentDetails'], mine: true })).data.items?.[0]; }
+  catch (e) { dataApiNote = `titles and subscribers are from the last saved file: ${(e?.response?.data?.error?.message || e.message || '').slice(0, 120)}`; }
+  if (!ch && !dataApiNote) throw new Error('no channel for this token');
+  const last = ch ? null : lastKnown(path.join(ROOT, 'seo', 'analytics'), key, day(end));
 
   const week = await totals(ya, start, end);
   const prev = await totals(ya, prevStart, prevEnd);
@@ -115,11 +135,12 @@ async function channel(key) {
 
   /* every upload's title, length and date (also catches this week's uploads with no views yet) */
   const ids = []; let pageToken;
+  const meta = {};
+  if (ch) try {
   do {
     const r = await yt.playlistItems.list({ part: ['contentDetails'], playlistId: ch.contentDetails.relatedPlaylists.uploads, maxResults: 50, pageToken });
     ids.push(...(r.data.items || []).map((i) => i.contentDetails.videoId)); pageToken = r.data.nextPageToken;
   } while (pageToken && ids.length < 300);
-  const meta = {};
   for (let i = 0; i < ids.length; i += 50) {
     const r = await yt.videos.list({ part: ['snippet', 'contentDetails', 'status', 'statistics'], id: ids.slice(i, i + 50) });
     for (const v of r.data.items || []) {
@@ -127,6 +148,8 @@ async function channel(key) {
       meta[v.id] = { title: v.snippet.title, published: v.snippet.publishedAt.slice(0, 10), seconds: secs, short: secs !== null && secs <= 180 && /#shorts/i.test(`${v.snippet.title} ${v.snippet.description || ''}`) || (secs !== null && secs <= 60), public: v.status.privacyStatus === 'public', lifetimeViews: Number(v.statistics.viewCount || 0) };
     }
   }
+  } catch (e) { dataApiNote = `video titles are partly from the last saved file: ${(e?.response?.data?.error?.message || e.message || '').slice(0, 120)}`; }
+  if (dataApiNote) for (const [id, m] of Object.entries((last || lastKnown(path.join(ROOT, 'seo', 'analytics'), key, day(end)) || {}).meta || {})) if (!meta[id]) meta[id] = m;
   const rc = await reach(auth);
   const videos = rows.map(([id, views, mins, avgDur, avgPct, likes, comments, shares, subs]) => {
     const m = meta[id] || {}, re = rc.videos && rc.videos[id];
@@ -137,9 +160,10 @@ async function channel(key) {
   }
   const newThisWeek = Object.entries(meta).filter(([, m]) => m.public && m.published >= day(start)).map(([id, m]) => ({ id, title: m.title, published: m.published, short: m.short, views: (videos.find((v) => v.id === id) || {}).views || 0 }));
   return {
-    key, title: ch.snippet.title, channelId: ch.id,
-    subscribers: Number(ch.statistics.subscriberCount || 0), publicVideos: Object.values(meta).filter((m) => m.public).length,
-    week, prev, traffic, countries, videos, newThisWeek, reachNote: rc.note || null
+    key, title: ch ? ch.snippet.title : (last && last.title) || key, channelId: ch ? ch.id : (last && last.channelId) || null,
+    subscribers: ch ? Number(ch.statistics.subscriberCount || 0) : (last ? last.subscribers : null),
+    publicVideos: ch && !dataApiNote ? Object.values(meta).filter((m) => m.public).length : (last ? last.publicVideos : null),
+    week, prev, traffic, countries, videos, newThisWeek, reachNote: rc.note || null, ...(dataApiNote ? { dataApiNote } : {})
   };
 }
 
