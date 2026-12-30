@@ -4,6 +4,7 @@
 //   node upload/weekly-analytics.js --config upload/config.ci.json            # writes seo/analytics/<to>.json + .md
 //   node upload/weekly-analytics.js --config upload/config.ci.json --stdout   # also prints the Korean summary
 //   … --ops ../_ops      # private ops repo: explainer timelines for "what was said when viewers left" (exit-lines.js)
+//   … --stats-only     # the numbers only: buys no captions and does not read the other channels (the nightly 23:05 MYT run, before the uploads)
 //   … --market-now       # read the other channels again even if the last result is under 6 days old (market-winners.js)
 //
 // Read-only: YouTube Data API (video titles, length, publish date), YouTube Analytics API (views, watch time,
@@ -21,12 +22,14 @@ const { google } = require('googleapis');
 const { authorize } = require('./auth');
 const { exitWindows, addExitLines, exitMarkdown } = require('./exit-lines');
 const { refreshMarket, marketMarkdown, shortList } = require('./market-winners');
+const { lastKnown, fillMeta, staleLine } = require('./analytics-last');
 
 const ROOT = path.join(__dirname, '..');
 const argv = process.argv.slice(2);
 const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : null; };
 const cfg = JSON.parse(fs.readFileSync(opt('config') || path.join(__dirname, 'config.ci.json'), 'utf8'));
 
+const STATS_ONLY = argv.includes('--stats-only');
 const DAY = 864e5;
 const day = (d) => d.toISOString().slice(0, 10);
 const end = new Date(Date.now() - 2 * DAY);
@@ -103,8 +106,13 @@ async function channel(key) {
   const auth = await authorize(key);
   const yt = clients[key] = google.youtube({ version: 'v3', auth });
   const ya = google.youtubeAnalytics({ version: 'v2', auth });
-  const ch = (await yt.channels.list({ part: ['snippet', 'statistics', 'contentDetails'], mine: true })).data.items?.[0];
-  if (!ch) throw new Error('no channel for this token');
+  /* The Data API (titles, subscribers) and the Analytics API (the numbers) have separate quotas. When the Data API refuses
+     (the shared 10,000 units are used up: every channel but two was blank from 12-26 to 12-30), the Analytics numbers are
+     still saved, with the titles and subscriber count of the last saved file (owner 2026-12-31, ops OWNER-RULES §84). */
+  let ch = null, dataApiNote = null;
+  try { ch = (await yt.channels.list({ part: ['snippet', 'statistics', 'contentDetails'], mine: true })).data.items?.[0]; }
+  catch (e) { dataApiNote = `titles and subscribers are from the last saved file: ${(e?.response?.data?.error?.message || e.message || '').slice(0, 120)}`; }
+  if (!ch && !dataApiNote) throw new Error('no channel for this token');
 
   const week = await totals(ya, start, end);
   const prev = await totals(ya, prevStart, prevEnd);
@@ -115,11 +123,12 @@ async function channel(key) {
 
   /* every upload's title, length and date (also catches this week's uploads with no views yet) */
   const ids = []; let pageToken;
+  const meta = {};
+  if (ch) try {
   do {
     const r = await yt.playlistItems.list({ part: ['contentDetails'], playlistId: ch.contentDetails.relatedPlaylists.uploads, maxResults: 50, pageToken });
     ids.push(...(r.data.items || []).map((i) => i.contentDetails.videoId)); pageToken = r.data.nextPageToken;
   } while (pageToken && ids.length < 300);
-  const meta = {};
   for (let i = 0; i < ids.length; i += 50) {
     const r = await yt.videos.list({ part: ['snippet', 'contentDetails', 'status', 'statistics'], id: ids.slice(i, i + 50) });
     for (const v of r.data.items || []) {
@@ -127,6 +136,9 @@ async function channel(key) {
       meta[v.id] = { title: v.snippet.title, published: v.snippet.publishedAt.slice(0, 10), seconds: secs, short: secs !== null && secs <= 180 && /#shorts/i.test(`${v.snippet.title} ${v.snippet.description || ''}`) || (secs !== null && secs <= 60), public: v.status.privacyStatus === 'public', lifetimeViews: Number(v.statistics.viewCount || 0) };
     }
   }
+  } catch (e) { dataApiNote = `video titles are partly from the last saved file: ${(e?.response?.data?.error?.message || e.message || '').slice(0, 120)}`; }
+  const last = dataApiNote ? lastKnown(path.join(ROOT, 'seo', 'analytics'), key, day(end)) : null;
+  fillMeta(meta, last);
   const rc = await reach(auth);
   const videos = rows.map(([id, views, mins, avgDur, avgPct, likes, comments, shares, subs]) => {
     const m = meta[id] || {}, re = rc.videos && rc.videos[id];
@@ -137,9 +149,10 @@ async function channel(key) {
   }
   const newThisWeek = Object.entries(meta).filter(([, m]) => m.public && m.published >= day(start)).map(([id, m]) => ({ id, title: m.title, published: m.published, short: m.short, views: (videos.find((v) => v.id === id) || {}).views || 0 }));
   return {
-    key, title: ch.snippet.title, channelId: ch.id,
-    subscribers: Number(ch.statistics.subscriberCount || 0), publicVideos: Object.values(meta).filter((m) => m.public).length,
-    week, prev, traffic, countries, videos, newThisWeek, reachNote: rc.note || null
+    key, title: ch ? ch.snippet.title : (last && last.title) || key, channelId: ch ? ch.id : (last && last.channelId) || null,
+    subscribers: ch ? Number(ch.statistics.subscriberCount || 0) : (last ? last.subscribers : null),
+    publicVideos: ch && !dataApiNote ? Object.values(meta).filter((m) => m.public).length : (last ? last.publicVideos : null),
+    week, prev, traffic, countries, videos, newThisWeek, reachNote: rc.note || null, ...(dataApiNote ? { dataApiNote, dataFrom: last ? last.date : null } : {})
   };
 }
 
@@ -152,9 +165,9 @@ function markdown(data) {
     if (c.error) { out.push(`## ${c.key}`, `- 읽지 못함: ${c.error}`, ''); continue; }
     const w = c.week, p = c.prev;
     out.push(`## ${c.title}`, `- 조회 ${w.views} (지난주 ${p.views}, ${change(w.views, p.views)}) · 시청 ${Math.round(w.estimatedMinutesWatched / 60)}시간 · 평균 시청 비율 ${w.averageViewPercentage}%`,
-      `- 구독 +${w.subscribersGained} / −${w.subscribersLost} (전체 ${c.subscribers}) · 좋아요 ${w.likes} · 댓글 ${w.comments} · 공유 ${w.shares}`,
+      `- 구독 +${w.subscribersGained} / −${w.subscribersLost} (전체 ${c.subscribers ?? '모름'}) · 좋아요 ${w.likes} · 댓글 ${w.comments} · 공유 ${w.shares}`,
       `- 들어온 길: ${c.traffic.slice(0, 4).map((t) => `${KO_TRAFFIC[t.insightTrafficSourceType] || t.insightTrafficSourceType} ${t.views}`).join(' · ') || '없음'}`,
-      `- 이번 주 새 영상 ${c.newThisWeek.length}개`, '', '| 영상 | 조회 | 평균 시청% | 노출 | 클릭률 |', '|---|---:|---:|---:|---:|');
+      `- 이번 주 새 영상 ${c.newThisWeek.length}개`, ...[staleLine(c)].filter(Boolean), '', '| 영상 | 조회 | 평균 시청% | 노출 | 클릭률 |', '|---|---:|---:|---:|---:|');
     for (const v of c.videos.slice(0, 10)) out.push(`| ${String(v.title || v.id).replace(/\|/g, '/').slice(0, 60)}${v.short ? ' (쇼츠)' : ''} | ${v.views} | ${v.avgViewPct ?? '–'} | ${v.impressions ?? '–'} | ${v.ctrPct == null ? '–' : v.ctrPct + '%'} |`);
     out.push('', ...exitMarkdown(c.videos));
   }
@@ -174,11 +187,11 @@ function markdown(data) {
   let extra = '';
   try {
     const jobs = data.channels.filter((c) => !c.error).map((c) => ({ yt: clients[c.key], lang: (cfg.channelLang || {})[c.key] || c.key.replace(/^md/, ''), videos: c.videos }));
-    const n = await addExitLines(jobs, { opsDir: opt('ops'), dir: path.join(ROOT, 'seo', 'transcripts') });
+    const n = await addExitLines(jobs, { opsDir: opt('ops'), dir: path.join(ROOT, 'seo', 'transcripts'), ...(STATS_ONLY ? { maxCaptions: 0 } : {}) });
     extra += `; exit lines: ${n.videos} videos (${n.timeline} timeline, ${n.saved} saved, ${n.captions} captions, ${n.none} without lines)`;
   } catch (e) { extra += '; exit lines failed'; data.exitLinesError = String(e.message).slice(0, 200); }
   try {
-    const m = await refreshMarket(path.join(ROOT, 'seo', 'market'), { yt: Object.values(clients)[0] || null, force: argv.includes('--market-now') });
+    const m = await refreshMarket(path.join(ROOT, 'seo', 'market'), { yt: Object.values(clients)[0] || null, force: argv.includes('--market-now') && !STATS_ONLY, ...(STATS_ONLY ? { readNew: false } : {}) });
     if (m) {
       data.marketWinners = { ...m, groups: m.groups.map((g) => ({ ...g, winners: shortList(g.winners, 15), building: shortList(g.building, 5) })) };
       extra += `; other channels: ${m.refreshed ? 'read' : 'kept last result'}, ${m.groups.reduce((a, g) => a + g.winners.length, 0)} winners`;

@@ -3,7 +3,7 @@
 # Default is a DRY RUN: the plan goes to the step summary and the artifact organize-plan (nothing changes on YouTube).
 # apply = true writes at most max_writes changes (50 quota units each, shared with the daily uploads); run it again on
 # later days until "Planned writes" is 0. Schedule (2026-12-23, dry run reviewed): every day 06:37 UTC = 14:37 MYT — after the
-# day's uploads and before the 16:00 MYT quota reset, so it only uses what is left — applies up to 100 writes on all channels.
+# day's uploads and before the 16:00 MYT quota reset, so it only uses what is left — applies up to 40 writes on all channels (was 100; 2026-12-31: 100 writes = 5,000 units left nothing for the stats read).
 # New uploads are put into their playlist and numbered the same way, so the series keep growing (§71).
 name: organize
 
@@ -14,7 +14,7 @@ on:
     inputs:
       channels: { description: 'channel keys, comma-separated (ko,en,wren,testhub,mdko,mdja,mdzh) — all = every channel', required: false, default: 'all' }
       apply: { description: 'apply the changes (otherwise dry run: plan only)', type: boolean, default: false }
-      max_writes: { description: 'most playlist/title writes in this run (50 quota units each)', required: false, default: '100' }
+      max_writes: { description: 'most playlist/title writes in this run (50 quota units each)', required: false, default: '40' }
 
 permissions:
   contents: read
@@ -53,7 +53,7 @@ jobs:
         env:
           CHANNELS: ${{ github.event.inputs.channels }}
           APPLY: ${{ github.event_name == 'schedule' && 'true' || github.event.inputs.apply }}
-          MAX_WRITES: ${{ github.event.inputs.max_writes || '100' }}
+          MAX_WRITES: ${{ github.event.inputs.max_writes || '40' }}   # was 100 (5,000 quota units a run); 40 keeps room for the stats read (owner 2026-12-31)
         run: |
           set -o pipefail
           case "$MAX_WRITES" in ''|*[!0-9]*) echo "max_writes must be a number"; exit 1;; esac

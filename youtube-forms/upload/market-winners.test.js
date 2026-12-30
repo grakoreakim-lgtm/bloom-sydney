@@ -62,6 +62,14 @@ test('once a week: kept under 6 days, read again after or with force; new winner
   assert.strictEqual((await refreshMarket(dir, { now: now + 3 * DAY, get, force: true })).groups[0].winners[0].isNew, false);
   const down = async () => { throw new Error('offline'); };
   assert.strictEqual((await refreshMarket(dir, { now: now + 20 * DAY, get: down })).refreshed, false);
+  /* --stats-only (readNew: false): an old result is kept and nothing is fetched; with no result yet there is none */
+  const never = async () => { throw new Error('no read expected'); };
+  const before = fs.readdirSync(dir).length;
+  assert.strictEqual((await refreshMarket(dir, { now: now + 20 * DAY, get: never, readNew: false })).refreshed, false);
+  assert.strictEqual(fs.readdirSync(dir).length, before);
+  const empty = fs.mkdtempSync(path.join(os.tmpdir(), 'market-'));
+  fs.writeFileSync(path.join(empty, 'channels.json'), JSON.stringify(config));
+  assert.strictEqual(await refreshMarket(empty, { now, get: never, readNew: false }), null);
 });
 test('short list: at most 3 per channel, possible ads last; the summary warns about causes', () => {
   const w = (channel, adSuspect) => ({ channel, adSuspect });

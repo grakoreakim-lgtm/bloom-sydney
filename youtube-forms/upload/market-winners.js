@@ -142,12 +142,13 @@ function latest(dir) {
   return f ? JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) : null;
 }
 
-/* newest result; read again only when it is 6+ days old (or force). Returns null when there is no channel list. */
-async function refreshMarket(dir, { yt, force = false, now = Date.now(), get = fetch } = {}) {
+/* newest result; read again only when it is 6+ days old (or force), and never when readNew is false. Returns null when there is no channel list. */
+async function refreshMarket(dir, { yt, force = false, readNew = true, now = Date.now(), get = fetch } = {}) {
   const cfgFile = path.join(dir, 'channels.json');
   if (!fs.existsSync(cfgFile)) return null;
   const last = latest(dir);
   if (last && !force && now - Date.parse(last.generatedAt) < 6 * DAY) return { ...last, refreshed: false };
+  if (!readNew) return last ? { ...last, refreshed: false } : null;   // --stats-only: never spend quota on the other channels
   const previousIds = last ? new Set(last.groups.flatMap((g) => [...g.winners, ...g.building].map((w) => w.id))) : null;
   const m = await collect(JSON.parse(fs.readFileSync(cfgFile, 'utf8')), { yt, now, previousIds, get });
   if (!m.groups.some((g) => g.channelsRead)) return last ? { ...last, refreshed: false } : null;   // nothing could be read: keep the old one

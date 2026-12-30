@@ -209,6 +209,9 @@ async function subscribeLink(yt, videos, ch, lang) {
   const { subLine } = require('./metadata'); let n = 0;
   for (const v of videos) {
     const sn = v.snippet; if (/sub_confirmation=1/.test(sn.description)) continue;
+    /* only videos people can find: an unlisted or private video (the Wren site videos, up to 60 a day) cost 50 quota units
+       each here and used up the day's shared 10,000 (5,000 on 12-28 and 12-30); a scheduled video gets its line once public */
+    if (v.status?.privacyStatus !== 'public') continue;
     const line = subLine(cfg, ch, (sn.defaultLanguage || lang).slice(0, 2)); if (!line) continue;
     const d = sn.description.split('\n');
     let at = d.findIndex((x) => /^(구독하면|Subscribe —)/.test(x)); at = at >= 0 ? at + 1 : d.findIndex((x) => x.trim().startsWith('#'));

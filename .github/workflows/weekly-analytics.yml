@@ -2,6 +2,11 @@
 # Writes youtube-forms/seo/analytics/<to>.json + .md into the PRIVATE repo follow-done-ops (never this public repo/log); the Monday cloud review reads the JSON, proposes improvements and
 # emails the owner (grakorea.kim) in Korean. Never edits videos, never creates reporting jobs.
 # Also saves seo/market (other channels' videos at 2x+ their usual views, once a week) and seo/transcripts (our own captions, to show what was said when viewers left; owner 2026-12-27).
+# Order in the night (2026-12-31): the numbers are read FIRST. The Mac night job (run-explainer-daily.sh, 23:05 MYT) starts this
+# workflow with stats_only=true before any upload, while the day's shared 10,000 Data API units (reset 16:00 MYT) are still
+# unused; from 12-26 to 12-30 it ran after the uploads and five of seven channels came back blank. The Monday cron and the
+# 2-day review still run the full version (captions, other channels); if the Data API refuses then, the Analytics numbers
+# are saved anyway with the titles of the last full read (upload/analytics-last.js).
 name: weekly-analytics
 
 on:
@@ -10,6 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       market_now: { description: 'Read the other channels again now (normally once a week)', type: boolean, default: false }
+      stats_only: { description: 'Numbers only: buy no captions, do not read the other channels (the nightly run before the uploads)', type: boolean, default: false }
 
 permissions:
   contents: write
@@ -60,7 +66,7 @@ jobs:
         run: node upload/secrets-from-env.js
 
       - name: Numbers (written to the private repo only; this public log shows one line)
-        run: node upload/weekly-analytics.js --config upload/config.ci.json --ops ../_ops ${{ inputs.market_now && '--market-now' || '' }}
+        run: node upload/weekly-analytics.js --config upload/config.ci.json --ops ../_ops ${{ inputs.market_now && '--market-now' || '' }} ${{ inputs.stats_only && '--stats-only' || '' }}
 
       - name: Save to private ops repo
         if: always() && env.HAS_OPS_KEY == 'true'
