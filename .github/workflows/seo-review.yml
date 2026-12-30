@@ -4,7 +4,7 @@ name: seo-review
 
 on:
   schedule:
-    - cron: '17 2 * * 1'        # Mondays 11:17 KST; the job only runs on even ISO weeks = every 2 weeks
+    - cron: '17 18 * * 0'       # Mondays 02:17 MYT (was Mon 11:17 KST; owner 2026-12-30: YouTube/Wren/Mockday work runs 23:00-05:00 MYT only); the job only runs on even ISO weeks (MYT) = every 2 weeks
   workflow_dispatch:
     inputs:
       apply: { description: 'Apply changes (tags / titles) — off = report only', type: boolean, default: true }
@@ -27,7 +27,7 @@ jobs:
         id: gate
         working-directory: .
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ] && [ $(( 10#$(date +%V) % 2 )) -ne 0 ]; then
+          if [ "${{ github.event_name }}" = "schedule" ] && [ $(( 10#$(TZ=Asia/Kuala_Lumpur date +%V) % 2 )) -ne 0 ]; then
             echo "odd ISO week — skipping"; echo "run=false" >> $GITHUB_OUTPUT
           else echo "run=true" >> $GITHUB_OUTPUT; fi
 

@@ -1,10 +1,10 @@
 # Vocab "권" Shorts, one a day (OWNER-RULES §29; owner OK 2026-12-18): vocab/volume-today.js reads vocab/volumes.json and
-# uploads today's Short (public, pointing to the volume). 08:50 UTC = 16:50 Malaysia, after the 16:20 Wren upload (§46).
+# uploads today's Short (public, pointing to the volume). 15:50 UTC = 23:50 Malaysia (owner 2026-12-30: night only; was 16:50).
 name: vocab-volume-daily
 
 on:
   schedule:
-    - cron: '50 8 * * *'
+    - cron: '50 15 * * *'   # 23:50 MYT (was 16:50 MYT; owner 2026-12-30: YouTube/Wren/Mockday work runs 23:00-05:00 MYT only)
   workflow_dispatch:
     inputs:
       date: { description: 'Malaysia date to act as (YYYY-MM-DD), empty = today', required: false, default: '' }

@@ -7,7 +7,7 @@ name: first-comments
 
 on:
   schedule:
-    - cron: '20 13 * * *'   # 21:20 MYT: after the day's uploads, early in YouTube's quota day (starts 16:00 MYT)
+    - cron: '40 20 * * *'   # 04:40 MYT (was 21:20 MYT; owner 2026-12-30: YouTube/Wren/Mockday work runs 23:00-05:00 MYT only): comments the videos that went public since the last run
   workflow_dispatch:
     inputs:
       what: { description: 'home | full-video', required: false, default: 'home' }
