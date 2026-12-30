@@ -1433,5 +1433,45 @@
   "form": "phrases:mandarin-restaurant",
   "idx": 0,
   "date": "2026-12-30"
+ },
+ "-mOMhht2X0I": {
+  "main": "SQlQ8Ev1IFo",
+  "phraseMain": "6s_WKgbwy0c",
+  "funnel": "vjw",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:jp-cafe",
+  "idx": 0,
+  "date": "2027-01-01"
+ },
+ "amMKHSLzq2I": {
+  "main": "hp6n3P-2lsM",
+  "phraseMain": "D3YmQNv4C28",
+  "funnel": "tdac",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:thai-restaurant",
+  "idx": 4,
+  "date": "2027-01-01"
+ },
+ "1ibBU5e81qA": {
+  "main": "wUQj0sj8F14",
+  "phraseMain": "ZzfPLIFAizw",
+  "funnel": "china-arrival",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:mandarin-restaurant",
+  "idx": 3,
+  "date": "2027-01-01"
+ },
+ "FvueKmsh_Vs": {
+  "main": "YHFipTesQuw",
+  "phraseMain": "VwSwmMH-cqs",
+  "funnel": "mdac",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:malay-restaurant",
+  "idx": 0,
+  "date": "2027-01-01"
  }
 }
