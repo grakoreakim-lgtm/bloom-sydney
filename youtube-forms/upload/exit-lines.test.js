@@ -81,3 +81,11 @@ test('summary says so when there are no lines, and never invents them', () => {
   assert.match(md, /대사 없음\(자료가 없음\)/); assert.match(md, /숫자가 적어 참고만/); assert.match(md, /그때는 말이 없음/);
   assert.deepStrictEqual(exitMarkdown([{ id: 'z', views: 1 }]), []);
 });
+test('maxCaptions 0 (the nightly numbers-only run) asks for no captions at all', async () => {
+  const dir = tmp(); let calls = 0;
+  const yt = { captions: { list: async () => { calls++; return { data: { items: [] } }; }, download: async () => { calls++; return { data: '' }; } } };
+  const videos = [{ id: 'nocap1', views: 500, seconds: 600, short: false, retention: { exits: [{ kind: 'biggest', from: 10, to: 20, drop: 0.3 }] } }];
+  const n = await addExitLines([{ yt, lang: 'en', videos }], { opsDir: null, dir, maxCaptions: 0 });
+  assert.strictEqual(calls, 0); assert.strictEqual(n.captions, 0); assert.strictEqual(n.none, 1);
+  assert.strictEqual(fs.readdirSync(dir).length, 0);
+});
