@@ -69,6 +69,9 @@ jobs:
           YT_REFRESH_TOKEN_EN: ${{ secrets.YT_REFRESH_TOKEN_EN }}
           YT_REFRESH_TOKEN_WREN: ${{ secrets.YT_REFRESH_TOKEN_WREN }}
           YT_REFRESH_TOKEN_TESTHUB: ${{ secrets.YT_REFRESH_TOKEN_TESTHUB }}
+          YT_REFRESH_TOKEN_MDKO: ${{ secrets.YT_REFRESH_TOKEN_MDKO }}
+          YT_REFRESH_TOKEN_MDJA: ${{ secrets.YT_REFRESH_TOKEN_MDJA }}
+          YT_REFRESH_TOKEN_MDZH: ${{ secrets.YT_REFRESH_TOKEN_MDZH }}
           YT_REFRESH_TOKEN_GOV: ${{ secrets.YT_REFRESH_TOKEN_GOV }}
           YT_REFRESH_TOKEN_APPS: ${{ secrets.YT_REFRESH_TOKEN_APPS }}
         run: node upload/secrets-from-env.js
