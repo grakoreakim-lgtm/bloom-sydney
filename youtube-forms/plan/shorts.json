@@ -1513,5 +1513,45 @@
   "form": "phrases:malay-restaurant",
   "idx": 3,
   "date": "2027-01-02"
+ },
+ "FMX4qtgR0zg": {
+  "main": "SQlQ8Ev1IFo",
+  "phraseMain": "6s_WKgbwy0c",
+  "funnel": "vjw",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:jp-cafe",
+  "idx": 2,
+  "date": "2027-01-03"
+ },
+ "Yyy4OAdjrH4": {
+  "main": "hp6n3P-2lsM",
+  "phraseMain": "M6f3NO9OxCY",
+  "funnel": "tdac",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:thai-convenience",
+  "idx": 2,
+  "date": "2027-01-03"
+ },
+ "SBi06hz9TqU": {
+  "main": "wUQj0sj8F14",
+  "phraseMain": "S8wFHLzCUoM",
+  "funnel": "china-arrival",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:mandarin-convenience",
+  "idx": 3,
+  "date": "2027-01-03"
+ },
+ "8P7zZHbLB1g": {
+  "main": "YHFipTesQuw",
+  "phraseMain": "VwSwmMH-cqs",
+  "funnel": "mdac",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:malay-restaurant",
+  "idx": 5,
+  "date": "2027-01-03"
  }
 }
