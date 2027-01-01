@@ -3,6 +3,9 @@
 //   node upload/short-main-comment.js [--limit 30] [--channel ko] [--ledger <explainer/ledger.json>] [--gap 15]
 //   … --dry      print only   ·   --test   check the texts and pairs, no network
 //   … --pairs    only add the explainer (Wren / Mockday) pairs of --ledger to plan/shorts.json, no network
+//   … --found mdko,mdja,mdzh   only add pairs read from those channels' own Shorts: a vocab Short's description starts with
+//                "▶ …: https://youtu.be/<full video>" (vocab-comic.js writes it). Shorts uploaded outside the daily publisher
+//                (the 2026-12-25 batch) had no pair, so no related video and no comment. Read-only on YouTube, 1–2 units per 50 videos.
 // Pairs: plan/shorts.json (a phrase Short's lesson is phraseMain, not the funnel video in main), plan/series.json overrides,
 // and the explainer ledger (<slug>-short → <slug>). A Short without a pair is left alone: never guess one.
 // Safe to run again: a Short whose comments by us already hold the full video's address is skipped. On Wren / Mockday the
@@ -61,8 +64,52 @@ function test() {
   assert.deepEqual([...p].map(([k, v]) => `${k}:${v.channel}:${v.main}`), ['a:ko:lesson', 'b:ko:x', 'c:ko:y', 's:wren:m']);
   assert.equal(decide([], 'm').do, 'post'); assert.equal(decide([{ text: 'https://youtu.be/m' }], 'm').do, 'had');
   assert.equal(decide([{ text: 'x src=ytc-1' }], 'm').do, 'edit'); assert.equal(decide([{ text: 'hello' }], 'm').do, 'other');
+  const V = [{ id: 'mainmainmai', description: 'x', duration: 'PT8M2S' }, { id: 'shortshort1', description: '▶ 단어 12개 전체는 본편에서 ▶: https://youtu.be/mainmainmai\n\nword', duration: 'PT31S', date: '2027-01-01' },
+    { id: 'shortshort2', description: '🔔 구독\n▶ x: https://youtu.be/mainmainmai', duration: 'PT31S' }, { id: 'shortshort3', description: '▶ x: https://youtu.be/otherchanne', duration: 'PT31S' },
+    { id: 'longlonglon', description: '▶ x: https://youtu.be/mainmainmai', duration: 'PT3M' }, { id: 'shortshort4', description: '▶ x: https://youtu.be/shortshort1', duration: 'PT20S' }, { id: 'shortshort5', description: '▶ x: https://youtu.be/mainmainmai', duration: 'PT20S' }];
+  assert.deepEqual(foundPairs(V, { shortshort5: {} }, 'mdko'), { shortshort1: { main: 'mainmainmai', channel: 'mdko', lang: 'ko', form: 'found:description', date: '2027-01-01' } });
+  assert.equal(seconds('PT1M3S'), 63); assert.equal(seconds('P0D'), Infinity);
   const all = loadPairs(); assert(all.size > 0); for (const [id, v] of all) assert(/^[\w-]{11}$/.test(id) && /^[\w-]{11}$/.test(v.main) && v.channel, id);
   console.log(`texts and pairs ok (${all.size} pairs)`);
+}
+
+// PT1M3S → 63
+const seconds = (iso) => { const m = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(iso || ''); return m ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : Infinity; };
+const LANG_OF = { mdko: 'ko', mdja: 'ja', mdzh: 'zh' };
+// videos: the channel's own uploads [{ id, description, duration (ISO 8601), date }] → pairs that plan/shorts.json lacks.
+// Only a Short (≤ 61 s) whose FIRST description line is our own "▶ …: https://youtu.be/<id>" and whose target is another,
+// longer video of the same channel: anything else is left alone (never guess a pair).
+function foundPairs(videos, map, channel) {
+  const byId = new Map(videos.map((v) => [v.id, v])), out = {};
+  for (const v of videos) {
+    if (map[v.id] || seconds(v.duration) > 61) continue;
+    const main = /^▶[^\n]*https:\/\/youtu\.be\/([\w-]{11})\s*(?:\n|$)/.exec(v.description || '')?.[1], m = main && byId.get(main);
+    if (!m || main === v.id || seconds(m.duration) <= 61) continue;
+    out[v.id] = { main, channel, lang: LANG_OF[channel] || 'ko', form: 'found:description', date: v.date };
+  }
+  return out;
+}
+async function writeFound() {
+  const { google } = require('googleapis'); const { authorize } = require('./auth');
+  const cfg = read(opt('config', path.join(__dirname, 'config.ci.json'))), map = read(SHORTS); let n = 0, failed = 0;
+  for (const channel of String(opt('found')).split(',').filter(Boolean)) {
+    try {
+      if (!fs.existsSync(path.join(__dirname, 'secrets', `token-${channel}.json`))) throw new Error('no token');
+      const yt = google.youtube({ version: 'v3', auth: await authorize(channel) }), mine = cfg.channelIds[channel];
+      const me = (await yt.channels.list({ part: ['id'], mine: true })).data.items?.[0]?.id;
+      if (!me || me !== mine) throw new Error(`token belongs to ${me}, not ${mine}`);
+      const ids = []; let pageToken;
+      do { const r = (await yt.playlistItems.list({ part: ['contentDetails'], playlistId: `UU${mine.slice(2)}`, maxResults: 50, pageToken })).data; ids.push(...(r.items || []).map((i) => i.contentDetails.videoId)); pageToken = r.nextPageToken; } while (pageToken && ids.length < 1000);
+      const videos = [];
+      for (let i = 0; i < ids.length; i += 50) for (const v of (await yt.videos.list({ part: ['snippet', 'contentDetails', 'status'], id: ids.slice(i, i + 50) })).data.items || [])
+        videos.push({ id: v.id, description: v.snippet.description, duration: v.contentDetails.duration, date: (v.status.publishAt || v.snippet.publishedAt || '').slice(0, 10) });
+      const found = foundPairs(videos, map, channel); Object.assign(map, found); n += Object.keys(found).length;
+      console.log(`${channel}: ${videos.length} videos read, ${Object.keys(found).length} pair(s) found in descriptions`);
+    } catch (e) { failed++; console.log(`✖ ${channel}: ${String(e.message || e).split('\n')[0]}`); }
+  }
+  if (n) fs.writeFileSync(SHORTS, JSON.stringify(map, null, 1) + '\n');
+  console.log(`plan/shorts.json: ${n} pair(s) added from descriptions`);
+  if (failed) process.exitCode = 1;
 }
 
 function writePairs() {
@@ -136,8 +183,8 @@ async function run() {
   for (const [channel, c] of Object.entries(n)) console.log(`${channel}: ${dry ? 'would post' : 'posted'} ${c.posted}, ${dry ? 'would edit' : 'edited'} ${c.edited}, already there ${c.had}, still to do ${c.left}, other comment of ours ${c.other}, skipped (private/kids/off/no full video) ${c.skipped}`);
   if (failed) process.exitCode = 1;
 }
-module.exports = { mainTitle, lines, ledgerPairs, allPairs, decide };
+module.exports = { mainTitle, lines, ledgerPairs, allPairs, decide, foundPairs };
 if (require.main === module) {
-  if (argv.includes('--test')) test(); else if (argv.includes('--pairs')) writePairs();
+  if (argv.includes('--test')) test(); else if (argv.includes('--pairs')) writePairs(); else if (opt('found')) writeFound().catch((e) => { console.error(String(e.message || e)); process.exit(1); });
   else run().catch((e) => { console.error(String(e.message || e)); process.exit(1); });
 }
