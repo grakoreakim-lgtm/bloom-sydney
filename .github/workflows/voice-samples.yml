@@ -6,6 +6,7 @@ on:
     inputs:
       lang: { description: 'Language', required: false, default: 'ko' }
       voices: { description: 'Voice names (space separated)', required: false, default: 'ko-KR-Chirp3-HD-Kore ko-KR-Chirp3-HD-Kore+comma gemini:Leda gemini:Leda+filler' }
+      lines: { description: 'Read this lines file aloud instead (path under youtube-forms/); the clips come back as a run artifact', required: false, default: '' }
 
 permissions:
   contents: write
@@ -19,7 +20,20 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: Read lines aloud
+        if: github.event.inputs.lines != ''
+        working-directory: youtube-forms
+        env:
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          LINES_IN: ${{ github.event.inputs.lines }}
+        run: |
+          case "$LINES_IN" in *..*|/*) echo "bad path"; exit 1;; esac
+          node upload/lines-tts.js "$LINES_IN" ../_lines
+      - uses: actions/upload-artifact@v4
+        if: github.event.inputs.lines != ''
+        with: { name: lines-audio, path: _lines/*.mp3, retention-days: 3 }
       - name: Render
+        if: github.event.inputs.lines == ''
         working-directory: youtube-forms
         env:
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
@@ -31,6 +45,7 @@ jobs:
           VOICES_IN: ${{ github.event.inputs.voices }}
         run: node upload/voice-samples.js "../follow-done/voices/$LANG_IN" "$LANG_IN" $VOICES_IN
       - name: Publish
+        if: github.event.inputs.lines == ''
         run: |
           git config user.name "voice-samples bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
