@@ -62,6 +62,8 @@ jobs:
         run: |
           set -o pipefail
           node upload/short-main-comment.js --test --ledger ../_ops/explainer/ledger.json
+          # vocab Shorts that were uploaded without a pair (batch uploads): read the pair from their own description
+          node upload/short-main-comment.js --found mdko,mdja,mdzh --config upload/config.ci.json | tee -a $GITHUB_STEP_SUMMARY || true
           node upload/short-main-comment.js --limit "$LIMIT" $([ "$DRY" = "false" ] || echo --dry) --ledger ../_ops/explainer/ledger.json --config upload/config.ci.json | tee -a $GITHUB_STEP_SUMMARY
       - name: New Wren / Mockday pairs into plan/shorts.json
         if: always() && env.WHAT == 'full-video' && env.DRY == 'false' && github.ref == 'refs/heads/main'
