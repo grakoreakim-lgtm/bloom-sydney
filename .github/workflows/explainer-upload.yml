@@ -32,6 +32,8 @@ jobs:
           YT_REFRESH_TOKEN_TESTHUB: ${{ secrets.YT_REFRESH_TOKEN_TESTHUB }}
           YT_REFRESH_TOKEN_EN: ${{ secrets.YT_REFRESH_TOKEN_EN }}
           YT_TOKEN_EN_JSON: ${{ secrets.YT_TOKEN_EN_JSON }}
+          YT_TOKEN_KO_JSON: ${{ secrets.YT_TOKEN_KO_JSON }}
+          YT_REFRESH_TOKEN_KO: ${{ secrets.YT_REFRESH_TOKEN_KO }}
         run: node upload/secrets-from-env.js
       - name: Private ops repo (follow-done-ops)
         if: github.event.inputs.ops_dir != ''

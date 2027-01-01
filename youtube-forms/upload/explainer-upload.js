@@ -11,7 +11,8 @@ const argv = process.argv.slice(2);
 const opt = (k) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : null; };
 const dir = argv.find((a) => !a.startsWith('--') && a !== opt('only') && a !== opt('config'));
 // 'en' = Copy My Screen: owner 2026-12-22 (ops OWNER-RULES §70) — the Simplified Chinese MDAC/SGAC tutorials go up there
-const ALLOWED = ['wren', 'testhub', 'en'];
+// 'ko' = 따라하면 끝: one-off explainer uploads on a work branch with --only (e.g. the 2027 MyNIISe app video)
+const ALLOWED = ['wren', 'testhub', 'en', 'ko'];
 (async () => {
   const cfg = JSON.parse(fs.readFileSync(opt('config') || path.join(__dirname, 'config.ci.json'), 'utf8'));
   const { upload } = require('./upload');
@@ -33,7 +34,7 @@ const ALLOWED = ['wren', 'testhub', 'en'];
         try {
           const { google } = require('googleapis'); const { authorize } = require('./auth');
           const yt = google.youtube({ version: 'v3', auth: await authorize(m.channel) });
-          await yt.captions.insert({ part: ['snippet'], requestBody: { snippet: { videoId: r.id, language: m.lang || 'en', name: 'English' } }, media: { mimeType: 'application/x-subrip', body: fs.createReadStream(path.join(dir, m.srt)) } });
+          await yt.captions.insert({ part: ['snippet'], requestBody: { snippet: { videoId: r.id, language: m.lang || 'en', name: (m.lang || 'en').startsWith('ko') ? '한국어' : 'English' } }, media: { mimeType: 'application/x-subrip', body: fs.createReadStream(path.join(dir, m.srt)) } });
         } catch (e) { console.log(`  captions failed for ${slug}: ${String(e.message || e).split('\n')[0]}`); }
       }
       if (publishAt && !r.duplicate) console.log(`  opens ${slug} ${publishAt}`);
