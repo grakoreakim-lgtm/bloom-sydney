@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       only: { description: 'slugs to upload (comma-separated); empty = everything queued', required: false, default: '' }
+      verify: { description: 'read-only: print title, channel, privacy, publish time, thumbnail and captions of this video id on the ko channel; nothing is uploaded', required: false, default: '' }
       ops_dir: { description: 'take the files from this folder of the private ops repo instead of the release (cloud sessions cannot upload release assets)', required: false, default: '' }
 
 permissions:
@@ -39,7 +40,12 @@ jobs:
         if: github.event.inputs.ops_dir != ''
         uses: actions/checkout@v4
         with: { repository: grakoreakim-lgtm/follow-done-ops, ssh-key: '${{ secrets.OPS_DEPLOY_KEY }}', path: _ops }
+      - name: Read back one video (read-only)
+        if: github.event.inputs.verify != ''
+        env: { VID: '${{ github.event.inputs.verify }}' }
+        run: node upload/read-video.js ko "$VID" | tee -a $GITHUB_STEP_SUMMARY
       - name: Download queue
+        if: github.event.inputs.verify == ''
         env: { GH_TOKEN: '${{ github.token }}', OPS_DIR: '${{ github.event.inputs.ops_dir }}' }
         run: |
           mkdir -p ../queue
@@ -51,6 +57,7 @@ jobs:
           fi
           ls -la ../queue
       - name: Upload
+        if: github.event.inputs.verify == ''
         env: { ONLY: '${{ github.event.inputs.only }}' }
         run: |
           set -o pipefail
@@ -58,11 +65,11 @@ jobs:
       # owner approved 2026-12-25 (ops OWNER-RULES §75). After the uploads, so it never takes their quota; a failure here only
       # warns, and the next run catches up (it looks at the last 3 days)
       - name: First comments (free test + subscribe)
-        if: always()
+        if: always() && github.event.inputs.verify == ''
         continue-on-error: true
         run: node upload/first-comment.js --days 3 --config upload/config.ci.json | tee -a $GITHUB_STEP_SUMMARY
       - name: Remove uploaded assets
-        if: always() && github.event.inputs.ops_dir == ''
+        if: always() && github.event.inputs.ops_dir == '' && github.event.inputs.verify == ''
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           for s in $(grep -oE '^✔ [^ ]+' ../upload.log 2>/dev/null | cut -c5-); do
