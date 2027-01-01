@@ -179,11 +179,8 @@ const descLine = (p) => `${p.ja}${p.roman ? ` (${p.roman})` : ''}  ${p.pron} —
 const qMeaning = (p) => String(p.ko).trim().replace(/\.$/, '');
 const qLead = (p) => { const l = String(p.short || p.label || '').trim(); const n = (x) => x.replace(/[\s.?!,]/g, '').toLowerCase();
   if (!l || n(String(p.ko)).startsWith(n(l))) return ''; /* no lead the meaning already starts with */ return /[.?!]$/.test(l) ? `${l} ` : `${l}. `; };
-// KO card Short hook (review 2026-11-30): no "…가요?는 이렇게 말해요" and no lead the meaning already starts with
-// ("예약했어요. 예약했어요. 김이에요…") → "일본 호텔에 짐 맡길 때 이 한마디. 짐 좀 맡아 주실 수 있어요? 일본어로는 이렇게 말해요."
-const hookCardKo = (p) => { const k = String(p.ko).trim(), l = String(p.short || p.label || '').trim(), n = (x) => x.replace(/[\s.?!,]/g, '');
-  const lead = l && !n(k).startsWith(n(l)) ? `${l}${/[.?!]$/.test(l) ? '' : '.'} ` : '';
-  return `${lead}${k}${/[.?!]$/.test(k) ? '' : '.'} ${TL}로는 이렇게 말해요.`; };
+// KO card Short: situation → phrase at once → meaning (upload/short-hook.js)
+const { hookCardKo, meanCardKo } = require('./short-hook');
 // on-screen and description wording per narration language (P.lang: "ko" default, "en" for the Copy My Screen edition)
 const LANG = P.lang || 'ko';
 // narrator voice for the episode's channel: tts.voicesByChannel[<channel>] over tts.voices (same for the fallback)
@@ -193,7 +190,7 @@ const UI = {
   ko: { bonus: '보너스', topic: '식당 회화', listen: '들어 보세요', repeat: '따라 말해 보세요', tip: '알아 두면 좋아요', staffFirst: '직원이 먼저:', staffReply: '이런 답이 들려요:',
     fullN: (n) => `▶ 전체 ${n}문장은 설명란 링크`, fullComic: '▶ 전체 만화 회화는 설명란 링크', subscribe: '🔔 구독하면 다음 회화도 받아 보세요',
     ask: (h) => `🤔 ${h}는 뭐라고 말할까요?`, askShort: '🤔 뭐라고 말할까요?', quiz: '⏱ 3초 안에 먼저 말해 보세요', inTarget: `${TL}로?`,
-    hookComic: (p) => `${qLead(p)}${p.ko}, ${TL}로 뭐라고 할까요?`, hookCard: (p) => hookCardKo(p), shortEnd: (n) => `전체 ${n}문장은 아래 링크에서 보고, 다음 문장은 구독하고 받아 보세요.`,
+    hookComic: (p) => `${qLead(p)}${p.ko}, ${TL}로 뭐라고 할까요?`, hookCard: (p) => hookCardKo(p), meanCard: (p) => meanCardKo(p), shortEnd: (n) => `전체 ${n}문장은 아래 링크에서 보고, 다음 문장은 구독하고 받아 보세요.`,
     recallSay: '이제 기억 테스트예요. 그림을 보고 먼저 말해 보세요. 정답은 3초 뒤에 나와요.', recallTitle: '기억 테스트: **먼저 말해 보세요**',
     start: '시작', recall: '기억 테스트', recap: '정리', brand: '따라하면 끝', heroDefault: '나',
     phrasesHead: '🗣 오늘의 문장 (한글 발음)', affNote: '※ 아래 링크로 구매하시면 채널에 수수료가 지급될 수 있습니다. 가격은 동일합니다.', esim: '📱 eSIM', tour: '🎟 투어·입장권',
@@ -343,14 +340,14 @@ function comicShort(p, i, state) {
   if (problems.length) { console.log('QA FAIL (before build)\n' + problems.map((x) => '  ✖ ' + x).join('\n')); process.exit(1); }
 
   const CM = P.comic || {};
-  const shortHook = (p) => (COMIC ? UI.hookComic(p) : UI.hookCard(p)), shortEnd = UI.shortEnd(COMIC ? all.length : N);   // comic episodes count the bonus scene too (title says 9 scenes)
+  const shortHook = (p) => (COMIC ? UI.hookComic(p) : UI.hookCard(p)), shortMean = (p) => (!COMIC && typeof UI.meanCard === 'function' && UI.meanCard(p)) || '', shortEnd = UI.shortEnd(COMIC ? all.length : N);   // comic episodes count the bonus scene too (title says 9 scenes)
   const introSay = COMIC && CM.introSay ? CM.introSay : P.intro.say, outroSay = COMIC && CM.outroSay ? CM.outroSay : P.outro.say;
   const recallSay = CM.recallSay || UI.recallSay;
   console.log(`  layout: ${COMIC ? 'comic (' + all.length + ' panels)' : 'cards'}`);
   const MAXQ = Math.min(Number(opt('max') || 2), BUDGET);
   const shortPhrases = ONLY != null ? [[P.phrases[ONLY], ONLY]] : QUIZ ? P.phrases.map((p, i) => [p, i]).filter(([, i]) => !doneIdx(P.id, P).has(i)).sort(([a], [b]) => (COMIC ? 0 : !!b.short - !!a.short)).slice(0, MAXQ) : P.phrases.map((p, i) => [p, i]).filter(([p]) => p.short);
   if (QUIZ) console.log(`QUIZ ${P.id}: phrases ${shortPhrases.map(([, i]) => i + 1).join(',')} (main ${mainOf(P.id)})`);
-  await prepareKo([introSay, outroSay, ...(COMIC ? [recallSay] : []), P.intro.say, ...all.flatMap((p) => [p.when, p.tip]), P.outro.say, ...(flag('no-shorts') ? [] : shortPhrases.flatMap(([p]) => [shortHook(p), shortEnd]))].filter((t) => !QUIZ || t === shortEnd || shortPhrases.some(([p]) => shortHook(p) === t)));
+  await prepareKo([introSay, outroSay, ...(COMIC ? [recallSay] : []), P.intro.say, ...all.flatMap((p) => [p.when, p.tip]), P.outro.say, ...(flag('no-shorts') ? [] : shortPhrases.flatMap(([p]) => [shortHook(p), shortMean(p), shortEnd]))].filter((t) => t && (!QUIZ || t === shortEnd || shortPhrases.some(([p]) => shortHook(p) === t || shortMean(p) === t))));
   const browser = await chromium.launch();
   const page = await browser.newPage();
   const render = async (html, w, h) => { const o = tmp('png'); await page.setViewportSize({ width: w, height: h }); await page.setContent(`<!doctype html><meta charset="utf-8">${html}`); await page.evaluate(async () => { await document.fonts.ready;
@@ -440,7 +437,7 @@ function comicShort(p, i, state) {
       items.push({ img: Q, wav: await ko(shortHook(p)) }, { img: Q, wav: silence(1.8) }, { img: L, wav: await target(p.ja) }, { img: L, wav: silence(0.6) }, { img: L, wav: await target(p.ja, true) },
         { img: R, wav: silence(2.4) }, { img: R, wav: await target(p.ja) }, { img: R, wav: silence(0.6) }, { img: L, wav: await ko(shortEnd) }, { img: L, wav: silence(0.8) });
     }
-    else items.push(...[{ img: L, wav: await ko(shortHook(p)) }, { img: L, wav: silence(0.3) }, { img: L, wav: await target(p.ja) }, { img: L, wav: silence(0.6) }, { img: L, wav: await target(p.ja, true) },
+    else items.push(...[{ img: L, wav: await ko(shortHook(p)) }, { img: L, wav: silence(0.2) }, { img: L, wav: await target(p.ja) }, ...(shortMean(p) ? [{ img: L, wav: silence(0.3) }, { img: L, wav: await ko(shortMean(p)) }, { img: L, wav: silence(0.3) }] : [{ img: L, wav: silence(0.6) }]), { img: L, wav: await target(p.ja, true) },
       { img: R, wav: silence(2.4) }, { img: R, wav: await target(p.ja) }, { img: R, wav: silence(0.6) }, { img: L, wav: await ko(shortEnd) }, { img: L, wav: silence(0.8) }]);
     const f = path.join(OUT, `${P.id}.short${i + 1}.mp4`); const r = await build(items, f, `${P.id}-s${i}`);
     if (r.video > 59) { console.log(`  ✖ short ${i + 1} is ${Math.round(r.video)} s — skipped`); continue; }
