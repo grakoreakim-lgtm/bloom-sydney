@@ -1875,5 +1875,45 @@
   "lang": "zh",
   "form": "found:description",
   "date": "2026-12-09"
+ },
+ "C9mGL2jfiFk": {
+  "main": "SQlQ8Ev1IFo",
+  "phraseMain": "M-ypIAdyevY",
+  "funnel": "vjw",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:jp-izakaya",
+  "idx": 0,
+  "date": "2027-01-04"
+ },
+ "m2MxS3aN1LI": {
+  "main": "hp6n3P-2lsM",
+  "phraseMain": "M6f3NO9OxCY",
+  "funnel": "tdac",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:thai-convenience",
+  "idx": 5,
+  "date": "2027-01-04"
+ },
+ "rocRp2fpAMs": {
+  "main": "wUQj0sj8F14",
+  "phraseMain": "S8wFHLzCUoM",
+  "funnel": "china-arrival",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:mandarin-convenience",
+  "idx": 4,
+  "date": "2027-01-04"
+ },
+ "wuzpPQTLnNs": {
+  "main": "YHFipTesQuw",
+  "phraseMain": "TpXgSpeHzp4",
+  "funnel": "mdac",
+  "channel": "ko",
+  "lang": "ko",
+  "form": "phrases:malay-convenience",
+  "idx": 0,
+  "date": "2027-01-04"
  }
 }
